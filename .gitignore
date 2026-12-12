@@ -1,0 +1,44 @@
+# =============================================================================
+# GNOL Legacy — Root .gitignore (Godot 4.3+ / Python Tooling / Cloudflare D1)
+# =============================================================================
+
+# Godot 4+ local editor cache, shader cache, and imported binaries
+.godot/
+.import/
+*.translation
+override.cfg
+
+# Local Godot export config (keep sanitized template export_presets.cfg.example)
+export_presets.cfg
+!export_presets.cfg.example
+
+# Exported game artifacts & packaged release bundles
+builds/
+build/
+dist/
+*.pck
+*.apk
+
+# Cloudflare Workers & D1 local development secrets / state
+.wrangler/
+.dev.vars
+.dev.vars.*
+backend/cloudflare/wrangler.toml
+!backend/cloudflare/wrangler.toml.example
+node_modules/
+
+# Python verification & asset generator caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# OS & Editor metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~

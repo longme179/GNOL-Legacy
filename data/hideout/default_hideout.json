@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "room_id": "guild_corner_tier1",
+  "room_name_key": "FURNITURE_ROOM_CORNER_T1_NAME",
+  "share_code": "GNOL-ARCH-0001",
+  "grid_size": [12, 12],
+  "floor_tile_key": "TILE_STONE_FLOOR",
+  "updated_at_iso": "2026-12-11T14:27:00Z",
+  "furniture": [
+    {
+      "instance_id": "furn_01",
+      "furniture_id": "furn_oak_study_desk",
+      "name_key": "FURNITURE_OAK_STUDY_DESK_NAME",
+      "desc_key": "FURNITURE_OAK_STUDY_DESK_DESC",
+      "x": 2,
+      "z": 1,
+      "rot": 0,
+      "footprint": [2, 1],
+      "blocks_movement": true
+    },
+    {
+      "instance_id": "furn_02",
+      "furniture_id": "furn_hearth_brazier",
+      "name_key": "FURNITURE_HEARTH_BRAZIER_NAME",
+      "desc_key": "FURNITURE_HEARTH_BRAZIER_DESC",
+      "x": 5,
+      "z": 1,
+      "rot": 0,
+      "footprint": [1, 1],
+      "blocks_movement": true
+    },
+    {
+      "instance_id": "furn_03",
+      "furniture_id": "furn_relic_bookshelf",
+      "name_key": "FURNITURE_RELIC_BOOKSHELF_NAME",
+      "desc_key": "FURNITURE_RELIC_BOOKSHELF_DESC",
+      "x": 8,
+      "z": 1,
+      "rot": 0,
+      "footprint": [2, 1],
+      "blocks_movement": true
+    },
+    {
+      "instance_id": "furn_04",
+      "furniture_id": "furn_woven_guild_rug",
+      "name_key": "FURNITURE_WOVEN_GUILD_RUG_NAME",
+      "desc_key": "FURNITURE_WOVEN_GUILD_RUG_DESC",
+      "x": 5,
+      "z": 5,
+      "rot": 90,
+      "footprint": [3, 2],
+      "blocks_movement": false
+    }
+  ],
+  "relic_pedestals": [
+    {
+      "pedestal_id": "pedestal_nw",
+      "name_key": "FURNITURE_RELIC_PEDESTAL_NAME",
+      "desc_key": "FURNITURE_RELIC_PEDESTAL_DESC",
+      "x": 3,
+      "z": 3,
+      "rot": 0,
+      "displayed_item_id": "item_chronicle_hookblade",
+      "displayed_tier": 7,
+      "displayed_rarity": "RELIC",
+      "affix_ids": [
+        "affix_swap_on_hit",
+        "affix_heavy_knockback"
+      ]
+    },
+    {
+      "pedestal_id": "pedestal_ne",
+      "name_key": "FURNITURE_RELIC_PEDESTAL_NAME",
+      "desc_key": "FURNITURE_RELIC_PEDESTAL_DESC",
+      "x": 8,
+      "z": 3,
+      "rot": 0,
+      "displayed_item_id": "item_storm_conduit_rod",
+      "displayed_tier": 4,
+      "displayed_rarity": "RARE",
+      "affix_ids": [
+        "affix_wet_lightning_arc"
+      ]
+    }
+  ],
+  "mannequins": [
+    {
+      "mannequin_id": "mannequin_founder",
+      "name_key": "FURNITURE_TROPHY_MANNEQUIN_NAME",
+      "desc_key": "FURNITURE_TROPHY_MANNEQUIN_DESC",
+      "x": 9,
+      "z": 5,
+      "rot": 270,
+      "dye_palette_id": "dye_ember_gold",
+      "equipped_cosmetics": {
+        "body": "cosmetic_body_base",
+        "armor": "cosmetic_armor_guild",
+        "hair": "cosmetic_hair_archivist",
+        "hat": "cosmetic_hat_beret",
+        "cloak_wings": "cosmetic_cloak_traveler",
+        "weapon": "cosmetic_weapon_relic_staff"
+      }
+    }
+  ],
+  "owner_showcase": {
+    "player_id": "plr_archivist_0001",
+    "display_name": "Archivist Rowan",
+    "title_key": "QUEST_TITLE_STORM_ARCHIVIST",
+    "title_frame_id": "",
+    "active_dye_palette_id": "dye_guild_classic",
+    "equipped_cosmetics": {
+      "body": "cosmetic_body_base",
+      "armor": "cosmetic_armor_guild",
+      "hair": "cosmetic_hair_archivist",
+      "hat": "cosmetic_hat_beret",
+      "cloak_wings": "cosmetic_cloak_traveler",
+      "weapon": "cosmetic_weapon_relic_staff",
+      "aura_vfx": "",
+      "pet": "",
+      "title_frame": ""
+    },
+    "featured_quest_id": "quest_archive_conductor",
+    "commendations_count": 14
+  }
+}

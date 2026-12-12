@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "cosmetics": [
+    {
+      "id": "cosmetic_body_base",
+      "slot": "body",
+      "name_key": "COSMETIC_BODY_BASE_NAME",
+      "desc_key": "COSMETIC_BODY_BASE_DESC",
+      "rarity": "COMMON",
+      "sprite_path": "res://assets/sprites/placeholders/spr_body_base.png",
+      "frame_size_px": [64, 64],
+      "pivot_offset_px": [0, 32],
+      "z_layer_offset": 0.0,
+      "supports_dye": false,
+      "unlock_source": "DEFAULT_STARTER"
+    },
+    {
+      "id": "cosmetic_armor_guild",
+      "slot": "armor",
+      "name_key": "COSMETIC_ARMOR_GUILD_NAME",
+      "desc_key": "COSMETIC_ARMOR_GUILD_DESC",
+      "rarity": "COMMON",
+      "sprite_path": "res://assets/sprites/placeholders/spr_armor_guild.png",
+      "frame_size_px": [64, 64],
+      "pivot_offset_px": [0, 32],
+      "z_layer_offset": 0.002,
+      "supports_dye": true,
+      "unlock_source": "DEFAULT_STARTER"
+    },
+    {
+      "id": "cosmetic_hair_archivist",
+      "slot": "hair",
+      "name_key": "COSMETIC_HAIR_ARCHIVIST_NAME",
+      "desc_key": "COSMETIC_HAIR_ARCHIVIST_DESC",
+      "rarity": "COMMON",
+      "sprite_path": "res://assets/sprites/placeholders/spr_hair_archivist.png",
+      "frame_size_px": [64, 64],
+      "pivot_offset_px": [0, 32],
+      "z_layer_offset": 0.004,
+      "supports_dye": true,
+      "unlock_source": "DEFAULT_STARTER"
+    },
+    {
+      "id": "cosmetic_hat_beret",
+      "slot": "hat",
+      "name_key": "COSMETIC_HAT_BERET_NAME",
+      "desc_key": "COSMETIC_HAT_BERET_DESC",
+      "rarity": "UNCOMMON",
+      "sprite_path": "res://assets/sprites/placeholders/spr_hat_beret.png",
+      "frame_size_px": [64, 64],
+      "pivot_offset_px": [0, 32],
+      "z_layer_offset": 0.006,
+      "supports_dye": true,
+      "unlock_source": "ARCHIVE_RESTORATION_T1"
+    },
+    {
+      "id": "cosmetic_cloak_traveler",
+      "slot": "cloak_wings",
+      "name_key": "COSMETIC_CLOAK_TRAVELER_NAME",
+      "desc_key": "COSMETIC_CLOAK_TRAVELER_DESC",
+      "rarity": "UNCOMMON",
+      "sprite_path": "res://assets/sprites/placeholders/spr_cloak_traveler.png",
+      "frame_size_px": [64, 64],
+      "pivot_offset_px": [0, 32],
+      "z_layer_offset": -0.006,
+      "supports_dye": true,
+      "unlock_source": "DEFAULT_STARTER"
+    },
+    {
+      "id": "cosmetic_weapon_relic_staff",
+      "slot": "weapon",
+      "name_key": "COSMETIC_WEAPON_RELIC_STAFF_NAME",
+      "desc_key": "COSMETIC_WEAPON_RELIC_STAFF_DESC",
+      "rarity": "RARE",
+      "sprite_path": "res://assets/sprites/placeholders/spr_weapon_relic_staff.png",
+      "frame_size_px": [64, 64],
+      "pivot_offset_px": [0, 32],
+      "z_layer_offset": 0.008,
+      "supports_dye": true,
+      "unlock_source": "QUEST_RELIC_CURATOR"
+    }
+  ],
+  "dye_palettes": [
+    {
+      "id": "dye_guild_classic",
+      "enum_key": "DYE_GUILD_CLASSIC",
+      "name_key": "DYE_GUILD_CLASSIC",
+      "desc_key": "DYE_GUILD_CLASSIC_DESC",
+      "primary_hex": "#3B5B8C",
+      "secondary_hex": "#D9B36C",
+      "accent_hex": "#C84B31",
+      "material_finish": "matte",
+      "metallic": 0.1,
+      "roughness": 0.82,
+      "glow_strength": 0.0,
+      "unlock_source": "DEFAULT_STARTER"
+    },
+    {
+      "id": "dye_ember_gold",
+      "enum_key": "DYE_EMBER_GOLD",
+      "name_key": "DYE_EMBER_GOLD",
+      "desc_key": "DYE_EMBER_GOLD_DESC",
+      "primary_hex": "#9E2A2B",
+      "secondary_hex": "#E09F3E",
+      "accent_hex": "#FFF3B0",
+      "material_finish": "metallic",
+      "metallic": 0.65,
+      "roughness": 0.32,
+      "glow_strength": 0.12,
+      "unlock_source": "QUEST_PILLAR_BREAKER"
+    },
+    {
+      "id": "dye_celestial_mint",
+      "enum_key": "DYE_CELESTIAL_MINT",
+      "name_key": "DYE_CELESTIAL_MINT",
+      "desc_key": "DYE_CELESTIAL_MINT_DESC",
+      "primary_hex": "#4ECDC4",
+      "secondary_hex": "#E8F8F5",
+      "accent_hex": "#FFE66D",
+      "material_finish": "glow",
+      "metallic": 0.25,
+      "roughness": 0.4,
+      "glow_strength": 0.45,
+      "unlock_source": "QUEST_ARCHIVE_CONDUCTOR"
+    },
+    {
+      "id": "dye_twilight_archive",
+      "enum_key": "DYE_TWILIGHT_ARCHIVE",
+      "name_key": "DYE_TWILIGHT_ARCHIVE",
+      "desc_key": "DYE_TWILIGHT_ARCHIVE_DESC",
+      "primary_hex": "#4A306D",
+      "secondary_hex": "#A188A6",
+      "accent_hex": "#F4A261",
+      "material_finish": "celestial",
+      "metallic": 0.5,
+      "roughness": 0.28,
+      "glow_strength": 0.65,
+      "unlock_source": "DAILY_SEED_HALL_OF_FAME"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "item_oak_push_staff",
+      "base_id": "gust_staff",
+      "name_key": "ITEM_OAK_PUSH_STAFF_NAME",
+      "desc_key": "ITEM_OAK_PUSH_STAFF_DESC",
+      "equip_slot": "weapon",
+      "category": "STAFF",
+      "tier": 1,
+      "rarity": "COMMON",
+      "base_damage": 1,
+      "element": "WIND",
+      "range_min": 1,
+      "range_max": 1,
+      "cooldown_turns": 0,
+      "tactical_action": {
+        "verb": "PUSH",
+        "target_shape": "CARDINAL_CELL",
+        "displacement_distance": 1,
+        "wall_slam_bonus_damage": 1,
+        "stagger_on_wall_slam": true,
+        "tile_effect": "NONE"
+      },
+      "max_affix_slots": 1,
+      "default_affix_ids": [
+        "affix_heavy_knockback"
+      ],
+      "cosmetic_visual_id": "cosmetic_weapon_relic_staff"
+    },
+    {
+      "id": "item_storm_conduit_rod",
+      "base_id": "conduit_rod",
+      "name_key": "ITEM_STORM_CONDUIT_ROD_NAME",
+      "desc_key": "ITEM_STORM_CONDUIT_ROD_DESC",
+      "equip_slot": "weapon",
+      "category": "ROD",
+      "tier": 4,
+      "rarity": "RARE",
+      "base_damage": 2,
+      "element": "LIGHTNING",
+      "range_min": 1,
+      "range_max": 3,
+      "cooldown_turns": 1,
+      "tactical_action": {
+        "verb": "FLOOD_STRIKE",
+        "target_shape": "RANGED_CELL",
+        "displacement_distance": 0,
+        "wall_slam_bonus_damage": 0,
+        "stagger_on_wall_slam": false,
+        "tile_effect": "CONDUCT_SHALLOW_WATER"
+      },
+      "max_affix_slots": 2,
+      "default_affix_ids": [
+        "affix_wet_lightning_arc",
+        "affix_ice_slide_trail"
+      ],
+      "cosmetic_visual_id": "cosmetic_weapon_relic_staff"
+    },
+    {
+      "id": "item_chronicle_hookblade",
+      "base_id": "phase_hookblade",
+      "name_key": "ITEM_CHRONICLE_HOOKBLADE_NAME",
+      "desc_key": "ITEM_CHRONICLE_HOOKBLADE_DESC",
+      "equip_slot": "weapon",
+      "category": "HOOKBLADE",
+      "tier": 7,
+      "rarity": "RELIC",
+      "base_damage": 2,
+      "element": "ARCANE",
+      "range_min": 1,
+      "range_max": 4,
+      "cooldown_turns": 2,
+      "tactical_action": {
+        "verb": "PULL_OR_SWAP",
+        "target_shape": "CARDINAL_LINE_FIRST",
+        "displacement_distance": 2,
+        "wall_slam_bonus_damage": 1,
+        "stagger_on_wall_slam": true,
+        "tile_effect": "PHASE_TETHER"
+      },
+      "max_affix_slots": 3,
+      "default_affix_ids": [
+        "affix_swap_on_hit",
+        "affix_heavy_knockback"
+      ],
+      "cosmetic_visual_id": "cosmetic_weapon_relic_staff"
+    }
+  ],
+  "affixes": [
+    {
+      "id": "affix_heavy_knockback",
+      "name_key": "AFFIX_HEAVY_KNOCKBACK_NAME",
+      "desc_key": "AFFIX_HEAVY_KNOCKBACK_DESC",
+      "min_tier": 1,
+      "rarity_weight": 100,
+      "trigger_phase": "ON_DISPLACEMENT_CALC",
+      "spatial_modifier": {
+        "modifier_type": "KNOCKBACK_BOOST",
+        "delta_displacement": 1,
+        "pillar_slam_bonus_damage": 1,
+        "applies_stagger_on_pillar": true
+      },
+      "allowed_categories": [
+        "STAFF",
+        "ROD",
+        "HOOKBLADE"
+      ]
+    },
+    {
+      "id": "affix_wet_lightning_arc",
+      "name_key": "AFFIX_WET_LIGHTNING_ARC_NAME",
+      "desc_key": "AFFIX_WET_LIGHTNING_ARC_DESC",
+      "min_tier": 3,
+      "rarity_weight": 75,
+      "trigger_phase": "ON_ELEMENTAL_CHAIN",
+      "spatial_modifier": {
+        "modifier_type": "WET_LIGHTNING_ARC",
+        "required_tile": "SHALLOW_WATER",
+        "arc_element": "LIGHTNING",
+        "arc_damage": 1,
+        "max_bfs_flood_cells": 6
+      },
+      "allowed_categories": [
+        "STAFF",
+        "ROD"
+      ]
+    },
+    {
+      "id": "affix_ice_slide_trail",
+      "name_key": "AFFIX_ICE_SLIDE_TRAIL_NAME",
+      "desc_key": "AFFIX_ICE_SLIDE_TRAIL_DESC",
+      "min_tier": 4,
+      "rarity_weight": 60,
+      "trigger_phase": "ON_UNIT_SLIDE_PATH",
+      "spatial_modifier": {
+        "modifier_type": "ICE_TRAIL_ON_SLIDE",
+        "spawned_tile_state": "SHEET_ICE",
+        "duration_turns": 2,
+        "preserve_slide_momentum": true
+      },
+      "allowed_categories": [
+        "STAFF",
+        "ROD",
+        "HOOKBLADE"
+      ]
+    },
+    {
+      "id": "affix_swap_on_hit",
+      "name_key": "AFFIX_SWAP_ON_HIT_NAME",
+      "desc_key": "AFFIX_SWAP_ON_HIT_DESC",
+      "min_tier": 6,
+      "rarity_weight": 35,
+      "trigger_phase": "POST_HIT_RESOLUTION",
+      "spatial_modifier": {
+        "modifier_type": "SWAP_COORDS_WITH_TARGET",
+        "ignores_ground_hazards_during_swap": true,
+        "rotates_target_intent_180": false
+      },
+      "allowed_categories": [
+        "HOOKBLADE",
+        "STAFF"
+      ]
+    }
+  ]
+}

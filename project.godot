@@ -1,0 +1,72 @@
+; Engine configuration file.
+; GNOL Legacy — Cozy Fantasy Adventurer's Guild & Relic Archive (HD-2D Tactical Grid RPG).
+; Godot 4.3+ / GDScript 2.0 / gl_compatibility (itch.io HTML5 Single-Threaded + Desktop parity).
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="GNOL Legacy"
+config/description="Cozy Fantasy Adventurer's Guild & Relic Archive — keyboard-only HD-2D tactical roguelite sandbox."
+config/version="0.0.1-phase0"
+run/main_scene="res://scenes/main/phase0_sandbox.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+run/max_fps=60
+boot_splash/bg_color=Color(0.094, 0.078, 0.118, 1)
+
+[autoload]
+
+EventBus="*res://scripts/autoload/event_bus.gd"
+GameState="*res://scripts/autoload/game_state.gd"
+InputManager="*res://scripts/autoload/input_manager.gd"
+TurnManager="*res://scripts/autoload/turn_manager.gd"
+SaveManager="*res://scripts/autoload/save_manager.gd"
+TranslationHelper="*res://scripts/autoload/translation_helper.gd"
+AsyncClient="*res://scripts/autoload/async_client.gd"
+
+[debug]
+
+gdscript/warnings/untyped_declaration=1
+gdscript/warnings/inferred_declaration=0
+gdscript/warnings/unsafe_property_access=1
+gdscript/warnings/unsafe_method_access=1
+gdscript/warnings/unsafe_cast=1
+gdscript/warnings/unsafe_call_argument=1
+gdscript/warnings/return_value_discarded=0
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/energy_saving/keep_screen_on=false
+
+[gui]
+
+common/drop_mouse_on_gui_input_disabled=true
+theme/default_font_antialiasing=0
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false
+pointing/emulate_mouse_from_touch=false
+
+[internationalization]
+
+locale/fallback="en"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+textures/vram_compression/import_etc2_astc=false
+anti_aliasing/quality/msaa_3d=0
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1
+environment/defaults/default_clear_color=Color(0.094, 0.078, 0.118, 1)

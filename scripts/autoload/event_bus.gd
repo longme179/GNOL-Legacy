@@ -1,0 +1,30 @@
+extends Node
+## EventBus — global, logic-free signal hub (Autoload #1).
+##
+## Rules (see docs/07_VIBECODING_GUARDRAILS.md):
+## - Views (HUD, Sprite3D rigs, modals) LISTEN here; they never call each other directly.
+## - Logic autoloads (GameState, TurnManager, SaveManager, InputManager) EMIT here.
+## - Signal signatures are a frozen contract: adding a signal is fine, renaming or
+##   re-typing an existing one requires updating docs/03_GODOT4_ARCHITECTURE.md first.
+## - This script must stay free of state and game logic.
+
+## Emitted by TurnManager right after GameState.current_turn is incremented.
+signal turn_started(turn_index: int)
+
+## Emitted by TurnManager after the player action has been applied to GameState.
+signal turn_ended(turn_index: int)
+
+## Emitted exactly once per resolved movement/facing change (TurnManager or snapshot restore).
+signal actor_moved(actor_id: StringName, from_cell: Vector2i, to_cell: Vector2i, facing: Vector2i)
+
+## Emitted by TurnManager.set_paused(); PauseModal opens/closes from this signal only.
+signal pause_toggled(is_paused: bool)
+
+## Emitted by SaveManager after a successful atomic write of user://saves/autosave.json.
+signal autosave_completed(turn_index: int, iso_time: String)
+
+## Emitted by InputManager after InputMap has been rebuilt for a new preset.
+signal input_preset_changed(preset_id: StringName)
+
+## Emitted by GameState.cycle_dye_palette() and snapshot restore.
+signal dye_palette_changed(palette_index: int, palette_id: StringName)

@@ -1,0 +1,140 @@
+class_name ResourceRegistry
+extends RefCounted
+## ResourceRegistry — schema-checked JSON loader for Phase 0–4 static game catalogs.
+##
+## Loads and indexes:
+## - res://data/items/sample_items.json       (items, affixes)
+## - res://data/enemies/sample_enemies.json   (enemies)
+## - res://data/cosmetics/sample_cosmetics.json (cosmetics, dye_palettes)
+## - res://data/hideout/default_hideout.json  (default hideout layout + showcase)
+
+const EXPECTED_SCHEMA_VERSION: int = 1
+const ITEMS_PATH: String = "res://data/items/sample_items.json"
+const ENEMIES_PATH: String = "res://data/enemies/sample_enemies.json"
+const COSMETICS_PATH: String = "res://data/cosmetics/sample_cosmetics.json"
+const HIDEOUT_PATH: String = "res://data/hideout/default_hideout.json"
+
+var items_by_id: Dictionary = {}
+var affixes_by_id: Dictionary = {}
+var enemies_by_id: Dictionary = {}
+var cosmetics_by_id: Dictionary = {}
+var dye_palettes_by_id: Dictionary = {}
+var default_hideout: Dictionary = {}
+var load_errors: PackedStringArray = PackedStringArray()
+
+
+func load_all() -> bool:
+	load_errors.clear()
+	items_by_id.clear()
+	affixes_by_id.clear()
+	enemies_by_id.clear()
+	cosmetics_by_id.clear()
+	dye_palettes_by_id.clear()
+	default_hideout.clear()
+
+	var ok_items: bool = _load_items_catalog(ITEMS_PATH)
+	var ok_enemies: bool = _load_enemies_catalog(ENEMIES_PATH)
+	var ok_cosmetics: bool = _load_cosmetics_catalog(COSMETICS_PATH)
+	var ok_hideout: bool = _load_hideout_snapshot(HIDEOUT_PATH)
+	return ok_items and ok_enemies and ok_cosmetics and ok_hideout
+
+
+func get_item(item_id: String) -> Dictionary:
+	return items_by_id.get(item_id, {}) as Dictionary
+
+
+func get_affix(affix_id: String) -> Dictionary:
+	return affixes_by_id.get(affix_id, {}) as Dictionary
+
+
+func get_enemy(enemy_id: String) -> Dictionary:
+	return enemies_by_id.get(enemy_id, {}) as Dictionary
+
+
+func get_cosmetic(cosmetic_id: String) -> Dictionary:
+	return cosmetics_by_id.get(cosmetic_id, {}) as Dictionary
+
+
+func get_dye_palette(palette_id: String) -> Dictionary:
+	return dye_palettes_by_id.get(palette_id, {}) as Dictionary
+
+
+func get_default_hideout() -> Dictionary:
+	return default_hideout.duplicate(true)
+
+
+func _load_items_catalog(path: String) -> bool:
+	var doc: Dictionary = _read_versioned_json(path)
+	if doc.is_empty():
+		return false
+	_index_records(doc.get("items", []), items_by_id, path, "items")
+	_index_records(doc.get("affixes", []), affixes_by_id, path, "affixes")
+	return true
+
+
+func _load_enemies_catalog(path: String) -> bool:
+	var doc: Dictionary = _read_versioned_json(path)
+	if doc.is_empty():
+		return false
+	_index_records(doc.get("enemies", []), enemies_by_id, path, "enemies")
+	return true
+
+
+func _load_cosmetics_catalog(path: String) -> bool:
+	var doc: Dictionary = _read_versioned_json(path)
+	if doc.is_empty():
+		return false
+	_index_records(doc.get("cosmetics", []), cosmetics_by_id, path, "cosmetics")
+	_index_records(doc.get("dye_palettes", []), dye_palettes_by_id, path, "dye_palettes")
+	return true
+
+
+func _load_hideout_snapshot(path: String) -> bool:
+	var doc: Dictionary = _read_versioned_json(path)
+	if doc.is_empty():
+		return false
+	default_hideout = doc
+	return true
+
+
+func _read_versioned_json(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		_record_error("Missing JSON catalog: %s" % path)
+		return {}
+	var raw_text: String = FileAccess.get_file_as_string(path)
+	if raw_text.is_empty():
+		_record_error("Empty JSON catalog: %s" % path)
+		return {}
+	var parser: JSON = JSON.new()
+	if parser.parse(raw_text) != OK:
+		_record_error("Invalid JSON in %s (line %d): %s" % [path, parser.get_error_line(), parser.get_error_message()])
+		return {}
+	if not (parser.data is Dictionary):
+		_record_error("Root of %s must be a JSON object." % path)
+		return {}
+	var root: Dictionary = parser.data as Dictionary
+	var version: int = int(root.get("schema_version", -1))
+	if version != EXPECTED_SCHEMA_VERSION:
+		_record_error("Unsupported schema_version=%d in %s (expected %d)." % [version, path, EXPECTED_SCHEMA_VERSION])
+		return {}
+	return root
+
+
+func _index_records(raw_list: Variant, target_map: Dictionary, path: String, section: String) -> void:
+	if not (raw_list is Array):
+		_record_error("Expected '%s' array in %s." % [section, path])
+		return
+	for entry: Variant in raw_list as Array:
+		if not (entry is Dictionary):
+			continue
+		var record: Dictionary = entry as Dictionary
+		var id_key: String = str(record.get("id", "")).strip_edges()
+		if id_key.is_empty():
+			_record_error("Entry without 'id' in %s -> %s." % [path, section])
+			continue
+		target_map[id_key] = record
+
+
+func _record_error(msg: String) -> void:
+	load_errors.append(msg)
+	push_warning("ResourceRegistry: " + msg)

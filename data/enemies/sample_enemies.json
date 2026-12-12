@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "enemies": [
+    {
+      "id": "enemy_ruin_beetle",
+      "name_key": "ENEMY_RUIN_BEETLE_NAME",
+      "desc_key": "ENEMY_RUIN_BEETLE_DESC",
+      "archetype": "CHARGER",
+      "biome_id": "sunken_archive",
+      "max_hp": 4,
+      "move_range": 2,
+      "armor": 0,
+      "weight_class": "NORMAL",
+      "tags": [
+        "INSECT",
+        "GROUND"
+      ],
+      "sprite_id": "spr_enemy_ruin_beetle",
+      "intent_patterns": [
+        {
+          "id": "intent_beetle_horn_charge",
+          "name_key": "INTENT_BEETLE_HORN_CHARGE_NAME",
+          "desc_key": "INTENT_BEETLE_HORN_CHARGE_DESC",
+          "telegraph_shape": "DIRECTIONAL_LINE",
+          "telegraph_color_hex": "#E05A47",
+          "range_min": 1,
+          "range_max": 4,
+          "aoe_radius": 0,
+          "base_damage": 2,
+          "element": "PHYSICAL",
+          "cooldown_turns": 1,
+          "displacement": {
+            "mode": "CHARGE_TO_CONTACT_AND_PUSH",
+            "vector_relative": [0, 1],
+            "self_advance_max": 4,
+            "target_push_distance": 1
+          },
+          "collision_interaction": {
+            "wall_slam_bonus_damage": 1,
+            "self_stagger_if_hits_pillar": true,
+            "topples_cracked_pillar": false,
+            "unit_collision_damage": 1
+          },
+          "ai_priority_rules": {
+            "base_weight": 100,
+            "requires_cardinal_alignment": true,
+            "requires_clear_line_of_sight": true,
+            "bonus_if_obstacle_behind_target": 35,
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
+          }
+        },
+        {
+          "id": "intent_beetle_mandible_nip",
+          "name_key": "INTENT_BEETLE_MANDIBLE_NIP_NAME",
+          "desc_key": "INTENT_BEETLE_MANDIBLE_NIP_DESC",
+          "telegraph_shape": "SINGLE_CARDINAL",
+          "telegraph_color_hex": "#E8993E",
+          "range_min": 1,
+          "range_max": 1,
+          "aoe_radius": 0,
+          "base_damage": 1,
+          "element": "PHYSICAL",
+          "cooldown_turns": 0,
+          "displacement": {
+            "mode": "PUSH",
+            "vector_relative": [0, 1],
+            "self_advance_max": 0,
+            "target_push_distance": 1
+          },
+          "collision_interaction": {
+            "wall_slam_bonus_damage": 1,
+            "self_stagger_if_hits_pillar": false,
+            "topples_cracked_pillar": false,
+            "unit_collision_damage": 1
+          },
+          "ai_priority_rules": {
+            "base_weight": 50,
+            "requires_cardinal_alignment": true,
+            "requires_clear_line_of_sight": true,
+            "bonus_if_obstacle_behind_target": 20,
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "enemy_conduit_wisp",
+      "name_key": "ENEMY_CONDUIT_WISP_NAME",
+      "desc_key": "ENEMY_CONDUIT_WISP_DESC",
+      "archetype": "WATER_ZAPPER",
+      "biome_id": "sunken_archive",
+      "max_hp": 3,
+      "move_range": 3,
+      "armor": 0,
+      "weight_class": "FLYING",
+      "tags": [
+        "ELEMENTAL",
+        "FLYING",
+        "CONDUCTOR"
+      ],
+      "sprite_id": "spr_enemy_conduit_wisp",
+      "intent_patterns": [
+        {
+          "id": "intent_wisp_hydro_discharge",
+          "name_key": "INTENT_WISP_HYDRO_DISCHARGE_NAME",
+          "desc_key": "INTENT_WISP_HYDRO_DISCHARGE_DESC",
+          "telegraph_shape": "FLOOD_CONNECTED_TILE",
+          "telegraph_color_hex": "#4ECDC4",
+          "range_min": 1,
+          "range_max": 3,
+          "aoe_radius": 0,
+          "base_damage": 2,
+          "element": "LIGHTNING",
+          "cooldown_turns": 1,
+          "displacement": {
+            "mode": "NONE",
+            "vector_relative": [0, 0],
+            "self_advance_max": 0,
+            "target_push_distance": 0
+          },
+          "collision_interaction": {
+            "wall_slam_bonus_damage": 0,
+            "self_stagger_if_hits_pillar": false,
+            "topples_cracked_pillar": false,
+            "unit_collision_damage": 0,
+            "conductive_tile_type": "SHALLOW_WATER",
+            "max_bfs_flood_cells": 8
+          },
+          "ai_priority_rules": {
+            "base_weight": 115,
+            "requires_cardinal_alignment": false,
+            "requires_clear_line_of_sight": false,
+            "bonus_if_target_on_conductive_water": 60,
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
+          }
+        },
+        {
+          "id": "intent_wisp_static_spark",
+          "name_key": "INTENT_WISP_STATIC_SPARK_NAME",
+          "desc_key": "INTENT_WISP_STATIC_SPARK_DESC",
+          "telegraph_shape": "LOBBED_CELL",
+          "telegraph_color_hex": "#72EFDD",
+          "range_min": 2,
+          "range_max": 3,
+          "aoe_radius": 0,
+          "base_damage": 1,
+          "element": "LIGHTNING",
+          "cooldown_turns": 0,
+          "displacement": {
+            "mode": "KNOCK_ASIDE",
+            "vector_relative": [1, 0],
+            "self_advance_max": 0,
+            "target_push_distance": 1
+          },
+          "collision_interaction": {
+            "wall_slam_bonus_damage": 1,
+            "self_stagger_if_hits_pillar": false,
+            "topples_cracked_pillar": false,
+            "unit_collision_damage": 1
+          },
+          "ai_priority_rules": {
+            "base_weight": 60,
+            "requires_cardinal_alignment": false,
+            "requires_clear_line_of_sight": false,
+            "bonus_if_adjacent_to_water": 25,
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "enemy_archive_golem",
+      "name_key": "ENEMY_ARCHIVE_GOLEM_NAME",
+      "desc_key": "ENEMY_ARCHIVE_GOLEM_DESC",
+      "archetype": "PILLAR_SLAMMER",
+      "biome_id": "sunken_archive",
+      "max_hp": 8,
+      "move_range": 1,
+      "armor": 1,
+      "weight_class": "HEAVY",
+      "tags": [
+        "CONSTRUCT",
+        "HEAVY",
+        "KNOCKBACK_RESIST_1"
+      ],
+      "sprite_id": "spr_enemy_archive_golem",
+      "intent_patterns": [
+        {
+          "id": "intent_golem_seismic_slam",
+          "name_key": "INTENT_GOLEM_SEISMIC_SLAM_NAME",
+          "desc_key": "INTENT_GOLEM_SEISMIC_SLAM_DESC",
+          "telegraph_shape": "MELEE_CLEAVE_3",
+          "telegraph_color_hex": "#D62828",
+          "range_min": 1,
+          "range_max": 1,
+          "aoe_radius": 1,
+          "base_damage": 3,
+          "element": "PHYSICAL",
+          "cooldown_turns": 2,
+          "displacement": {
+            "mode": "PUSH",
+            "vector_relative": [0, 1],
+            "self_advance_max": 0,
+            "target_push_distance": 2
+          },
+          "collision_interaction": {
+            "wall_slam_bonus_damage": 2,
+            "self_stagger_if_hits_pillar": false,
+            "topples_cracked_pillar": true,
+            "pillar_topple_line_length": 2,
+            "pillar_crush_damage": 3,
+            "unit_collision_damage": 1
+          },
+          "ai_priority_rules": {
+            "base_weight": 125,
+            "requires_cardinal_alignment": true,
+            "requires_clear_line_of_sight": true,
+            "bonus_if_adjacent_cracked_pillar": 50,
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
+          }
+        },
+        {
+          "id": "intent_golem_magnetic_grapple",
+          "name_key": "INTENT_GOLEM_MAGNETIC_GRAPPLE_NAME",
+          "desc_key": "INTENT_GOLEM_MAGNETIC_GRAPPLE_DESC",
+          "telegraph_shape": "DIRECTIONAL_LINE",
+          "telegraph_color_hex": "#F77F00",
+          "range_min": 2,
+          "range_max": 4,
+          "aoe_radius": 0,
+          "base_damage": 1,
+          "element": "FORCE",
+          "cooldown_turns": 1,
+          "displacement": {
+            "mode": "PULL",
+            "vector_relative": [0, -1],
+            "self_advance_max": 0,
+            "target_push_distance": 2
+          },
+          "collision_interaction": {
+            "wall_slam_bonus_damage": 0,
+            "self_stagger_if_hits_pillar": false,
+            "topples_cracked_pillar": false,
+            "unit_collision_damage": 1
+          },
+          "ai_priority_rules": {
+            "base_weight": 85,
+            "requires_cardinal_alignment": true,
+            "requires_clear_line_of_sight": true,
+            "bonus_if_obstacle_behind_target": 0,
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

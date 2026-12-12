@@ -1,0 +1,97 @@
+keys,en
+GAME_TITLE,GNOL Legacy
+HUD_MODE_EXPLORATION,Archive Sandbox (Keyboard-Only)
+HUD_TURN_COUNTER,Turn: {turn}
+HUD_GRID_POS,"Cell: ({x}, {z}) | Facing: {dir}"
+HUD_PRESET_LABEL,Keys: {preset}
+HUD_PRESET_WASD,Standard (WASD / Arrows)
+HUD_PRESET_VIM,Vim (HJKL / Arrows)
+HUD_DYE_LABEL,Dye Palette: {palette}
+HUD_AUTOSAVE_READY,Auto-Save: Ready
+HUD_AUTOSAVE_SAVED,Auto-Saved Turn #{turn} ({time})
+HUD_CONTROLS_HINT,[Move] WASD/Arrows | [Wait] Space | [Dye] F2 | [Key Preset] F3 | [Pause] Esc
+DYE_GUILD_CLASSIC,Guild Classic
+DYE_EMBER_GOLD,Ember & Gold
+DYE_CELESTIAL_MINT,Celestial Mint
+DYE_TWILIGHT_ARCHIVE,Twilight Archive
+DYE_GUILD_CLASSIC_DESC,"Standard-issue cobalt wool, brass trim, and crimson wax-seal accents worn by Guild Archivists."
+DYE_EMBER_GOLD_DESC,"Hearthfire crimson interwoven with burnished metallic gold leaf and warm amber highlights."
+DYE_CELESTIAL_MINT_DESC,"Luminous seafoam dye infused with relic spirit dust that emits a soft starlight glow."
+DYE_TWILIGHT_ARCHIVE_DESC,"Deep astral amethyst and nebula silver finish reserved for curators of the Twilight Vault."
+PAUSE_TITLE,PAUSED — SAFE TO STEP AWAY
+PAUSE_SUBTITLE,Progress is automatically saved at the end of every turn.
+PAUSE_BTN_RESUME,Resume Expedition [Enter / Esc]
+PAUSE_BTN_CYCLE_DYE,Cycle Paper-Doll Dye [F2]
+PAUSE_BTN_TOGGLE_KEYS,Toggle WASD / HJKL Preset [F3]
+PAUSE_BTN_FORCE_SAVE,Save Turn Snapshot Now [F5]
+TILE_STONE_FLOOR,Ancient Stone Floor
+TILE_MOSS_GRASS,Overgrown Moss Grass
+TILE_SHALLOW_WATER,Conductive Shallow Water
+TILE_RUIN_PILLAR,Cracked Ruin Pillar
+ITEM_OAK_PUSH_STAFF_NAME,Apprentice Gust Staff
+ITEM_OAK_PUSH_STAFF_DESC,"Deals 1 Wind damage to an adjacent target and pushes them 1 cell away, triggering +1 collision damage against walls or pillars."
+ITEM_STORM_CONDUIT_ROD_NAME,Conduit Diviner Rod
+ITEM_STORM_CONDUIT_ROD_DESC,"Strikes a cell within 3 tiles for 2 Lightning damage and floods connected Conductive Shallow Water cells."
+ITEM_CHRONICLE_HOOKBLADE_NAME,Archivist's Phase Hookblade
+ITEM_CHRONICLE_HOOKBLADE_DESC,"Launches a spectral tether up to 4 cells in a cardinal line for 2 Arcane damage, pulling the target or swapping positions."
+AFFIX_HEAVY_KNOCKBACK_NAME,Weighted Gale Ferrule
+AFFIX_HEAVY_KNOCKBACK_DESC,"Increases Push and Pull displacement distance by +1 cell and adds +1 bonus Stagger damage on Cracked Ruin Pillar impact."
+AFFIX_WET_LIGHTNING_ARC_NAME,Galvanic Filament
+AFFIX_WET_LIGHTNING_ARC_DESC,"Hits on targets standing in or adjacent to Shallow Water arc 1 Lightning damage across up to 6 connected wet cells."
+AFFIX_ICE_SLIDE_TRAIL_NAME,Rime-Etched Wake
+AFFIX_ICE_SLIDE_TRAIL_DESC,"Displaced units freeze traversed floor or water cells into Sheet Ice for 2 turns, causing momentum sliding until obstacle impact."
+AFFIX_SWAP_ON_HIT_NAME,Phase-Shift Anchor
+AFFIX_SWAP_ON_HIT_DESC,"After resolving primary strike damage, swaps grid coordinates ({x}, {z}) between the wielder and the struck target."
+ENEMY_RUIN_BEETLE_NAME,Carapace Ruin Beetle
+ENEMY_RUIN_BEETLE_DESC,"Territorial archive scavenger that telegraphs linear horn charges across cardinal corridors and staggers itself if baited into pillars."
+ENEMY_CONDUIT_WISP_NAME,Conduit Spark Wisp
+ENEMY_CONDUIT_WISP_DESC,"Floating mana anomaly that hovers above floor hazards and electrifies entire pools of Conductive Shallow Water."
+ENEMY_ARCHIVE_GOLEM_NAME,Basalt Archive Golem
+ENEMY_ARCHIVE_GOLEM_DESC,"Heavy sentinel guardian capable of grappling intruders inward and toppling Cracked Ruin Pillars with seismic slams."
+INTENT_BEETLE_HORN_CHARGE_NAME,Linear Horn Charge
+INTENT_BEETLE_HORN_CHARGE_DESC,"Rushes up to 4 cells along a cardinal line, dealing 2 Physical damage and pushing the first struck unit 1 cell."
+INTENT_BEETLE_MANDIBLE_NIP_NAME,Mandible Shove
+INTENT_BEETLE_MANDIBLE_NIP_DESC,"Snaps at an adjacent cell for 1 Physical damage and pushes the target 1 cell backward."
+INTENT_WISP_HYDRO_DISCHARGE_NAME,Hydro-Grid Discharge
+INTENT_WISP_HYDRO_DISCHARGE_DESC,"Zaps a water cell within 3 tiles for 2 Lightning damage, flooding up to 8 connected Shallow Water cells."
+INTENT_WISP_STATIC_SPARK_NAME,Static Knock-Aside
+INTENT_WISP_STATIC_SPARK_DESC,"Lobs an arcing spark 2 to 3 cells away for 1 Lightning damage, knocking the target 1 cell perpendicular to the shot."
+INTENT_GOLEM_SEISMIC_SLAM_NAME,Pillar-Breaker Slam
+INTENT_GOLEM_SEISMIC_SLAM_DESC,"Cleaves 3 front cells for 3 Physical damage with Push 2, toppling any struck Cracked Ruin Pillar across 2 cells behind it."
+INTENT_GOLEM_MAGNETIC_GRAPPLE_NAME,Lodestone Grapple
+INTENT_GOLEM_MAGNETIC_GRAPPLE_DESC,"Fires a runic chain up to 4 cells in a cardinal line for 1 Force damage and pulls the target 2 cells toward the Golem."
+COSMETIC_BODY_BASE_NAME,Archivist Tunic Base
+COSMETIC_BODY_BASE_DESC,Standard cozy guild expedition silhouette with warm pixel skin tones and clean dark outlines.
+COSMETIC_ARMOR_GUILD_NAME,Guild Field Vestments
+COSMETIC_ARMOR_GUILD_DESC,"Layered wool surcoat, leather satchel straps, and brass clasp tailored for long archive expeditions."
+COSMETIC_HAIR_ARCHIVIST_NAME,Tucked Scholar Bob
+COSMETIC_HAIR_ARCHIVIST_DESC,Practical shoulder-length haircut kept clear of reading spectacles and lantern smoke.
+COSMETIC_HAT_BERET_NAME,Wayfarer Plumed Beret
+COSMETIC_HAT_BERET_DESC,Soft felt guild beret pinned with an enchanted compass badge that catches dye accent highlights.
+COSMETIC_CLOAK_TRAVELER_NAME,Weatherproofed Mantle
+COSMETIC_CLOAK_TRAVELER_DESC,"Hemmed woolen traveling cloak worn against damp ruin drafts, supporting three-channel dye palettes."
+COSMETIC_WEAPON_RELIC_STAFF_NAME,Lantern-Crowned Relic Staff
+COSMETIC_WEAPON_RELIC_STAFF_DESC,Carved ashwood focus staff topped with a resonant crystal core that glows with active dye finishes.
+FURNITURE_ROOM_CORNER_T1_NAME,Personal Archive Corner (Tier I)
+FURNITURE_OAK_STUDY_DESK_NAME,Cartographer's Oak Desk
+FURNITURE_OAK_STUDY_DESK_DESC,"Warm candlelit desk stacked with ruin survey scrolls, brass calipers, and an inkwell."
+FURNITURE_HEARTH_BRAZIER_NAME,Cozy Copper Brazier
+FURNITURE_HEARTH_BRAZIER_DESC,Crackling ember brazier that casts warm dynamic HD-2D light across your Personal Corner.
+FURNITURE_RELIC_BOOKSHELF_NAME,Cataloged Folio Shelf
+FURNITURE_RELIC_BOOKSHELF_DESC,Tall timber bookcase storing restored Relic Archive tomes and monster ecology field notes.
+FURNITURE_WOVEN_GUILD_RUG_NAME,Hearthwoven Guild Rug
+FURNITURE_WOVEN_GUILD_RUG_DESC,Thick patterned tapestry rug anchoring the center of an adventurer's sanctuary.
+FURNITURE_RELIC_PEDESTAL_NAME,Velvet Relic Pedestal
+FURNITURE_RELIC_PEDESTAL_DESC,Illuminated stone plinth showcasing a recovered high-tier tactical relic to visiting guildmates.
+FURNITURE_TROPHY_MANNEQUIN_NAME,Articulated Outfit Stand
+FURNITURE_TROPHY_MANNEQUIN_DESC,Cedar mannequin displaying a complete Paper-Doll cosmetic outfit and custom 3-channel Dye Palette.
+QUEST_ARCHIVE_CONDUCTOR_NAME,Master of Conductive Currents
+QUEST_ARCHIVE_CONDUCTOR_DESC,"Trigger multi-target Lightning flood chains across Conductive Shallow Water to unlock Celestial Mint dye and the Storm Archivist title."
+QUEST_PILLAR_BREAKER_NAME,Architectural Improvisation
+QUEST_PILLAR_BREAKER_DESC,"Eliminate or stagger enemies by slamming them into Cracked Ruin Pillars across expeditions."
+QUEST_RELIC_CURATOR_NAME,Curator of the Sunken Wing
+QUEST_RELIC_CURATOR_DESC,"Catalog unique Tier 4+ tactical relics into the Guild Archive and display them in your Personal Corner."
+QUEST_TITLE_STORM_ARCHIVIST,Storm-Conducting Archivist
+QUEST_TITLE_PILLAR_SOVEREIGN,Sovereign of Toppled Pillars
+ARCHIVE_SUNKEN_CONDUIT_NAME,Treatise on Conductive Masonry
+ARCHIVE_SUNKEN_CONDUIT_LORE,"Ancient guild builders lined subterranean drainage channels with copper-veined flagstone, turning shallow pools into tactical lightning networks."
