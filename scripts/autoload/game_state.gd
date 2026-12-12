@@ -197,7 +197,7 @@ func to_snapshot_dict() -> Dictionary:
 	if not rng_snapshot.is_empty():
 		snapshot["rng_snapshot"] = rng_snapshot.duplicate(true)
 	InventoryState.write_snapshot_fields(snapshot, inventory_items, equipped_gear, rune_counts)
-	WaypointExtractor.write_rift_snapshot(snapshot, rift_floor, rift_max_floor_reached, rift_extractions_count, rift_pending_loot, banked_loot_stash)
+	WaypointExtractor.write_rift_snapshot(snapshot, rift_floor, rift_max_floor_reached, rift_extractions_count, rift_pending_loot)
 	return snapshot
 
 func apply_snapshot_dict(data: Dictionary) -> void:
@@ -229,8 +229,6 @@ func apply_snapshot_dict(data: Dictionary) -> void:
 	rift_max_floor_reached = int(restored_rift["rift_max_floor_reached"])
 	rift_extractions_count = int(restored_rift["rift_extractions_count"])
 	rift_pending_loot = restored_rift["rift_pending_loot"] as Array[ItemInstance]
-	if data.has("banked_loot_stash"):
-		banked_loot_stash = restored_rift["banked_loot_stash"] as Array[ItemInstance]
 	modal_stack.clear()
 	_broadcast_restored_state()
 

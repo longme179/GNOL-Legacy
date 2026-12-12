@@ -56,6 +56,7 @@ PHASE2_TESTS: List[str] = [
     "scripts/tests/test_archive_rifts.gd",
     "scripts/tests/test_archive_and_mastery.gd",
     "scripts/tests/test_guild_and_runesmith.gd",
+    "scripts/tests/test_phase2_regressions.gd",
 ]
 
 
@@ -284,7 +285,7 @@ def main() -> int:
 
         c5 = check_5_phase2_godot_tests(godot_bin, xdg_root)
         all_errors.extend(c5)
-        print(f"{'PASS' if not c5 else 'FAIL'} [Check 5/5] All 6 Phase 2 Headless Godot Test Suites")
+        print(f"{'PASS' if not c5 else 'FAIL'} [Check 5/5] All {len(PHASE2_TESTS)} Phase 2 Headless Godot Test Suites")
 
     if all_errors:
         print("\n" + "=" * 78, file=sys.stderr)

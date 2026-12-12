@@ -117,3 +117,51 @@ static func refresh_ui(
 		var gs: Node = ArenaSessionBridge.al(ctx, "GameState")
 		var pending: int = (gs.get("rift_pending_loot") as Array).size() if gs != null else 0
 		rift_hud.refresh_banner(floor_data, pending, WaypointExtractor.get_banked_count(gs), status_message)
+
+
+static func detect_boot_mode(ctx: Node3D) -> StringName:
+	var gs: Node = ArenaSessionBridge.al(ctx, "GameState")
+	var tm: Node = ArenaSessionBridge.al(ctx, "TurnManager")
+	var sm: Node = ArenaSessionBridge.al(ctx, "SaveManager")
+	var has_snap: bool = gs != null and not (gs.get("combat_snapshot") as Dictionary).is_empty()
+	if has_snap and ((tm != null and tm.get("active_pipeline") != null) or int(gs.get("current_mode")) == 1):
+		return &"RESTORE_COMBAT"
+	if (sm != null and bool(sm.get("restored_from_disk"))) or (gs != null and (not (gs.get("equipped_gear") as Dictionary).is_empty() or not (gs.get("inventory_items") as Array).is_empty())):
+		return &"RESUME_FLOOR"
+	return &"NEW_RUN"
+
+
+static func restore_snapshot_into_rift(
+	ctx: Node3D,
+	rift_gen: RiftFloorGenerator,
+	enemy_defs: Dictionary,
+	nodes: Dictionary,
+	enemy_scene: PackedScene,
+	enemy_nodes: Dictionary,
+	tex_cache: Dictionary,
+	mat_cache: Dictionary
+) -> Dictionary:
+	var gs: Node = ArenaSessionBridge.al(ctx, "GameState")
+	var tm: Node = ArenaSessionBridge.al(ctx, "TurnManager")
+	var run_seed: String = str(gs.get("run_seed")) if gs != null else RiftFloorGenerator.DEFAULT_RUN_SEED
+	var floor_idx: int = maxi(1, int(gs.get("rift_floor")) if gs != null else 1)
+	var floor_data: Dictionary = rift_gen.generate_floor(run_seed, floor_idx)
+	clear_enemy_nodes(enemy_nodes)
+	var restored: Dictionary = ArenaSessionBridge.apply_snapshot_to_session(ctx, {}, enemy_defs)
+	var pipe: CombatTurnPipeline = restored.get("pipe", null) as CombatTurnPipeline
+	if pipe != null:
+		pipe.enemy_defs = enemy_defs
+		if tm != null and tm.has_method("sync_equipped_affixes"):
+			tm.call("sync_equipped_affixes")
+		elif gs != null and gs.has_method("get_equipped_items_array"):
+			pipe.set_equipped_items(gs.call("get_equipped_items_array") as Array[ItemInstance])
+	apply_floor_lighting(nodes, floor_data)
+	sync_visuals(nodes, pipe, enemy_scene, enemy_defs, enemy_nodes, tex_cache, mat_cache, false)
+	return {
+		"run_seed": run_seed,
+		"floor_index": floor_idx,
+		"floor_data": floor_data,
+		"pipe": pipe,
+		"turn": int(restored.get("turn", 0)),
+		"move_used": bool(restored.get("move_used", false)),
+	}

@@ -140,17 +140,19 @@ static func build_mastery_rows(modal: Node, tracker: MasteryTracker, quests: Arr
 		var cnt: int = tracker.get_counter(ckey)
 		var ms_arr: Array = q.get("milestones", []) as Array
 		var claimed: int = 0
-		var next_target: int = 1
+		var next_target: int = -1
 		for ms_v: Variant in ms_arr:
 			var ms: Dictionary = ms_v as Dictionary
 			var tier_idx: int = int(ms.get("tier_index", 1))
 			var target: int = int(ms.get("target_count", 1))
 			if tracker.is_milestone_claimed(qid, tier_idx):
 				claimed += 1
-			elif next_target == 1 or target < next_target:
+			elif next_target < 0 or target < next_target:
 				next_target = target
 		if claimed == ms_arr.size() and not ms_arr.is_empty():
 			next_target = int((ms_arr[ms_arr.size() - 1] as Dictionary).get("target_count", 1))
+		elif next_target < 0:
+			next_target = 1
 		rows.append(t(modal, &"ARCHIVE_MASTERY_ROW", {
 			"claimed": claimed, "total_ms": ms_arr.size(),
 			"name": t(modal, StringName(str(q.get("i18n_name_key", qid)))),

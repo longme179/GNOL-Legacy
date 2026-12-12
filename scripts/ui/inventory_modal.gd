@@ -42,17 +42,22 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"action_inventory", false):
 		var gs: Node = _al("GameState")
+		if gs != null and bool(gs.call("is_paused")):
+			return
 		if visible:
 			close_modal()
-		elif gs == null or not bool(gs.call("is_paused")):
+			_mark_handled()
+		elif gs == null or not bool(gs.call("has_open_modals")):
 			open_modal()
-		_mark_handled()
+			_mark_handled()
 		return
 	if not visible:
 		return
 	if event.is_action_pressed(&"action_pause", false):
-		_handle_escape_lifo()
-		_mark_handled()
+		var gs: Node = _al("GameState")
+		if gs == null or (not bool(gs.call("is_paused")) and gs.call("get_top_modal") in [MODAL_ID, RUNE_MODAL_ID]):
+			_handle_escape_lifo()
+			_mark_handled()
 		return
 	if _rune_picker_open:
 		_handle_rune_picker_input(event)

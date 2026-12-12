@@ -118,8 +118,7 @@ static func write_rift_snapshot(
 	rift_floor: int,
 	max_floor: int,
 	extractions: int,
-	pending_loot: Array[ItemInstance],
-	banked_stash: Array[ItemInstance]
+	pending_loot: Array[ItemInstance]
 ) -> void:
 	snapshot["rift_floor"] = maxi(1, rift_floor)
 	snapshot["rift_max_floor_reached"] = maxi(1, max_floor)
@@ -130,12 +129,6 @@ static func write_rift_snapshot(
 			if item != null:
 				p_arr.append(item.to_dict())
 		snapshot["rift_pending_loot"] = p_arr
-	if not banked_stash.is_empty():
-		var b_arr: Array[Dictionary] = []
-		for item: ItemInstance in banked_stash:
-			if item != null:
-				b_arr.append(item.to_dict())
-		snapshot["banked_loot_stash"] = b_arr
 
 
 static func read_rift_snapshot(data: Dictionary) -> Dictionary:
@@ -146,19 +139,11 @@ static func read_rift_snapshot(data: Dictionary) -> Dictionary:
 			if entry is Dictionary:
 				pending.append(ItemInstance.from_dict(entry as Dictionary))
 
-	var banked: Array[ItemInstance] = []
-	var raw_banked: Variant = data.get("banked_loot_stash", [])
-	if raw_banked is Array:
-		for entry: Variant in raw_banked as Array:
-			if entry is Dictionary:
-				banked.append(ItemInstance.from_dict(entry as Dictionary))
-
 	return {
 		"rift_floor": maxi(1, int(data.get("rift_floor", 1))),
 		"rift_max_floor_reached": maxi(1, int(data.get("rift_max_floor_reached", 1))),
 		"rift_extractions_count": maxi(0, int(data.get("rift_extractions_count", 0))),
 		"rift_pending_loot": pending,
-		"banked_loot_stash": banked,
 	}
 
 

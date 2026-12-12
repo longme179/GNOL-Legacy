@@ -25,6 +25,13 @@ var _is_committing: bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	EventBus.item_equipped.connect(_on_item_equipped)
+	EventBus.affix_transferred.connect(_on_affix_transferred)
+
+
+func sync_equipped_affixes() -> void:
+	if active_pipeline != null:
+		active_pipeline.set_equipped_items(GameState.get_equipped_items_array())
 
 
 func start_tactical_combat(pipeline: CombatTurnPipeline) -> void:
@@ -35,6 +42,7 @@ func start_tactical_combat(pipeline: CombatTurnPipeline) -> void:
 	GameState.current_mode = GameState.Mode.TACTICAL_COMBAT
 	GameState.mode_before_pause = GameState.Mode.TACTICAL_COMBAT
 	if active_pipeline != null:
+		sync_equipped_affixes()
 		_sync_game_state_from_pipeline()
 		GameState.combat_snapshot = active_pipeline.to_dict()
 		GameState.rng_snapshot = active_pipeline.rng.export_stream_states()
@@ -56,6 +64,7 @@ func restore_from_game_state(enemy_defs: Dictionary = {}) -> bool:
 		return false
 	active_pipeline = CombatTurnPipeline.from_dict(GameState.combat_snapshot, enemy_defs)
 	move_used_this_turn = GameState.move_used_this_turn
+	sync_equipped_affixes()
 	_sync_game_state_from_pipeline()
 	return true
 
@@ -153,8 +162,12 @@ func _commit_tactical_turn(action_type: StringName, payload: Dictionary) -> void
 	last_action_payload = payload.duplicate(true)
 	EventBus.turn_started.emit(turn_index)
 
+	var equipped_items: Array[ItemInstance] = GameState.get_equipped_items_array()
+	active_pipeline.set_equipped_items(equipped_items)
 	var action_dict: Dictionary = payload.duplicate(true)
 	action_dict["type"] = String(action_type)
+	if not action_dict.has("equipped_items"):
+		action_dict["equipped_items"] = equipped_items
 	var prev_cell: Vector2i = GameState.player_cell
 	last_turn_report = active_pipeline.execute_turn(turn_index, action_dict)
 	_sync_game_state_from_pipeline(prev_cell)
@@ -180,3 +193,11 @@ func _sync_game_state_from_pipeline(prev_cell: Vector2i = GameState.player_cell)
 	GameState.player_facing = player.facing
 	if player.cell != prev_cell or facing_changed:
 		EventBus.actor_moved.emit(GameState.PLAYER_ACTOR_ID, prev_cell, player.cell, player.facing)
+
+
+func _on_item_equipped(_slot: StringName, _item_id: String) -> void:
+	sync_equipped_affixes()
+
+
+func _on_affix_transferred(_donor_id: String, _target_id: String, _affix_id: StringName) -> void:
+	sync_equipped_affixes()

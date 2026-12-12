@@ -34,9 +34,25 @@ func _ready() -> void:
 	_connect_signals()
 	if not InputMap.has_action(&"move_north"): ArenaSessionBridge.register_fallback_input_map(&"STANDARD_WASD")
 	var gs: Node = ArenaSessionBridge.al(self, "GameState")
-	var seed_text: String = str(gs.get("run_seed")) if gs != null else RiftFloorGenerator.DEFAULT_RUN_SEED
-	var start_floor: int = int(gs.get("rift_floor")) if gs != null else 1
-	start_rift_run(seed_text, maxi(1, start_floor))
+	var boot_mode: StringName = RiftRunCombat.detect_boot_mode(self)
+	if boot_mode == &"RESTORE_COMBAT": restore_from_snapshot()
+	elif boot_mode == &"RESUME_FLOOR":
+		_run_seed = str(gs.get("run_seed")) if gs != null else RiftFloorGenerator.DEFAULT_RUN_SEED
+		_run_extracted = false
+		load_floor(maxi(1, int(gs.get("rift_floor")) if gs != null else 1))
+	else:
+		start_rift_run(str(gs.get("run_seed")) if gs != null else RiftFloorGenerator.DEFAULT_RUN_SEED, maxi(1, int(gs.get("rift_floor")) if gs != null else 1))
+
+func restore_from_snapshot() -> void:
+	var res: Dictionary = RiftRunCombat.restore_snapshot_into_rift(self, _rift_gen, _registry.enemies_by_id, _nodes, _enemy_scene, _enemy_nodes, _tex_cache, _mat_cache)
+	_run_seed = str(res.get("run_seed", RiftFloorGenerator.DEFAULT_RUN_SEED))
+	_current_floor = maxi(1, int(res.get("floor_index", 1)))
+	_floor_data = res.get("floor_data", {}) as Dictionary
+	_local_pipe = res.get("pipe", null) as CombatTurnPipeline
+	_local_turn = int(res.get("turn", 0))
+	_local_move_used = bool(res.get("move_used", false))
+	if get_pipeline() == null: load_floor(_current_floor)
+	else: _refresh_ui()
 
 func start_rift_run(seed_text: String = "", floor_index: int = 1) -> void:
 	_run_seed = seed_text if not seed_text.is_empty() else RiftFloorGenerator.DEFAULT_RUN_SEED
@@ -62,6 +78,7 @@ func load_floor(floor_index: int) -> void:
 		gs.set("rift_max_floor_reached", maxi(_current_floor, int(gs.get("rift_max_floor_reached"))))
 	var tm: Node = ArenaSessionBridge.al(self, "TurnManager")
 	if tm != null: tm.call("start_tactical_combat", _local_pipe)
+	elif gs != null and gs.has_method("get_equipped_items_array"): _local_pipe.set_equipped_items(gs.call("get_equipped_items_array") as Array[ItemInstance])
 	RiftRunCombat.apply_floor_lighting(_nodes, _floor_data)
 	_status_message = ""
 	_sync_all_visuals(false)
@@ -139,8 +156,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			ArenaSessionBridge.mark_handled(self)
 			return
 	if _aim_skill != &"" and ArenaSessionBridge.matches_action(event, &"action_confirm"):
-		_execute_skill_at(_aim_skill, _aim_cell)
-		ArenaSessionBridge.mark_handled(self)
+		_execute_skill_at(_aim_skill, _aim_cell); ArenaSessionBridge.mark_handled(self)
 	elif _aim_skill == &"" and ArenaSessionBridge.matches_action(event, &"action_wait"):
 		var p: CombatActorState = get_pipeline().get_player()
 		_commit_turn(&"wait", {"facing": p.facing if p != null else GridCoords.DIR_EAST})
@@ -148,9 +164,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		var step: Vector2i = ArenaSessionBridge.read_cardinal_step(self, event)
 		if step != Vector2i.ZERO:
-			ArenaSessionBridge.mark_handled(self)
-			_handle_cardinal_input(step)
-
+			ArenaSessionBridge.mark_handled(self); _handle_cardinal_input(step)
 
 func _on_waypoint_choice_confirmed(option_index: int) -> Dictionary:
 	var gs: Node = ArenaSessionBridge.al(self, "GameState")
@@ -169,13 +183,11 @@ func _descend_to_next_floor() -> Dictionary:
 	load_floor(int(res.get("floor_index", _current_floor + 1)))
 	return res
 
-
 func _execute_skill_at(skill_id: StringName, target_cell: Vector2i) -> void:
 	var pipe: CombatTurnPipeline = get_pipeline()
 	if pipe == null or not PlayerSkillKit.can_cast(pipe.grid, pipe.actors, pipe.get_player(), skill_id, target_cell): return
 	_aim_skill = &""
 	_commit_turn(&"skill", PlayerSkillKit.build_pipeline_action(skill_id, target_cell, Vector2i.ZERO))
-
 
 func _handle_skill_key(skill_id: StringName) -> void:
 	if _aim_skill == skill_id: _execute_skill_at(_aim_skill, _aim_cell); return
@@ -186,7 +198,6 @@ func _handle_skill_key(skill_id: StringName) -> void:
 	var tc: TacticalCursorController = _nodes.get("cursor", null) as TacticalCursorController
 	_aim_cell = ArenaCombatHud.pick_initial_aim_cell(pipe, player, skill_id, tc.get_focused_actor_id() if tc != null else &"")
 	_refresh_ui()
-
 
 func _handle_cardinal_input(step: Vector2i) -> void:
 	var pipe: CombatTurnPipeline = get_pipeline()
@@ -200,7 +211,6 @@ func _handle_cardinal_input(step: Vector2i) -> void:
 		_commit_turn(&"move", {"to_cell": player.cell + step, "facing": step})
 	_refresh_ui()
 
-
 func _commit_turn(action_type: StringName, payload: Dictionary) -> void:
 	var tm: Node = ArenaSessionBridge.al(self, "TurnManager")
 	if tm != null: tm.call("commit_player_turn", action_type, payload); return
@@ -209,12 +219,10 @@ func _commit_turn(action_type: StringName, payload: Dictionary) -> void:
 	if bool(res.get("resolved", false)): _on_combat_turn_resolved(res.get("report", {}) as Dictionary)
 	else: _refresh_ui()
 
-
 func _on_combat_turn_resolved(_report: Dictionary) -> void:
 	var pipe: CombatTurnPipeline = get_pipeline()
 	if pipe != null and ArenaWaveBuilder.count_living_enemies(pipe.actors) == 0: complete_current_floor(true)
 	_sync_all_visuals(true)
-
 
 func _on_actor_moved(actor_id: StringName, from_cell: Vector2i, to_cell: Vector2i, _facing: Vector2i) -> void:
 	var player_node: Node3D = _nodes.get("player", null) as Node3D
@@ -223,15 +231,12 @@ func _on_actor_moved(actor_id: StringName, from_cell: Vector2i, to_cell: Vector2
 		tween_dir.play_hop(player_node, GridCoords.cell_to_world(from_cell), GridCoords.cell_to_world(to_cell))
 	_refresh_ui()
 
-
 func _sync_all_visuals(animate_player: bool) -> void:
 	RiftRunCombat.sync_visuals(_nodes, get_pipeline(), _enemy_scene, _registry.enemies_by_id, _enemy_nodes, _tex_cache, _mat_cache, animate_player)
 	_refresh_ui()
 
-
 func _refresh_ui() -> void:
 	RiftRunCombat.refresh_ui(self, _nodes, get_pipeline(), _aim_skill, _aim_cell, _status_message, ArenaSessionBridge.is_move_used(self, _local_move_used), _floor_data)
-
 
 func _connect_signals() -> void:
 	var rift_hud: RiftRunHud = _nodes.get("rift_hud", null) as RiftRunHud

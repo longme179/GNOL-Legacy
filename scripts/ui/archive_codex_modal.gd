@@ -33,22 +33,25 @@ func _ready() -> void:
 	visible = false
 	_backdrop.visible = false
 
-
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"action_codex", false):
 		var gs: Node = _al("GameState")
+		if gs != null and bool(gs.call("is_paused")):
+			return
 		if visible:
 			close_modal()
 			_mark_handled()
-		elif gs == null or (not bool(gs.call("is_paused")) and not bool(gs.call("has_open_modals"))):
+		elif gs == null or not bool(gs.call("has_open_modals")):
 			open_modal()
 			_mark_handled()
 		return
 	if not visible:
 		return
 	if event.is_action_pressed(&"action_pause", false):
-		close_modal()
-		_mark_handled()
+		var gs: Node = _al("GameState")
+		if gs == null or (not bool(gs.call("is_paused")) and gs.call("get_top_modal") == MODAL_ID):
+			close_modal()
+			_mark_handled()
 		return
 	if event.is_action_pressed(&"ui_tab_prev", false):
 		cycle_tab(-1)
@@ -76,7 +79,6 @@ func open_modal() -> void:
 	_status_msg = ArchiveCodexView.t(self, &"ARCHIVE_STATUS_READY")
 	refresh_view()
 
-
 func close_modal() -> void:
 	var gs: Node = _al("GameState")
 	if gs != null:
@@ -86,7 +88,6 @@ func close_modal() -> void:
 		_backdrop.visible = false
 	if _focus_guard != null and _panel_card != null:
 		_focus_guard.clear_active_focus_root(_panel_card)
-
 
 func cycle_tab(delta: int) -> void:
 	_active_tab_idx = posmod(_active_tab_idx + delta, TABS.size())
@@ -174,13 +175,11 @@ func _move_selection(step: Vector2i) -> void:
 	_restore_focus()
 	_refresh_detail()
 
-
 func _restore_focus() -> void:
 	if not visible:
 		return
 	var target: Control = _empty_btn if _entry_buttons.is_empty() else _entry_buttons[clampi(_selected_idx, 0, _entry_buttons.size() - 1)]
 	_focus_guard.set_active_focus_root(_panel_card, target)
-
 
 func _refresh_detail() -> void:
 	var selected: Dictionary = {} if _entries.is_empty() else _entries[clampi(_selected_idx, 0, _entries.size() - 1)]
@@ -188,7 +187,6 @@ func _refresh_detail() -> void:
 		ArchiveCodexView.render_relic_detail(self, _ui, _archive_mgr, _al("GameState"), selected)
 	else:
 		ArchiveCodexView.render_mastery_detail(self, _ui, _mastery_tracker, selected)
-
 
 func _resolve_managers() -> void:
 	var sm: Node = _al("SaveManager")

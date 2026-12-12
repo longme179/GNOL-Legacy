@@ -42,14 +42,19 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"action_runesmith", false):
 		var gs: Node = _al("GameState")
+		if gs != null and bool(gs.call("is_paused")):
+			return
 		if visible:
 			close_modal(); _mark_handled()
-		elif gs == null or (not bool(gs.call("is_paused")) and not bool(gs.call("has_open_modals"))):
+		elif gs == null or not bool(gs.call("has_open_modals")):
 			open_modal(); _mark_handled()
 		return
 	if not visible: return
 	if event.is_action_pressed(&"action_pause", false):
-		_handle_escape_lifo(); _mark_handled(); return
+		var gs: Node = _al("GameState")
+		if gs == null or (not bool(gs.call("is_paused")) and gs.call("get_top_modal") in [MODAL_ID, SUB_AFFIX_ID, SUB_TARGET_ID]):
+			_handle_escape_lifo(); _mark_handled()
+		return
 	if event.is_action_pressed(&"ui_tab_prev", false): cycle_tab(-1)
 	elif event.is_action_pressed(&"ui_tab_next", false): cycle_tab(1)
 	elif event.is_action_pressed(&"action_drop_item", false) and TABS[_active_tab_idx] == &"TRANSFER" and _transfer_step == TransferStep.DONOR:

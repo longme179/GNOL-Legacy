@@ -158,12 +158,19 @@ func _test_waypoint_extraction_and_autosave(gen: RiftFloorGenerator, loot_gen: L
 	_assert((gs.get("rift_pending_loot") as Array).is_empty(), "Pending loot cleared after banking")
 
 	var snap: Dictionary = sm.call("load_latest_snapshot") as Dictionary
-	gs.call("clear_banked_loot_stash")
-	sm.call("apply_snapshot", snap)
-	_assert(WaypointExtractor.get_banked_count(gs) == 2, "Autosave snapshot restores banked_loot_stash cleanly")
-
+	_assert(not snap.has("banked_loot_stash"), "autosave.json does not serialize banked_loot_stash")
 	var desc_res: Dictionary = WaypointExtractor.descend_deeper(gs, sm, 3)
 	_assert(int(desc_res["floor_index"]) == 4 and int(gs.get("rift_floor")) == 4, "Descending from Floor 3 advances to Floor 4")
+	var f4: Dictionary = gen.generate_floor("GNOL-WP-TEST", 4)
+	gs.call("add_rift_pending_loot", gen.generate_floor_reward(f4, loot_gen))
+	sm.call("autosave_turn_snapshot")
+	snap = sm.call("load_latest_snapshot") as Dictionary
+	gs.call("clear_banked_loot_stash")
+	gs.call("reset_run", "WIPED-RUN")
+	sm.call("load_meta_progression")
+	sm.call("apply_snapshot", snap)
+	_assert(WaypointExtractor.get_banked_count(gs) == 2, "profile_meta.json preserves banked_loot_stash across autosave restore")
+	_assert(int(gs.get("rift_floor")) == 4 and (gs.get("rift_pending_loot") as Array).size() == 1, "autosave.json restores rift_floor and rift_pending_loot cleanly")
 
 
 func _test_archive_rift_scene_keyboard_flow() -> void:
