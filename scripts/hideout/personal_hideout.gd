@@ -66,14 +66,18 @@ func _ready() -> void:
 		_hud_overlay.call("refresh_all")
 
 
+func _input(event: InputEvent) -> void:
+	if is_inspecting() and (event.is_action_pressed(&"action_confirm", false) or event.is_action_pressed(&"action_pause", false)):
+		dismiss_inspection()
+		get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
 	if gs == null or bool(gs.call("is_paused")) or bool(gs.call("has_open_modals")) or int(gs.get("current_mode")) == MODE_HIDEOUT_BUILD:
 		return
 	if event.is_action_pressed(&"action_hideout_build", false):
-		enter_build_mode()
-		get_viewport().set_input_as_handled()
-		return
+		enter_build_mode(); get_viewport().set_input_as_handled(); return
 	if event.is_action_pressed(&"action_cycle_dye", false):
 		gs.call("cycle_dye_palette"); get_viewport().set_input_as_handled(); return
 	var im: Node = HideoutPropBuilder.al(self, "InputManager")
@@ -82,7 +86,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	var sm: Node = HideoutPropBuilder.al(self, "SaveManager")
 	if event.is_action_pressed(&"action_quick_save", false):
 		if sm != null: sm.call("autosave_turn_snapshot")
-		grid_manager.save_hideout()
+		grid_manager.save_hideout(); get_viewport().set_input_as_handled(); return
+	if event.is_action_pressed(&"action_confirm", false) and not inspect_adjacent_fixture().is_empty():
 		get_viewport().set_input_as_handled(); return
 	var tm: Node = HideoutPropBuilder.al(self, "TurnManager")
 	if event.is_action_pressed(&"action_wait", false) and tm != null:
@@ -91,6 +96,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var step: Vector2i = im.call("get_cardinal_step_from_event", event) as Vector2i if im != null else Vector2i.ZERO
 	if step == Vector2i.ZERO:
 		return
+	dismiss_inspection()
 	get_viewport().set_input_as_handled()
 	var target_cell: Vector2i = GridCoords.step_in_direction(gs.get("player_cell") as Vector2i, step, 1)
 	if grid_manager.is_cell_walkable(target_cell) and tm != null:
@@ -103,6 +109,7 @@ func enter_build_mode() -> void:
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
 	if gs == null or int(gs.get("current_mode")) == MODE_HIDEOUT_BUILD:
 		return
+	dismiss_inspection()
 	gs.set("current_mode", MODE_HIDEOUT_BUILD)
 	gs.set("mode_before_pause", MODE_HIDEOUT_BUILD)
 	var bus: Node = HideoutPropBuilder.al(self, "EventBus")
@@ -120,6 +127,7 @@ func exit_build_mode() -> void:
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
 	if gs == null or int(gs.get("current_mode")) != MODE_HIDEOUT_BUILD:
 		return
+	grid_manager.owner_showcase = TransmogProfile.build_showcase_payload(gs, _registry)
 	grid_manager.save_hideout()
 	gs.set("current_mode", MODE_EXPLORATION)
 	gs.set("mode_before_pause", MODE_EXPLORATION)
@@ -141,6 +149,25 @@ func get_build_cursor() -> HideoutBuildCursor: return _build_cursor
 func get_catalog_bar() -> HideoutCatalogBar: return _catalog_bar
 func get_props_root() -> Node3D: return _props_root
 func get_spawned_lights() -> Array[OmniLight3D]: return spawned_lights
+func is_inspecting() -> bool: return _catalog_bar != null and _catalog_bar.is_inspection_visible()
+
+
+func inspect_adjacent_fixture() -> String:
+	var gs: Node = HideoutPropBuilder.al(self, "GameState")
+	if gs == null or _props_root == null:
+		return ""
+	var node: Node3D = HideoutPropBuilder.find_adjacent_fixture_node(_props_root, gs.get("player_cell") as Vector2i, gs.get("player_facing") as Vector2i)
+	if node == null or not node.has_method("get_inspection_text"):
+		return ""
+	var text: String = str(node.call("get_inspection_text"))
+	if _catalog_bar != null and not text.is_empty():
+		_catalog_bar.show_inspection(text)
+	return text
+
+
+func dismiss_inspection() -> void:
+	if _catalog_bar != null:
+		_catalog_bar.hide_inspection()
 
 
 func _bind_nodes() -> void:

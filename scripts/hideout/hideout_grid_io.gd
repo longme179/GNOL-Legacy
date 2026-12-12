@@ -59,7 +59,10 @@ static func to_dict(mgr: HideoutGridManager) -> Dictionary:
 	}
 
 
-static func apply_dict(mgr: HideoutGridManager, doc: Dictionary) -> void:
+static func apply_dict(mgr: HideoutGridManager, raw_doc: Dictionary) -> void:
+	var doc: Dictionary = raw_doc
+	if raw_doc.has("layout") or raw_doc.has("f") or raw_doc.has("p") or raw_doc.has("m"):
+		doc = HideoutSerializer.hydrate_dict(raw_doc, mgr.get_registry())
 	mgr.room_id = str(doc.get("room_id", "guild_corner_tier1"))
 	mgr.room_name_key = str(doc.get("room_name_key", "FURNITURE_ROOM_CORNER_T1_NAME"))
 	mgr.share_code = str(doc.get("share_code", "GNOL-ARCH-0001"))
@@ -75,10 +78,14 @@ static func apply_dict(mgr: HideoutGridManager, doc: Dictionary) -> void:
 			mgr.placed_furniture.append(_hydrate_furniture(mgr, raw as Dictionary))
 	for raw_p: Variant in doc.get("relic_pedestals", []) as Array:
 		if raw_p is Dictionary:
-			mgr.relic_pedestals.append((raw_p as Dictionary).duplicate(true))
+			var p_rec: Dictionary = (raw_p as Dictionary).duplicate(true)
+			p_rec["rot"] = HideoutGridManager.normalize_rot(int(p_rec.get("rot", 0)))
+			mgr.relic_pedestals.append(p_rec)
 	for raw_m: Variant in doc.get("mannequins", []) as Array:
 		if raw_m is Dictionary:
-			mgr.mannequins.append((raw_m as Dictionary).duplicate(true))
+			var m_rec: Dictionary = (raw_m as Dictionary).duplicate(true)
+			m_rec["rot"] = HideoutGridManager.normalize_rot(int(m_rec.get("rot", 0)))
+			mgr.mannequins.append(m_rec)
 	mgr.owner_showcase = (doc.get("owner_showcase", {}) as Dictionary).duplicate(true) if doc.get("owner_showcase") is Dictionary else {}
 
 

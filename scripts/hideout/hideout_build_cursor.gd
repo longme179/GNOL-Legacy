@@ -16,6 +16,7 @@ var cursor_rot: int = 0
 var active_layer_idx: int = 0
 var active_item_idx: int = 0
 var held_instance_id: String = ""
+var held_fixture_id: String = ""
 var is_valid: bool = false
 var status_key: StringName = &"HIDEOUT_STATUS_VALID"
 var status_params: Dictionary = {}
@@ -51,14 +52,14 @@ func setup(mgr: HideoutGridManager) -> void:
 func activate(start_cell: Vector2i) -> void:
 	_ensure_visuals()
 	cursor_cell = GridCoords.clamp_to_bounds(start_cell, grid_manager.grid_size) if grid_manager != null else start_cell
-	held_instance_id = ""
+	held_instance_id = ""; held_fixture_id = ""
 	visible = true
 	_revalidate(true)
 	cursor_updated.emit()
 
 
 func deactivate() -> void:
-	held_instance_id = ""
+	held_instance_id = ""; held_fixture_id = ""
 	visible = false
 	cursor_updated.emit()
 
@@ -85,7 +86,7 @@ func get_selected_item() -> Dictionary:
 
 func switch_layer(delta: int) -> void:
 	active_layer_idx = posmod(active_layer_idx + delta, HideoutGridManager.LAYERS.size())
-	active_item_idx = 0; held_instance_id = ""
+	active_item_idx = 0; held_instance_id = ""; held_fixture_id = ""
 	_revalidate(true); cursor_updated.emit()
 
 
@@ -93,7 +94,7 @@ func cycle_item(delta: int) -> void:
 	var items: Array[Dictionary] = get_layer_items()
 	if items.is_empty(): return
 	active_item_idx = posmod(active_item_idx + delta, items.size())
-	held_instance_id = ""
+	held_instance_id = ""; held_fixture_id = ""
 	_revalidate(true); cursor_updated.emit()
 
 
@@ -104,6 +105,8 @@ func move_cursor(step: Vector2i) -> void:
 
 
 func rotate_cursor() -> void:
+	if HideoutFixtureCursorHelper.rotate_on_fixture(self):
+		return
 	cursor_rot = (cursor_rot + 90) % 360
 	_revalidate(false)
 	if is_valid: _set_status(&"HIDEOUT_STATUS_ROTATED", {"rot": cursor_rot})
@@ -112,6 +115,9 @@ func rotate_cursor() -> void:
 
 func confirm_action() -> bool:
 	if grid_manager == null: return false
+	if not held_fixture_id.is_empty():
+		var ok_mv: bool = HideoutFixtureCursorHelper.confirm_held_fixture(self)
+		_revalidate(false); return ok_mv
 	var sel: Dictionary = get_selected_item()
 	if sel.is_empty(): return false
 	var sel_name: String = HideoutPropBuilder.t(self, StringName(str(sel.get("name_key", ""))))
@@ -136,11 +142,15 @@ func confirm_action() -> bool:
 			cursor_rot = int(ex.get("rot", 0))
 			_set_status(&"HIDEOUT_STATUS_PICKED_UP", {"name": HideoutPropBuilder.t(self, StringName(str(ex.get("name_key", ""))))})
 			_revalidate(false); cursor_updated.emit(); return true
+		if HideoutFixtureCursorHelper.try_pickup_fixture(self):
+			_revalidate(false); return true
 	_set_status(reason); cursor_updated.emit(); return false
 
 
 func stow_action() -> bool:
 	if grid_manager == null: return false
+	if not held_fixture_id.is_empty() and HideoutFixtureCursorHelper.try_stow_fixture(self):
+		_revalidate(false); return true
 	if not held_instance_id.is_empty():
 		var sel: Dictionary = get_selected_item()
 		if grid_manager.stow_instance(held_instance_id):
@@ -152,6 +162,8 @@ func stow_action() -> bool:
 		var removed: Dictionary = res.get("removed", {}) as Dictionary
 		_set_status(&"HIDEOUT_STATUS_STOWED", {"name": HideoutPropBuilder.t(self, StringName(str(removed.get("name_key", ""))))})
 		_revalidate(false); layout_changed.emit(); cursor_updated.emit(); return true
+	if HideoutFixtureCursorHelper.try_stow_fixture(self):
+		_revalidate(false); return true
 	_set_status(&"HIDEOUT_ERR_NOTHING_TO_STOW"); cursor_updated.emit(); return false
 
 
@@ -163,10 +175,18 @@ func handle_build_input(event: InputEvent) -> bool:
 	if event.is_action_pressed(&"action_rotate_furniture", false): rotate_cursor(); return true
 	if event.is_action_pressed(&"action_stow_furniture", false): stow_action(); return true
 	if event.is_action_pressed(&"action_confirm", false): confirm_action(); return true
+	if event.is_action_pressed(&"action_filter_inventory", false): _fixture_op("cycle"); return true
+	if event.is_action_pressed(&"skill_1", false): _fixture_op("pedestal"); return true
+	if event.is_action_pressed(&"skill_2", false): _fixture_op("mannequin"); return true
 	var im: Node = HideoutPropBuilder.al(self, "InputManager")
 	var step: Vector2i = im.call("get_cardinal_step_from_event", event) as Vector2i if im != null else Vector2i.ZERO
 	if step != Vector2i.ZERO: move_cursor(step); return true
 	return false
+
+
+func _fixture_op(op: String) -> void:
+	HideoutFixtureCursorHelper.run_fixture_op(self, op)
+	_revalidate(false)
 
 
 func get_cursor_color() -> Color:

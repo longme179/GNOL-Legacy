@@ -3,6 +3,10 @@ extends RefCounted
 ## HideoutPropBuilder — 3D floor, perimeter wall, furniture sprite, & OmniLight3D builder for PersonalHideout (P3-T3).
 
 
+const PEDESTAL_SCENE_PATH: String = "res://scenes/hideout/relic_pedestal.tscn"
+const MANNEQUIN_SCENE_PATH: String = "res://scenes/hideout/trophy_mannequin.tscn"
+
+
 static func al(node: Node, autoload_name: String) -> Node:
 	if node != null and node.is_inside_tree():
 		return node.get_node_or_null("/root/" + autoload_name)
@@ -54,9 +58,9 @@ static func rebuild_props(props_root: Node3D, grid_mgr: HideoutGridManager, regi
 	for inst: Dictionary in grid_mgr.placed_furniture:
 		_spawn_furniture_node(props_root, inst, registry, spawned_lights)
 	for ped: Dictionary in grid_mgr.relic_pedestals:
-		_spawn_fixture_placeholder(props_root, Vector2i(int(ped.get("x", 0)), int(ped.get("z", 0))), Color(0.78, 0.68, 0.36), "Pedestal")
+		_spawn_pedestal_node(props_root, ped, registry)
 	for man: Dictionary in grid_mgr.mannequins:
-		_spawn_fixture_placeholder(props_root, Vector2i(int(man.get("x", 0)), int(man.get("z", 0))), Color(0.56, 0.72, 0.86), "Mannequin")
+		_spawn_mannequin_node(props_root, man, registry)
 
 
 static func _spawn_furniture_node(props_root: Node3D, inst: Dictionary, registry: ResourceRegistry, spawned_lights: Array[OmniLight3D]) -> void:
@@ -105,15 +109,47 @@ static func _spawn_furniture_node(props_root: Node3D, inst: Dictionary, registry
 	props_root.add_child(root_node)
 
 
-static func _spawn_fixture_placeholder(props_root: Node3D, cell: Vector2i, col: Color, prefix: String) -> void:
-	var inst: MeshInstance3D = MeshInstance3D.new()
-	inst.name = "%s_%d_%d" % [prefix, cell.x, cell.y]
-	var box: BoxMesh = BoxMesh.new()
-	box.size = Vector3(0.62, 0.72, 0.62)
-	inst.mesh = box
-	inst.material_override = make_mat(null, col, 0.7)
-	inst.position = GridCoords.cell_to_world(cell, 0.36)
-	props_root.add_child(inst)
+static func _spawn_pedestal_node(props_root: Node3D, ped_entry: Dictionary, registry: ResourceRegistry) -> void:
+	var cell: Vector2i = Vector2i(int(ped_entry.get("x", 0)), int(ped_entry.get("z", 0)))
+	var packed: PackedScene = load(PEDESTAL_SCENE_PATH) as PackedScene
+	if packed == null:
+		return
+	var node: RelicPedestal3D = packed.instantiate() as RelicPedestal3D
+	node.name = "Pedestal_%d_%d" % [cell.x, cell.y]
+	node.position = GridCoords.cell_to_world(cell, 0.0)
+	props_root.add_child(node)
+	node.configure(ped_entry, registry)
+
+
+static func _spawn_mannequin_node(props_root: Node3D, man_entry: Dictionary, registry: ResourceRegistry) -> void:
+	var cell: Vector2i = Vector2i(int(man_entry.get("x", 0)), int(man_entry.get("z", 0)))
+	var packed: PackedScene = load(MANNEQUIN_SCENE_PATH) as PackedScene
+	if packed == null:
+		return
+	var node: TrophyMannequin3D = packed.instantiate() as TrophyMannequin3D
+	node.name = "Mannequin_%d_%d" % [cell.x, cell.y]
+	node.position = GridCoords.cell_to_world(cell, 0.0)
+	props_root.add_child(node)
+	node.configure(man_entry, registry)
+
+
+static func find_adjacent_fixture_node(props_root: Node3D, player_cell: Vector2i, facing: Vector2i) -> Node3D:
+	if props_root == null:
+		return null
+	var candidates: Array[Vector2i] = []
+	if facing != Vector2i.ZERO:
+		candidates.append(player_cell + facing)
+	for d: Vector2i in GridCoords.CARDINAL_DIRS:
+		var c: Vector2i = player_cell + d
+		if not candidates.has(c):
+			candidates.append(c)
+	for target_cell: Vector2i in candidates:
+		for child: Node in props_root.get_children():
+			if child is RelicPedestal3D and (child as RelicPedestal3D).get_cell() == target_cell:
+				return child as Node3D
+			if child is TrophyMannequin3D and (child as TrophyMannequin3D).get_cell() == target_cell:
+				return child as Node3D
+	return null
 
 
 static func make_mat(tex: Texture2D, tint: Color, rough: float) -> StandardMaterial3D:

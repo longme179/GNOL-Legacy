@@ -16,6 +16,9 @@ var _lbl_item: Label = null
 var _lbl_footprint: Label = null
 var _lbl_status: Label = null
 var _lbl_hint: Label = null
+var _inspect_panel: PanelContainer = null
+var _lbl_inspect_body: Label = null
+var _lbl_inspect_hint: Label = null
 
 
 func _ready() -> void:
@@ -32,6 +35,9 @@ func refresh_from_cursor(cursor: HideoutBuildCursor) -> void:
 		visible = false
 		return
 	visible = true
+	_panel.visible = true
+	if _inspect_panel != null:
+		_inspect_panel.visible = false
 	for i: int in range(HideoutGridManager.LAYERS.size()):
 		var layer_id: String = HideoutGridManager.LAYERS[i]
 		var lbl: Label = _tab_labels[i]
@@ -66,6 +72,32 @@ func refresh_from_cursor(cursor: HideoutBuildCursor) -> void:
 
 func get_status_text() -> String:
 	return _lbl_status.text if _lbl_status != null else ""
+
+
+func show_inspection(text: String) -> void:
+	if _panel == null:
+		_build_ui()
+	_panel.visible = false
+	_lbl_inspect_body.text = text
+	_lbl_inspect_hint.text = HideoutPropBuilder.t(self, &"HIDEOUT_INSPECT_CLOSE_HINT")
+	_inspect_panel.visible = true
+	visible = true
+
+
+func hide_inspection() -> void:
+	if _inspect_panel != null:
+		_inspect_panel.visible = false
+	var gs: Node = HideoutPropBuilder.al(self, "GameState")
+	if gs == null or int(gs.get("current_mode")) != MODE_HIDEOUT_BUILD:
+		visible = false
+
+
+func is_inspection_visible() -> bool:
+	return _inspect_panel != null and _inspect_panel.visible
+
+
+func get_inspection_text() -> String:
+	return _lbl_inspect_body.text if _lbl_inspect_body != null else ""
 
 
 func _build_ui() -> void:
@@ -117,6 +149,24 @@ func _build_ui() -> void:
 	_lbl_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_lbl_hint = _make_label(vbox, 12, Color(0.86, 0.84, 0.78))
 	_lbl_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+	_inspect_panel = PanelContainer.new()
+	_inspect_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_inspect_panel.add_theme_stylebox_override("panel", style.duplicate())
+	_inspect_panel.visible = false
+	root.add_child(_inspect_panel)
+	_inspect_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_inspect_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_inspect_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_inspect_panel.position += Vector2(0.0, -76.0)
+	var ivbox: VBoxContainer = VBoxContainer.new()
+	ivbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ivbox.add_theme_constant_override("separation", 6)
+	_inspect_panel.add_child(ivbox)
+	_lbl_inspect_body = _make_label(ivbox, 14, Color(0.96, 0.94, 0.88))
+	_lbl_inspect_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lbl_inspect_hint = _make_label(ivbox, 12, Color(0.56, 0.90, 0.84))
+	_lbl_inspect_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 
 func _make_label(parent: Container, font_size: int, color: Color) -> Label:

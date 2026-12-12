@@ -860,3 +860,22 @@ HIDEOUT_ERR_LIGHT_OVERLAP,Cannot place: cell is occupied by another light or sol
 HIDEOUT_ERR_DOORWAY_BLOCKED,Cannot place: must keep doorway and 4-directional path to spawn clear!
 HIDEOUT_ERR_UNKNOWN_ITEM,Unknown furniture catalog item.
 HIDEOUT_ERR_NOTHING_TO_STOW,No placed furniture at cursor to stow.
+PEDESTAL_EMPTY_INSPECT,"Velvet Relic Pedestal (Empty)\nDonate a tactical relic in the Archive Codex, then press F in Build Mode to showcase it here."
+PEDESTAL_INSPECT_HEADER,"{name} — Tier {tier} {rarity}"
+PEDESTAL_INSPECT_AFFIXES,"Tactical Affixes: {affixes}"
+PEDESTAL_INSPECT_NO_AFFIXES,Tactical Affixes: None
+PEDESTAL_INSPECT_BODY,"{header}\n{affixes}\n{lore}"
+MANNEQUIN_DEFAULT_LABEL,Trophy Outfit Stand
+MANNEQUIN_PRESET_LABEL,"Outfit Preset {index}"
+MANNEQUIN_INSPECT_HEADER,"{label} (Facing {dir})"
+MANNEQUIN_INSPECT_DYE,"Active Dye: {dye}"
+MANNEQUIN_INSPECT_SLOTS,"Equipped Cosmetics ({count}/9): {slots}"
+MANNEQUIN_INSPECT_BODY,"{header}\n{dye}\n{slots}"
+HIDEOUT_INSPECT_CLOSE_HINT,[Enter / Esc] Close Inspection
+HIDEOUT_STATUS_PEDESTAL_PLACED,"Placed Relic Pedestal at ({x}, {z})."
+HIDEOUT_STATUS_MANNEQUIN_PLACED,"Placed Trophy Mannequin at ({x}, {z})."
+HIDEOUT_STATUS_FIXTURE_CYCLED,"Updated {name} showcase."
+HIDEOUT_STATUS_FIXTURE_STOWED,"Stowed {name} back to storage."
+HIDEOUT_ERR_MAX_PEDESTALS,"Cannot place: maximum of {max} Relic Pedestals reached."
+HIDEOUT_ERR_MAX_MANNEQUINS,"Cannot place: maximum of {max} Trophy Mannequins reached."
+HIDEOUT_ERR_NO_DONATED_RELICS,No donated relics in Archive yet — pedestal set to empty.
