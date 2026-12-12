@@ -72,6 +72,9 @@ func has_snapshot() -> bool:
 
 
 func build_snapshot() -> Dictionary:
+	if TurnManager.active_pipeline != null:
+		GameState.combat_snapshot = TurnManager.active_pipeline.to_dict()
+		GameState.rng_snapshot = TurnManager.active_pipeline.rng.export_stream_states()
 	var snapshot: Dictionary = GameState.to_snapshot_dict()
 	snapshot["save_format"] = SAVE_FORMAT
 	snapshot["input_preset"] = String(InputManager.current_preset)
@@ -82,6 +85,8 @@ func build_snapshot() -> Dictionary:
 
 func apply_snapshot(snapshot: Dictionary) -> void:
 	GameState.apply_snapshot_dict(snapshot)
+	if not GameState.combat_snapshot.is_empty() and GameState.current_mode == GameState.Mode.TACTICAL_COMBAT:
+		TurnManager.restore_from_game_state()
 	var preset: StringName = StringName(str(snapshot.get("input_preset", InputManager.PRESET_STANDARD)))
 	if preset != InputManager.current_preset:
 		InputManager.set_preset(preset)

@@ -17,6 +17,9 @@ const ACTION_WAIT: StringName = &"wait"
 
 var last_action_type: StringName = &""
 var last_action_payload: Dictionary = {}
+var active_pipeline: CombatTurnPipeline = null
+var move_used_this_turn: bool = false
+var last_turn_report: Dictionary = {}
 var _is_committing: bool = false
 
 
@@ -24,12 +27,47 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
+func start_tactical_combat(pipeline: CombatTurnPipeline) -> void:
+	active_pipeline = pipeline
+	move_used_this_turn = false
+	last_turn_report = {}
+	GameState.current_mode = GameState.Mode.TACTICAL_COMBAT
+	GameState.mode_before_pause = GameState.Mode.TACTICAL_COMBAT
+	if active_pipeline != null:
+		_sync_game_state_from_pipeline()
+		GameState.combat_snapshot = active_pipeline.to_dict()
+		GameState.rng_snapshot = active_pipeline.rng.export_stream_states()
+
+
+func end_tactical_combat() -> void:
+	active_pipeline = null
+	move_used_this_turn = false
+	last_turn_report = {}
+	GameState.combat_snapshot = {}
+	GameState.rng_snapshot = {}
+	GameState.current_mode = GameState.Mode.EXPLORATION
+	GameState.mode_before_pause = GameState.Mode.EXPLORATION
+
+
+func restore_from_game_state(enemy_defs: Dictionary = {}) -> bool:
+	if GameState.combat_snapshot.is_empty():
+		return false
+	active_pipeline = CombatTurnPipeline.from_dict(GameState.combat_snapshot, enemy_defs)
+	move_used_this_turn = false
+	_sync_game_state_from_pipeline()
+	return true
+
+
 ## Resolves one full player turn, then atomically auto-saves.
+## In TACTICAL_COMBAT: 1 Move (free step before action) + 1 Main Action (skill/wait commits 6-step pipeline).
 func commit_player_turn(action_type: StringName, payload: Dictionary = {}) -> void:
 	if _is_committing:
 		push_warning("TurnManager: re-entrant commit_player_turn('%s') ignored." % action_type)
 		return
 	if GameState.is_paused():
+		return
+	if _in_tactical_combat():
+		_commit_tactical_turn(action_type, payload)
 		return
 	_is_committing = true
 	GameState.current_turn += 1
@@ -89,3 +127,52 @@ func _read_facing(payload: Dictionary, fallback: Vector2i) -> Vector2i:
 		if absi(dir.x) + absi(dir.y) == 1:
 			return dir
 	return fallback
+
+
+func _in_tactical_combat() -> bool:
+	return GameState.current_mode == GameState.Mode.TACTICAL_COMBAT and active_pipeline != null
+
+
+func _commit_tactical_turn(action_type: StringName, payload: Dictionary) -> void:
+	if action_type == ACTION_MOVE and not bool(payload.get("commit_full_turn", false)):
+		if move_used_this_turn:
+			return
+		var prev_cell: Vector2i = GameState.player_cell
+		if active_pipeline.apply_player_free_move(payload):
+			move_used_this_turn = true
+			_sync_game_state_from_pipeline(prev_cell)
+		return
+
+	_is_committing = true
+	GameState.current_turn += 1
+	var turn_index: int = GameState.current_turn
+	last_action_type = action_type
+	last_action_payload = payload.duplicate(true)
+	EventBus.turn_started.emit(turn_index)
+
+	var action_dict: Dictionary = payload.duplicate(true)
+	action_dict["type"] = String(action_type)
+	var prev_cell: Vector2i = GameState.player_cell
+	last_turn_report = active_pipeline.execute_turn(turn_index, action_dict)
+	_sync_game_state_from_pipeline(prev_cell)
+	GameState.combat_snapshot = active_pipeline.to_dict()
+	GameState.rng_snapshot = active_pipeline.rng.export_stream_states()
+	move_used_this_turn = false
+
+	EventBus.combat_turn_resolved.emit(last_turn_report)
+	EventBus.turn_ended.emit(turn_index)
+	SaveManager.autosave_turn_snapshot()
+	_is_committing = false
+
+
+func _sync_game_state_from_pipeline(prev_cell: Vector2i = GameState.player_cell) -> void:
+	if active_pipeline == null:
+		return
+	var player: CombatActorState = active_pipeline.get_player()
+	if player == null:
+		return
+	var facing_changed: bool = player.facing != GameState.player_facing
+	GameState.player_cell = player.cell
+	GameState.player_facing = player.facing
+	if player.cell != prev_cell or facing_changed:
+		EventBus.actor_moved.emit(GameState.PLAYER_ACTOR_ID, prev_cell, player.cell, player.facing)

@@ -28,3 +28,9 @@ signal input_preset_changed(preset_id: StringName)
 
 ## Emitted by GameState.cycle_dye_palette() and snapshot restore.
 signal dye_palette_changed(palette_index: int, palette_id: StringName)
+
+## Emitted by TurnManager after CombatTurnPipeline resolves a 6-step tactical turn.
+signal combat_turn_resolved(report: Dictionary)
+
+## Emitted by TacticalCursorController when Tab cycles the focused enemy telegraph.
+signal tactical_target_changed(actor_id: StringName, readout_data: Dictionary)

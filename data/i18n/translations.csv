@@ -159,3 +159,29 @@ QUEST_TITLE_STORM_ARCHIVIST,Storm-Conducting Archivist
 QUEST_TITLE_PILLAR_SOVEREIGN,Sovereign of Toppled Pillars
 ARCHIVE_SUNKEN_CONDUIT_NAME,Treatise on Conductive Masonry
 ARCHIVE_SUNKEN_CONDUIT_LORE,"Ancient guild builders lined subterranean drainage channels with copper-veined flagstone, turning shallow pools into tactical lightning networks."
+HUD_MODE_TACTICAL_COMBAT,Tactical Combat (Keyboard-Only)
+READOUT_EMPTY,Press [Tab] to inspect enemy telegraphs
+READOUT_HEADER,"[#{index}/{total}] {enemy} (HP: {hp}/{max_hp}) | {family} ({lock_mode})"
+READOUT_INTENT_DETAIL,"Intent: {intent} | {damage} DMG | Push: {push} | Dir: {dir}"
+READOUT_SLAM_RISK,"Collision Risk: Impact at ({x}, {z})!"
+READOUT_NO_SLAM,Collision Risk: Clear path (no wall/unit slam)
+READOUT_STAGGERED,STAGGERED — Intent will not execute this turn
+READOUT_TAB_HINT,[Tab / Shift+Tab] Cycle Enemy
+COMBAT_DIR_NORTH,North
+COMBAT_DIR_SOUTH,South
+COMBAT_DIR_WEST,West
+COMBAT_DIR_EAST,East
+COMBAT_PHASE_PLAYER,Player Action Phase
+COMBAT_PHASE_ENEMY,Enemy Resolution Phase
+TELEGRAPH_FAMILY_MELEE_CLEAVE,Melee Cleave
+TELEGRAPH_FAMILY_LINEAR_CHARGE,Linear Charge
+TELEGRAPH_FAMILY_LOBBED_MORTAR,Lobbed Mortar
+TELEGRAPH_FAMILY_GRAPPLING_FORCE,Grappling Force
+TELEGRAPH_FAMILY_ELEMENTAL_SEED,Elemental Seed
+TELEGRAPH_FAMILY_REACTIVE_STANCE,Reactive Stance
+TELEGRAPH_FAMILY_SUMMON_ANCHOR,Summon Anchor
+TELEGRAPH_LOCK_ACTOR_RELATIVE,Moves with Enemy
+TELEGRAPH_LOCK_ACTOR_FACING_RAY,Facing Ray
+TELEGRAPH_LOCK_WORLD_CELL_LOCKED,Locked Ground Cell
+TELEGRAPH_LOCK_ACTOR_RING,Surrounding Ring
+TELEGRAPH_LOCK_ACTOR_FACING_EDGE,Shielded Front Edge

@@ -20,6 +20,8 @@ var current_turn: int = 0
 var player_cell: Vector2i = DEFAULT_PLAYER_CELL
 var player_facing: Vector2i = DEFAULT_PLAYER_FACING
 var active_dye_index: int = 0
+var combat_snapshot: Dictionary = {}
+var rng_snapshot: Dictionary = {}
 
 
 ## Cycles active_dye_index through 0..3, emits EventBus.dye_palette_changed, returns the active key.
@@ -56,13 +58,15 @@ func reset_run(seed_text: String = DEFAULT_RUN_SEED) -> void:
 	current_turn = 0
 	player_cell = DEFAULT_PLAYER_CELL
 	player_facing = DEFAULT_PLAYER_FACING
+	combat_snapshot = {}
+	rng_snapshot = {}
 	_broadcast_restored_state()
 
 
 ## JSON-safe snapshot (Vector2i -> [x, y]; a paused game is saved as its underlying mode).
 func to_snapshot_dict() -> Dictionary:
 	var saved_mode: Mode = mode_before_pause if current_mode == Mode.PAUSED else current_mode
-	return {
+	var snapshot: Dictionary = {
 		"schema_version": SNAPSHOT_SCHEMA_VERSION,
 		"run_seed": run_seed,
 		"current_turn": current_turn,
@@ -71,6 +75,11 @@ func to_snapshot_dict() -> Dictionary:
 		"player_facing": [player_facing.x, player_facing.y],
 		"active_dye_index": active_dye_index,
 	}
+	if not combat_snapshot.is_empty():
+		snapshot["combat_snapshot"] = combat_snapshot.duplicate(true)
+	if not rng_snapshot.is_empty():
+		snapshot["rng_snapshot"] = rng_snapshot.duplicate(true)
+	return snapshot
 
 
 ## Restores from a snapshot produced by to_snapshot_dict(). Tolerates JSON floats and missing keys.
@@ -89,6 +98,10 @@ func apply_snapshot_dict(data: Dictionary) -> void:
 	if absi(player_facing.x) + absi(player_facing.y) != 1:
 		player_facing = DEFAULT_PLAYER_FACING
 	active_dye_index = posmod(int(data.get("active_dye_index", 0)), DYE_PALETTE_IDS.size())
+	var raw_combat: Variant = data.get("combat_snapshot", {})
+	combat_snapshot = (raw_combat as Dictionary).duplicate(true) if raw_combat is Dictionary else {}
+	var raw_rng: Variant = data.get("rng_snapshot", {})
+	rng_snapshot = (raw_rng as Dictionary).duplicate(true) if raw_rng is Dictionary else {}
 	_broadcast_restored_state()
 
 
