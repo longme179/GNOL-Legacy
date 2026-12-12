@@ -86,6 +86,19 @@ static func execute_transfer(
 	return {"ok": true, "affix_id": String(af_id), "cost_shards": shard_cost, "donor_id": donor.instance_id, "target_id": target.instance_id}
 
 
+static func erase_pending_loot_by_id(gs: Node, instance_id: String) -> void:
+	if gs == null or instance_id.is_empty():
+		return
+	var pend: Variant = gs.get("rift_pending_loot")
+	if not (pend is Array):
+		return
+	var arr: Array = pend as Array
+	for i: int in range(arr.size() - 1, -1, -1):
+		var it: ItemInstance = arr[i] as ItemInstance
+		if it != null and it.instance_id == instance_id:
+			arr.remove_at(i)
+
+
 static func salvage_from_game_state(gs: Node, item: ItemInstance) -> bool:
 	if item == null or gs == null:
 		return false
@@ -93,6 +106,7 @@ static func salvage_from_game_state(gs: Node, item: ItemInstance) -> bool:
 	var inv_idx: int = inv.find(item)
 	if inv_idx >= 0:
 		inv.remove_at(inv_idx)
+		erase_pending_loot_by_id(gs, item.instance_id)
 		return true
 	var stash: Array = gs.get("banked_loot_stash") as Array
 	var st_idx: int = stash.find(item)

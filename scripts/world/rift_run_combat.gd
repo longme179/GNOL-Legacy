@@ -149,12 +149,18 @@ static func restore_snapshot_into_rift(
 	clear_enemy_nodes(enemy_nodes)
 	var restored: Dictionary = ArenaSessionBridge.apply_snapshot_to_session(ctx, {}, enemy_defs)
 	var pipe: CombatTurnPipeline = restored.get("pipe", null) as CombatTurnPipeline
+	var floor_cleared: bool = false
+	var status_msg: String = ""
 	if pipe != null:
 		pipe.enemy_defs = enemy_defs
 		if tm != null and tm.has_method("sync_equipped_affixes"):
 			tm.call("sync_equipped_affixes")
 		elif gs != null and gs.has_method("get_equipped_items_array"):
 			pipe.set_equipped_items(gs.call("get_equipped_items_array") as Array[ItemInstance])
+		if ArenaWaveBuilder.count_living_enemies(pipe.actors) == 0:
+			floor_cleared = true
+			if not RiftFloorGenerator.is_waypoint_floor(floor_idx):
+				status_msg = ArenaSessionBridge.t(ctx, &"RIFT_FLOOR_CLEARED_DESCEND", {"floor": floor_idx, "next_floor": floor_idx + 1})
 	apply_floor_lighting(nodes, floor_data)
 	sync_visuals(nodes, pipe, enemy_scene, enemy_defs, enemy_nodes, tex_cache, mat_cache, false)
 	return {
@@ -164,4 +170,6 @@ static func restore_snapshot_into_rift(
 		"pipe": pipe,
 		"turn": int(restored.get("turn", 0)),
 		"move_used": bool(restored.get("move_used", false)),
+		"floor_cleared": floor_cleared,
+		"status_message": status_msg,
 	}

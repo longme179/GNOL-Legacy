@@ -141,6 +141,8 @@ func salvage_item(item: ItemInstance) -> Dictionary:
 		return {"ok": false, "reason": "RUNESMITH_ERR_EQUIPPED_SALVAGE"}
 	var gain: Dictionary = get_salvage_yield(item)
 	add_guild_currency(int(gain["shards"]), int(gain["gold"]))
+	if _sm != null and _sm.has_method("autosave_turn_snapshot") and _sm.has_method("has_snapshot") and bool(_sm.call("has_snapshot")):
+		_sm.call("autosave_turn_snapshot")
 	if _bus != null:
 		_bus.emit_signal("inventory_changed")
 	return {"ok": true, "shards": int(gain["shards"]), "gold": int(gain["gold"])}

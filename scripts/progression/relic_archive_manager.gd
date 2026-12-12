@@ -141,6 +141,7 @@ func donate_relic(
 	var idx: int = int(match_info["index"])
 	if source == "inventory":
 		(gs.get("inventory_items") as Array).remove_at(idx)
+		RunesmithTransferLogic.erase_pending_loot_by_id(gs, item.instance_id)
 	else:
 		(gs.get("banked_loot_stash") as Array).remove_at(idx)
 
@@ -150,6 +151,8 @@ func donate_relic(
 	var persisted: bool = false
 	if sm != null and sm.has_method("save_meta_progression"):
 		persisted = bool(sm.call("save_meta_progression"))
+	if source == "inventory" and sm != null and sm.has_method("autosave_turn_snapshot") and sm.has_method("has_snapshot") and bool(sm.call("has_snapshot")):
+		sm.call("autosave_turn_snapshot")
 
 	if bus != null:
 		bus.emit_signal("inventory_changed")

@@ -51,8 +51,12 @@ func restore_from_snapshot() -> void:
 	_local_pipe = res.get("pipe", null) as CombatTurnPipeline
 	_local_turn = int(res.get("turn", 0))
 	_local_move_used = bool(res.get("move_used", false))
+	_floor_cleared = bool(res.get("floor_cleared", false))
+	_status_message = str(res.get("status_message", ""))
 	if get_pipeline() == null: load_floor(_current_floor)
-	else: _refresh_ui()
+	else:
+		if _floor_cleared and RiftFloorGenerator.is_waypoint_floor(_current_floor) and not _run_extracted: open_waypoint_choice()
+		_refresh_ui()
 
 func start_rift_run(seed_text: String = "", floor_index: int = 1) -> void:
 	_run_seed = seed_text if not seed_text.is_empty() else RiftFloorGenerator.DEFAULT_RUN_SEED
@@ -98,7 +102,6 @@ func complete_current_floor(award_loot: bool = true) -> void:
 	if bus != null: bus.emit_signal("biome_floor_cleared", StringName(str(_floor_data.get("biome_id", "mossy_guildlands"))), _current_floor)
 	_refresh_ui()
 
-
 func open_waypoint_choice() -> void:
 	var rift_hud: RiftRunHud = _nodes.get("rift_hud", null) as RiftRunHud
 	if rift_hud == null: return
@@ -123,7 +126,7 @@ func get_selected_waypoint_option() -> int:
 	var rh: RiftRunHud = _nodes.get("rift_hud", null) as RiftRunHud
 	return rh.get_selected_option() if rh != null else 0
 func is_run_extracted() -> bool: return _run_extracted
-
+func is_floor_cleared() -> bool: return _floor_cleared
 
 func _unhandled_input(event: InputEvent) -> void:
 	var gs: Node = ArenaSessionBridge.al(self, "GameState")
@@ -221,7 +224,7 @@ func _commit_turn(action_type: StringName, payload: Dictionary) -> void:
 
 func _on_combat_turn_resolved(_report: Dictionary) -> void:
 	var pipe: CombatTurnPipeline = get_pipeline()
-	if pipe != null and ArenaWaveBuilder.count_living_enemies(pipe.actors) == 0: complete_current_floor(true)
+	if not _floor_cleared and pipe != null and ArenaWaveBuilder.count_living_enemies(pipe.actors) == 0: complete_current_floor(true)
 	_sync_all_visuals(true)
 
 func _on_actor_moved(actor_id: StringName, from_cell: Vector2i, to_cell: Vector2i, _facing: Vector2i) -> void:
