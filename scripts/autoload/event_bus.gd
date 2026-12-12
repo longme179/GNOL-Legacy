@@ -76,3 +76,6 @@ signal affix_transferred(donor_id: String, target_id: String, affix_id: StringNa
 
 ## Emitted by SaveManager when a run finishes or is abandoned (autosave cleared, profile preserved).
 signal run_finished_or_abandoned(completed: bool)
+
+## Emitted by TurnManager when GameState.current_mode transitions between exploration and combat.
+signal game_mode_changed(new_mode: int)

@@ -617,3 +617,86 @@ RUNESMITH_ERR_DUPLICATE_AFFIX,Target item already carries this TacticalAffix.
 RUNESMITH_ERR_TAG_CONFLICT,Elemental or spatial tag conflict with target item's base identity.
 RUNESMITH_ERR_AFFIX_CONFLICT,Incompatible with an existing TacticalAffix on the target item.
 RUNESMITH_ERR_NEED_SHARDS,Not enough Archive Shards to perform this Runesmith transfer.
+COSMETIC_BODY_SCHOLAR_ROBE_NAME,Velvet Scholar Tunic
+COSMETIC_BODY_SCHOLAR_ROBE_DESC,"Deep plum apprentice vestments woven for long nights cataloging archive scrolls."
+COSMETIC_BODY_RANGER_GARB_NAME,Wayfarer Field Garb
+COSMETIC_BODY_RANGER_GARB_DESC,"Moss-dyed expedition trousers and waxed leather boots built for overgrown ruins."
+COSMETIC_BODY_LANTERN_KEEPER_NAME,Lantern-Keeper Habit
+COSMETIC_BODY_LANTERN_KEEPER_DESC,"Ochre linen traveling tunic favored by aqueduct watchmen and beacon tenders."
+COSMETIC_BODY_ASTRAL_NOVICE_NAME,Astral Observatory Robe
+COSMETIC_BODY_ASTRAL_NOVICE_DESC,"Midnight-blue conservatory tunic stitched with subtle silver astrolabe thread."
+COSMETIC_ARMOR_BASTION_PLATE_NAME,Basalt Bastion Cuirass
+COSMETIC_ARMOR_BASTION_PLATE_DESC,"Riveted iron breastplate and broad pauldrons built to weather charging Ruin Beetles."
+COSMETIC_ARMOR_AQUEDUCT_COAT_NAME,Aqueduct Conduit Coat
+COSMETIC_ARMOR_AQUEDUCT_COAT_DESC,"Copper-braided longcoat tailored to channel static sparks safely across wet stonework."
+COSMETIC_ARMOR_FROSTGLASS_MAIL_NAME,Frostglass Mirror Brigandine
+COSMETIC_ARMOR_FROSTGLASS_MAIL_DESC,"Prism-plated coat recovered from the Conservatory's mirrored ice galleries."
+COSMETIC_ARMOR_STARLIGHT_MANTLE_NAME,Twilight Curator Vestments
+COSMETIC_ARMOR_STARLIGHT_MANTLE_DESC,"Ceremonial Guild surcoat embroidered with starlight sigils for Hall of Fame champions."
+COSMETIC_HAIR_BRAIDED_CROWN_NAME,Braided Guild Crown
+COSMETIC_HAIR_BRAIDED_CROWN_DESC,"Tidy coronet braid bound with a gilded clasp that catches your active dye accent."
+COSMETIC_HAIR_WINDSWEPT_CROP_NAME,Windswept Courier Crop
+COSMETIC_HAIR_WINDSWEPT_CROP_DESC,"Short tousled expedition cut shaped by high mountain drafts and rapid Vault leaps."
+COSMETIC_HAIR_TWIN_RIBBONS_NAME,Twin-Ribbon Conservatory Locks
+COSMETIC_HAIR_TWIN_RIBBONS_DESC,"Paired scholar tails tied with luminous archive ribbons on each shoulder."
+COSMETIC_HAIR_SILVER_CASCADE_NAME,Archmage Cascade
+COSMETIC_HAIR_SILVER_CASCADE_DESC,"Long flowing locks crowned with an etched relic hairpin."
+COSMETIC_HAT_WITCH_BRIM_NAME,Starlight Pointed Brim
+COSMETIC_HAT_WITCH_BRIM_DESC,"Wide-brimmed felt hat crowned with a crooked spire and resonant band gem."
+COSMETIC_HAT_BRASS_GOGGLES_NAME,Cartographer Brass Goggles
+COSMETIC_HAT_BRASS_GOGGLES_DESC,"Tinted crystal surveyor lenses mounted on a strapped leather headband."
+COSMETIC_HAT_LAUREL_CIRCLET_NAME,Conservatory Laurel Circlet
+COSMETIC_HAT_LAUREL_CIRCLET_DESC,"Woven botanical wreath set with a central gemstone for Mossy Guildlands stewards."
+COSMETIC_HAT_LANTERN_HOOD_NAME,Cinder-Watch Cowl
+COSMETIC_HAT_LANTERN_HOOD_DESC,"Ash-resistant expedition hood fitted with an ember-glass brow lamp."
+COSMETIC_HAT_ARCHIVIST_CROWN_NAME,Grand Archivist Diadem
+COSMETIC_HAT_ARCHIVIST_CROWN_DESC,"Three-spired ceremonial crown awarded to Daily Seed Hall of Fame luminaries."
+COSMETIC_CLOAK_PHASE_VEIL_NAME,Archivist Phase-Veil Mantle
+COSMETIC_CLOAK_PHASE_VEIL_DESC,"Shimmering silver-hemmed cloak that ripples cleanly across all four facing angles."
+COSMETIC_CLOAK_EMBER_SHAWL_NAME,Hearth-Ember Half-Cape
+COSMETIC_CLOAK_EMBER_SHAWL_DESC,"Cozy cropped shoulder shawl trimmed in warm hearthfire braid."
+COSMETIC_CLOAK_WISP_WINGS_NAME,Conduit Wisp Pinions
+COSMETIC_CLOAK_WISP_WINGS_DESC,"Translucent geometric spirit wings that flare behind your back when facing North."
+COSMETIC_CLOAK_STAR_CAPE_NAME,Astral Observatory Cloak
+COSMETIC_CLOAK_STAR_CAPE_DESC,"Floor-sweeping nebula mantle speckled with glowing starlight constellations."
+COSMETIC_WEAPON_GUST_WAND_NAME,Gale-Winged Gust Staff
+COSMETIC_WEAPON_GUST_WAND_DESC,"Light ashwood wand tipped with a carved wind-crystal for crisp displacement strikes."
+COSMETIC_WEAPON_CHRONICLE_HOOK_NAME,Chronicle Tether Hookblade
+COSMETIC_WEAPON_CHRONICLE_HOOK_DESC,"Curved steel tether glaive forged for long-range enemy pulls and swaps."
+COSMETIC_WEAPON_STORM_ROD_NAME,Sunken Conduit Rod
+COSMETIC_WEAPON_STORM_ROD_DESC,"Copper-wound storm focus crowned with a humming voltaic prism."
+COSMETIC_WEAPON_QUARRY_MAUL_NAME,Pillar-Breaker Quarry Maul
+COSMETIC_WEAPON_QUARRY_MAUL_DESC,"Heavy mason's warhammer built to shatter Cracked Ruin Pillars in one blow."
+COSMETIC_AURA_FIREFLIES_NAME,Hearthside Rune Fireflies
+COSMETIC_AURA_FIREFLIES_DESC,"Gentle drifting motes of archive light orbiting quietly around your Paper-Doll."
+COSMETIC_AURA_STORM_SPARKS_NAME,Voltaic Conduit Sparks
+COSMETIC_AURA_STORM_SPARKS_DESC,"Crackling arcs of teal lightning dancing around your shoulders and staff."
+COSMETIC_AURA_FROST_HALO_NAME,Frostglass Prism Halo
+COSMETIC_AURA_FROST_HALO_DESC,"Eight geometric ice crystals suspended in slow harmonic orbit."
+COSMETIC_AURA_EMBER_RING_NAME,Basalt Cinder Orbit
+COSMETIC_AURA_EMBER_RING_DESC,"Rising hearth-sparks circling your boots like a portable forge."
+COSMETIC_AURA_ASTRAL_SIGIL_NAME,Twilight Archive Orbitals
+COSMETIC_AURA_ASTRAL_SIGIL_DESC,"Celestial glyphs shimmering in sync with your active dye emission."
+COSMETIC_PET_WISP_NAME,Pocket Lantern Wisp
+COSMETIC_PET_WISP_DESC,"Cheerful little bottled spirit that hops faithfully behind your footsteps."
+COSMETIC_PET_BEETLE_NAME,Mossback Archive Beetle
+COSMETIC_PET_BEETLE_DESC,"Friendly miniature scarab carrying a tiny moss-covered pebble."
+COSMETIC_PET_FOX_NAME,Hearth-Spark Fox Kit
+COSMETIC_PET_FOX_DESC,"Warm-tailed guild fox pup that curls up out of sight during combat."
+COSMETIC_PET_OWL_NAME,Frostglass Tome Owlet
+COSMETIC_PET_OWL_DESC,"Bright-eyed snow owlet trained to perch near archive waypoints."
+COSMETIC_PET_CAT_NAME,Inkwell Starlight Cat
+COSMETIC_PET_CAT_DESC,"Sleek observatory familiar whose tail glows softly in twilight halls."
+COSMETIC_FRAME_GUILD_OAK_NAME,Guild Oak Nameplate
+COSMETIC_FRAME_GUILD_OAK_DESC,"Carved oak and brass border framing your Archivist title on banners and plaques."
+COSMETIC_FRAME_BRASS_ASTROLABE_NAME,Brass Astrolabe Crest
+COSMETIC_FRAME_BRASS_ASTROLABE_DESC,"Engraved surveyor bezel inlaid with seafoam compass gems."
+COSMETIC_FRAME_STORM_CREST_NAME,Storm Conduit Seal
+COSMETIC_FRAME_STORM_CREST_DESC,"Electrum nameplate crackling with conductive aqueduct motifs."
+COSMETIC_FRAME_FROSTGLASS_NAME,Frostglass Mirror Border
+COSMETIC_FRAME_FROSTGLASS_DESC,"Faceted crystal plaque echoing the Conservatory's mirrored vaults."
+COSMETIC_FRAME_TWILIGHT_CROWN_NAME,Twilight Sovereign Plaque
+COSMETIC_FRAME_TWILIGHT_CROWN_DESC,"Regal amethyst and gold nameplate awarded to Hall of Fame legends."
+TITLE_FRAME_DEFAULT_TITLE,Guild Archivist
+UI_UNKNOWN_ARCHIVIST,Archivist
+HUD_MODE_HIDEOUT_BUILD,Hideout Build Mode (Keyboard-Only)

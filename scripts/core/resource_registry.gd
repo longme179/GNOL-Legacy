@@ -66,6 +66,7 @@ func load_all() -> bool:
 		ok_items = _load_items_catalog(TACTICAL_AFFIXES_PATH) and ok_items
 	var ok_enemies: bool = _load_enemies_catalog(ENEMIES_PATH)
 	var ok_cosmetics: bool = _load_cosmetics_catalog(COSMETICS_PATH)
+	ok_cosmetics = ResourceRegistryCosmetics.load_catalogs(self) and ok_cosmetics
 	var ok_hideout: bool = _load_hideout_snapshot(HIDEOUT_PATH)
 	var ok_biomes: bool = _load_biomes_catalog(BIOMES_PATH) if FileAccess.file_exists(BIOMES_PATH) else true
 	var ok_pois: bool = _load_poi_catalog(POI_TEMPLATES_PATH) if FileAccess.file_exists(POI_TEMPLATES_PATH) else true
@@ -79,6 +80,8 @@ func get_item(item_id: String) -> Dictionary: return items_by_id.get(item_id, {}
 func get_affix(affix_id: String) -> Dictionary: return affixes_by_id.get(affix_id, {}) as Dictionary
 func get_enemy(enemy_id: String) -> Dictionary: return enemies_by_id.get(enemy_id, {}) as Dictionary
 func get_cosmetic(cosmetic_id: String) -> Dictionary: return cosmetics_by_id.get(cosmetic_id, {}) as Dictionary
+func get_cosmetics_for_slot(slot: StringName) -> Array[Dictionary]: return ResourceRegistryCosmetics.get_cosmetics_for_slot(cosmetics_by_id, slot)
+func get_all_cosmetics() -> Array[Dictionary]: return ResourceRegistryCosmetics.get_all_cosmetics(cosmetics_by_id)
 func get_dye_palette(palette_id: String) -> Dictionary: return dye_palettes_by_id.get(palette_id, {}) as Dictionary
 func get_default_hideout() -> Dictionary: return default_hideout.duplicate(true)
 func get_biome(biome_id: String) -> Dictionary: return biomes_by_id.get(biome_id, {}) as Dictionary
@@ -125,6 +128,10 @@ func _load_enemies_catalog(path: String) -> bool:
 		return false
 	_index_records(doc.get("enemies", []), enemies_by_id, path, "enemies")
 	return true
+
+
+func load_cosmetics_json(path: String) -> bool:
+	return _load_cosmetics_catalog(path)
 
 
 func _load_cosmetics_catalog(path: String) -> bool:

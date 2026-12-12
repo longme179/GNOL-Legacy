@@ -487,6 +487,9 @@ TILES: Dict[str, Callable[[], Canvas]] = {
 }
 
 
+import generate_p3_sprites
+
+
 def self_check(body: Canvas) -> List[str]:
     errors: List[str] = []
     for name in list(SPRITES) + list(TILES):
@@ -497,6 +500,18 @@ def self_check(body: Canvas) -> List[str]:
     for x in (31, 32):
         if body.get(x, FRAME_PX - 1)[3] == 0:
             errors.append(f"spr_body_base.png: pivot pixel ({x}, 63) is transparent")
+    for filename, _slot, _variant in generate_p3_sprites.SHEET_MANIFEST:
+        size = read_png_size(ROOT / "assets" / "sprites" / "sheets" / filename)
+        if size != (256, 256):
+            errors.append(f"sheets/{filename}: expected 256x256, got {size[0]}x{size[1]}")
+    for filename, _variant in generate_p3_sprites.PET_MANIFEST:
+        size = read_png_size(ROOT / "assets" / "sprites" / "pets" / filename)
+        if size != (128, 128):
+            errors.append(f"pets/{filename}: expected 128x128, got {size[0]}x{size[1]}")
+    for filename, _variant in generate_p3_sprites.FRAME_MANIFEST:
+        size = read_png_size(ROOT / "assets" / "sprites" / "frames" / filename)
+        if size != (32, 32):
+            errors.append(f"frames/{filename}: expected 32x32, got {size[0]}x{size[1]}")
     return errors
 
 
@@ -509,14 +524,16 @@ def main(argv: Sequence[str]) -> int:
             body_canvas = canvas
         write_png(OUT_DIR / name, canvas.w, canvas.h, canvas.px)
         print(f"[placeholders] wrote {name} ({canvas.w}x{canvas.h})")
+    p3_count, p3_errors = generate_p3_sprites.generate_phase3_assets(ROOT)
+    print(f"[placeholders] generated {p3_count} Phase 3 sheets/pets/frames")
     if "--check" in argv:
-        errors: List[str] = self_check(body_canvas)
+        errors: List[str] = self_check(body_canvas) + p3_errors
         for err in errors:
             print(f"[placeholders][FAIL] {err}")
         if errors:
             return 1
         print("[placeholders] self-check OK")
-    print(f"[placeholders] {len(SPRITES) + len(TILES)} PNGs ready in {OUT_DIR.relative_to(ROOT)}")
+    print(f"[placeholders] {len(SPRITES) + len(TILES)} placeholders + {p3_count} Phase 3 PNGs ready")
     return 0
 
 

@@ -41,6 +41,7 @@ func start_tactical_combat(pipeline: CombatTurnPipeline) -> void:
 	last_turn_report = {}
 	GameState.current_mode = GameState.Mode.TACTICAL_COMBAT
 	GameState.mode_before_pause = GameState.Mode.TACTICAL_COMBAT
+	EventBus.game_mode_changed.emit(int(GameState.current_mode))
 	if active_pipeline != null:
 		sync_equipped_affixes()
 		_sync_game_state_from_pipeline()
@@ -57,6 +58,7 @@ func end_tactical_combat() -> void:
 	GameState.rng_snapshot = {}
 	GameState.current_mode = GameState.Mode.EXPLORATION
 	GameState.mode_before_pause = GameState.Mode.EXPLORATION
+	EventBus.game_mode_changed.emit(int(GameState.current_mode))
 
 
 func restore_from_game_state(enemy_defs: Dictionary = {}) -> bool:
