@@ -117,7 +117,7 @@ func execute_skill_at(skill_id: StringName, target_cell: Vector2i, dir: Vector2i
 
 func _unhandled_input(event: InputEvent) -> void:
 	var gs: Node = ArenaSessionBridge.al(self, "GameState")
-	if gs != null and bool(gs.call("is_paused")):
+	if gs != null and (bool(gs.call("is_paused")) or bool(gs.call("has_open_modals"))):
 		return
 	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and _tween_director != null and _tween_director.is_animating():
 		_tween_director.skip_all()

@@ -78,7 +78,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if GameState.is_paused():
+	if GameState.is_paused() or GameState.has_open_modals():
 		return
 	if event.is_action_pressed(&"action_pause", false):
 		TurnManager.toggle_pause()

@@ -1,8 +1,6 @@
 extends Node
 ## GameState — single source of truth for the current run (Autoload #2).
-##
-## Pure data + tiny mutators. No rendering, no input polling, no file IO.
-## Serialized by SaveManager through to_snapshot_dict() / apply_snapshot_dict().
+## Pure data + tiny mutators; serialized via SaveManager.
 
 enum Mode { EXPLORATION, TACTICAL_COMBAT, HIDEOUT_BUILD, PAUSED }
 
@@ -23,21 +21,20 @@ var active_dye_index: int = 0
 var move_used_this_turn: bool = false
 var combat_snapshot: Dictionary = {}
 var rng_snapshot: Dictionary = {}
+var inventory_items: Array[ItemInstance] = []
+var equipped_gear: Dictionary = {}
+var rune_counts: Dictionary = {}
+var modal_stack: Array[StringName] = []
 
-
-## Cycles active_dye_index through 0..3, emits EventBus.dye_palette_changed, returns the active key.
 func cycle_dye_palette() -> StringName:
 	active_dye_index = (active_dye_index + 1) % DYE_PALETTE_IDS.size()
 	var palette_id: StringName = DYE_PALETTE_IDS[active_dye_index]
 	EventBus.dye_palette_changed.emit(active_dye_index, palette_id)
 	return palette_id
 
-
 func get_active_dye_id() -> StringName:
 	return DYE_PALETTE_IDS[clampi(active_dye_index, 0, DYE_PALETTE_IDS.size() - 1)]
 
-
-## Enters/leaves Mode.PAUSED while remembering the gameplay mode to return to.
 func set_paused_mode(paused: bool) -> void:
 	if paused:
 		if current_mode != Mode.PAUSED:
@@ -46,12 +43,9 @@ func set_paused_mode(paused: bool) -> void:
 	elif current_mode == Mode.PAUSED:
 		current_mode = mode_before_pause
 
-
 func is_paused() -> bool:
 	return current_mode == Mode.PAUSED
 
-
-## Resets the run to a fresh deterministic start (used by "New Run" / Daily Seed).
 func reset_run(seed_text: String = DEFAULT_RUN_SEED) -> void:
 	current_mode = Mode.EXPLORATION
 	mode_before_pause = Mode.EXPLORATION
@@ -62,10 +56,112 @@ func reset_run(seed_text: String = DEFAULT_RUN_SEED) -> void:
 	move_used_this_turn = false
 	combat_snapshot = {}
 	rng_snapshot = {}
+	inventory_items.clear()
+	equipped_gear.clear()
+	rune_counts.clear()
+	modal_stack.clear()
 	_broadcast_restored_state()
 
+func push_modal(modal_id: StringName) -> void:
+	if modal_id == &"":
+		return
+	modal_stack.erase(modal_id)
+	modal_stack.append(modal_id)
+	EventBus.modal_stack_changed.emit(get_top_modal())
 
-## JSON-safe snapshot (Vector2i -> [x, y]; a paused game is saved as its underlying mode).
+func pop_modal(modal_id: StringName = &"") -> StringName:
+	if modal_stack.is_empty():
+		return &""
+	var removed: StringName = &""
+	if modal_id == &"" or modal_stack[modal_stack.size() - 1] == modal_id:
+		removed = modal_stack.pop_back() as StringName
+	elif modal_stack.has(modal_id):
+		modal_stack.erase(modal_id)
+		removed = modal_id
+	if removed != &"":
+		EventBus.modal_stack_changed.emit(get_top_modal())
+	return removed
+
+func get_top_modal() -> StringName:
+	return &"" if modal_stack.is_empty() else modal_stack[modal_stack.size() - 1]
+
+func has_open_modals() -> bool:
+	return not modal_stack.is_empty()
+
+func clear_modal_stack() -> void:
+	if not modal_stack.is_empty():
+		modal_stack.clear()
+		EventBus.modal_stack_changed.emit(&"")
+
+func add_inventory_item(item: ItemInstance) -> bool:
+	if item == null or item.instance_id.is_empty() or find_any_item(item.instance_id) != null:
+		return false
+	inventory_items.append(item)
+	EventBus.inventory_changed.emit()
+	return true
+
+func find_inventory_item(instance_id: String) -> ItemInstance:
+	var idx: int = InventoryState.find_item_index(inventory_items, instance_id)
+	return inventory_items[idx] if idx >= 0 else null
+
+func find_any_item(instance_id: String) -> ItemInstance:
+	return InventoryState.find_any_item(inventory_items, equipped_gear, instance_id)
+
+func get_equipped_item(slot: StringName) -> ItemInstance:
+	var val: Variant = equipped_gear.get(slot, null)
+	return val as ItemInstance if val is ItemInstance else null
+
+func get_equipped_items_array() -> Array[ItemInstance]:
+	var out: Array[ItemInstance] = []
+	for slot: StringName in ItemInstance.VALID_SLOTS:
+		var eq: ItemInstance = get_equipped_item(slot)
+		if eq != null:
+			out.append(eq)
+	return out
+
+func equip_inventory_item(instance_id: String) -> bool:
+	var slot: StringName = InventoryState.equip_item(inventory_items, equipped_gear, instance_id)
+	if slot == &"":
+		return false
+	EventBus.item_equipped.emit(slot, instance_id)
+	EventBus.inventory_changed.emit()
+	return true
+
+func unequip_slot(slot: StringName) -> bool:
+	var current: ItemInstance = get_equipped_item(slot)
+	if current == null:
+		return false
+	equipped_gear.erase(slot)
+	inventory_items.append(current)
+	EventBus.item_equipped.emit(slot, "")
+	EventBus.inventory_changed.emit()
+	return true
+
+func drop_inventory_item(instance_id: String) -> bool:
+	var idx: int = InventoryState.find_item_index(inventory_items, instance_id)
+	if idx < 0:
+		return false
+	inventory_items.remove_at(idx)
+	EventBus.item_dropped.emit(instance_id)
+	EventBus.inventory_changed.emit()
+	return true
+
+func add_rune(rune_id: StringName, amount: int = 1) -> void:
+	if not InventoryState.is_valid_rune(rune_id) or amount <= 0:
+		return
+	rune_counts[rune_id] = maxi(0, int(rune_counts.get(rune_id, 0))) + amount
+	EventBus.inventory_changed.emit()
+
+func get_rune_count(rune_id: StringName) -> int:
+	return maxi(0, int(rune_counts.get(rune_id, 0)))
+
+func socket_rune_on_item(instance_id: String, rune_id: StringName) -> bool:
+	if not InventoryState.socket_rune(inventory_items, equipped_gear, rune_counts, instance_id, rune_id):
+		return false
+	EventBus.rune_socketed.emit(instance_id, rune_id)
+	EventBus.inventory_changed.emit()
+	return true
+
 func to_snapshot_dict() -> Dictionary:
 	var saved_mode: Mode = mode_before_pause if current_mode == Mode.PAUSED else current_mode
 	var snapshot: Dictionary = {
@@ -82,10 +178,9 @@ func to_snapshot_dict() -> Dictionary:
 		snapshot["combat_snapshot"] = combat_snapshot.duplicate(true)
 	if not rng_snapshot.is_empty():
 		snapshot["rng_snapshot"] = rng_snapshot.duplicate(true)
+	InventoryState.write_snapshot_fields(snapshot, inventory_items, equipped_gear, rune_counts)
 	return snapshot
 
-
-## Restores from a snapshot produced by to_snapshot_dict(). Tolerates JSON floats and missing keys.
 func apply_snapshot_dict(data: Dictionary) -> void:
 	if int(data.get("schema_version", 0)) != SNAPSHOT_SCHEMA_VERSION:
 		push_warning("GameState: unsupported snapshot schema_version, ignoring snapshot.")
@@ -106,13 +201,17 @@ func apply_snapshot_dict(data: Dictionary) -> void:
 	combat_snapshot = (raw_combat as Dictionary).duplicate(true) if raw_combat is Dictionary else {}
 	var raw_rng: Variant = data.get("rng_snapshot", {})
 	rng_snapshot = (raw_rng as Dictionary).duplicate(true) if raw_rng is Dictionary else {}
+	var restored_inv: Dictionary = InventoryState.deserialize_inventory(data)
+	inventory_items = restored_inv["inventory_items"] as Array[ItemInstance]
+	equipped_gear = restored_inv["equipped_gear"] as Dictionary
+	rune_counts = restored_inv["rune_counts"] as Dictionary
+	modal_stack.clear()
 	_broadcast_restored_state()
-
 
 func _broadcast_restored_state() -> void:
 	EventBus.dye_palette_changed.emit(active_dye_index, get_active_dye_id())
 	EventBus.actor_moved.emit(PLAYER_ACTOR_ID, player_cell, player_cell, player_facing)
-
+	EventBus.inventory_changed.emit()
 
 func _read_vec2i(value: Variant, fallback: Vector2i) -> Vector2i:
 	if value is Vector2i:

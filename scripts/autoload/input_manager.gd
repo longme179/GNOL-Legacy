@@ -84,6 +84,12 @@ func get_bindings(preset_id: StringName) -> Dictionary:
 		&"action_toggle_preset": [KEY_F3],
 		&"action_quick_save": [KEY_F5],
 		&"target_next": [KEY_TAB],
+		&"action_inventory": [KEY_I],
+		&"ui_tab_prev": [KEY_Q],
+		&"ui_tab_next": [KEY_E],
+		&"action_socket_rune": [KEY_R],
+		&"action_drop_item": [KEY_X, KEY_BACKSPACE],
+		&"action_filter_inventory": [KEY_F],
 	}
 	var standard_skill_letters: Array[int] = [KEY_J, KEY_K, KEY_L]
 	for i: int in range(6):

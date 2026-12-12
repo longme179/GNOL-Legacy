@@ -309,3 +309,57 @@ AFFIX_RESONANCE_CASCADE_NAME,Harmonic Surge Conduit
 AFFIX_RESONANCE_CASCADE_DESC,"Expands elemental BFS chain cell capacity by +4 cells."
 AFFIX_OVER_PULL_SLAM_NAME,Collision Winch Latch
 AFFIX_OVER_PULL_SLAM_DESC,"Allows Pull displacements reaching the wielder to trigger unit-into-unit collision slams."
+INV_TITLE,EXPEDITION PACK & RESONANCE SOCKETS
+INV_CONTROLS_HINT,[Navigate] WASD/HJKL | [Tabs] Q/E | [Equip] Enter | [Rune] R | [Filter] F | [Drop] X/Bksp | [Close] Esc/I
+INV_TAB_ALL,All Gear
+INV_TAB_WEAPON,Weapons
+INV_TAB_OFFHAND,Offhands
+INV_TAB_CLOAK,Cloaks
+INV_TAB_TRINKET,Trinkets
+INV_FILTER_LABEL,"Filter: {filter}"
+INV_FILTER_ALL,All
+INV_FILTER_SOCKETABLE,Socketable (T3+)
+INV_FILTER_RELIC_MYTHIC,Relic & Mythic
+INV_EQUIPPED_BAR,"Equipped: {summary}"
+INV_SLOT_EMPTY,Empty
+INV_ITEM_CELL,"{name}\nT{tier} {rarity} ({slot}) [{filled}/{total}]"
+INV_EMPTY_LIST,[Empty Slot — Press F to Reset Filter or Esc to Close]
+INV_RUNE_POUCH_LABEL,"Rune Pouch: {runes}"
+INV_RUNE_POUCH_EMPTY,None
+INV_STATUS_READY,Select gear with WASD/HJKL to inspect Spatial Verbs.
+INV_STATUS_EQUIPPED,"Equipped {item}."
+INV_STATUS_DROPPED,"Dropped {item}."
+INV_STATUS_FILTERED,"Filter set to: {filter}"
+INV_STATUS_SOCKETED,"Socketed {rune} into {item}."
+COMPARE_EQUIPPED_HEADER,"EQUIPPED: {name}"
+COMPARE_CANDIDATE_HEADER,"SELECTED: {name}"
+COMPARE_SLOT_EMPTY,Empty Slot
+COMPARE_NO_SELECTION,No item selected
+COMPARE_STATS_LINE,"T{tier} {rarity} | {dmg} DMG ({element}) | R:{rmin}-{rmax} | CD:{cd}"
+COMPARE_STATS_DELTA,"T{tier} {rarity} | {dmg} DMG ({dmg_delta}) ({element}) | R:{rmin}-{rmax} | CD:{cd}"
+COMPARE_ELEMENT_CHANGE,"Element Shift -> {element}"
+COMPARE_SOCKETS_LINE,"Rune Sockets: {filled}/{total}"
+COMPARE_AFFIXES_LINE,"Affixes: {affixes}"
+COMPARE_AFFIXES_NONE,Affixes: None
+COMPARE_RUNES_LINE,"Runes: {runes}"
+COMPARE_RUNES_NONE,Runes: None
+COMPARE_VERBS_LINE,"Spatial Verbs: {verbs}"
+COMPARE_NEW_VERBS,"+ NEW SPATIAL VERBS UNLOCKED: {verbs}"
+COMPARE_NO_NEW_VERBS,No new Spatial Verbs unlocked
+RUNE_PICKER_TITLE,RESONANCE RUNE SOCKET
+RUNE_PICKER_HINT,W/S or J/K select | Enter socket | Esc cancel
+RUNE_OPTION_LABEL,"{name} [{verb}] (x{count})"
+RUNE_ERR_NO_ITEM,No item selected to socket.
+RUNE_ERR_TIER_TOO_LOW,Tier 1-2 gear has no Resonance Rune sockets (requires T3+).
+RUNE_ERR_SOCKETS_FULL,All Resonance Rune sockets on this item are filled.
+RUNE_ERR_NONE_AVAILABLE,No Resonance Runes available in your pouch.
+RUNE_GALE_NAME,Gale Resonance Rune
+RUNE_GALE_DESC,"Grants +1 Push and Pull displacement reach (GALE_PUSH)."
+RUNE_EMBER_NAME,Ember Resonance Rune
+RUNE_EMBER_DESC,"Primes target cells with Burning Ember ignition (IGNITE_EMBER)."
+RUNE_FROST_NAME,Frostglass Resonance Rune
+RUNE_FROST_DESC,"Chills traversed cells into frictionless Sheet Ice (FREEZE_ICE)."
+RUNE_ARC_NAME,Galvanic Resonance Rune
+RUNE_ARC_DESC,"Conducts Lightning arcs across connected Shallow Water (CONDUCT_WATER)."
+RUNE_PHASE_NAME,Chronicle Phase Rune
+RUNE_PHASE_DESC,"Enables atomic coordinate swapping on tactical strike (PHASE_SWAP)."

@@ -34,3 +34,18 @@ signal combat_turn_resolved(report: Dictionary)
 
 ## Emitted by TacticalCursorController when Tab cycles the focused enemy telegraph.
 signal tactical_target_changed(actor_id: StringName, readout_data: Dictionary)
+
+## Emitted by GameState when inventory items or rune pouch contents change.
+signal inventory_changed()
+
+## Emitted by GameState when an item is equipped or swapped into a gear slot.
+signal item_equipped(slot: StringName, item_id: String)
+
+## Emitted by GameState when an item is dropped from inventory.
+signal item_dropped(item_id: String)
+
+## Emitted by GameState when a Resonance Rune is socketed into a T3+ item.
+signal rune_socketed(item_id: String, rune_id: StringName)
+
+## Emitted by GameState when the LIFO modal stack pushes or pops a modal.
+signal modal_stack_changed(top_modal: StringName)
