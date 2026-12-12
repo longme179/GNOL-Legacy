@@ -77,6 +77,8 @@ func complete_current_floor(award_loot: bool = true) -> void:
 			gs.call("add_inventory_item", drop)
 	if RiftFloorGenerator.is_waypoint_floor(_current_floor): open_waypoint_choice()
 	else: _status_message = ArenaSessionBridge.t(self, &"RIFT_FLOOR_CLEARED_DESCEND", {"floor": _current_floor, "next_floor": _current_floor + 1})
+	var bus: Node = ArenaSessionBridge.al(self, "EventBus")
+	if bus != null: bus.emit_signal("biome_floor_cleared", StringName(str(_floor_data.get("biome_id", "mossy_guildlands"))), _current_floor)
 	_refresh_ui()
 
 

@@ -16,6 +16,7 @@ var ai_controller: EnemyAIController = null
 var intent_executor: IntentExecutor = null
 var last_turn_index: int = 0
 var wave_index: int = 1
+var biome_id: StringName = &""
 var equipped_affixes: Array[Dictionary] = []
 
 
@@ -77,6 +78,7 @@ func apply_player_free_move(payload: Dictionary) -> bool:
 func execute_turn(turn_index: int, player_action: Dictionary = {}) -> Dictionary:
 	var events: Array[Dictionary] = []
 	last_turn_index = turn_index
+	var living_before: Dictionary = CombatPipelineHelper.snapshot_living_enemies(actors)
 	var active_affixes: Array[Dictionary] = AffixHookDispatcher.collect_active_affixes(equipped_affixes, player_action)
 
 	# Step 1: Environment & Hazard tick in strict (z ASC, x ASC) order
@@ -141,6 +143,8 @@ func execute_turn(turn_index: int, player_action: Dictionary = {}) -> Dictionary
 		"action_tag": action_tag,
 		"board_digest": board_digest,
 		"events": events,
+		"killed_enemies": CombatPipelineHelper.collect_killed_enemies(living_before, actors),
+		"biome_id": String(biome_id),
 		"checksum_hex": str(log_entry.get("sha256_hex", checksum_logger.get_checksum_hex())),
 		"fnv_checksum": int(log_entry.get("fnv_checksum", checksum_logger.fnv_checksum)),
 		"locked_intents": locked_intents.duplicate(true),

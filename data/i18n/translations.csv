@@ -476,3 +476,88 @@ WAYPOINT_MODAL_DESC,"You reached an Archive Waypoint on Floor {floor}. Bank {pen
 WAYPOINT_BTN_EXTRACT,"Extract & Bank Loot (Safe Autosave)"
 WAYPOINT_BTN_DESCEND,"Descend Deeper -> Floor {next_floor} (Tier T{next_tier})"
 WAYPOINT_EXTRACTED_STATUS,"Extracted at Floor {floor}! Banked {banked} item(s) ({total} total in stash) & autosaved."
+RELIC_OAK_PUSH_STAFF_NAME,First Guild Gust-Staff
+RELIC_OAK_PUSH_STAFF_DESC,"Donated starter oak push-staff cataloged in the Relic Wing."
+RELIC_OAK_PUSH_STAFF_LORE,"Carved by early guild surveyors to clear fallen masonry without damaging ancient flagstone."
+RELIC_STORM_CONDUIT_NAME,Sunken Aqueduct Conduit Rod
+RELIC_STORM_CONDUIT_DESC,"Copper-wound rod recovered from flooded aqueduct channels."
+RELIC_CHRONICLE_HOOKBLADE_NAME,Chronicle Phase Hookblade
+RELIC_CHRONICLE_HOOKBLADE_DESC,"Relic hookblade capable of swapping spatial coordinates across rifts."
+RELIC_CHRONICLE_HOOKBLADE_LORE,"Forged by cartographers who mapped impossible corridors by exchanging places with stone sentinels."
+RELIC_PILLAR_BREAKER_HAMMER_NAME,Quarry Pillar-Breaker Maul
+RELIC_PILLAR_BREAKER_HAMMER_DESC,"Balanced basalt hammer tuned to topple cracked archive columns."
+RELIC_PILLAR_BREAKER_HAMMER_LORE,"Masons engraved fracture lines into this maul so one strike brings down a crumbling arch."
+RELIC_GLACIER_WARD_STAFF_NAME,Conservatory Glacier Staff
+RELIC_GLACIER_WARD_STAFF_DESC,"Frostglass focus staff preserving sub-zero botanical chambers."
+RELIC_GLACIER_WARD_STAFF_LORE,"Cooled by perpetual rime crystals harvested beneath the Conservatory dome."
+RELIC_EMBER_PYRE_STAFF_NAME,Basalt Pyre Staff
+RELIC_EMBER_PYRE_STAFF_DESC,"Obsidian-tipped staff channeling ember heat and kinetic gusts."
+RELIC_EMBER_PYRE_STAFF_LORE,"Used by furnace wardens to ignite volatile oil slicks from safe distance."
+RELIC_BRASS_ARCHIVE_LANTERN_NAME,Surveyor's Brass Lantern
+RELIC_BRASS_ARCHIVE_LANTERN_DESC,"Focused expedition lantern illuminating obscured vault halls."
+RELIC_BRASS_ARCHIVE_LANTERN_LORE,"Its shuttered lens cuts cleanly through alchemical steam and battle smoke."
+RELIC_VOLTAIC_BEACON_NAME,Voltaic Flood Beacon
+RELIC_VOLTAIC_BEACON_DESC,"Resonant storm lantern that amplifies conductive water traps."
+RELIC_VOLTAIC_BEACON_LORE,"Hung at aqueduct sluice gates to warn travelers of charged floodwaters."
+RELIC_PHASE_VEIL_CAPE_NAME,Archivist Phase-Veil Mantle
+RELIC_PHASE_VEIL_CAPE_DESC,"Woven shimmer cloak allowing safe passage over low rubble."
+RELIC_PHASE_VEIL_CAPE_LORE,"Threaded with silver filament recovered from the Conservatory's mirror vault."
+RELIC_BULWARK_AEGIS_NAME,Sentinels' Bulwark Aegis
+RELIC_BULWARK_AEGIS_DESC,"Heavy basalt kite shield anchored against charge corridors."
+RELIC_BULWARK_AEGIS_LORE,"Bears the chisel marks of three Archive Golems deflected in a single turn."
+RELIC_KINETIC_PENDULUM_NAME,Surveyor Kinetic Pendulum
+RELIC_KINETIC_PENDULUM_DESC,"Weighted brass charm redirecting impact vectors sideways."
+RELIC_KINETIC_PENDULUM_LORE,"Calibrated to deflect hallway charges into nearby chasm drop-offs."
+RELIC_ARCHIVIST_SIGNET_NAME,Grand Archivist Signet
+RELIC_ARCHIVIST_SIGNET_DESC,"Mythic seal harmonizing ancient resonance runes across biomes."
+RELIC_ARCHIVIST_SIGNET_LORE,"Only curators who chart all four archive wings may press this seal into the Guild Ledger."
+MASTERY_CHASM_TACTICIAN_NAME,Abyssal Ring-Out Tactician
+MASTERY_CHASM_TACTICIAN_DESC,"Knock enemies into bottomless chasm pits using Push, Pull, or Knock-Aside."
+MASTERY_BEETLE_HUNTER_NAME,Ruin Beetle Ecology
+MASTERY_BEETLE_HUNTER_DESC,"Defeat charging Ruin Beetles across expeditions and archive rifts."
+MASTERY_WISP_HUNTER_NAME,Conduit Wisp Ecology
+MASTERY_WISP_HUNTER_DESC,"Defeat conductive Conduit Wisps before they flood the arena."
+MASTERY_GOLEM_BREAKER_NAME,Archive Golem Ecology
+MASTERY_GOLEM_BREAKER_DESC,"Dismantle armored Basalt Archive Golems with environmental combos."
+MASTERY_BIOME_GUILDLANDS_NAME,Mossy Guildlands Cartographer
+MASTERY_BIOME_GUILDLANDS_DESC,"Clear tactical encounters inside the Mossy Guildlands biome."
+MASTERY_BIOME_AQUEDUCTS_NAME,Sunken Aqueducts Cartographer
+MASTERY_BIOME_AQUEDUCTS_DESC,"Clear tactical encounters inside the Sunken Aqueducts biome."
+MASTERY_BIOME_BASALT_NAME,Ember Basalt Cartographer
+MASTERY_BIOME_BASALT_DESC,"Clear tactical encounters inside the Ember Basalt Ruins biome."
+MASTERY_BIOME_FROSTGLASS_NAME,Frostglass Conservatory Cartographer
+MASTERY_BIOME_FROSTGLASS_DESC,"Clear tactical encounters inside the Frostglass Conservatory biome."
+ARCHIVE_CODEX_TITLE,GUILD ARCHIVE & MASTERY CODEX
+ARCHIVE_TAB_RELICS,Relic Catalog
+ARCHIVE_TAB_MASTERY,Mastery Quests
+ARCHIVE_META_SUMMARY,"Fame: {fame} | Relics: {donated}/{total_relics} | Cosmetics: {cosmetics} | Dyes: {dyes}"
+ARCHIVE_CONTROLS_HINT,"[Nav] WASD/HJKL | [Tab] Q/E | [Donate Relic] Enter/Space | [Close] Esc / C"
+ARCHIVE_RELIC_ROW_DONATED,"[DONATED] {name} ({biome})"
+ARCHIVE_RELIC_ROW_READY,"[READY TO DONATE] {name} ({biome})"
+ARCHIVE_RELIC_ROW_LOCKED,"[UNDISCOVERED] {name} ({biome})"
+ARCHIVE_RELIC_DETAIL,"{desc}\nLore: {lore}\nLinked Item: {item} | Biome: {biome}\nRewards: +{fame} Fame | Cosmetic: {cosmetic} | Dye: {dye} | Expansion: {expansion}"
+ARCHIVE_RELIC_STATUS_DONATED,"Status: Cataloged permanently in the Guild Archive."
+ARCHIVE_RELIC_STATUS_READY,"Status: Matching item found in {source} — Press Enter/Space to donate!"
+ARCHIVE_RELIC_STATUS_MISSING,"Status: Find {item} in an expedition or rift to donate."
+ARCHIVE_MASTERY_ROW,"[{claimed}/{total_ms}] {name} ({count}/{next_target})"
+ARCHIVE_MASTERY_DETAIL,"{desc}\nCategory: {category} | Progress: {count}\nMilestones:\n{milestones}"
+ARCHIVE_MILESTONE_LINE_DONE,"  [UNLOCKED] Tier {tier}: {count}/{target} -> {reward} (+{fame} Fame)"
+ARCHIVE_MILESTONE_LINE_TODO,"  [LOCKED] Tier {tier}: {count}/{target} -> {reward} (+{fame} Fame)"
+ARCHIVE_EMPTY_LIST,No entries available in this section.
+ARCHIVE_REWARD_NONE,None
+ARCHIVE_SOURCE_INVENTORY,Inventory
+ARCHIVE_SOURCE_STASH,Banked Stash
+ARCHIVE_STATUS_READY,Select a relic to inspect or press Enter/Space to donate a matching item.
+ARCHIVE_STATUS_DONATE_OK,"Donated {relic}! Permanent rewards unlocked (+{fame} Fame)."
+ARCHIVE_STATUS_DONATE_ALREADY,"{relic} is already cataloged in the Guild Archive."
+ARCHIVE_STATUS_DONATE_MISSING,"No matching {item} found in Inventory or Banked Stash."
+TOAST_RELIC_DONATED_TITLE,Relic Cataloged!
+TOAST_RELIC_DONATED_BODY,"{relic} donated (+{fame} Fame, {reward})"
+TOAST_MASTERY_UNLOCKED_TITLE,Mastery Unlocked!
+TOAST_MASTERY_UNLOCKED_BODY,"{quest} Tier {tier} ({reward})"
+TOAST_FAME_ONLY,"+{fame} Hideout Fame"
+HIDEOUT_EXP_HIDEOUT_TIER_2_16X16,Hideout Expansion: 16x16 Atelier
+HIDEOUT_EXP_HIDEOUT_TIER_3_20X20,Hideout Expansion: 20x20 Wing
+HIDEOUT_EXP_HIDEOUT_TIER_4_24X24,Hideout Expansion: 24x24 Grand Hall
+HIDEOUT_EXP_HIDEOUT_PEDESTAL_ALCOVE,Hideout Alcove: Relic Pedestal Bay
+HIDEOUT_EXP_HIDEOUT_CONSERVATORY_HEARTH,Hideout Hearth: Frostglass Alcove

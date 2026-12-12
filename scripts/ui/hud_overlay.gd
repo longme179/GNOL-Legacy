@@ -15,6 +15,11 @@ var _lbl_preset: Label = null
 var _lbl_dye: Label = null
 var _lbl_autosave: Label = null
 var _lbl_hint: Label = null
+var _toast_panel: PanelContainer = null
+var _lbl_toast_title: Label = null
+var _lbl_toast_body: Label = null
+var _toast_timer: float = 0.0
+var _last_toast_text: String = ""
 
 
 func _ready() -> void:
@@ -25,7 +30,15 @@ func _ready() -> void:
 	EventBus.input_preset_changed.connect(_on_input_preset_changed)
 	EventBus.dye_palette_changed.connect(_on_dye_palette_changed)
 	EventBus.autosave_completed.connect(_on_autosave_completed)
+	EventBus.unlock_toast_requested.connect(_on_unlock_toast_requested)
 	refresh_all()
+
+
+func _process(delta: float) -> void:
+	if _toast_timer > 0.0:
+		_toast_timer -= delta
+		if _toast_timer <= 0.0 and _toast_panel != null:
+			_toast_panel.visible = false
 
 
 func refresh_all() -> void:
@@ -110,6 +123,15 @@ func _build_hud_tree() -> void:
 	_lbl_hint = _make_label(bottom_vbox, 14, Color(0.92, 0.90, 0.84))
 	_lbl_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
+	_toast_panel = _make_card(root, Vector2(0.0, 16.0), Control.PRESET_CENTER_TOP)
+	_toast_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_toast_panel.visible = false
+	var toast_vbox: VBoxContainer = _make_vbox(_toast_panel)
+	_lbl_toast_title = _make_label(toast_vbox, 15, Color(0.99, 0.89, 0.48))
+	_lbl_toast_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lbl_toast_body = _make_label(toast_vbox, 13, Color(0.86, 0.96, 0.88))
+	_lbl_toast_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
 
 func _make_card(parent: Control, pos_offset: Vector2, anchor_preset: Control.LayoutPreset) -> PanelContainer:
 	var panel: PanelContainer = PanelContainer.new()
@@ -169,3 +191,25 @@ func _on_autosave_completed(turn_index: int, iso_time: String) -> void:
 		&"HUD_AUTOSAVE_SAVED",
 		{"turn": turn_index, "time": iso_time}
 	)
+
+
+func show_unlock_toast(title_text: String, body_text: String, duration: float = 4.0) -> void:
+	if _toast_panel == null:
+		return
+	_lbl_toast_title.text = title_text
+	_lbl_toast_body.text = body_text
+	_last_toast_text = "%s — %s" % [title_text, body_text]
+	_toast_panel.visible = true
+	_toast_timer = maxf(0.5, duration)
+
+
+func is_toast_visible() -> bool:
+	return _toast_panel != null and _toast_panel.visible
+
+
+func get_last_toast_text() -> String:
+	return _last_toast_text
+
+
+func _on_unlock_toast_requested(title_text: String, body_text: String, _category: StringName) -> void:
+	show_unlock_toast(title_text, body_text)

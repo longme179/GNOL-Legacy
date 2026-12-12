@@ -13,17 +13,23 @@ extends Node
 const SAVE_DIR: String = "user://saves"
 const AUTOSAVE_TMP: String = "user://saves/autosave.tmp"
 const AUTOSAVE_PATH: String = "user://saves/autosave.json"
+const META_TMP: String = "user://saves/profile_meta.tmp"
+const META_PATH: String = "user://saves/profile_meta.json"
 const SAVE_FORMAT: int = 1
 const AUTO_RESUME_ON_BOOT: bool = true
 
 var last_save_iso: String = ""
 var last_saved_turn: int = -1
 var restored_from_disk: bool = false
+var relic_archive_manager: RelicArchiveManager = null
+var mastery_tracker: MasteryTracker = null
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_ensure_save_dir()
+	load_meta_progression()
+	_init_progression_trackers()
 	if AUTO_RESUME_ON_BOOT:
 		var snapshot: Dictionary = load_latest_snapshot()
 		if not snapshot.is_empty():
@@ -99,6 +105,65 @@ func delete_run_snapshot() -> void:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(path)
 	last_saved_turn = -1
+
+
+func save_meta_progression() -> bool:
+	if not _ensure_save_dir():
+		return false
+	var payload: Dictionary = MetaProgressionState.serialize_meta(GameState.meta_progression)
+	var json_text: String = JSON.stringify(payload, "\t")
+	if not _write_text(META_TMP, json_text):
+		return false
+	var err: Error = DirAccess.rename_absolute(META_TMP, META_PATH)
+	if err != OK:
+		if not _write_text(META_PATH, json_text):
+			return false
+		DirAccess.remove_absolute(META_TMP)
+	return true
+
+
+func load_meta_progression() -> Dictionary:
+	var raw: Dictionary = _read_meta_file(META_PATH)
+	if raw.is_empty():
+		raw = _read_meta_file(META_TMP)
+	var restored: Dictionary = MetaProgressionState.deserialize_meta(raw)
+	GameState.meta_progression = restored
+	return restored
+
+
+func delete_meta_progression() -> void:
+	for path: String in [META_PATH, META_TMP]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
+	GameState.meta_progression = MetaProgressionState.ensure_defaults({})
+
+
+func get_relic_archive_manager() -> RelicArchiveManager:
+	_init_progression_trackers()
+	return relic_archive_manager
+
+
+func get_mastery_tracker() -> MasteryTracker:
+	_init_progression_trackers()
+	return mastery_tracker
+
+
+func _init_progression_trackers() -> void:
+	if relic_archive_manager == null:
+		relic_archive_manager = RelicArchiveManager.new()
+		relic_archive_manager.bind_context(GameState, self, EventBus)
+	if mastery_tracker == null:
+		mastery_tracker = MasteryTracker.new()
+		mastery_tracker.bind_context(GameState, self, EventBus)
+		mastery_tracker.connect_event_bus(EventBus)
+
+
+func _read_meta_file(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var text: String = FileAccess.get_file_as_string(path)
+	var parsed: Variant = JSON.parse_string(text)
+	return (parsed as Dictionary) if parsed is Dictionary else {}
 
 
 func _ensure_save_dir() -> bool:

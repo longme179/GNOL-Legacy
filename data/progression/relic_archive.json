@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "relic_oak_push_staff",
+      "wing_id": "RELIC_WING",
+      "item_id": "item_oak_push_staff",
+      "base_id": "gust_staff",
+      "biome_id": "mossy_guildlands",
+      "min_tier": 1,
+      "i18n_name_key": "RELIC_OAK_PUSH_STAFF_NAME",
+      "i18n_desc_key": "RELIC_OAK_PUSH_STAFF_DESC",
+      "i18n_lore_key": "RELIC_OAK_PUSH_STAFF_LORE",
+      "fame_reward": 20,
+      "reward_cosmetic_id": "cosmetic_cloak_traveler",
+      "reward_dye_id": "dye_guild_classic",
+      "hideout_expansion_id": "",
+      "rewards": {
+        "cosmetics": ["cosmetic_cloak_traveler"],
+        "dye_palettes": ["dye_guild_classic"],
+        "fame": 20,
+        "hideout_expansions": []
+      }
+    },
+    {
+      "id": "relic_storm_conduit",
+      "wing_id": "MASONRY_LORE_WING",
+      "item_id": "item_storm_conduit_rod",
+      "base_id": "conduit_rod",
+      "biome_id": "sunken_aqueducts",
+      "min_tier": 1,
+      "i18n_name_key": "RELIC_STORM_CONDUIT_NAME",
+      "i18n_desc_key": "RELIC_STORM_CONDUIT_DESC",
+      "i18n_lore_key": "ARCHIVE_SUNKEN_CONDUIT_LORE",
+      "fame_reward": 35,
+      "reward_cosmetic_id": "cosmetic_hat_beret",
+      "reward_dye_id": "dye_celestial_mint",
+      "hideout_expansion_id": "hideout_pedestal_alcove",
+      "rewards": {
+        "cosmetics": ["cosmetic_hat_beret"],
+        "dye_palettes": ["dye_celestial_mint"],
+        "fame": 35,
+        "hideout_expansions": ["hideout_pedestal_alcove"]
+      }
+    },
+    {
+      "id": "relic_chronicle_hookblade",
+      "wing_id": "RELIC_WING",
+      "item_id": "item_chronicle_hookblade",
+      "base_id": "phase_hookblade",
+      "biome_id": "frostglass_conservatory",
+      "min_tier": 1,
+      "i18n_name_key": "RELIC_CHRONICLE_HOOKBLADE_NAME",
+      "i18n_desc_key": "RELIC_CHRONICLE_HOOKBLADE_DESC",
+      "i18n_lore_key": "RELIC_CHRONICLE_HOOKBLADE_LORE",
+      "fame_reward": 50,
+      "reward_cosmetic_id": "cosmetic_weapon_relic_staff",
+      "reward_dye_id": "dye_twilight_archive",
+      "hideout_expansion_id": "hideout_tier_2_16x16",
+      "rewards": {
+        "cosmetics": ["cosmetic_weapon_relic_staff"],
+        "dye_palettes": ["dye_twilight_archive"],
+        "fame": 50,
+        "hideout_expansions": ["hideout_tier_2_16x16"]
+      }
+    },
+    {
+      "id": "relic_pillar_breaker_hammer",
+      "wing_id": "MASONRY_LORE_WING",
+      "item_id": "item_pillar_breaker_hammer",
+      "base_id": "quarry_maul",
+      "biome_id": "ember_basalt_ruins",
+      "min_tier": 1,
+      "i18n_name_key": "RELIC_PILLAR_BREAKER_HAMMER_NAME",
+      "i18n_desc_key": "RELIC_PILLAR_BREAKER_HAMMER_DESC",
+      "i18n_lore_key": "RELIC_PILLAR_BREAKER_HAMMER_LORE",
+      "fame_reward": 40,
+      "reward_cosmetic_id": "cosmetic_armor_guild",
+      "reward_dye_id": "dye_ember_gold",
+      "hideout_expansion_id": "",
+      "rewards": {
+        "cosmetics": ["cosmetic_armor_guild"],
+        "dye_palettes": ["dye_ember_gold"],
+        "fame": 40,
+        "hideout_expansions": []
+      }
+    },
+    {
+      "id": "relic_glacier_ward_staff",
+      "wing_id": "RELIC_WING",
+      "item_id": "item_glacier_ward_staff",
+      "base_id": "frost_staff",
+      "biome_id": "frostglass_conservatory",
+      "min_tier": 1,
+      "i18n_name_key": "RELIC_GLACIER_WARD_STAFF_NAME",
+      "i18n_desc_key": "RELIC_GLACIER_WARD_STAFF_DESC",
+      "i18n_lore_key": "RELIC_GLACIER_WARD_STAFF_LORE",
+      "fame_reward": 35,
+      "reward_cosmetic_id": "cosmetic_hair_archivist",
+      "reward_dye_id": "dye_celestial_mint",
+      "hideout_expansion_id": "hideout_conservatory_hearth",
+      "rewards": {
+        "cosmetics": ["cosmetic_hair_archivist"],
+        "dye_palettes": ["dye_celestial_mint"],
+        "fame": 35,
+        "hideout_expansions": ["hideout_conservatory_hearth"]
+      }
+    },
+    {
+      "id": "relic_ember_pyre_staff",
+      "wing_id": "RELIC_WING",
+      "item_id": "item_ember_pyre_staff",
+      "base_id": "pyre_staff",
+      "biome_id": "ember_basalt_ruins",
+      "min_tier": 1,
+      "i18n_name_key": "RELIC_EMBER_PYRE_STAFF_NAME",
+      "i18n_desc_key": "RELIC_EMBER_PYRE_STAFF_DESC",
+      "i18n_lore_key": "RELIC_EMBER_PYRE_STAFF_LORE",
+      "fame_reward": 30,
+      "reward_cosmetic_id": "",
+      "reward_dye_id": "dye_ember_gold",
+      "hideout_expansion_id": "",
+      "rewards": {
+        "cosmetics": [],
+        "dye_palettes": ["dye_ember_gold"],
+        "fame": 30,
+        "hideout_expansions": []
+      }
+    },
+    {
+      "id": "relic_brass_archive_lantern",
+      "wing_id": "MASONRY_LORE_WING",
+      "item_id": "item_brass_archive_lantern",
+      "base_id": "archive_lantern",
+      "biome_id": "mossy_guildlands",
+      "min_tier": 1,
+      "i18n_name_key": "RELIC_BRASS_ARCHIVE_LANTERN_NAME",
+      "i18n_desc_key": "RELIC_BRASS_ARCHIVE_LANTERN_DESC",
+      "i18n_lore_key": "RELIC_BRASS_ARCHIVE_LANTERN_LORE",
+      "fame_reward": 25,
+      "reward_cosmetic_id": "cosmetic_hat_beret",
+      "reward_dye_id": "",
+      "hideout_expansion_id": "",
+      "rewards": {
+        "cosmetics": ["cosmetic_hat_beret"],
+        "dye_palettes": [],
+        "fame": 25,
+        "hideout_expansions": []
+      }
+    },
+    {
+      "id": "relic_voltaic_beacon",
+      "wing_id": "MASONRY_LORE_WING",
+      "item_id": "item_voltaic_beacon",
+      "base_id": "storm_lantern",
+      "biome_id": "sunken_aqueducts",
+      "min_tier": 1,
+      "i18n_name_key": "RELIC_VOLTAIC_BEACON_NAME",
+      "i18n_desc_key": "RELIC_VOLTAIC_BEACON_DESC",
+      "i18n_lore_key": "RELIC_VOLTAIC_BEACON_LORE",
+      "fame_reward": 40,
+      "reward_cosmetic_id": "",
+      "reward_dye_id": "dye_celestial_mint",
+      "hideout_expansion_id": "",
+      "rewards": {
+        "cosmetics": [],
+        "dye_palettes": ["dye_celestial_mint"],
+        "fame": 40,
+        "hideout_expansions": []
+      }
+    },
+    {
+      "id": "relic_phase_veil_cape",
+      "wing_id": "RELIC_WING",
+      "item_id": "item_phase_veil_cape",
+      "base_id": "phase_cloak",
+      "biome_id": "frostglass_conservatory",
+      "min_tier": 1,
+      "i18n_name_key": "RELIC_PHASE_VEIL_CAPE_NAME",
+      "i18n_desc_key": "RELIC_PHASE_VEIL_CAPE_DESC",
+      "i18n_lore_key": "RELIC_PHASE_VEIL_CAPE_LORE",
+      "fame_reward": 45,
+      "reward_cosmetic_id": "cosmetic_cloak_traveler",
+      "reward_dye_id": "dye_twilight_archive",
+      "hideout_expansion_id": "hideout_tier_3_20x20",
+      "rewards": {
+        "cosmetics": ["cosmetic_cloak_traveler"],
+        "dye_palettes": ["dye_twilight_archive"],
+        "fame": 45,
+        "hideout_expansions": ["hideout_tier_3_20x20"]
+      }
+    },
+    {
+      "id": "relic_bulwark_aegis",
+      "wing_id": "BESTIARY_WING",
+      "item_id": "item_bulwark_aegis",
+      "base_id": "bulwark_shield",
+      "biome_id": "ember_basalt_ruins",
+      "min_tier": 1,
+      "i18n_name_key": "RELIC_BULWARK_AEGIS_NAME",
+      "i18n_desc_key": "RELIC_BULWARK_AEGIS_DESC",
+      "i18n_lore_key": "RELIC_BULWARK_AEGIS_LORE",
+      "fame_reward": 35,
+      "reward_cosmetic_id": "cosmetic_armor_guild",
+      "reward_dye_id": "",
+      "hideout_expansion_id": "",
+      "rewards": {
+        "cosmetics": ["cosmetic_armor_guild"],
+        "dye_palettes": [],
+        "fame": 35,
+        "hideout_expansions": []
+      }
+    },
+    {
+      "id": "relic_kinetic_pendulum",
+      "wing_id": "MASONRY_LORE_WING",
+      "item_id": "item_kinetic_pendulum",
+      "base_id": "pendulum_charm",
+      "biome_id": "mossy_guildlands",
+      "min_tier": 1,
+      "i18n_name_key": "RELIC_KINETIC_PENDULUM_NAME",
+      "i18n_desc_key": "RELIC_KINETIC_PENDULUM_DESC",
+      "i18n_lore_key": "RELIC_KINETIC_PENDULUM_LORE",
+      "fame_reward": 30,
+      "reward_cosmetic_id": "",
+      "reward_dye_id": "dye_guild_classic",
+      "hideout_expansion_id": "",
+      "rewards": {
+        "cosmetics": [],
+        "dye_palettes": ["dye_guild_classic"],
+        "fame": 30,
+        "hideout_expansions": []
+      }
+    },
+    {
+      "id": "relic_archivist_signet",
+      "wing_id": "RELIC_WING",
+      "item_id": "item_archivist_signet",
+      "base_id": "archivist_charm",
+      "biome_id": "sunken_aqueducts",
+      "min_tier": 1,
+      "i18n_name_key": "RELIC_ARCHIVIST_SIGNET_NAME",
+      "i18n_desc_key": "RELIC_ARCHIVIST_SIGNET_DESC",
+      "i18n_lore_key": "RELIC_ARCHIVIST_SIGNET_LORE",
+      "fame_reward": 60,
+      "reward_cosmetic_id": "cosmetic_weapon_relic_staff",
+      "reward_dye_id": "dye_twilight_archive",
+      "hideout_expansion_id": "hideout_tier_4_24x24",
+      "rewards": {
+        "cosmetics": ["cosmetic_weapon_relic_staff"],
+        "dye_palettes": ["dye_twilight_archive"],
+        "fame": 60,
+        "hideout_expansions": ["hideout_tier_4_24x24"]
+      }
+    }
+  ]
+}

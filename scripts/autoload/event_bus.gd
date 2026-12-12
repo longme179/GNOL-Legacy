@@ -55,3 +55,15 @@ signal rift_floor_changed(floor_index: int, loot_tier: int, is_waypoint: bool)
 
 ## Emitted by WaypointExtractor when run loot is banked at an Archive Waypoint.
 signal waypoint_extracted(floor_index: int, banked_count: int, total_banked: int)
+
+## Emitted by RelicArchiveManager when a relic is donated to the Guild Archive.
+signal relic_donated(relic_id: StringName, item_id: String, rewards: Dictionary)
+
+## Emitted by MasteryTracker when a mastery milestone unlocks permanent rewards.
+signal mastery_milestone_unlocked(quest_id: StringName, tier_index: int, reward_data: Dictionary)
+
+## Emitted by progression systems for HUDOverlay localized unlock toast display.
+signal unlock_toast_requested(title_text: String, body_text: String, category: StringName)
+
+## Emitted when a tactical encounter in a biome floor is cleared.
+signal biome_floor_cleared(biome_id: StringName, floor_index: int)

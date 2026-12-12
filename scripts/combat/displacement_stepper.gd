@@ -135,6 +135,8 @@ static func _resolve_unit_collision(
 	ev.force_remaining = f_rem
 	ev.damage_to_actor = actor_a.apply_damage(1, true)
 	ev.damage_to_other = actor_b.apply_damage(1, true)
+	ev.killed_actor = not actor_a.alive
+	ev.killed_other = not actor_b.alive
 	events.append(ev)
 
 	if not actor_a.alive and grid.get_occupant(c_curr) == actor_a.actor_id:

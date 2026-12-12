@@ -27,6 +27,8 @@ var damage_to_actor: int = 0
 var damage_to_other: int = 0
 var staggered: bool = false
 var ring_out: bool = false
+var killed_actor: bool = false
+var killed_other: bool = false
 var loot_cell: Vector2i = Vector2i(-1, -1)
 
 
@@ -59,5 +61,7 @@ func to_dict() -> Dictionary:
 		"damage_to_other": damage_to_other,
 		"staggered": staggered,
 		"ring_out": ring_out,
+		"killed_actor": killed_actor,
+		"killed_other": killed_other,
 		"loot_cell": [loot_cell.x, loot_cell.y],
 	}

@@ -18,6 +18,8 @@ const HIDEOUT_PATH: String = "res://data/hideout/default_hideout.json"
 const BIOMES_PATH: String = "res://data/world/biomes.json"
 const POI_TEMPLATES_PATH: String = "res://data/world/poi_templates.json"
 const RIFT_MODIFIERS_PATH: String = "res://data/world/rift_modifiers.json"
+const RELIC_ARCHIVE_PATH: String = "res://data/progression/relic_archive.json"
+const MASTERY_QUESTS_PATH: String = "res://data/progression/mastery_quests.json"
 
 var items_by_id: Dictionary = {}
 var affixes_by_id: Dictionary = {}
@@ -30,6 +32,10 @@ var rift_modifiers: Dictionary = {}
 var rift_hazard_combos_by_id: Dictionary = {}
 var rift_squad_synergies_by_id: Dictionary = {}
 var rift_budget_tiers_by_id: Dictionary = {}
+var relics_by_id: Dictionary = {}
+var relic_order: Array[String] = []
+var mastery_quests_by_id: Dictionary = {}
+var mastery_quest_order: Array[String] = []
 var default_hideout: Dictionary = {}
 var load_errors: PackedStringArray = PackedStringArray()
 
@@ -47,6 +53,10 @@ func load_all() -> bool:
 	rift_hazard_combos_by_id.clear()
 	rift_squad_synergies_by_id.clear()
 	rift_budget_tiers_by_id.clear()
+	relics_by_id.clear()
+	relic_order.clear()
+	mastery_quests_by_id.clear()
+	mastery_quest_order.clear()
 	default_hideout.clear()
 
 	var ok_items: bool = _load_items_catalog(ITEMS_PATH)
@@ -60,43 +70,22 @@ func load_all() -> bool:
 	var ok_biomes: bool = _load_biomes_catalog(BIOMES_PATH) if FileAccess.file_exists(BIOMES_PATH) else true
 	var ok_pois: bool = _load_poi_catalog(POI_TEMPLATES_PATH) if FileAccess.file_exists(POI_TEMPLATES_PATH) else true
 	var ok_rifts: bool = _load_rift_modifiers_catalog(RIFT_MODIFIERS_PATH) if FileAccess.file_exists(RIFT_MODIFIERS_PATH) else true
-	return ok_items and ok_enemies and ok_cosmetics and ok_hideout and ok_biomes and ok_pois and ok_rifts
+	var ok_relics: bool = _load_prog(RELIC_ARCHIVE_PATH, "relics", relics_by_id, relic_order) if FileAccess.file_exists(RELIC_ARCHIVE_PATH) else true
+	var ok_quests: bool = _load_prog(MASTERY_QUESTS_PATH, "quests", mastery_quests_by_id, mastery_quest_order) if FileAccess.file_exists(MASTERY_QUESTS_PATH) else true
+	return ok_items and ok_enemies and ok_cosmetics and ok_hideout and ok_biomes and ok_pois and ok_rifts and ok_relics and ok_quests
 
 
-func get_item(item_id: String) -> Dictionary:
-	return items_by_id.get(item_id, {}) as Dictionary
-
-
-func get_affix(affix_id: String) -> Dictionary:
-	return affixes_by_id.get(affix_id, {}) as Dictionary
-
-
-func get_enemy(enemy_id: String) -> Dictionary:
-	return enemies_by_id.get(enemy_id, {}) as Dictionary
-
-
-func get_cosmetic(cosmetic_id: String) -> Dictionary:
-	return cosmetics_by_id.get(cosmetic_id, {}) as Dictionary
-
-
-func get_dye_palette(palette_id: String) -> Dictionary:
-	return dye_palettes_by_id.get(palette_id, {}) as Dictionary
-
-
-func get_default_hideout() -> Dictionary:
-	return default_hideout.duplicate(true)
-
-
-func get_biome(biome_id: String) -> Dictionary:
-	return biomes_by_id.get(biome_id, {}) as Dictionary
-
-
-func get_poi_template(poi_id: String) -> Dictionary:
-	return poi_templates_by_id.get(poi_id, {}) as Dictionary
-
-
-func get_rift_modifiers() -> Dictionary:
-	return rift_modifiers.duplicate(true)
+func get_item(item_id: String) -> Dictionary: return items_by_id.get(item_id, {}) as Dictionary
+func get_affix(affix_id: String) -> Dictionary: return affixes_by_id.get(affix_id, {}) as Dictionary
+func get_enemy(enemy_id: String) -> Dictionary: return enemies_by_id.get(enemy_id, {}) as Dictionary
+func get_cosmetic(cosmetic_id: String) -> Dictionary: return cosmetics_by_id.get(cosmetic_id, {}) as Dictionary
+func get_dye_palette(palette_id: String) -> Dictionary: return dye_palettes_by_id.get(palette_id, {}) as Dictionary
+func get_default_hideout() -> Dictionary: return default_hideout.duplicate(true)
+func get_biome(biome_id: String) -> Dictionary: return biomes_by_id.get(biome_id, {}) as Dictionary
+func get_poi_template(poi_id: String) -> Dictionary: return poi_templates_by_id.get(poi_id, {}) as Dictionary
+func get_rift_modifiers() -> Dictionary: return rift_modifiers.duplicate(true)
+func get_relic(relic_id: String) -> Dictionary: return relics_by_id.get(relic_id, {}) as Dictionary
+func get_mastery_quest(quest_id: String) -> Dictionary: return mastery_quests_by_id.get(quest_id, {}) as Dictionary
 
 
 func get_all_biome_ids() -> Array[String]:
@@ -179,6 +168,15 @@ func _load_rift_modifiers_catalog(path: String) -> bool:
 	_index_records(doc.get("hazard_combos", []), rift_hazard_combos_by_id, path, "hazard_combos")
 	_index_records(doc.get("squad_synergies", []), rift_squad_synergies_by_id, path, "squad_synergies")
 	_index_records(doc.get("threat_budget_tiers", []), rift_budget_tiers_by_id, path, "threat_budget_tiers")
+	return true
+
+func _load_prog(path: String, section: String, target: Dictionary, order_out: Array[String]) -> bool:
+	var doc: Dictionary = _read_versioned_json(path)
+	if doc.is_empty(): return false
+	_index_records(doc.get(section, []), target, path, section)
+	for entry: Variant in doc.get(section, []) as Array:
+		if entry is Dictionary and not str((entry as Dictionary).get("id", "")).is_empty():
+			order_out.append(str((entry as Dictionary).get("id", "")))
 	return true
 
 

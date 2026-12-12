@@ -146,6 +146,7 @@ static func resolve_pillar_topple(
 			"actor_id": String(victim.actor_id) if victim != null else "",
 			"damage": dmg_dealt,
 			"staggered": victim != null,
+			"killed": victim != null and not victim.alive,
 		})
 
 

@@ -62,6 +62,7 @@ static func apply_wall_or_pillar_slam(
 	ev.force_remaining = f_rem
 	ev.damage_to_actor = actual_dmg
 	ev.staggered = true
+	ev.killed_actor = not actor.alive
 	events.append(ev)
 
 	if is_pillar and tile_next != null:
@@ -143,6 +144,7 @@ static func _apply_fall_damage_and_recover(
 	ev.damage_to_actor = dmg
 	ev.staggered = apply_stagger
 	ev.ring_out = not actor.alive
+	ev.killed_actor = not actor.alive
 	ev.loot_cell = loot_at
 	events.append(ev)
 	return true
@@ -159,6 +161,7 @@ static func _apply_instant_hazard_kill(grid: TacticalGrid, actor: CombatActorSta
 	var ev: CollisionEvent = CollisionEvent.create(kind, actor.actor_id, hazard_cell, hazard_cell)
 	ev.damage_to_actor = dmg
 	ev.ring_out = true
+	ev.killed_actor = true
 	ev.loot_cell = loot_cell
 	events.append(ev)
 	return true

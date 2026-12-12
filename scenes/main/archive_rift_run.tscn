@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/archive_rift_run.gd" id="1_rift"]
 [ext_resource type="Script" path="res://scripts/hd2d/paper_doll_rig.gd" id="2_rig"]
@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://scripts/ui/arena_combat_hud.gd" id="12_arenahud"]
 [ext_resource type="Script" path="res://scripts/world/rift_run_hud.gd" id="13_rifthud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/inventory_modal.tscn" id="14_inv"]
+[ext_resource type="PackedScene" path="res://scenes/ui/archive_codex_modal.tscn" id="15_codex"]
 
 [sub_resource type="Environment" id="Environment_rift_hd2d"]
 background_mode = 1
@@ -108,6 +109,8 @@ layer = 18
 script = ExtResource("13_rifthud")
 
 [node name="InventoryModal" parent="." instance=ExtResource("14_inv")]
+
+[node name="ArchiveCodexModal" parent="." instance=ExtResource("15_codex")]
 
 [node name="PauseModal" type="CanvasLayer" parent="."]
 process_mode = 3

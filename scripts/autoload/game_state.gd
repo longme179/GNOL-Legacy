@@ -30,6 +30,7 @@ var rift_max_floor_reached: int = 1
 var rift_extractions_count: int = 0
 var rift_pending_loot: Array[ItemInstance] = []
 var banked_loot_stash: Array[ItemInstance] = []
+var meta_progression: Dictionary = MetaProgressionState.ensure_defaults({})
 
 func cycle_dye_palette() -> StringName:
 	active_dye_index = (active_dye_index + 1) % DYE_PALETTE_IDS.size()

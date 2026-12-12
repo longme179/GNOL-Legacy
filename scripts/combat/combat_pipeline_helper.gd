@@ -192,3 +192,26 @@ static func _build_action_tag(action_type: StringName, action: Dictionary) -> St
 		var mc: Vector2i = EnemyIntentResolver.parse_cell(action["to_cell"])
 		return "%s>%d,%d" % [base, mc.x, mc.y]
 	return base
+
+
+static func snapshot_living_enemies(actors: Dictionary) -> Dictionary:
+	var out: Dictionary = {}
+	for k: Variant in actors.keys():
+		var actor: CombatActorState = actors[k] as CombatActorState
+		if actor != null and actor.alive and actor.team == &"enemy":
+			var def_id: String = str(actor.tags[0]) if not actor.tags.is_empty() else String(actor.actor_id)
+			out[String(actor.actor_id)] = def_id
+	return out
+
+
+static func collect_killed_enemies(living_before: Dictionary, actors: Dictionary) -> Array[Dictionary]:
+	var killed: Array[Dictionary] = []
+	var ids: Array[String] = []
+	for k: Variant in living_before.keys():
+		ids.append(str(k))
+	ids.sort()
+	for aid_str: String in ids:
+		var actor: CombatActorState = DisplacementHazards.lookup_actor(actors, StringName(aid_str))
+		if actor == null or not actor.alive:
+			killed.append({"actor_id": aid_str, "def_id": str(living_before[aid_str])})
+	return killed

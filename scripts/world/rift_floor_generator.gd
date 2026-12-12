@@ -165,6 +165,7 @@ func build_combat_pipeline(floor_data: Dictionary) -> CombatTurnPipeline:
 	var seed_text: String = "%s::RIFT_COMBAT_F%d" % [str(floor_data.get("run_seed", DEFAULT_RUN_SEED)), int(floor_data.get("floor_index", 1))]
 	var pipe: CombatTurnPipeline = CombatTurnPipeline.new(grid, actors, DeterministicRNG.new(seed_text), enemies_by_id)
 	pipe.wave_index = int(floor_data.get("floor_index", 1))
+	pipe.biome_id = floor_data.get("biome_id", &"") as StringName
 	pipe.plan_initial_intents()
 	return pipe
 

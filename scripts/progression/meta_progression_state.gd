@@ -1,0 +1,180 @@
+class_name MetaProgressionState
+extends RefCounted
+## MetaProgressionState — typed schema helpers for permanent meta-progression unlocks (P2-T5).
+
+const SCHEMA_VERSION: int = 1
+const ARRAY_FIELDS: Array[String] = [
+	"donated_relic_ids",
+	"unlocked_cosmetic_ids",
+	"unlocked_dye_ids",
+	"unlocked_hideout_expansions",
+	"unlocked_title_keys",
+]
+
+
+static func ensure_defaults(meta: Dictionary) -> Dictionary:
+	meta["schema_version"] = SCHEMA_VERSION
+	for field: String in ARRAY_FIELDS:
+		if not (meta.get(field, null) is Array):
+			meta[field] = []
+	if not (meta.get("mastery_counters", null) is Dictionary):
+		meta["mastery_counters"] = {}
+	if not (meta.get("mastery_claimed_milestones", null) is Dictionary):
+		meta["mastery_claimed_milestones"] = {}
+	meta["hideout_fame"] = maxi(0, int(meta.get("hideout_fame", 0)))
+	return meta
+
+
+static func append_unique(arr: Array, value: String) -> bool:
+	var clean: String = value.strip_edges()
+	if clean.is_empty() or arr.has(clean):
+		return false
+	arr.append(clean)
+	return true
+
+
+static func add_fame(meta: Dictionary, delta: int) -> int:
+	ensure_defaults(meta)
+	var next_val: int = maxi(0, int(meta.get("hideout_fame", 0)) + maxi(0, delta))
+	meta["hideout_fame"] = next_val
+	return next_val
+
+
+static func grant_reward(meta: Dictionary, reward_type: String, reward_id: String, fame_delta: int = 0) -> Dictionary:
+	ensure_defaults(meta)
+	var unlocked_new: bool = false
+	var clean_id: String = reward_id.strip_edges()
+	match reward_type:
+		"COSMETIC":
+			unlocked_new = append_unique(meta["unlocked_cosmetic_ids"] as Array, clean_id)
+		"DYE_PALETTE":
+			unlocked_new = append_unique(meta["unlocked_dye_ids"] as Array, clean_id)
+		"HIDEOUT_EXPANSION", "FURNITURE":
+			unlocked_new = append_unique(meta["unlocked_hideout_expansions"] as Array, clean_id)
+		"TITLE_KEY":
+			unlocked_new = append_unique(meta["unlocked_title_keys"] as Array, clean_id)
+	var total_fame: int = add_fame(meta, fame_delta)
+	return {
+		"reward_type": reward_type,
+		"reward_id": clean_id,
+		"unlocked_new": unlocked_new,
+		"fame_added": maxi(0, fame_delta),
+		"total_fame": total_fame,
+	}
+
+
+static func increment_counter(meta: Dictionary, counter_key: String, amount: int = 1) -> int:
+	ensure_defaults(meta)
+	if counter_key.is_empty() or amount <= 0:
+		return get_counter(meta, counter_key)
+	var counters: Dictionary = meta["mastery_counters"] as Dictionary
+	var next_val: int = maxi(0, int(counters.get(counter_key, 0))) + amount
+	counters[counter_key] = next_val
+	return next_val
+
+
+static func get_counter(meta: Dictionary, counter_key: String) -> int:
+	var counters: Variant = meta.get("mastery_counters", {})
+	if not (counters is Dictionary):
+		return 0
+	return maxi(0, int((counters as Dictionary).get(counter_key, 0)))
+
+
+static func is_milestone_claimed(meta: Dictionary, quest_id: String, tier_index: int) -> bool:
+	var claimed_map: Variant = meta.get("mastery_claimed_milestones", {})
+	if not (claimed_map is Dictionary):
+		return false
+	var raw_arr: Variant = (claimed_map as Dictionary).get(quest_id, [])
+	if not (raw_arr is Array):
+		return false
+	for v: Variant in raw_arr as Array:
+		if int(v) == tier_index:
+			return true
+	return false
+
+
+static func mark_milestone_claimed(meta: Dictionary, quest_id: String, tier_index: int) -> void:
+	ensure_defaults(meta)
+	var claimed_map: Dictionary = meta["mastery_claimed_milestones"] as Dictionary
+	if not (claimed_map.get(quest_id, null) is Array):
+		claimed_map[quest_id] = []
+	var arr: Array = claimed_map[quest_id] as Array
+	if not is_milestone_claimed(meta, quest_id, tier_index):
+		arr.append(tier_index)
+
+
+static func serialize_meta(meta: Dictionary) -> Dictionary:
+	ensure_defaults(meta)
+	var out: Dictionary = {
+		"schema_version": SCHEMA_VERSION,
+		"hideout_fame": int(meta.get("hideout_fame", 0)),
+	}
+	for field: String in ARRAY_FIELDS:
+		var copied: Array[String] = []
+		for item: Variant in meta[field] as Array:
+			copied.append(str(item))
+		out[field] = copied
+	var counters_out: Dictionary = {}
+	var raw_counters: Dictionary = meta["mastery_counters"] as Dictionary
+	for k: Variant in raw_counters.keys():
+		counters_out[str(k)] = int(raw_counters[k])
+	out["mastery_counters"] = counters_out
+	var claimed_out: Dictionary = {}
+	var raw_claimed: Dictionary = meta["mastery_claimed_milestones"] as Dictionary
+	for qk: Variant in raw_claimed.keys():
+		var tiers: Array[int] = []
+		for tv: Variant in raw_claimed[qk] as Array:
+			tiers.append(int(tv))
+		claimed_out[str(qk)] = tiers
+	out["mastery_claimed_milestones"] = claimed_out
+	return out
+
+
+static func deserialize_meta(raw: Dictionary) -> Dictionary:
+	var out: Dictionary = ensure_defaults({})
+	if int(raw.get("schema_version", 0)) != SCHEMA_VERSION:
+		return out
+	out["hideout_fame"] = maxi(0, int(raw.get("hideout_fame", 0)))
+	for field: String in ARRAY_FIELDS:
+		var raw_arr: Variant = raw.get(field, [])
+		if raw_arr is Array:
+			for v: Variant in raw_arr as Array:
+				append_unique(out[field] as Array, str(v))
+	var raw_counters: Variant = raw.get("mastery_counters", {})
+	if raw_counters is Dictionary:
+		var c_dict: Dictionary = raw_counters as Dictionary
+		for k: Variant in c_dict.keys():
+			(out["mastery_counters"] as Dictionary)[str(k)] = maxi(0, int(c_dict[k]))
+	var raw_claimed: Variant = raw.get("mastery_claimed_milestones", {})
+	if raw_claimed is Dictionary:
+		var m_dict: Dictionary = raw_claimed as Dictionary
+		for qk: Variant in m_dict.keys():
+			var tiers: Variant = m_dict[qk]
+			if tiers is Array:
+				for tv: Variant in tiers as Array:
+					mark_milestone_claimed(out, str(qk), int(tv))
+	return out
+
+
+static func translate_key(th: Node, key: StringName, params: Dictionary = {}) -> String:
+	if th != null and th.has_method("t"):
+		return str(th.call("t", key, params))
+	var raw: String = TranslationServer.translate(key)
+	return raw if params.is_empty() else raw.format(params)
+
+
+static func format_reward_label(registry: ResourceRegistry, th: Node, reward_type: String, reward_id: String, fame: int) -> String:
+	if reward_id.is_empty():
+		return translate_key(th, &"TOAST_FAME_ONLY", {"fame": fame})
+	if reward_type == "COSMETIC" and registry != null:
+		var cdef: Dictionary = registry.get_cosmetic(reward_id)
+		var ck: StringName = StringName(str(cdef.get("name_key", reward_id)))
+		return translate_key(th, ck)
+	if reward_type == "DYE_PALETTE" and registry != null:
+		var ddef: Dictionary = registry.get_dye_palette(reward_id)
+		var dk: StringName = StringName(str(ddef.get("name_key", reward_id)))
+		return translate_key(th, dk)
+	if reward_type == "HIDEOUT_EXPANSION" or reward_type == "FURNITURE":
+		var hk: StringName = StringName("HIDEOUT_EXP_" + reward_id.to_upper())
+		return translate_key(th, hk)
+	return translate_key(th, StringName(reward_id))
