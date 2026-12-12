@@ -426,3 +426,53 @@ WORLD_POI_LABEL,"Nearby POI: {poi}"
 WORLD_POI_NONE,Open Wilds
 WORLD_CONTROLS_HINT,[Move] WASD/HJKL | [Wait] Space | [Preset] F3 | [Dye] F2 | [Save] F5 | [Pause] Esc
 WORLD_BLOCKED_HINT,"Blocked by {tile}."
+THREAT_TIER_1_NAME,Outer Threshold (T1-T2)
+THREAT_TIER_1_DESC,"Entry rift depths with balanced hazards and small skirmish pairs."
+THREAT_TIER_2_NAME,Conduit Galleries (T3-T4)
+THREAT_TIER_2_DESC,"Conductive aqueduct rooms with grappler-zapper enemy pairings."
+THREAT_TIER_3_NAME,Sunken Catacombs (T5-T6)
+THREAT_TIER_3_DESC,"Dense elemental terrain favoring Elite multi-role ambushes."
+THREAT_TIER_4_NAME,Lost Archive Vaults (T7-T8)
+THREAT_TIER_4_DESC,"High-density puzzle chambers guarded by fortified Elite squads."
+THREAT_TIER_5_NAME,Endless Core Fracture (T9-T10)
+THREAT_TIER_5_DESC,"Apex spatial rifts combining multi-hazard terrain and Elite conclaves."
+COMBO_DOMINO_COLONNADE_NAME,Domino Pillar Colonnade
+COMBO_DOMINO_COLONNADE_DESC,"Mossy corridors laced with cracked pillars and shallow streams."
+COMBO_CONDUCTIVE_AQUEDUCT_NAME,Conductive Aqueduct
+COMBO_CONDUCTIVE_AQUEDUCT_DESC,"Connected shallow water pools primed for Flood Lightning chains."
+COMBO_FLASHPOINT_OIL_NAME,Flashpoint Oil Basin
+COMBO_FLASHPOINT_OIL_DESC,"Volatile oil slicks and burning embers flanking volcanic chasms."
+COMBO_GLACIAL_SLALOM_NAME,Glacial Momentum Slalom
+COMBO_GLACIAL_SLALOM_DESC,"Frictionless Sheet Ice lanes bordering pillars and bottomless pits."
+COMBO_CHASM_CROSSWIND_NAME,Chasm Crosswind Span
+COMBO_CHASM_CROSSWIND_DESC,"Narrow stone bridges suspended above perilous chasm drop-offs."
+COMBO_STEAM_AMBUSH_NAME,Steam & Ember Lock
+COMBO_STEAM_AMBUSH_DESC,"Flooded chambers laced with embers and oil for steam occlusion."
+COMBO_RUNE_OVERCHARGE_NAME,Resonance Rune Nexus
+COMBO_RUNE_OVERCHARGE_DESC,"Ancient rune tiles amplified by Sheet Ice and shallow pools."
+COMBO_CRUCIBLE_ABYSS_NAME,Abyssal Oil Crucible
+COMBO_CRUCIBLE_ABYSS_DESC,"Dense volcanic pits, cracked pillars, and cascading oil hazards."
+SQUAD_SKIRMISH_PAIR_NAME,Vanguard Skirmishers
+SQUAD_SKIRMISH_PAIR_DESC,"A charging Ruin Beetle paired with a conductive Conduit Wisp."
+SQUAD_HOOK_AND_CHARGE_NAME,Snare & Charge Pair
+SQUAD_HOOK_AND_CHARGE_DESC,"Tether Hooker drags prey straight into a Ruin Beetle charge lane."
+SQUAD_STORM_SNARE_NAME,Elite Storm-Snare Trio
+SQUAD_STORM_SNARE_DESC,"Conduit Wisp, Tether Hooker, and Mortar Sentinel coordinate water-lightning traps."
+SQUAD_EMBER_BARRAGE_NAME,Elite Ember Barrage
+SQUAD_EMBER_BARRAGE_DESC,"Mortar Sentinel shelling backed by Tether Hooker pulls and Beetle charges."
+SQUAD_BASTION_ANCHOR_NAME,Elite Bastion & Anchor
+SQUAD_BASTION_ANCHOR_DESC,"Archive Golem pillar-slams fortified by a Rune Cantor's summoning anchor."
+SQUAD_GLACIAL_PHALANX_NAME,Elite Glacial Phalanx
+SQUAD_GLACIAL_PHALANX_DESC,"Rune Cantor ice-seeding combined with Golem slams and Tether pulls."
+SQUAD_ARCHIVE_CONCLAVE_NAME,Elite Archive Conclave
+SQUAD_ARCHIVE_CONCLAVE_DESC,"Four-role Elite conclave combining lightning, mortar fire, anchors, and heavy slams."
+RIFT_FLOOR_BANNER,"Archive Rift — Floor {floor} | Loot Tier T{tier} | Threat {budget} | Pending: {pending} | Banked: {banked}"
+RIFT_MODIFIERS_BANNER,"Biome: {biome} | Hazard: {hazard} | Squad: {squad}"
+RIFT_CONTROLS_HINT,"[Move/Aim] WASD/HJKL | [Skills] 1-6 | [Inspect] Tab | [Pack] I | [Pause] Esc"
+RIFT_FLOOR_CLEARED_DESCEND,"Floor {floor} cleared! Press Enter or Space to descend to Floor {next_floor}."
+WAYPOINT_FLOOR_HINT,"Archive Waypoint Floor {floor} — Clear the room to Extract & Bank Loot or Descend Deeper!"
+WAYPOINT_MODAL_TITLE,"ARCHIVE WAYPOINT — FLOOR {floor}"
+WAYPOINT_MODAL_DESC,"You reached an Archive Waypoint on Floor {floor}. Bank {pending} pending run item(s) safely into your Guild stash, or descend to Floor {next_floor} for Tier T{next_tier} loot."
+WAYPOINT_BTN_EXTRACT,"Extract & Bank Loot (Safe Autosave)"
+WAYPOINT_BTN_DESCEND,"Descend Deeper -> Floor {next_floor} (Tier T{next_tier})"
+WAYPOINT_EXTRACTED_STATUS,"Extracted at Floor {floor}! Banked {banked} item(s) ({total} total in stash) & autosaved."

@@ -17,6 +17,7 @@ const COSMETICS_PATH: String = "res://data/cosmetics/sample_cosmetics.json"
 const HIDEOUT_PATH: String = "res://data/hideout/default_hideout.json"
 const BIOMES_PATH: String = "res://data/world/biomes.json"
 const POI_TEMPLATES_PATH: String = "res://data/world/poi_templates.json"
+const RIFT_MODIFIERS_PATH: String = "res://data/world/rift_modifiers.json"
 
 var items_by_id: Dictionary = {}
 var affixes_by_id: Dictionary = {}
@@ -25,6 +26,10 @@ var cosmetics_by_id: Dictionary = {}
 var dye_palettes_by_id: Dictionary = {}
 var biomes_by_id: Dictionary = {}
 var poi_templates_by_id: Dictionary = {}
+var rift_modifiers: Dictionary = {}
+var rift_hazard_combos_by_id: Dictionary = {}
+var rift_squad_synergies_by_id: Dictionary = {}
+var rift_budget_tiers_by_id: Dictionary = {}
 var default_hideout: Dictionary = {}
 var load_errors: PackedStringArray = PackedStringArray()
 
@@ -38,6 +43,10 @@ func load_all() -> bool:
 	dye_palettes_by_id.clear()
 	biomes_by_id.clear()
 	poi_templates_by_id.clear()
+	rift_modifiers.clear()
+	rift_hazard_combos_by_id.clear()
+	rift_squad_synergies_by_id.clear()
+	rift_budget_tiers_by_id.clear()
 	default_hideout.clear()
 
 	var ok_items: bool = _load_items_catalog(ITEMS_PATH)
@@ -50,7 +59,8 @@ func load_all() -> bool:
 	var ok_hideout: bool = _load_hideout_snapshot(HIDEOUT_PATH)
 	var ok_biomes: bool = _load_biomes_catalog(BIOMES_PATH) if FileAccess.file_exists(BIOMES_PATH) else true
 	var ok_pois: bool = _load_poi_catalog(POI_TEMPLATES_PATH) if FileAccess.file_exists(POI_TEMPLATES_PATH) else true
-	return ok_items and ok_enemies and ok_cosmetics and ok_hideout and ok_biomes and ok_pois
+	var ok_rifts: bool = _load_rift_modifiers_catalog(RIFT_MODIFIERS_PATH) if FileAccess.file_exists(RIFT_MODIFIERS_PATH) else true
+	return ok_items and ok_enemies and ok_cosmetics and ok_hideout and ok_biomes and ok_pois and ok_rifts
 
 
 func get_item(item_id: String) -> Dictionary:
@@ -83,6 +93,10 @@ func get_biome(biome_id: String) -> Dictionary:
 
 func get_poi_template(poi_id: String) -> Dictionary:
 	return poi_templates_by_id.get(poi_id, {}) as Dictionary
+
+
+func get_rift_modifiers() -> Dictionary:
+	return rift_modifiers.duplicate(true)
 
 
 func get_all_biome_ids() -> Array[String]:
@@ -154,6 +168,17 @@ func _load_poi_catalog(path: String) -> bool:
 	if doc.is_empty():
 		return false
 	_index_records(doc.get("poi_templates", []), poi_templates_by_id, path, "poi_templates")
+	return true
+
+
+func _load_rift_modifiers_catalog(path: String) -> bool:
+	var doc: Dictionary = _read_versioned_json(path)
+	if doc.is_empty():
+		return false
+	rift_modifiers = doc
+	_index_records(doc.get("hazard_combos", []), rift_hazard_combos_by_id, path, "hazard_combos")
+	_index_records(doc.get("squad_synergies", []), rift_squad_synergies_by_id, path, "squad_synergies")
+	_index_records(doc.get("threat_budget_tiers", []), rift_budget_tiers_by_id, path, "threat_budget_tiers")
 	return true
 
 

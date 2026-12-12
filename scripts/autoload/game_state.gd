@@ -25,6 +25,11 @@ var inventory_items: Array[ItemInstance] = []
 var equipped_gear: Dictionary = {}
 var rune_counts: Dictionary = {}
 var modal_stack: Array[StringName] = []
+var rift_floor: int = 1
+var rift_max_floor_reached: int = 1
+var rift_extractions_count: int = 0
+var rift_pending_loot: Array[ItemInstance] = []
+var banked_loot_stash: Array[ItemInstance] = []
 
 func cycle_dye_palette() -> StringName:
 	active_dye_index = (active_dye_index + 1) % DYE_PALETTE_IDS.size()
@@ -60,6 +65,8 @@ func reset_run(seed_text: String = DEFAULT_RUN_SEED) -> void:
 	equipped_gear.clear()
 	rune_counts.clear()
 	modal_stack.clear()
+	rift_floor = 1
+	rift_pending_loot.clear()
 	_broadcast_restored_state()
 
 func push_modal(modal_id: StringName) -> void:
@@ -162,6 +169,17 @@ func socket_rune_on_item(instance_id: String, rune_id: StringName) -> bool:
 	EventBus.inventory_changed.emit()
 	return true
 
+func add_rift_pending_loot(item: ItemInstance) -> bool:
+	if item == null or item.instance_id.is_empty():
+		return false
+	rift_pending_loot.append(item)
+	return true
+
+func clear_banked_loot_stash() -> void:
+	banked_loot_stash.clear()
+	rift_extractions_count = 0
+	rift_max_floor_reached = 1
+
 func to_snapshot_dict() -> Dictionary:
 	var saved_mode: Mode = mode_before_pause if current_mode == Mode.PAUSED else current_mode
 	var snapshot: Dictionary = {
@@ -179,6 +197,7 @@ func to_snapshot_dict() -> Dictionary:
 	if not rng_snapshot.is_empty():
 		snapshot["rng_snapshot"] = rng_snapshot.duplicate(true)
 	InventoryState.write_snapshot_fields(snapshot, inventory_items, equipped_gear, rune_counts)
+	WaypointExtractor.write_rift_snapshot(snapshot, rift_floor, rift_max_floor_reached, rift_extractions_count, rift_pending_loot, banked_loot_stash)
 	return snapshot
 
 func apply_snapshot_dict(data: Dictionary) -> void:
@@ -205,6 +224,12 @@ func apply_snapshot_dict(data: Dictionary) -> void:
 	inventory_items = restored_inv["inventory_items"] as Array[ItemInstance]
 	equipped_gear = restored_inv["equipped_gear"] as Dictionary
 	rune_counts = restored_inv["rune_counts"] as Dictionary
+	var restored_rift: Dictionary = WaypointExtractor.read_rift_snapshot(data)
+	rift_floor = int(restored_rift["rift_floor"])
+	rift_max_floor_reached = int(restored_rift["rift_max_floor_reached"])
+	rift_extractions_count = int(restored_rift["rift_extractions_count"])
+	rift_pending_loot = restored_rift["rift_pending_loot"] as Array[ItemInstance]
+	banked_loot_stash = restored_rift["banked_loot_stash"] as Array[ItemInstance]
 	modal_stack.clear()
 	_broadcast_restored_state()
 

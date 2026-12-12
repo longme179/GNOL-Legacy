@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "waypoint_interval": 3,
+  "arena_size": 12,
+  "threat_budget_tiers": [
+    {
+      "id": "tier_1_2_threshold",
+      "i18n_name_key": "THREAT_TIER_1_NAME",
+      "i18n_desc_key": "THREAT_TIER_1_DESC",
+      "floor_min": 1,
+      "floor_max": 5,
+      "threat_budget_base": 4,
+      "threat_budget_per_floor": 1,
+      "loot_tier_min": 1,
+      "loot_tier_max": 2,
+      "interactive_density_pct": 20,
+      "elite_squad_chance_pct": 10,
+      "max_enemies": 3
+    },
+    {
+      "id": "tier_3_4_conduit",
+      "i18n_name_key": "THREAT_TIER_2_NAME",
+      "i18n_desc_key": "THREAT_TIER_2_DESC",
+      "floor_min": 6,
+      "floor_max": 15,
+      "threat_budget_base": 7,
+      "threat_budget_per_floor": 1,
+      "loot_tier_min": 3,
+      "loot_tier_max": 4,
+      "interactive_density_pct": 28,
+      "elite_squad_chance_pct": 35,
+      "max_enemies": 4
+    },
+    {
+      "id": "tier_5_6_catacomb",
+      "i18n_name_key": "THREAT_TIER_3_NAME",
+      "i18n_desc_key": "THREAT_TIER_3_DESC",
+      "floor_min": 16,
+      "floor_max": 30,
+      "threat_budget_base": 11,
+      "threat_budget_per_floor": 1,
+      "loot_tier_min": 5,
+      "loot_tier_max": 6,
+      "interactive_density_pct": 36,
+      "elite_squad_chance_pct": 60,
+      "max_enemies": 4
+    },
+    {
+      "id": "tier_7_8_vault",
+      "i18n_name_key": "THREAT_TIER_4_NAME",
+      "i18n_desc_key": "THREAT_TIER_4_DESC",
+      "floor_min": 31,
+      "floor_max": 50,
+      "threat_budget_base": 15,
+      "threat_budget_per_floor": 1,
+      "loot_tier_min": 7,
+      "loot_tier_max": 8,
+      "interactive_density_pct": 44,
+      "elite_squad_chance_pct": 80,
+      "max_enemies": 5
+    },
+    {
+      "id": "tier_9_10_core",
+      "i18n_name_key": "THREAT_TIER_5_NAME",
+      "i18n_desc_key": "THREAT_TIER_5_DESC",
+      "floor_min": 51,
+      "floor_max": 999,
+      "threat_budget_base": 20,
+      "threat_budget_per_floor": 1,
+      "loot_tier_min": 9,
+      "loot_tier_max": 10,
+      "interactive_density_pct": 52,
+      "elite_squad_chance_pct": 95,
+      "max_enemies": 6
+    }
+  ],
+  "hazard_combos": [
+    {
+      "id": "combo_domino_colonnade",
+      "i18n_name_key": "COMBO_DOMINO_COLONNADE_NAME",
+      "i18n_desc_key": "COMBO_DOMINO_COLONNADE_DESC",
+      "biome_id": "mossy_guildlands",
+      "min_floor": 1,
+      "threat_weight": 30,
+      "tile_density_bonus": 2,
+      "base_terrains": ["moss_grass", "ruin_pillar", "shallow_water"],
+      "surface_hazards": ["oil_slick"]
+    },
+    {
+      "id": "combo_conductive_aqueduct",
+      "i18n_name_key": "COMBO_CONDUCTIVE_AQUEDUCT_NAME",
+      "i18n_desc_key": "COMBO_CONDUCTIVE_AQUEDUCT_DESC",
+      "biome_id": "sunken_aqueducts",
+      "min_floor": 1,
+      "threat_weight": 35,
+      "tile_density_bonus": 4,
+      "base_terrains": ["shallow_water", "ruin_pillar", "resonance_rune"],
+      "surface_hazards": []
+    },
+    {
+      "id": "combo_flashpoint_oil",
+      "i18n_name_key": "COMBO_FLASHPOINT_OIL_NAME",
+      "i18n_desc_key": "COMBO_FLASHPOINT_OIL_DESC",
+      "biome_id": "ember_basalt_ruins",
+      "min_floor": 4,
+      "threat_weight": 40,
+      "tile_density_bonus": 6,
+      "base_terrains": ["ruin_pillar", "chasm_pit", "moss_grass"],
+      "surface_hazards": ["oil_slick", "burning_ember"]
+    },
+    {
+      "id": "combo_glacial_slalom",
+      "i18n_name_key": "COMBO_GLACIAL_SLALOM_NAME",
+      "i18n_desc_key": "COMBO_GLACIAL_SLALOM_DESC",
+      "biome_id": "frostglass_conservatory",
+      "min_floor": 6,
+      "threat_weight": 40,
+      "tile_density_bonus": 6,
+      "base_terrains": ["ruin_pillar", "shallow_water", "chasm_pit"],
+      "surface_hazards": ["sheet_ice"]
+    },
+    {
+      "id": "combo_chasm_crosswind",
+      "i18n_name_key": "COMBO_CHASM_CROSSWIND_NAME",
+      "i18n_desc_key": "COMBO_CHASM_CROSSWIND_DESC",
+      "biome_id": "mossy_guildlands",
+      "min_floor": 10,
+      "threat_weight": 45,
+      "tile_density_bonus": 8,
+      "base_terrains": ["chasm_pit", "stone_bridge", "moss_grass", "ruin_pillar"],
+      "surface_hazards": []
+    },
+    {
+      "id": "combo_steam_ambush",
+      "i18n_name_key": "COMBO_STEAM_AMBUSH_NAME",
+      "i18n_desc_key": "COMBO_STEAM_AMBUSH_DESC",
+      "biome_id": "sunken_aqueducts",
+      "min_floor": 16,
+      "threat_weight": 50,
+      "tile_density_bonus": 10,
+      "base_terrains": ["shallow_water", "moss_grass", "ruin_pillar"],
+      "surface_hazards": ["burning_ember", "oil_slick"]
+    },
+    {
+      "id": "combo_rune_overcharge",
+      "i18n_name_key": "COMBO_RUNE_OVERCHARGE_NAME",
+      "i18n_desc_key": "COMBO_RUNE_OVERCHARGE_DESC",
+      "biome_id": "frostglass_conservatory",
+      "min_floor": 24,
+      "threat_weight": 55,
+      "tile_density_bonus": 12,
+      "base_terrains": ["resonance_rune", "shallow_water", "ruin_pillar"],
+      "surface_hazards": ["sheet_ice"]
+    },
+    {
+      "id": "combo_crucible_abyss",
+      "i18n_name_key": "COMBO_CRUCIBLE_ABYSS_NAME",
+      "i18n_desc_key": "COMBO_CRUCIBLE_ABYSS_DESC",
+      "biome_id": "ember_basalt_ruins",
+      "min_floor": 35,
+      "threat_weight": 65,
+      "tile_density_bonus": 14,
+      "base_terrains": ["chasm_pit", "ruin_pillar", "resonance_rune"],
+      "surface_hazards": ["oil_slick", "burning_ember"]
+    }
+  ],
+  "squad_synergies": [
+    {
+      "id": "squad_skirmish_pair",
+      "i18n_name_key": "SQUAD_SKIRMISH_PAIR_NAME",
+      "i18n_desc_key": "SQUAD_SKIRMISH_PAIR_DESC",
+      "min_floor": 1,
+      "threat_cost": 3,
+      "is_elite": false,
+      "roles": ["CHARGER", "WATER_ZAPPER"],
+      "enemy_ids": ["enemy_ruin_beetle", "enemy_conduit_wisp"],
+      "preferred_hazards": ["combo_domino_colonnade", "combo_conductive_aqueduct"]
+    },
+    {
+      "id": "squad_hook_and_charge",
+      "i18n_name_key": "SQUAD_HOOK_AND_CHARGE_NAME",
+      "i18n_desc_key": "SQUAD_HOOK_AND_CHARGE_DESC",
+      "min_floor": 2,
+      "threat_cost": 4,
+      "is_elite": false,
+      "roles": ["GRAPPLER", "CHARGER"],
+      "enemy_ids": ["enemy_tether_hooker", "enemy_ruin_beetle"],
+      "preferred_hazards": ["combo_domino_colonnade", "combo_chasm_crosswind"]
+    },
+    {
+      "id": "squad_storm_snare",
+      "i18n_name_key": "SQUAD_STORM_SNARE_NAME",
+      "i18n_desc_key": "SQUAD_STORM_SNARE_DESC",
+      "min_floor": 6,
+      "threat_cost": 6,
+      "is_elite": true,
+      "roles": ["WATER_ZAPPER", "GRAPPLER", "ARTILLERY"],
+      "enemy_ids": ["enemy_conduit_wisp", "enemy_tether_hooker", "enemy_mortar_sentinel"],
+      "preferred_hazards": ["combo_conductive_aqueduct", "combo_steam_ambush"]
+    },
+    {
+      "id": "squad_ember_barrage",
+      "i18n_name_key": "SQUAD_EMBER_BARRAGE_NAME",
+      "i18n_desc_key": "SQUAD_EMBER_BARRAGE_DESC",
+      "min_floor": 8,
+      "threat_cost": 6,
+      "is_elite": true,
+      "roles": ["ARTILLERY", "GRAPPLER", "CHARGER"],
+      "enemy_ids": ["enemy_mortar_sentinel", "enemy_tether_hooker", "enemy_ruin_beetle"],
+      "preferred_hazards": ["combo_flashpoint_oil", "combo_crucible_abyss"]
+    },
+    {
+      "id": "squad_bastion_anchor",
+      "i18n_name_key": "SQUAD_BASTION_ANCHOR_NAME",
+      "i18n_desc_key": "SQUAD_BASTION_ANCHOR_DESC",
+      "min_floor": 12,
+      "threat_cost": 7,
+      "is_elite": true,
+      "roles": ["PILLAR_SLAMMER", "ANCHOR"],
+      "enemy_ids": ["enemy_archive_golem", "enemy_rune_cantor"],
+      "preferred_hazards": ["combo_rune_overcharge", "combo_glacial_slalom"]
+    },
+    {
+      "id": "squad_glacial_phalanx",
+      "i18n_name_key": "SQUAD_GLACIAL_PHALANX_NAME",
+      "i18n_desc_key": "SQUAD_GLACIAL_PHALANX_DESC",
+      "min_floor": 20,
+      "threat_cost": 9,
+      "is_elite": true,
+      "roles": ["ANCHOR", "PILLAR_SLAMMER", "GRAPPLER"],
+      "enemy_ids": ["enemy_rune_cantor", "enemy_archive_golem", "enemy_tether_hooker"],
+      "preferred_hazards": ["combo_glacial_slalom", "combo_rune_overcharge"]
+    },
+    {
+      "id": "squad_archive_conclave",
+      "i18n_name_key": "SQUAD_ARCHIVE_CONCLAVE_NAME",
+      "i18n_desc_key": "SQUAD_ARCHIVE_CONCLAVE_DESC",
+      "min_floor": 35,
+      "threat_cost": 12,
+      "is_elite": true,
+      "roles": ["WATER_ZAPPER", "ANCHOR", "ARTILLERY", "PILLAR_SLAMMER"],
+      "enemy_ids": ["enemy_conduit_wisp", "enemy_rune_cantor", "enemy_mortar_sentinel", "enemy_archive_golem"],
+      "preferred_hazards": ["combo_rune_overcharge", "combo_crucible_abyss", "combo_steam_ambush"]
+    }
+  ]
+}

@@ -49,3 +49,9 @@ signal rune_socketed(item_id: String, rune_id: StringName)
 
 ## Emitted by GameState when the LIFO modal stack pushes or pops a modal.
 signal modal_stack_changed(top_modal: StringName)
+
+## Emitted by WaypointExtractor / ArchiveRiftRun when the active Rift floor changes.
+signal rift_floor_changed(floor_index: int, loot_tier: int, is_waypoint: bool)
+
+## Emitted by WaypointExtractor when run loot is banked at an Archive Waypoint.
+signal waypoint_extracted(floor_index: int, banked_count: int, total_banked: int)
