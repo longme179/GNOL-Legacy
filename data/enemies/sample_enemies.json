@@ -21,13 +21,18 @@
           "id": "intent_beetle_horn_charge",
           "name_key": "INTENT_BEETLE_HORN_CHARGE_NAME",
           "desc_key": "INTENT_BEETLE_HORN_CHARGE_DESC",
+          "intent_family": "LINEAR_CHARGE",
+          "lock_mode": "ACTOR_FACING_RAY",
           "telegraph_shape": "DIRECTIONAL_LINE",
-          "telegraph_color_hex": "#E05A47",
+          "telegraph_color_hex": "#FF9F1C",
           "range_min": 1,
           "range_max": 4,
           "aoe_radius": 0,
+          "damage": 2,
           "base_damage": 2,
           "element": "PHYSICAL",
+          "push_distance": 1,
+          "charge_range": 4,
           "cooldown_turns": 1,
           "displacement": {
             "mode": "CHARGE_TO_CONTACT_AND_PUSH",
@@ -42,29 +47,28 @@
             "unit_collision_damage": 1
           },
           "ai_priority_rules": {
-            "base_weight": 100,
+            "base_weight": 105,
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
             "bonus_if_obstacle_behind_target": 35,
-            "tie_breaker_order": [
-              "NORTH",
-              "EAST",
-              "SOUTH",
-              "WEST"
-            ]
+            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
           }
         },
         {
           "id": "intent_beetle_mandible_nip",
           "name_key": "INTENT_BEETLE_MANDIBLE_NIP_NAME",
           "desc_key": "INTENT_BEETLE_MANDIBLE_NIP_DESC",
+          "intent_family": "MELEE_CLEAVE",
+          "lock_mode": "ACTOR_RELATIVE",
           "telegraph_shape": "SINGLE_CARDINAL",
-          "telegraph_color_hex": "#E8993E",
+          "telegraph_color_hex": "#FF5A5F",
           "range_min": 1,
           "range_max": 1,
           "aoe_radius": 0,
+          "damage": 1,
           "base_damage": 1,
           "element": "PHYSICAL",
+          "push_distance": 1,
           "cooldown_turns": 0,
           "displacement": {
             "mode": "PUSH",
@@ -79,16 +83,11 @@
             "unit_collision_damage": 1
           },
           "ai_priority_rules": {
-            "base_weight": 50,
+            "base_weight": 55,
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
             "bonus_if_obstacle_behind_target": 20,
-            "tie_breaker_order": [
-              "NORTH",
-              "EAST",
-              "SOUTH",
-              "WEST"
-            ]
+            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
           }
         }
       ]
@@ -114,13 +113,18 @@
           "id": "intent_wisp_hydro_discharge",
           "name_key": "INTENT_WISP_HYDRO_DISCHARGE_NAME",
           "desc_key": "INTENT_WISP_HYDRO_DISCHARGE_DESC",
+          "intent_family": "ELEMENTAL_SEED",
+          "lock_mode": "WORLD_CELL_LOCKED",
           "telegraph_shape": "FLOOD_CONNECTED_TILE",
-          "telegraph_color_hex": "#4ECDC4",
+          "telegraph_color_hex": "#2EC4B6",
           "range_min": 1,
           "range_max": 3,
           "aoe_radius": 0,
+          "damage": 2,
           "base_damage": 2,
           "element": "LIGHTNING",
+          "seed_terrain": "shallow_water",
+          "push_distance": 0,
           "cooldown_turns": 1,
           "displacement": {
             "mode": "NONE",
@@ -141,31 +145,30 @@
             "requires_cardinal_alignment": false,
             "requires_clear_line_of_sight": false,
             "bonus_if_target_on_conductive_water": 60,
-            "tie_breaker_order": [
-              "NORTH",
-              "EAST",
-              "SOUTH",
-              "WEST"
-            ]
+            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
           }
         },
         {
           "id": "intent_wisp_static_spark",
           "name_key": "INTENT_WISP_STATIC_SPARK_NAME",
           "desc_key": "INTENT_WISP_STATIC_SPARK_DESC",
-          "telegraph_shape": "LOBBED_CELL",
-          "telegraph_color_hex": "#72EFDD",
-          "range_min": 2,
-          "range_max": 3,
-          "aoe_radius": 0,
+          "intent_family": "GRAPPLING_FORCE",
+          "lock_mode": "ACTOR_RING",
+          "telegraph_shape": "ACTOR_RING",
+          "telegraph_color_hex": "#B565F7",
+          "range_min": 1,
+          "range_max": 1,
+          "aoe_radius": 1,
+          "damage": 1,
           "base_damage": 1,
           "element": "LIGHTNING",
+          "push_distance": 2,
           "cooldown_turns": 0,
           "displacement": {
-            "mode": "KNOCK_ASIDE",
-            "vector_relative": [1, 0],
+            "mode": "PUSH",
+            "vector_relative": [0, 0],
             "self_advance_max": 0,
-            "target_push_distance": 1
+            "target_push_distance": 2
           },
           "collision_interaction": {
             "wall_slam_bonus_damage": 1,
@@ -174,16 +177,11 @@
             "unit_collision_damage": 1
           },
           "ai_priority_rules": {
-            "base_weight": 60,
+            "base_weight": 65,
             "requires_cardinal_alignment": false,
             "requires_clear_line_of_sight": false,
             "bonus_if_adjacent_to_water": 25,
-            "tie_breaker_order": [
-              "NORTH",
-              "EAST",
-              "SOUTH",
-              "WEST"
-            ]
+            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
           }
         }
       ]
@@ -209,13 +207,17 @@
           "id": "intent_golem_seismic_slam",
           "name_key": "INTENT_GOLEM_SEISMIC_SLAM_NAME",
           "desc_key": "INTENT_GOLEM_SEISMIC_SLAM_DESC",
+          "intent_family": "MELEE_CLEAVE",
+          "lock_mode": "ACTOR_RELATIVE",
           "telegraph_shape": "MELEE_CLEAVE_3",
-          "telegraph_color_hex": "#D62828",
+          "telegraph_color_hex": "#FF5A5F",
           "range_min": 1,
           "range_max": 1,
           "aoe_radius": 1,
+          "damage": 3,
           "base_damage": 3,
           "element": "PHYSICAL",
+          "push_distance": 2,
           "cooldown_turns": 2,
           "displacement": {
             "mode": "PUSH",
@@ -236,25 +238,166 @@
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
             "bonus_if_adjacent_cracked_pillar": 50,
-            "tie_breaker_order": [
-              "NORTH",
-              "EAST",
-              "SOUTH",
-              "WEST"
-            ]
+            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
           }
         },
         {
-          "id": "intent_golem_magnetic_grapple",
-          "name_key": "INTENT_GOLEM_MAGNETIC_GRAPPLE_NAME",
-          "desc_key": "INTENT_GOLEM_MAGNETIC_GRAPPLE_DESC",
-          "telegraph_shape": "DIRECTIONAL_LINE",
-          "telegraph_color_hex": "#F77F00",
-          "range_min": 2,
-          "range_max": 4,
+          "id": "intent_golem_bulwark_stance",
+          "name_key": "INTENT_GOLEM_BULWARK_STANCE_NAME",
+          "desc_key": "INTENT_GOLEM_BULWARK_STANCE_DESC",
+          "intent_family": "REACTIVE_STANCE",
+          "lock_mode": "ACTOR_FACING_EDGE",
+          "telegraph_shape": "FACING_SHIELD_EDGE",
+          "telegraph_color_hex": "#4EA8DE",
+          "range_min": 1,
+          "range_max": 3,
           "aoe_radius": 0,
+          "damage": 1,
+          "base_damage": 1,
+          "element": "PHYSICAL",
+          "push_distance": 2,
+          "cooldown_turns": 1,
+          "displacement": {
+            "mode": "PUSH",
+            "vector_relative": [0, 1],
+            "self_advance_max": 0,
+            "target_push_distance": 2
+          },
+          "collision_interaction": {
+            "wall_slam_bonus_damage": 1,
+            "self_stagger_if_hits_pillar": false,
+            "topples_cracked_pillar": false,
+            "unit_collision_damage": 1
+          },
+          "ai_priority_rules": {
+            "base_weight": 70,
+            "requires_cardinal_alignment": true,
+            "requires_clear_line_of_sight": false,
+            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "enemy_mortar_sentinel",
+      "name_key": "ENEMY_MORTAR_SENTINEL_NAME",
+      "desc_key": "ENEMY_MORTAR_SENTINEL_DESC",
+      "archetype": "ARTILLERY",
+      "biome_id": "sunken_archive",
+      "max_hp": 5,
+      "move_range": 1,
+      "armor": 1,
+      "weight_class": "HEAVY",
+      "tags": [
+        "CONSTRUCT",
+        "HEAVY",
+        "ARTILLERY"
+      ],
+      "sprite_id": "spr_enemy_mortar_sentinel",
+      "intent_patterns": [
+        {
+          "id": "intent_sentinel_ember_mortar",
+          "name_key": "INTENT_SENTINEL_EMBER_MORTAR_NAME",
+          "desc_key": "INTENT_SENTINEL_EMBER_MORTAR_DESC",
+          "intent_family": "LOBBED_MORTAR",
+          "lock_mode": "WORLD_CELL_LOCKED",
+          "telegraph_shape": "LOBBED_CELL",
+          "telegraph_color_hex": "#FFD166",
+          "range_min": 2,
+          "range_max": 5,
+          "aoe_radius": 0,
+          "damage": 2,
+          "base_damage": 2,
+          "element": "FIRE",
+          "push_distance": 0,
+          "cooldown_turns": 1,
+          "displacement": {
+            "mode": "NONE",
+            "vector_relative": [0, 0],
+            "self_advance_max": 0,
+            "target_push_distance": 0
+          },
+          "collision_interaction": {
+            "wall_slam_bonus_damage": 0,
+            "self_stagger_if_hits_pillar": false,
+            "topples_cracked_pillar": false,
+            "unit_collision_damage": 0
+          },
+          "ai_priority_rules": {
+            "base_weight": 110,
+            "requires_cardinal_alignment": false,
+            "requires_clear_line_of_sight": false,
+            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+          }
+        },
+        {
+          "id": "intent_sentinel_iron_bash",
+          "name_key": "INTENT_SENTINEL_IRON_BASH_NAME",
+          "desc_key": "INTENT_SENTINEL_IRON_BASH_DESC",
+          "intent_family": "MELEE_CLEAVE",
+          "lock_mode": "ACTOR_RELATIVE",
+          "telegraph_shape": "SINGLE_CARDINAL",
+          "telegraph_color_hex": "#FF5A5F",
+          "range_min": 1,
+          "range_max": 1,
+          "aoe_radius": 0,
+          "damage": 1,
+          "base_damage": 1,
+          "element": "PHYSICAL",
+          "push_distance": 1,
+          "cooldown_turns": 0,
+          "displacement": {
+            "mode": "PUSH",
+            "vector_relative": [0, 1],
+            "self_advance_max": 0,
+            "target_push_distance": 1
+          },
+          "collision_interaction": {
+            "wall_slam_bonus_damage": 1,
+            "self_stagger_if_hits_pillar": false,
+            "topples_cracked_pillar": false,
+            "unit_collision_damage": 1
+          },
+          "ai_priority_rules": {
+            "base_weight": 60,
+            "requires_cardinal_alignment": true,
+            "requires_clear_line_of_sight": true,
+            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "enemy_tether_hooker",
+      "name_key": "ENEMY_TETHER_HOOKER_NAME",
+      "desc_key": "ENEMY_TETHER_HOOKER_DESC",
+      "archetype": "GRAPPLER",
+      "biome_id": "sunken_archive",
+      "max_hp": 4,
+      "move_range": 2,
+      "armor": 0,
+      "weight_class": "NORMAL",
+      "tags": [
+        "HUMANOID",
+        "GRAPPLER"
+      ],
+      "sprite_id": "spr_enemy_tether_hooker",
+      "intent_patterns": [
+        {
+          "id": "intent_hooker_chain_pull",
+          "name_key": "INTENT_HOOKER_CHAIN_PULL_NAME",
+          "desc_key": "INTENT_HOOKER_CHAIN_PULL_DESC",
+          "intent_family": "GRAPPLING_FORCE",
+          "lock_mode": "ACTOR_FACING_RAY",
+          "telegraph_shape": "DIRECTIONAL_LINE",
+          "telegraph_color_hex": "#B565F7",
+          "range_min": 2,
+          "range_max": 5,
+          "aoe_radius": 0,
+          "damage": 1,
           "base_damage": 1,
           "element": "FORCE",
+          "push_distance": 2,
           "cooldown_turns": 1,
           "displacement": {
             "mode": "PULL",
@@ -269,16 +412,138 @@
             "unit_collision_damage": 1
           },
           "ai_priority_rules": {
-            "base_weight": 85,
+            "base_weight": 100,
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
-            "bonus_if_obstacle_behind_target": 0,
-            "tie_breaker_order": [
-              "NORTH",
-              "EAST",
-              "SOUTH",
-              "WEST"
-            ]
+            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+          }
+        },
+        {
+          "id": "intent_hooker_oil_flask",
+          "name_key": "INTENT_HOOKER_OIL_FLASK_NAME",
+          "desc_key": "INTENT_HOOKER_OIL_FLASK_DESC",
+          "intent_family": "ELEMENTAL_SEED",
+          "lock_mode": "WORLD_CELL_LOCKED",
+          "telegraph_shape": "LOBBED_CELL",
+          "telegraph_color_hex": "#2EC4B6",
+          "range_min": 1,
+          "range_max": 3,
+          "aoe_radius": 0,
+          "damage": 1,
+          "base_damage": 1,
+          "element": "OIL",
+          "seed_terrain": "oil_slick",
+          "push_distance": 0,
+          "cooldown_turns": 1,
+          "displacement": {
+            "mode": "NONE",
+            "vector_relative": [0, 0],
+            "self_advance_max": 0,
+            "target_push_distance": 0
+          },
+          "collision_interaction": {
+            "wall_slam_bonus_damage": 0,
+            "self_stagger_if_hits_pillar": false,
+            "topples_cracked_pillar": false,
+            "unit_collision_damage": 0
+          },
+          "ai_priority_rules": {
+            "base_weight": 75,
+            "requires_cardinal_alignment": false,
+            "requires_clear_line_of_sight": false,
+            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "enemy_rune_cantor",
+      "name_key": "ENEMY_RUNE_CANTOR_NAME",
+      "desc_key": "ENEMY_RUNE_CANTOR_DESC",
+      "archetype": "ANCHOR",
+      "biome_id": "sunken_archive",
+      "max_hp": 4,
+      "move_range": 2,
+      "armor": 0,
+      "weight_class": "NORMAL",
+      "tags": [
+        "MYSTIC",
+        "CASTER"
+      ],
+      "sprite_id": "spr_enemy_rune_cantor",
+      "intent_patterns": [
+        {
+          "id": "intent_cantor_summon_obelisk",
+          "name_key": "INTENT_CANTOR_SUMMON_OBELISK_NAME",
+          "desc_key": "INTENT_CANTOR_SUMMON_OBELISK_DESC",
+          "intent_family": "SUMMON_ANCHOR",
+          "lock_mode": "WORLD_CELL_LOCKED",
+          "telegraph_shape": "SUMMON_CIRCLE",
+          "telegraph_color_hex": "#80ED99",
+          "range_min": 1,
+          "range_max": 3,
+          "aoe_radius": 0,
+          "damage": 0,
+          "base_damage": 0,
+          "element": "ARCANE",
+          "push_distance": 0,
+          "summon_hp": 2,
+          "armor_grant": 1,
+          "cooldown_turns": 2,
+          "displacement": {
+            "mode": "NONE",
+            "vector_relative": [0, 0],
+            "self_advance_max": 0,
+            "target_push_distance": 0
+          },
+          "collision_interaction": {
+            "wall_slam_bonus_damage": 0,
+            "self_stagger_if_hits_pillar": false,
+            "topples_cracked_pillar": false,
+            "unit_collision_damage": 0,
+            "spawn_block_damage": 1
+          },
+          "ai_priority_rules": {
+            "base_weight": 115,
+            "requires_cardinal_alignment": false,
+            "requires_clear_line_of_sight": false,
+            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+          }
+        },
+        {
+          "id": "intent_cantor_frost_seed",
+          "name_key": "INTENT_CANTOR_FROST_SEED_NAME",
+          "desc_key": "INTENT_CANTOR_FROST_SEED_DESC",
+          "intent_family": "ELEMENTAL_SEED",
+          "lock_mode": "WORLD_CELL_LOCKED",
+          "telegraph_shape": "LOBBED_CELL",
+          "telegraph_color_hex": "#2EC4B6",
+          "range_min": 1,
+          "range_max": 3,
+          "aoe_radius": 0,
+          "damage": 1,
+          "base_damage": 1,
+          "element": "FROST",
+          "seed_terrain": "sheet_ice",
+          "push_distance": 0,
+          "cooldown_turns": 1,
+          "displacement": {
+            "mode": "NONE",
+            "vector_relative": [0, 0],
+            "self_advance_max": 0,
+            "target_push_distance": 0
+          },
+          "collision_interaction": {
+            "wall_slam_bonus_damage": 0,
+            "self_stagger_if_hits_pillar": false,
+            "topples_cracked_pillar": false,
+            "unit_collision_damage": 0
+          },
+          "ai_priority_rules": {
+            "base_weight": 80,
+            "requires_cardinal_alignment": false,
+            "requires_clear_line_of_sight": false,
+            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
           }
         }
       ]

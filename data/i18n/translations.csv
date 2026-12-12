@@ -87,19 +87,43 @@ ENEMY_RUIN_BEETLE_DESC,"Territorial archive scavenger that telegraphs linear hor
 ENEMY_CONDUIT_WISP_NAME,Conduit Spark Wisp
 ENEMY_CONDUIT_WISP_DESC,"Floating mana anomaly that hovers above floor hazards and electrifies entire pools of Conductive Shallow Water."
 ENEMY_ARCHIVE_GOLEM_NAME,Basalt Archive Golem
-ENEMY_ARCHIVE_GOLEM_DESC,"Heavy sentinel guardian capable of grappling intruders inward and toppling Cracked Ruin Pillars with seismic slams."
+ENEMY_ARCHIVE_GOLEM_DESC,"Heavy sentinel guardian capable of toppling Cracked Ruin Pillars with seismic slams and raising directional shields."
 INTENT_BEETLE_HORN_CHARGE_NAME,Linear Horn Charge
 INTENT_BEETLE_HORN_CHARGE_DESC,"Rushes up to 4 cells along a cardinal line, dealing 2 Physical damage and pushing the first struck unit 1 cell."
 INTENT_BEETLE_MANDIBLE_NIP_NAME,Mandible Shove
 INTENT_BEETLE_MANDIBLE_NIP_DESC,"Snaps at an adjacent cell for 1 Physical damage and pushes the target 1 cell backward."
 INTENT_WISP_HYDRO_DISCHARGE_NAME,Hydro-Grid Discharge
-INTENT_WISP_HYDRO_DISCHARGE_DESC,"Zaps a water cell within 3 tiles for 2 Lightning damage, flooding up to 8 connected Shallow Water cells."
-INTENT_WISP_STATIC_SPARK_NAME,Static Knock-Aside
-INTENT_WISP_STATIC_SPARK_DESC,"Lobs an arcing spark 2 to 3 cells away for 1 Lightning damage, knocking the target 1 cell perpendicular to the shot."
+INTENT_WISP_HYDRO_DISCHARGE_DESC,"Seeds or zaps a water cell within 3 tiles for 2 Lightning damage, flooding up to 8 connected Shallow Water cells."
+INTENT_WISP_STATIC_SPARK_NAME,Static Repulse Pulse
+INTENT_WISP_STATIC_SPARK_DESC,"Emits an arcing shock ring around adjacent cardinal cells for 1 Lightning damage, pushing neighboring units 2 cells outward."
 INTENT_GOLEM_SEISMIC_SLAM_NAME,Pillar-Breaker Slam
 INTENT_GOLEM_SEISMIC_SLAM_DESC,"Cleaves 3 front cells for 3 Physical damage with Push 2, toppling any struck Cracked Ruin Pillar across 2 cells behind it."
 INTENT_GOLEM_MAGNETIC_GRAPPLE_NAME,Lodestone Grapple
 INTENT_GOLEM_MAGNETIC_GRAPPLE_DESC,"Fires a runic chain up to 4 cells in a cardinal line for 1 Force damage and pulls the target 2 cells toward the Golem."
+INTENT_GOLEM_BULWARK_STANCE_NAME,Runic Bulwark Stance
+INTENT_GOLEM_BULWARK_STANCE_DESC,"Raises a directional stone shield on its facing edge, negating frontal damage and countering with 1 Physical damage and Push 2."
+ENEMY_MORTAR_SENTINEL_NAME,Brazier Mortar Sentinel
+ENEMY_MORTAR_SENTINEL_DESC,"Armored artillery construct that locks explosive ember shells onto fixed ground coordinates regardless of displacement."
+INTENT_SENTINEL_EMBER_MORTAR_NAME,Locked Ember Mortar
+INTENT_SENTINEL_EMBER_MORTAR_DESC,"Lobs a high-arc ember shell onto a fixed ground cell for 2 Fire damage and ignites tile reactions."
+INTENT_SENTINEL_IRON_BASH_NAME,Sentinel Iron Bash
+INTENT_SENTINEL_IRON_BASH_DESC,"Strikes an adjacent cell for 1 Physical damage and pushes the unit 1 cell backward."
+ENEMY_TETHER_HOOKER_NAME,Archive Tether Hooker
+ENEMY_TETHER_HOOKER_DESC,"Agile skirmisher armed with a cardinal grappling winch and volatile oil flasks for setting terrain traps."
+INTENT_HOOKER_CHAIN_PULL_NAME,Cardinal Winch Pull
+INTENT_HOOKER_CHAIN_PULL_DESC,"Launches a grappling hook up to 5 cells along its facing ray for 1 Force damage and pulls the struck unit 2 cells inward."
+INTENT_HOOKER_OIL_FLASK_NAME,Volatile Oil Flask
+INTENT_HOOKER_OIL_FLASK_DESC,"Coats a target ground cell in Oil Slick for 1 damage, priming chain-ignition reactions."
+ENEMY_RUNE_CANTOR_NAME,Archive Rune Cantor
+ENEMY_RUNE_CANTOR_DESC,"Mystic anchor weaver who channels stationary summon circles unless pushed off their anchor cell or staggered."
+INTENT_CANTOR_SUMMON_OBELISK_NAME,Anchor Obelisk Summon
+INTENT_CANTOR_SUMMON_OBELISK_DESC,"Channels a stationary summon anchor at a target cell to raise a 2 HP construct; cancels if staggered, displaced, or spawn-blocked."
+INTENT_CANTOR_FROST_SEED_NAME,Glacier Seed Sigil
+INTENT_CANTOR_FROST_SEED_DESC,"Seeds a target cell with frictionless Sheet Ice for 1 Frost damage."
+TELEGRAPH_ORDER_BADGE,[{order}]
+TELEGRAPH_STAGGERED_CANCELLED,[STAGGERED — INTENT CANCELLED]
+TELEGRAPH_ANCHOR_BROKEN,[ANCHOR BROKEN — SUMMON CANCELLED]
+TELEGRAPH_SPAWN_BLOCKED,[SPAWN BLOCKED — 1 DMG TO BLOCKER]
 COSMETIC_BODY_BASE_NAME,Archivist Tunic Base
 COSMETIC_BODY_BASE_DESC,Standard cozy guild expedition silhouette with warm pixel skin tones and clean dark outlines.
 COSMETIC_ARMOR_GUILD_NAME,Guild Field Vestments
