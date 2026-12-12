@@ -3,6 +3,11 @@ extends RefCounted
 ## MetaProgressionState — typed schema helpers for permanent meta-progression unlocks (P2-T5).
 
 const SCHEMA_VERSION: int = 1
+const GUILD_STATION_IDS: Array[String] = [
+	"cartographers_astrolabe",
+	"runesmith_workbench",
+	"quartermasters_rack",
+]
 const ARRAY_FIELDS: Array[String] = [
 	"donated_relic_ids",
 	"unlocked_cosmetic_ids",
@@ -21,6 +26,15 @@ static func ensure_defaults(meta: Dictionary) -> Dictionary:
 		meta["mastery_counters"] = {}
 	if not (meta.get("mastery_claimed_milestones", null) is Dictionary):
 		meta["mastery_claimed_milestones"] = {}
+	if not (meta.get("guild_upgrades", null) is Dictionary):
+		meta["guild_upgrades"] = {}
+	var upgrades: Dictionary = meta["guild_upgrades"] as Dictionary
+	for sid: String in GUILD_STATION_IDS:
+		upgrades[sid] = clampi(int(upgrades.get(sid, 0)), 0, 3)
+	if not (meta.get("banked_stash", null) is Array):
+		meta["banked_stash"] = []
+	meta["archive_shards"] = maxi(0, int(meta.get("archive_shards", 0)))
+	meta["guild_gold"] = maxi(0, int(meta.get("guild_gold", 0)))
 	meta["hideout_fame"] = maxi(0, int(meta.get("hideout_fame", 0)))
 	return meta
 
@@ -108,6 +122,8 @@ static func serialize_meta(meta: Dictionary) -> Dictionary:
 	var out: Dictionary = {
 		"schema_version": SCHEMA_VERSION,
 		"hideout_fame": int(meta.get("hideout_fame", 0)),
+		"archive_shards": int(meta.get("archive_shards", 0)),
+		"guild_gold": int(meta.get("guild_gold", 0)),
 	}
 	for field: String in ARRAY_FIELDS:
 		var copied: Array[String] = []
@@ -127,6 +143,16 @@ static func serialize_meta(meta: Dictionary) -> Dictionary:
 			tiers.append(int(tv))
 		claimed_out[str(qk)] = tiers
 	out["mastery_claimed_milestones"] = claimed_out
+	var upg_out: Dictionary = {}
+	var raw_upg: Dictionary = meta["guild_upgrades"] as Dictionary
+	for sid: String in GUILD_STATION_IDS:
+		upg_out[sid] = clampi(int(raw_upg.get(sid, 0)), 0, 3)
+	out["guild_upgrades"] = upg_out
+	var stash_out: Array[Dictionary] = []
+	for entry: Variant in meta.get("banked_stash", []) as Array:
+		if entry is Dictionary:
+			stash_out.append(CombatActorState._normalize_dict_numbers((entry as Dictionary).duplicate(true)))
+	out["banked_stash"] = stash_out
 	return out
 
 
@@ -135,6 +161,8 @@ static func deserialize_meta(raw: Dictionary) -> Dictionary:
 	if int(raw.get("schema_version", 0)) != SCHEMA_VERSION:
 		return out
 	out["hideout_fame"] = maxi(0, int(raw.get("hideout_fame", 0)))
+	out["archive_shards"] = maxi(0, int(raw.get("archive_shards", 0)))
+	out["guild_gold"] = maxi(0, int(raw.get("guild_gold", 0)))
 	for field: String in ARRAY_FIELDS:
 		var raw_arr: Variant = raw.get(field, [])
 		if raw_arr is Array:
@@ -153,6 +181,36 @@ static func deserialize_meta(raw: Dictionary) -> Dictionary:
 			if tiers is Array:
 				for tv: Variant in tiers as Array:
 					mark_milestone_claimed(out, str(qk), int(tv))
+	var raw_upg: Variant = raw.get("guild_upgrades", {})
+	if raw_upg is Dictionary:
+		var u_dict: Dictionary = raw_upg as Dictionary
+		for sid: String in GUILD_STATION_IDS:
+			(out["guild_upgrades"] as Dictionary)[sid] = clampi(int(u_dict.get(sid, 0)), 0, 3)
+	var raw_stash: Variant = raw.get("banked_stash", [])
+	if raw_stash is Array:
+		var stash_arr: Array = out["banked_stash"] as Array
+		for s_entry: Variant in raw_stash as Array:
+			if s_entry is Dictionary:
+				stash_arr.append(CombatActorState._normalize_dict_numbers((s_entry as Dictionary).duplicate(true)))
+	return out
+
+
+static func sync_stash_to_meta(meta: Dictionary, stash: Array[ItemInstance]) -> void:
+	ensure_defaults(meta)
+	var out: Array[Dictionary] = []
+	for item: ItemInstance in stash:
+		if item != null:
+			out.append(item.to_dict())
+	meta["banked_stash"] = out
+
+
+static func extract_stash_from_meta(meta: Dictionary) -> Array[ItemInstance]:
+	var out: Array[ItemInstance] = []
+	var raw_stash: Variant = meta.get("banked_stash", [])
+	if raw_stash is Array:
+		for entry: Variant in raw_stash as Array:
+			if entry is Dictionary:
+				out.append(ItemInstance.from_dict(entry as Dictionary))
 	return out
 
 

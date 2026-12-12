@@ -67,3 +67,12 @@ signal unlock_toast_requested(title_text: String, body_text: String, category: S
 
 ## Emitted when a tactical encounter in a biome floor is cleared.
 signal biome_floor_cleared(biome_id: StringName, floor_index: int)
+
+## Emitted by GuildHallManager when a Guild Hall station is upgraded.
+signal guild_station_upgraded(station_id: StringName, new_level: int)
+
+## Emitted by GuildHallManager when a TacticalAffix is extracted and transferred.
+signal affix_transferred(donor_id: String, target_id: String, affix_id: StringName)
+
+## Emitted by SaveManager when a run finishes or is abandoned (autosave cleared, profile preserved).
+signal run_finished_or_abandoned(completed: bool)

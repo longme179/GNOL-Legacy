@@ -561,3 +561,59 @@ HIDEOUT_EXP_HIDEOUT_TIER_3_20X20,Hideout Expansion: 20x20 Wing
 HIDEOUT_EXP_HIDEOUT_TIER_4_24X24,Hideout Expansion: 24x24 Grand Hall
 HIDEOUT_EXP_HIDEOUT_PEDESTAL_ALCOVE,Hideout Alcove: Relic Pedestal Bay
 HIDEOUT_EXP_HIDEOUT_CONSERVATORY_HEARTH,Hideout Hearth: Frostglass Alcove
+GUILD_STATION_ASTROLABE_NAME,Cartographer's Astrolabe
+GUILD_STATION_ASTROLABE_DESC,"Forecasts dominant Overworld chunk biomes and hazard regions ahead of departure."
+GUILD_STATION_RUNESMITH_NAME,Runesmith Workbench
+GUILD_STATION_RUNESMITH_DESC,"Extracts TacticalAffixes from old gear and reduces Archive Shard transfer costs."
+GUILD_STATION_QUARTERMASTER_NAME,Quartermaster's Rack
+GUILD_STATION_QUARTERMASTER_DESC,"Unlocks additional starting spatial-verb weapons on the Guild preparation rack."
+GUILD_ERR_UNKNOWN_STATION,Unknown Guild Hall station.
+GUILD_ERR_MAX_LEVEL,This Guild Hall station is already at maximum level.
+GUILD_ERR_NEED_SHARDS,Not enough Archive Shards for this upgrade.
+GUILD_ERR_NEED_GOLD,Not enough Guild Gold for this upgrade.
+GUILD_ERR_NEED_FAME,Requires higher Hideout Fame to unlock this tier.
+TOAST_GUILD_UPGRADE_TITLE,Guild Station Upgraded!
+TOAST_GUILD_UPGRADE_BODY,"{station} reached Level {level}"
+GUILD_SUMMARY_BAR,"Archive Shards: {shards} | Guild Gold: {gold} | Hideout Fame: {fame}"
+GUILD_STEP_STATIONS,Guild Hall Stations
+GUILD_STATION_ROW,"{name} [Lv {level}/{max}]"
+GUILD_ASTROLABE_PREVIEW,"Chunk Forecast: {forecast}"
+GUILD_PREVIEW_LOCKED,Locked (Upgrade to Level 1 to forecast)
+GUILD_RUNESMITH_PREVIEW,"Affix Transfer Cost: {cost} Shards | Salvage Bonus: +{bonus} Shards"
+GUILD_QUARTERMASTER_PREVIEW,"Unlocked Rack Starters: {items}"
+GUILD_STATION_MAXED,Status: Maximum Upgrade Tier Reached
+GUILD_STATION_COST,"Next Lv {next_lvl} Cost: {shards} Shards | {gold} Gold | {fame} Fame"
+GUILD_STATUS_UPGRADE_OK,"Upgraded {station} to Level {level}!"
+RUNESMITH_TITLE,RUNESMITH WORKBENCH & GUILD HALL
+RUNESMITH_CONTROLS_HINT,"[Nav] WASD/HJKL | [Tab] Q/E | [Confirm] Enter/Space | [Salvage] X | [Back/Close] Esc / G"
+RUNESMITH_TAB_TRANSFER,Runesmith Transfer
+RUNESMITH_TAB_UPGRADES,Guild Upgrades
+RUNESMITH_STATUS_READY,Select a donor item with TacticalAffixes or switch tabs with Q/E.
+RUNESMITH_STATUS_PICK_AFFIX,"Selected donor {item}. Choose 1 TacticalAffix to extract."
+RUNESMITH_STATUS_PICK_TARGET,Choose a compatible target item to engrave the extracted TacticalAffix.
+RUNESMITH_STATUS_TRANSFER_OK,"Engraved TacticalAffix onto {target} (-{shards} Shards)!"
+RUNESMITH_STATUS_SALVAGED,"Salvaged item for +{shards} Archive Shards and +{gold} Guild Gold."
+RUNESMITH_STEP_DONOR,Step 1/3: Donor Item
+RUNESMITH_STEP_AFFIX,Step 2/3: Extract Affix
+RUNESMITH_STEP_TARGET,Step 3/3: Target Item
+RUNESMITH_EMPTY_LIST,No eligible entries available.
+RUNESMITH_ITEM_ROW,"{name} (T{tier} {slot} | {affixes}/3) [{source}]"
+RUNESMITH_AFFIX_ROW,"{name} [Pool {pool}]"
+RUNESMITH_TARGET_ROW,"[{tag}] {name} (T{tier} {slot} | {affixes}/3)"
+RUNESMITH_TAG_COMPATIBLE,COMPATIBLE
+RUNESMITH_TAG_BLOCKED,BLOCKED
+RUNESMITH_TRANSFER_COST,"Transfer Cost: {shards} Archive Shards"
+RUNESMITH_ITEM_DETAIL,"T{tier} {rarity} | {slot} ({cat}) | {dmg} DMG | Affixes ({count}/3): {affixes}"
+RUNESMITH_SALVAGE_HINT,"Enter: Inspect Affixes | X/Backspace: Salvage (+{shards} Shards, +{gold} Gold)"
+RUNESMITH_COMPAT_OK,"Compatible target! Press Enter/Space to transfer (-{shards} Shards)."
+RUNESMITH_ERR_NO_ITEM,No item selected.
+RUNESMITH_ERR_EQUIPPED_SALVAGE,Unequip this item before salvaging it.
+RUNESMITH_ERR_INVALID_PAIR,Donor and target must be two distinct items.
+RUNESMITH_ERR_NO_AFFIX,Selected donor item has no TacticalAffix to extract.
+RUNESMITH_ERR_SLOT_MISMATCH,Slot mismatch: donor and target must share the same equipment slot.
+RUNESMITH_ERR_CATEGORY_MISMATCH,Category mismatch: this TacticalAffix cannot be engraved on that weapon type.
+RUNESMITH_ERR_MAX_AFFIXES,Anti-Stat-Bloat limit: target already has the maximum of 3 TacticalAffixes.
+RUNESMITH_ERR_DUPLICATE_AFFIX,Target item already carries this TacticalAffix.
+RUNESMITH_ERR_TAG_CONFLICT,Elemental or spatial tag conflict with target item's base identity.
+RUNESMITH_ERR_AFFIX_CONFLICT,Incompatible with an existing TacticalAffix on the target item.
+RUNESMITH_ERR_NEED_SHARDS,Not enough Archive Shards to perform this Runesmith transfer.

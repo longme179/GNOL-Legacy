@@ -1,0 +1,102 @@
+class_name RunesmithTransferLogic
+extends RefCounted
+## RunesmithTransferLogic — static affix extraction, compatibility & craftable item helpers (P2-T6).
+
+
+static func collect_craftable_items(gs: Node) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if gs == null:
+		return out
+	var seen: Dictionary = {}
+	for slot: StringName in ItemInstance.VALID_SLOTS:
+		var eq: ItemInstance = gs.call("get_equipped_item", slot) as ItemInstance
+		if eq != null and not seen.has(eq.instance_id):
+			seen[eq.instance_id] = true
+			out.append({"item": eq, "source": "equipped"})
+	for it_v: Variant in gs.get("inventory_items") as Array:
+		var it: ItemInstance = it_v as ItemInstance
+		if it != null and not seen.has(it.instance_id):
+			seen[it.instance_id] = true
+			out.append({"item": it, "source": "inventory"})
+	for st_v: Variant in gs.get("banked_loot_stash") as Array:
+		var st: ItemInstance = st_v as ItemInstance
+		if st != null and not seen.has(st.instance_id):
+			seen[st.instance_id] = true
+			out.append({"item": st, "source": "stash"})
+	return out
+
+
+static func can_transfer_affix(
+	donor: ItemInstance,
+	affix_index: int,
+	target: ItemInstance,
+	tag_pairs: Array[Array],
+	shard_cost: int,
+	available_shards: int,
+	check_shards: bool = true
+) -> Dictionary:
+	if donor == null or target == null or donor == target or donor.instance_id == target.instance_id:
+		return {"ok": false, "reason": "RUNESMITH_ERR_INVALID_PAIR"}
+	if affix_index < 0 or affix_index >= donor.affixes.size():
+		return {"ok": false, "reason": "RUNESMITH_ERR_NO_AFFIX"}
+	if donor.equip_slot != target.equip_slot:
+		return {"ok": false, "reason": "RUNESMITH_ERR_SLOT_MISMATCH"}
+	var af_dict: Dictionary = donor.affixes[affix_index]
+	var af_id: StringName = StringName(str(af_dict.get("id", "")))
+	var allowed: Array = af_dict.get("allowed_categories", []) as Array
+	if not allowed.is_empty() and not allowed.has(String(target.category)):
+		return {"ok": false, "reason": "RUNESMITH_ERR_CATEGORY_MISMATCH"}
+	if target.affix_ids.size() >= ItemInstance.MAX_AFFIX_COUNT:
+		return {"ok": false, "reason": "RUNESMITH_ERR_MAX_AFFIXES"}
+	if target.affix_ids.has(af_id):
+		return {"ok": false, "reason": "RUNESMITH_ERR_DUPLICATE_AFFIX"}
+	var target_tags: Array = []
+	for t: String in target.tags:
+		target_tags.append(t)
+	if LootGenerator.tags_conflict(target_tags, af_dict.get("tags", []) as Array, tag_pairs):
+		return {"ok": false, "reason": "RUNESMITH_ERR_TAG_CONFLICT"}
+	for existing: Dictionary in target.affixes:
+		if not LootGenerator.are_affixes_compatible(existing, af_dict, tag_pairs):
+			return {"ok": false, "reason": "RUNESMITH_ERR_AFFIX_CONFLICT"}
+	if check_shards and available_shards < shard_cost:
+		return {"ok": false, "reason": "RUNESMITH_ERR_NEED_SHARDS", "cost_shards": shard_cost}
+	return {"ok": true, "reason": "", "affix_id": String(af_id), "cost_shards": shard_cost}
+
+
+static func execute_transfer(
+	donor: ItemInstance,
+	affix_index: int,
+	target: ItemInstance,
+	meta: Dictionary,
+	tag_pairs: Array[Array],
+	shard_cost: int
+) -> Dictionary:
+	var avail: int = maxi(0, int(meta.get("archive_shards", 0)))
+	var check: Dictionary = can_transfer_affix(donor, affix_index, target, tag_pairs, shard_cost, avail, true)
+	if not bool(check.get("ok", false)):
+		return check
+	var extracted: Dictionary = donor.affixes[affix_index].duplicate(true)
+	var af_id: StringName = StringName(str(extracted.get("id", "")))
+	donor.affixes.remove_at(affix_index)
+	if affix_index < donor.affix_ids.size():
+		donor.affix_ids.remove_at(affix_index)
+	target.affix_ids.append(af_id)
+	target.affixes.append(extracted)
+	meta["archive_shards"] = maxi(0, avail - shard_cost)
+	return {"ok": true, "affix_id": String(af_id), "cost_shards": shard_cost, "donor_id": donor.instance_id, "target_id": target.instance_id}
+
+
+static func salvage_from_game_state(gs: Node, item: ItemInstance) -> bool:
+	if item == null or gs == null:
+		return false
+	var inv: Array = gs.get("inventory_items") as Array
+	var inv_idx: int = inv.find(item)
+	if inv_idx >= 0:
+		inv.remove_at(inv_idx)
+		return true
+	var stash: Array = gs.get("banked_loot_stash") as Array
+	var st_idx: int = stash.find(item)
+	if st_idx >= 0:
+		stash.remove_at(st_idx)
+		return true
+	return false

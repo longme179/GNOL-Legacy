@@ -153,6 +153,10 @@ static func are_affixes_compatible(affix_a: Dictionary, affix_b: Dictionary, tag
 	return not _tags_conflict(tags_a, tags_b, tag_pairs)
 
 
+static func tags_conflict(tags_a: Array, tags_b: Array, tag_pairs: Array[Array]) -> bool:
+	return _tags_conflict(tags_a, tags_b, tag_pairs)
+
+
 static func _tags_conflict(tags_a: Array, tags_b: Array, tag_pairs: Array[Array]) -> bool:
 	for ta_v: Variant in tags_a:
 		var ta: String = str(ta_v)

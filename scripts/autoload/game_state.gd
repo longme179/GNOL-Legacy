@@ -177,9 +177,8 @@ func add_rift_pending_loot(item: ItemInstance) -> bool:
 	return true
 
 func clear_banked_loot_stash() -> void:
-	banked_loot_stash.clear()
-	rift_extractions_count = 0
-	rift_max_floor_reached = 1
+	banked_loot_stash.clear(); rift_extractions_count = 0; rift_max_floor_reached = 1
+	meta_progression["banked_stash"] = []
 
 func to_snapshot_dict() -> Dictionary:
 	var saved_mode: Mode = mode_before_pause if current_mode == Mode.PAUSED else current_mode
@@ -230,7 +229,8 @@ func apply_snapshot_dict(data: Dictionary) -> void:
 	rift_max_floor_reached = int(restored_rift["rift_max_floor_reached"])
 	rift_extractions_count = int(restored_rift["rift_extractions_count"])
 	rift_pending_loot = restored_rift["rift_pending_loot"] as Array[ItemInstance]
-	banked_loot_stash = restored_rift["banked_loot_stash"] as Array[ItemInstance]
+	if data.has("banked_loot_stash"):
+		banked_loot_stash = restored_rift["banked_loot_stash"] as Array[ItemInstance]
 	modal_stack.clear()
 	_broadcast_restored_state()
 

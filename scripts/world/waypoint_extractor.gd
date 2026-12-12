@@ -59,6 +59,8 @@ static func extract_and_bank(
 	var autosaved: bool = false
 	if save_manager != null and save_manager.has_method("autosave_turn_snapshot"):
 		autosaved = bool(save_manager.call("autosave_turn_snapshot"))
+	if save_manager != null and save_manager.has_method("save_meta_progression"):
+		save_manager.call("save_meta_progression")
 
 	var bus: Node = _resolve_event_bus(game_state, save_manager)
 	if bus != null:

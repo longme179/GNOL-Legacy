@@ -23,6 +23,7 @@ var last_saved_turn: int = -1
 var restored_from_disk: bool = false
 var relic_archive_manager: RelicArchiveManager = null
 var mastery_tracker: MasteryTracker = null
+var guild_hall_manager: GuildHallManager = null
 
 
 func _ready() -> void:
@@ -99,17 +100,43 @@ func apply_snapshot(snapshot: Dictionary) -> void:
 		InputManager.set_preset(preset)
 
 
-## Wipes the run save (New Run / Daily Seed start). Cosmetic unlocks live in a separate file (Phase 2).
+## Wipes the active run autosave (New Run / Daily Seed / Finish / Abandon). Permanent progress stays in profile_meta.json.
 func delete_run_snapshot() -> void:
+	clear_active_run_autosave()
+
+
+func clear_active_run_autosave() -> void:
 	for path: String in [AUTOSAVE_PATH, AUTOSAVE_TMP]:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(path)
 	last_saved_turn = -1
+	last_save_iso = ""
+	restored_from_disk = false
+
+
+func finish_or_abandon_run(completed: bool = false, next_seed: String = GameState.DEFAULT_RUN_SEED) -> Dictionary:
+	TurnManager.end_tactical_combat()
+	if completed and not GameState.rift_pending_loot.is_empty():
+		var seen: Dictionary = {}
+		for st: ItemInstance in GameState.banked_loot_stash:
+			if st != null:
+				seen[st.instance_id] = true
+		for p: ItemInstance in GameState.rift_pending_loot:
+			if p != null and not seen.has(p.instance_id):
+				GameState.banked_loot_stash.append(p)
+				seen[p.instance_id] = true
+		GameState.rift_pending_loot.clear()
+	var meta_saved: bool = save_meta_progression()
+	clear_active_run_autosave()
+	GameState.reset_run(next_seed)
+	EventBus.run_finished_or_abandoned.emit(completed)
+	return {"ok": true, "completed": completed, "meta_saved": meta_saved, "autosave_exists": has_snapshot()}
 
 
 func save_meta_progression() -> bool:
 	if not _ensure_save_dir():
 		return false
+	MetaProgressionState.sync_stash_to_meta(GameState.meta_progression, GameState.banked_loot_stash)
 	var payload: Dictionary = MetaProgressionState.serialize_meta(GameState.meta_progression)
 	var json_text: String = JSON.stringify(payload, "\t")
 	if not _write_text(META_TMP, json_text):
@@ -128,6 +155,7 @@ func load_meta_progression() -> Dictionary:
 		raw = _read_meta_file(META_TMP)
 	var restored: Dictionary = MetaProgressionState.deserialize_meta(raw)
 	GameState.meta_progression = restored
+	GameState.banked_loot_stash = MetaProgressionState.extract_stash_from_meta(restored)
 	return restored
 
 
@@ -136,6 +164,7 @@ func delete_meta_progression() -> void:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(path)
 	GameState.meta_progression = MetaProgressionState.ensure_defaults({})
+	GameState.banked_loot_stash.clear()
 
 
 func get_relic_archive_manager() -> RelicArchiveManager:
@@ -148,6 +177,11 @@ func get_mastery_tracker() -> MasteryTracker:
 	return mastery_tracker
 
 
+func get_guild_hall_manager() -> GuildHallManager:
+	_init_progression_trackers()
+	return guild_hall_manager
+
+
 func _init_progression_trackers() -> void:
 	if relic_archive_manager == null:
 		relic_archive_manager = RelicArchiveManager.new()
@@ -156,6 +190,9 @@ func _init_progression_trackers() -> void:
 		mastery_tracker = MasteryTracker.new()
 		mastery_tracker.bind_context(GameState, self, EventBus)
 		mastery_tracker.connect_event_bus(EventBus)
+	if guild_hall_manager == null:
+		guild_hall_manager = GuildHallManager.new(relic_archive_manager.registry)
+		guild_hall_manager.bind_context(GameState, self, EventBus)
 
 
 func _read_meta_file(path: String) -> Dictionary:
