@@ -200,6 +200,8 @@ func _actor_has_tag(actor: Variant, tag_lower: String) -> bool:
 		weight_val = str(d.get("weight_class", "")).to_lower()
 	elif actor is Object:
 		var obj: Object = actor as Object
+		if obj.has_method("has_tag"):
+			return bool(obj.call("has_tag", tag_lower))
 		if "tags" in obj:
 			raw_tags = obj.get("tags")
 		if "weight_class" in obj:
@@ -209,6 +211,10 @@ func _actor_has_tag(actor: Variant, tag_lower: String) -> bool:
 	if raw_tags is Array:
 		for item: Variant in raw_tags as Array:
 			if str(item).to_lower() == tag_lower:
+				return true
+	elif raw_tags is PackedStringArray:
+		for item: String in raw_tags as PackedStringArray:
+			if item.to_lower() == tag_lower:
 				return true
 	return false
 
@@ -220,5 +226,7 @@ func _apply_fire_damage(actor: Variant, amount: int) -> void:
 			d["hp"] = maxi(0, int(d["hp"]) - amount)
 	elif actor is Object:
 		var obj: Object = actor as Object
-		if "hp" in obj:
+		if obj.has_method("apply_damage"):
+			obj.call("apply_damage", amount, true)
+		elif "hp" in obj:
 			obj.set("hp", maxi(0, int(obj.get("hp")) - amount))
