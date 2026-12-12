@@ -30,7 +30,8 @@ func _ready() -> void:
 
 func refresh_all() -> void:
 	_lbl_title.text = TranslationHelper.t(&"GAME_TITLE")
-	_lbl_mode.text = TranslationHelper.t(&"HUD_MODE_EXPLORATION")
+	var in_combat: bool = GameState.current_mode == GameState.Mode.TACTICAL_COMBAT
+	_lbl_mode.text = TranslationHelper.t(&"HUD_MODE_TACTICAL_COMBAT" if in_combat else &"HUD_MODE_EXPLORATION")
 	_refresh_turn_and_cell()
 	_refresh_preset()
 	_refresh_dye()
@@ -41,10 +42,13 @@ func refresh_all() -> void:
 		)
 	else:
 		_lbl_autosave.text = TranslationHelper.t(&"HUD_AUTOSAVE_READY")
-	_lbl_hint.text = TranslationHelper.t(&"HUD_CONTROLS_HINT")
+	_lbl_hint.text = TranslationHelper.t(&"ARENA_CONTROLS_HINT" if in_combat else &"HUD_CONTROLS_HINT")
 
 
 func _refresh_turn_and_cell() -> void:
+	var in_combat: bool = GameState.current_mode == GameState.Mode.TACTICAL_COMBAT
+	_lbl_mode.text = TranslationHelper.t(&"HUD_MODE_TACTICAL_COMBAT" if in_combat else &"HUD_MODE_EXPLORATION")
+	_lbl_hint.text = TranslationHelper.t(&"ARENA_CONTROLS_HINT" if in_combat else &"HUD_CONTROLS_HINT")
 	_lbl_turn.text = TranslationHelper.t(&"HUD_TURN_COUNTER", {"turn": GameState.current_turn})
 	var cell: Vector2i = GameState.player_cell
 	var dir_label: String = GridCoords.facing_to_label(GameState.player_facing)
@@ -52,8 +56,19 @@ func _refresh_turn_and_cell() -> void:
 		&"HUD_GRID_POS",
 		{"x": cell.x, "z": cell.y, "dir": dir_label}
 	)
-	var tile_key: StringName = GridActorController.get_tile_i18n_key_for_cell(cell)
+	var tile_key: StringName = _resolve_standing_tile_key(cell)
 	_lbl_tile.text = TranslationHelper.t(tile_key)
+
+
+func _resolve_standing_tile_key(cell: Vector2i) -> StringName:
+	if TurnManager.active_pipeline != null and TurnManager.active_pipeline.grid != null:
+		var tile: TileState = TurnManager.active_pipeline.grid.get_tile(cell)
+		if tile != null:
+			var raw_key: String = String(tile.surface_state) if tile.surface_state != &"" and tile.surface_state != &"none" else String(tile.base_terrain)
+			var candidate: StringName = StringName("TILE_" + raw_key.to_upper())
+			if TranslationHelper.has_key(candidate):
+				return candidate
+	return GridActorController.get_tile_i18n_key_for_cell(cell)
 
 
 func _refresh_preset() -> void:

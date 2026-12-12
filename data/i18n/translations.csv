@@ -185,3 +185,29 @@ TELEGRAPH_LOCK_ACTOR_FACING_RAY,Facing Ray
 TELEGRAPH_LOCK_WORLD_CELL_LOCKED,Locked Ground Cell
 TELEGRAPH_LOCK_ACTOR_RING,Surrounding Ring
 TELEGRAPH_LOCK_ACTOR_FACING_EDGE,Shielded Front Edge
+SKILL_1_NAME,Push Staff
+SKILL_1_DESC,"Strikes an adjacent cell for 1 Physical damage and pushes the target 2 cells away."
+SKILL_2_NAME,Storm Conduit Bolt
+SKILL_2_DESC,"Fires a line-of-sight Lightning bolt up to 4 cells for 1 damage, chaining across connected water."
+SKILL_3_NAME,Vault Leap
+SKILL_3_DESC,"Leaps over an adjacent unit or low obstacle to land 2 cells ahead."
+SKILL_4_NAME,Chronicle Grapple Hook
+SKILL_4_DESC,"Launches a cardinal line-of-sight hook up to 4 cells for 1 damage and pulls the target 2 cells closer."
+SKILL_5_NAME,Frostglass Seed
+SKILL_5_DESC,"Seeds a 3-cell Sheet Ice strip within 3 cells, freezing water and priming momentum slides."
+SKILL_6_NAME,Transposition Swap
+SKILL_6_DESC,"Atomically swaps grid positions with any movable actor within 4 cells."
+SKILL_SLOT_LABEL,"[{slot}] {name}"
+SKILL_SLOT_CD,"[{slot}] {name} (CD:{cd})"
+SKILL_AIM_PROMPT,"Aim {skill}: WASD/HJKL target ({x}, {z}) | Enter/Key cast | Esc cancel"
+SKILL_INVALID_TARGET,"Cannot cast {skill} on ({x}, {z})"
+WAVE_COUNTER,"Wave: {wave}/{total}"
+WAVE_CLEARED_SPAWN,"Wave {wave} spawned!"
+ARENA_HP_LABEL,"HP: {hp}/{max_hp} | Move: {move_status}"
+ARENA_MOVE_READY,Ready
+ARENA_MOVE_USED,Used
+ARENA_CHECKSUM_LABEL,"Checksum: {checksum}"
+ARENA_CONTROLS_HINT,[Move] WASD/HJKL | [Skills] 1-6 / JKL | [Wait] Space | [Inspect] Tab | [Pause] Esc
+ARENA_VICTORY,"VICTORY! All 3 Waves Cleared on Turn {turn}"
+ARENA_DEFEAT,"DEFEAT — Archive Tactical Fall on Turn {turn}"
+ARENA_RESTORED,"Restored Wave {wave} at Turn {turn}"

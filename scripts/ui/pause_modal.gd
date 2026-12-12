@@ -32,6 +32,9 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"action_pause", false):
+		var aim_val: Variant = get_parent().get("_aim_skill") if get_parent() != null else null
+		if not visible and aim_val is StringName and (aim_val as StringName) != &"":
+			return
 		TurnManager.toggle_pause()
 		get_viewport().set_input_as_handled()
 		return

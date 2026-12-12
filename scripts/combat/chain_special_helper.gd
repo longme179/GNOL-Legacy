@@ -112,7 +112,11 @@ static func apply_actor_hit(
 
 
 static func _ice_linear_lightning(grid: TacticalGrid, actors: Dictionary, origin: Vector2i, dir: Vector2i, depth: int, queue: Array[Dictionary], events: Array[Dictionary], max_events: int) -> void:
-	var dirs: Array[Vector2i] = [dir] if dir != Vector2i.ZERO else GridCoords.CARDINAL_DIRS
+	var dirs: Array[Vector2i] = []
+	if dir != Vector2i.ZERO:
+		dirs.append(dir)
+	else:
+		dirs.append_array(GridCoords.CARDINAL_DIRS)
 	for d: Vector2i in dirs:
 		var curr: Vector2i = origin
 		for _step: int in range(24):

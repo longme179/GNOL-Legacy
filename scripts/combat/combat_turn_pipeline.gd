@@ -15,6 +15,7 @@ var chain_resolver: ChainReactionResolver = null
 var ai_controller: EnemyAIController = null
 var intent_executor: IntentExecutor = null
 var last_turn_index: int = 0
+var wave_index: int = 1
 
 
 func _init(
@@ -130,6 +131,7 @@ func to_dict() -> Dictionary:
 	return {
 		"schema_version": 1,
 		"last_turn_index": last_turn_index,
+		"wave_index": wave_index,
 		"grid": grid.to_dict(),
 		"actors": CombatSnapshotCodec.serialize_actors(actors),
 		"rng": rng.export_stream_states(),
@@ -148,6 +150,7 @@ static func from_dict(data: Dictionary, p_enemy_defs: Dictionary = {}) -> Combat
 	var restored_intents: Array[Dictionary] = CombatSnapshotCodec.deserialize_intents(data.get("locked_intents", []))
 	var pipe: CombatTurnPipeline = CombatTurnPipeline.new(restored_grid, restored_actors, restored_rng, p_enemy_defs, restored_intents)
 	pipe.last_turn_index = maxi(0, int(data.get("last_turn_index", 0)))
+	pipe.wave_index = maxi(1, int(data.get("wave_index", 1)))
 	var raw_logger: Variant = data.get("checksum_logger", {})
 	if raw_logger is Dictionary and not (raw_logger as Dictionary).is_empty():
 		pipe.checksum_logger = TurnChecksumLogger.from_dict(raw_logger as Dictionary)
