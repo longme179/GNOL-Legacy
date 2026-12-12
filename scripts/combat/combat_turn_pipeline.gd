@@ -16,6 +16,7 @@ var ai_controller: EnemyAIController = null
 var intent_executor: IntentExecutor = null
 var last_turn_index: int = 0
 var wave_index: int = 1
+var equipped_affixes: Array[Dictionary] = []
 
 
 func _init(
@@ -36,6 +37,14 @@ func _init(
 	chain_resolver = ChainReactionResolver.new()
 	ai_controller = EnemyAIController.new()
 	intent_executor = IntentExecutor.new()
+
+
+func set_equipped_items(items: Array[ItemInstance]) -> void:
+	equipped_affixes.clear()
+	for item: ItemInstance in items:
+		if item != null:
+			for af: Dictionary in item.affixes:
+				equipped_affixes.append(af.duplicate(true))
 
 
 func get_player() -> CombatActorState:
@@ -68,6 +77,7 @@ func apply_player_free_move(payload: Dictionary) -> bool:
 func execute_turn(turn_index: int, player_action: Dictionary = {}) -> Dictionary:
 	var events: Array[Dictionary] = []
 	last_turn_index = turn_index
+	var active_affixes: Array[Dictionary] = AffixHookDispatcher.collect_active_affixes(equipped_affixes, player_action)
 
 	# Step 1: Environment & Hazard tick in strict (z ASC, x ASC) order
 	var step1_evs: Array[Dictionary] = grid.tick_environment_step1(actors)
@@ -80,6 +90,7 @@ func execute_turn(turn_index: int, player_action: Dictionary = {}) -> Dictionary
 	var step2_collisions: Array[CollisionEvent] = step2_res.get("collisions", []) as Array[CollisionEvent]
 	var pending_disps: Array[Dictionary] = step2_res.get("displacements", []) as Array[Dictionary]
 	var element_triggers: Array[Dictionary] = step2_res.get("element_triggers", []) as Array[Dictionary]
+	AffixHookDispatcher.apply_displacement_modifiers(active_affixes, pending_disps, events)
 
 	# Step 3: DisplacementSolver verbs produced by Step 2
 	var all_collisions: Array[CollisionEvent] = []
@@ -87,6 +98,7 @@ func execute_turn(turn_index: int, player_action: Dictionary = {}) -> Dictionary
 	for disp_spec: Dictionary in pending_disps:
 		var verb_evs: Array[CollisionEvent] = _resolve_displacement_verb(disp_spec)
 		all_collisions.append_array(verb_evs)
+	AffixHookDispatcher.apply_post_displacement_hooks(active_affixes, grid, actors, player_action, events.duplicate(), all_collisions, events)
 	for cev: CollisionEvent in all_collisions:
 		var ev_dict: Dictionary = cev.to_dict()
 		ev_dict["type"] = "displacement_" + str(ev_dict.get("kind", "MOVED")).to_lower()
@@ -94,6 +106,7 @@ func execute_turn(turn_index: int, player_action: Dictionary = {}) -> Dictionary
 	CombatPipelineHelper.refresh_alive_and_occupancy(grid, actors)
 
 	# Step 4: ChainReactionResolver (collision chains + elemental BFS triggers)
+	AffixHookDispatcher.apply_elemental_chain_hooks(active_affixes, grid, actors, player_action, events.duplicate(), element_triggers, events)
 	var step4_budget: int = ChainReactionResolver.MAX_SUB_EVENTS_PER_TURN
 	if not all_collisions.is_empty() and step4_budget > 0:
 		var col_chains: Array[Dictionary] = chain_resolver.resolve_collision_chains(grid, actors, all_collisions, displacement_solver, step4_budget)
@@ -105,8 +118,9 @@ func execute_turn(turn_index: int, player_action: Dictionary = {}) -> Dictionary
 		var trig_cell: Vector2i = EnemyIntentResolver.parse_cell(trig.get("cell", Vector2i.ZERO))
 		var trig_el: StringName = StringName(str(trig.get("element", "")))
 		var trig_dir: Vector2i = EnemyIntentResolver.parse_cell(trig.get("dir", Vector2i.ZERO))
+		var trig_bfs_cap: int = clampi(int(trig.get("max_bfs_cells", ChainReactionResolver.MAX_BFS_CELLS)), 1, ChainReactionResolver.MAX_BFS_CELLS)
 		if trig_el != &"":
-			var trig_evs: Array[Dictionary] = chain_resolver.apply_element_at(grid, actors, trig_cell, trig_el, trig_dir, ChainReactionResolver.MAX_BFS_CELLS, step4_budget)
+			var trig_evs: Array[Dictionary] = chain_resolver.apply_element_at(grid, actors, trig_cell, trig_el, trig_dir, trig_bfs_cap, step4_budget)
 			events.append_array(trig_evs)
 			step4_budget = maxi(0, step4_budget - trig_evs.size())
 	CombatPipelineHelper.refresh_alive_and_occupancy(grid, actors)
@@ -134,7 +148,7 @@ func execute_turn(turn_index: int, player_action: Dictionary = {}) -> Dictionary
 
 
 func to_dict() -> Dictionary:
-	return {
+	var out: Dictionary = {
 		"schema_version": 1,
 		"last_turn_index": last_turn_index,
 		"wave_index": wave_index,
@@ -144,6 +158,9 @@ func to_dict() -> Dictionary:
 		"locked_intents": CombatSnapshotCodec.serialize_intents(locked_intents),
 		"checksum_logger": checksum_logger.to_dict(),
 	}
+	if not equipped_affixes.is_empty():
+		out["equipped_affixes"] = equipped_affixes.duplicate(true)
+	return out
 
 
 static func from_dict(data: Dictionary, p_enemy_defs: Dictionary = {}) -> CombatTurnPipeline:
@@ -160,6 +177,9 @@ static func from_dict(data: Dictionary, p_enemy_defs: Dictionary = {}) -> Combat
 	var raw_logger: Variant = data.get("checksum_logger", {})
 	if raw_logger is Dictionary and not (raw_logger as Dictionary).is_empty():
 		pipe.checksum_logger = TurnChecksumLogger.from_dict(raw_logger as Dictionary)
+	for af_v: Variant in data.get("equipped_affixes", []) as Array:
+		if af_v is Dictionary:
+			pipe.equipped_affixes.append(CombatActorState._normalize_dict_numbers(af_v as Dictionary))
 	return pipe
 
 

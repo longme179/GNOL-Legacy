@@ -211,3 +211,101 @@ ARENA_CONTROLS_HINT,[Move] WASD/HJKL | [Skills] 1-6 / JKL | [Wait] Space | [Insp
 ARENA_VICTORY,"VICTORY! All 3 Waves Cleared on Turn {turn}"
 ARENA_DEFEAT,"DEFEAT — Archive Tactical Fall on Turn {turn}"
 ARENA_RESTORED,"Restored Wave {wave} at Turn {turn}"
+ITEM_ASHWOOD_GALE_STAFF_NAME,Ashwood Gale Staff
+ITEM_ASHWOOD_GALE_STAFF_DESC,"Fires a wind gust along a cardinal line up to 2 cells for 1 Wind damage, pushing 2 cells and clearing smoke."
+ITEM_EMBER_PYRE_STAFF_NAME,Ember Pyre Staff
+ITEM_EMBER_PYRE_STAFF_DESC,"Strikes within 3 cells for 2 Fire damage, pushing 1 cell and igniting Burning Ember."
+ITEM_GLACIER_WARD_STAFF_NAME,Glacier Ward Staff
+ITEM_GLACIER_WARD_STAFF_DESC,"Chills a 3-cell strip within 3 cells for 2 Frost damage, freezing water into Sheet Ice."
+ITEM_COPPER_ARC_ROD_NAME,Copper Arc Rod
+ITEM_COPPER_ARC_ROD_DESC,"Zaps along a cardinal ray up to 3 cells for 1 Lightning damage and conducts through Shallow Water."
+ITEM_ASTRAL_PRISM_ROD_NAME,Astral Prism Rod
+ITEM_ASTRAL_PRISM_ROD_DESC,"Channels an Arcane beam up to 4 cells for 2 damage, pushing 1 cell and overcharging Resonance Runes."
+ITEM_IRON_TETHER_HOOK_NAME,Iron Tether Hook
+ITEM_IRON_TETHER_HOOK_DESC,"Launches a cardinal grapple up to 4 cells for 1 Physical damage and pulls the struck unit 2 cells inward."
+ITEM_PHASE_REAVER_HOOK_NAME,Phase Reaver Hook
+ITEM_PHASE_REAVER_HOOK_DESC,"Targets any movable actor within 4 cells to atomically swap grid positions for 2 Force damage."
+ITEM_QUARRY_MAUL_NAME,Quarry Breaker Maul
+ITEM_QUARRY_MAUL_DESC,"Heavy masonry hammer dealing 3 Physical damage adjacent with Push 2 and +2 Pillar Slam damage."
+ITEM_PILLAR_BREAKER_HAMMER_NAME,Tectonic Knock Maul
+ITEM_PILLAR_BREAKER_HAMMER_DESC,"Heavy seismic maul dealing 3 Force damage adjacent and knocking targets sideways 2 cells."
+ITEM_GUILD_BUCKLER_NAME,Guild Iron Buckler
+ITEM_GUILD_BUCKLER_DESC,"Lightweight offhand shield that shoves adjacent enemies 1 cell back."
+ITEM_BULWARK_AEGIS_NAME,Basalt Bulwark Aegis
+ITEM_BULWARK_AEGIS_DESC,"Heavy defensive shield dealing 1 Force damage and pushing adjacent attackers 2 cells back."
+ITEM_MIRROR_SLATE_SHIELD_NAME,Mirror Slate Buckler
+ITEM_MIRROR_SLATE_SHIELD_DESC,"Arcane slate shield that deflects adjacent foes 1 cell with wall slam stagger."
+ITEM_BRASS_ARCHIVE_LANTERN_NAME,Brass Archive Lantern
+ITEM_BRASS_ARCHIVE_LANTERN_DESC,"Focused expedition lantern illuminating cells up to 3 tiles away and dispersing smoke."
+ITEM_VOLTAIC_BEACON_NAME,Voltaic Beacon Lantern
+ITEM_VOLTAIC_BEACON_DESC,"Storm-glass lantern dealing 1 Lightning damage within 3 cells and energizing Shallow Water."
+ITEM_HEARTHFIRE_CENSER_NAME,Hearthfire Censer
+ITEM_HEARTHFIRE_CENSER_DESC,"Warm brass censer dealing 1 Fire damage within 2 cells and seeding Burning Ember."
+ITEM_TRAVELER_MANTLE_NAME,Wayfarer Mantle
+ITEM_TRAVELER_MANTLE_DESC,"Agile expedition cloak enabling a 2-cell Vault leap over adjacent units or low rubble."
+ITEM_ZEPHYR_WING_CLOAK_NAME,Zephyr Wing Cloak
+ITEM_ZEPHYR_WING_CLOAK_DESC,"Wind-woven cloak empowering Vault leaps with trailing gust momentum."
+ITEM_RIME_SPUN_SHAWL_NAME,Rime-Spun Shawl
+ITEM_RIME_SPUN_SHAWL_DESC,"Frost-threaded shawl that primes Sheet Ice along short tactical steps."
+ITEM_OILSKIN_DRAPE_NAME,Oilskin Trench Drape
+ITEM_OILSKIN_DRAPE_DESC,"Tar-treated cloak coating vacated tiles in volatile Oil Slick."
+ITEM_PHASE_VEIL_CAPE_NAME,Phase-Veil Cape
+ITEM_PHASE_VEIL_CAPE_DESC,"Astral silk cloak permitting phase Vault leaps over solid masonry pillars."
+ITEM_SURVEYOR_COMPASS_NAME,Surveyor Brass Compass
+ITEM_SURVEYOR_COMPASS_DESC,"Precision field compass marking tactical cells up to 3 tiles away."
+ITEM_KINETIC_PENDULUM_NAME,Kinetic Brass Pendulum
+ITEM_KINETIC_PENDULUM_DESC,"Weighted charm enabling 1-cell lateral Knock-Aside shoves with wall slam synergy."
+ITEM_COPPER_GROUND_CHARM_NAME,Copper Grounding Charm
+ITEM_COPPER_GROUND_CHARM_DESC,"Conductive charm seeding Shallow Water onto target cells up to 3 tiles away."
+ITEM_OBSIDIAN_SPARK_SEAL_NAME,Obsidian Spark Seal
+ITEM_OBSIDIAN_SPARK_SEAL_DESC,"Ember-forged seal dealing 1 Fire damage and igniting target cells within 2 tiles."
+ITEM_ARCHIVIST_SIGNET_NAME,Grand Archivist Signet
+ITEM_ARCHIVIST_SIGNET_DESC,"Resonant seal charging ancient rune tiles up to 3 cells away."
+AFFIX_KNOCKBACK_BOOST_NAME,Weighted Gale Ferrule
+AFFIX_KNOCKBACK_BOOST_DESC,"Increases Push and Pull distance by +1 cell and adds +1 bonus damage on Cracked Ruin Pillar slam."
+AFFIX_EXTENDED_PULL_NAME,Longline Winch Coil
+AFFIX_EXTENDED_PULL_DESC,"Extends Pull displacement range by +1 cell along cardinal lines."
+AFFIX_WET_SPLASH_NAME,Tidepool Reservoir
+AFFIX_WET_SPLASH_DESC,"Applies Wet status and splashes Shallow Water onto struck target cells."
+AFFIX_OIL_COAT_NAME,Volatile Pitch Gland
+AFFIX_OIL_COAT_DESC,"Coats the target cell in Oil Slick for 3 turns after hit resolution."
+AFFIX_OPENING_STRIDE_NAME,Nimble Footwork Stitch
+AFFIX_OPENING_STRIDE_DESC,"Grants a 1-cell free dash step along the movement or Vault path."
+AFFIX_SLIDE_ICE_TRAIL_NAME,Rime-Etched Wake
+AFFIX_SLIDE_ICE_TRAIL_DESC,"Displaced units freeze traversed floor or water cells into Sheet Ice for 2 turns, causing momentum sliding until obstacle impact."
+AFFIX_KNOCK_ASIDE_LEFT_NAME,Portside Deflector
+AFFIX_KNOCK_ASIDE_LEFT_DESC,"Redirects forward Push vectors 90 degrees left into lateral Knock-Aside shoves."
+AFFIX_KNOCK_ASIDE_RIGHT_NAME,Starboard Deflector
+AFFIX_KNOCK_ASIDE_RIGHT_DESC,"Redirects forward Push vectors 90 degrees right into lateral Knock-Aside shoves."
+AFFIX_EMBER_TRAIL_NAME,Cinder-Woven Hem
+AFFIX_EMBER_TRAIL_DESC,"Leaves Burning Ember for 2 turns along traversed movement and slide cells."
+AFFIX_SMOKE_SCREEN_NAME,Ashveil Vent
+AFFIX_SMOKE_SCREEN_DESC,"Releases a 2-turn Smoke Cloud on the struck cell, blocking ranged line of sight."
+AFFIX_WALL_REBOUND_NAME,Elastic Stone Sigil
+AFFIX_WALL_REBOUND_DESC,"Wall Slam targets rebound 1 cell backward and stagger orthogonally adjacent enemies."
+AFFIX_FIRE_IGNITE_NAME,Hearthspark Igniter
+AFFIX_FIRE_IGNITE_DESC,"Infuses target strikes with Fire to ignite oil, moss, and ember reactions."
+AFFIX_FROST_CHILL_NAME,Permafrost Seal
+AFFIX_FROST_CHILL_DESC,"Infuses target strikes with Frost to freeze water into Sheet Ice."
+AFFIX_WIND_CLEAR_SMOKE_NAME,Gale Dispersal Vane
+AFFIX_WIND_CLEAR_SMOKE_DESC,"Releases a Wind gust on hit that clears Smoke Cloud and Steam Mist."
+AFFIX_SELF_PULL_TETHER_NAME,Grappler Reel Anchor
+AFFIX_SELF_PULL_TETHER_DESC,"Reels the wielder adjacent to the struck target after hit resolution."
+AFFIX_KINETIC_CHAIN_NAME,Billiard Momentum Core
+AFFIX_KINETIC_CHAIN_DESC,"Transfers remaining push force through unit-into-unit collisions for multi-target chains."
+AFFIX_PILLAR_RAISER_NAME,Masonry Shaper Stone
+AFFIX_PILLAR_RAISER_DESC,"Raises a 1-HP Cracked Ruin Pillar behind struck targets on open stone cells."
+AFFIX_RUNE_REFRACT_NAME,Prism Refraction Lens
+AFFIX_RUNE_REFRACT_DESC,"Pulses Arcane resonance into cardinal neighbor cells around struck targets."
+AFFIX_ANCHOR_ROOT_NAME,Lodestone Anchor Spike
+AFFIX_ANCHOR_ROOT_DESC,"Roots and staggers struck targets in place for 1 turn instead of displacing them."
+AFFIX_GALE_SKATE_BOOST_NAME,Tailwind Skate Fin
+AFFIX_GALE_SKATE_BOOST_DESC,"Extends momentum slides across Sheet Ice by +2 cells."
+AFFIX_ECHO_CAST_NAME,Chronicle Echo Thread
+AFFIX_ECHO_CAST_DESC,"Echoes a 1-damage Arcane pulse onto the target cell after hit resolution."
+AFFIX_PHASE_VAULT_BYPASS_NAME,Spectral Vault Thread
+AFFIX_PHASE_VAULT_BYPASS_DESC,"Allows Vault leaps to pass cleanly over solid pillars without breaking them."
+AFFIX_RESONANCE_CASCADE_NAME,Harmonic Surge Conduit
+AFFIX_RESONANCE_CASCADE_DESC,"Expands elemental BFS chain cell capacity by +4 cells."
+AFFIX_OVER_PULL_SLAM_NAME,Collision Winch Latch
+AFFIX_OVER_PULL_SLAM_DESC,"Allows Pull displacements reaching the wielder to trigger unit-into-unit collision slams."

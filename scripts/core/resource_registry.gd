@@ -10,6 +10,8 @@ extends RefCounted
 
 const EXPECTED_SCHEMA_VERSION: int = 1
 const ITEMS_PATH: String = "res://data/items/sample_items.json"
+const ITEMS_CATALOG_PATH: String = "res://data/items/items_catalog.json"
+const TACTICAL_AFFIXES_PATH: String = "res://data/items/tactical_affixes.json"
 const ENEMIES_PATH: String = "res://data/enemies/sample_enemies.json"
 const COSMETICS_PATH: String = "res://data/cosmetics/sample_cosmetics.json"
 const HIDEOUT_PATH: String = "res://data/hideout/default_hideout.json"
@@ -33,6 +35,10 @@ func load_all() -> bool:
 	default_hideout.clear()
 
 	var ok_items: bool = _load_items_catalog(ITEMS_PATH)
+	if FileAccess.file_exists(ITEMS_CATALOG_PATH):
+		ok_items = _load_items_catalog(ITEMS_CATALOG_PATH) and ok_items
+	if FileAccess.file_exists(TACTICAL_AFFIXES_PATH):
+		ok_items = _load_items_catalog(TACTICAL_AFFIXES_PATH) and ok_items
 	var ok_enemies: bool = _load_enemies_catalog(ENEMIES_PATH)
 	var ok_cosmetics: bool = _load_cosmetics_catalog(COSMETICS_PATH)
 	var ok_hideout: bool = _load_hideout_snapshot(HIDEOUT_PATH)
@@ -67,8 +73,10 @@ func _load_items_catalog(path: String) -> bool:
 	var doc: Dictionary = _read_versioned_json(path)
 	if doc.is_empty():
 		return false
-	_index_records(doc.get("items", []), items_by_id, path, "items")
-	_index_records(doc.get("affixes", []), affixes_by_id, path, "affixes")
+	if doc.has("items"):
+		_index_records(doc.get("items", []), items_by_id, path, "items")
+	if doc.has("affixes"):
+		_index_records(doc.get("affixes", []), affixes_by_id, path, "affixes")
 	return true
 
 

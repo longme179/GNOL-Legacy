@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "incompatible_tag_pairs": [
+    ["element_fire", "element_frost"],
+    ["element_fire", "surface_wet"],
+    ["element_frost", "surface_oil"],
+    ["element_lightning", "element_frost"],
+    ["element_lightning", "ignition"],
+    ["lateral_left", "lateral_right"],
+    ["los_block", "los_clear"],
+    ["anti_displacement", "displacement_push"],
+    ["anti_displacement", "displacement_pull"],
+    ["anti_displacement", "displacement_swap"],
+    ["anti_displacement", "displacement_rebound"],
+    ["anti_displacement", "momentum_chain"],
+    ["displacement_swap", "displacement_rebound"]
+  ],
+  "affixes": [
+    {
+      "id": "affix_knockback_boost",
+      "name_key": "AFFIX_KNOCKBACK_BOOST_NAME",
+      "desc_key": "AFFIX_KNOCKBACK_BOOST_DESC",
+      "pool": "A",
+      "min_tier": 1,
+      "rarity_weight": 100,
+      "trigger_phase": "ON_DISPLACEMENT_CALC",
+      "spatial_modifier": {
+        "modifier_type": "KNOCKBACK_BOOST",
+        "delta_displacement": 1,
+        "pillar_slam_bonus_damage": 1,
+        "applies_stagger_on_pillar": true
+      },
+      "allowed_categories": ["STAFF", "ROD", "HOOKBLADE", "HAMMER", "SHIELD", "TRINKET"],
+      "tags": ["displacement_push", "displacement_pull"],
+      "conflicts_with": ["affix_anchor_root", "affix_self_pull_tether"]
+    },
+    {
+      "id": "affix_extended_pull",
+      "name_key": "AFFIX_EXTENDED_PULL_NAME",
+      "desc_key": "AFFIX_EXTENDED_PULL_DESC",
+      "pool": "A",
+      "min_tier": 1,
+      "rarity_weight": 90,
+      "trigger_phase": "ON_DISPLACEMENT_CALC",
+      "spatial_modifier": {
+        "modifier_type": "PULL_BOOST",
+        "delta_displacement": 1
+      },
+      "allowed_categories": ["HOOKBLADE", "STAFF", "TRINKET"],
+      "tags": ["displacement_pull"],
+      "conflicts_with": ["affix_anchor_root"]
+    },
+    {
+      "id": "affix_wet_splash",
+      "name_key": "AFFIX_WET_SPLASH_NAME",
+      "desc_key": "AFFIX_WET_SPLASH_DESC",
+      "pool": "A",
+      "min_tier": 1,
+      "rarity_weight": 85,
+      "trigger_phase": "ON_ELEMENTAL_CHAIN",
+      "spatial_modifier": {
+        "modifier_type": "APPLY_SURFACE_SPLASH",
+        "spawned_tile_state": "shallow_water",
+        "applies_status": "wet"
+      },
+      "allowed_categories": ["STAFF", "ROD", "LANTERN", "CLOAK", "TRINKET"],
+      "tags": ["element_water", "surface_wet"],
+      "conflicts_with": ["affix_ember_trail", "affix_oil_coat", "affix_fire_ignite"]
+    },
+    {
+      "id": "affix_oil_coat",
+      "name_key": "AFFIX_OIL_COAT_NAME",
+      "desc_key": "AFFIX_OIL_COAT_DESC",
+      "pool": "A",
+      "min_tier": 1,
+      "rarity_weight": 80,
+      "trigger_phase": "POST_HIT_RESOLUTION",
+      "spatial_modifier": {
+        "modifier_type": "APPLY_SURFACE_OIL",
+        "spawned_tile_state": "oil_slick",
+        "duration_turns": 3
+      },
+      "allowed_categories": ["STAFF", "HOOKBLADE", "HAMMER", "LANTERN", "CLOAK", "TRINKET"],
+      "tags": ["element_oil", "surface_oil"],
+      "conflicts_with": ["affix_wet_splash", "affix_slide_ice_trail", "affix_frost_chill"]
+    },
+    {
+      "id": "affix_opening_stride",
+      "name_key": "AFFIX_OPENING_STRIDE_NAME",
+      "desc_key": "AFFIX_OPENING_STRIDE_DESC",
+      "pool": "A",
+      "min_tier": 1,
+      "rarity_weight": 95,
+      "trigger_phase": "ON_UNIT_SLIDE_PATH",
+      "spatial_modifier": {
+        "modifier_type": "FREE_STEP_ON_ENGAGE",
+        "free_dash": 1
+      },
+      "allowed_categories": ["CLOAK", "TRINKET", "HOOKBLADE", "SHIELD"],
+      "tags": ["mobility_dash"],
+      "conflicts_with": ["affix_anchor_root"]
+    },
+    {
+      "id": "affix_wet_lightning_arc",
+      "name_key": "AFFIX_WET_LIGHTNING_ARC_NAME",
+      "desc_key": "AFFIX_WET_LIGHTNING_ARC_DESC",
+      "pool": "B",
+      "min_tier": 3,
+      "rarity_weight": 75,
+      "trigger_phase": "ON_ELEMENTAL_CHAIN",
+      "spatial_modifier": {
+        "modifier_type": "WET_LIGHTNING_ARC",
+        "required_tile": "shallow_water",
+        "arc_element": "LIGHTNING",
+        "arc_damage": 1,
+        "max_bfs_flood_cells": 6
+      },
+      "allowed_categories": ["STAFF", "ROD", "LANTERN", "TRINKET"],
+      "tags": ["element_lightning", "conduit"],
+      "conflicts_with": ["affix_frost_chill", "affix_fire_ignite"]
+    },
+    {
+      "id": "affix_slide_ice_trail",
+      "name_key": "AFFIX_SLIDE_ICE_TRAIL_NAME",
+      "desc_key": "AFFIX_SLIDE_ICE_TRAIL_DESC",
+      "pool": "B",
+      "min_tier": 3,
+      "rarity_weight": 70,
+      "trigger_phase": "ON_UNIT_SLIDE_PATH",
+      "spatial_modifier": {
+        "modifier_type": "ICE_TRAIL_ON_SLIDE",
+        "spawned_tile_state": "sheet_ice",
+        "duration_turns": 2,
+        "preserve_slide_momentum": true
+      },
+      "allowed_categories": ["STAFF", "ROD", "HOOKBLADE", "CLOAK", "TRINKET"],
+      "tags": ["element_frost", "surface_ice"],
+      "conflicts_with": ["affix_ember_trail", "affix_fire_ignite", "affix_oil_coat"]
+    },
+    {
+      "id": "affix_knock_aside_left",
+      "name_key": "AFFIX_KNOCK_ASIDE_LEFT_NAME",
+      "desc_key": "AFFIX_KNOCK_ASIDE_LEFT_DESC",
+      "pool": "B",
+      "min_tier": 3,
+      "rarity_weight": 65,
+      "trigger_phase": "ON_DISPLACEMENT_CALC",
+      "spatial_modifier": {
+        "modifier_type": "CONVERT_TO_KNOCK_ASIDE",
+        "side_sign": -1,
+        "distance": 1
+      },
+      "allowed_categories": ["STAFF", "HAMMER", "SHIELD"],
+      "tags": ["displacement_lateral", "lateral_left"],
+      "conflicts_with": ["affix_knock_aside_right", "affix_self_pull_tether"]
+    },
+    {
+      "id": "affix_knock_aside_right",
+      "name_key": "AFFIX_KNOCK_ASIDE_RIGHT_NAME",
+      "desc_key": "AFFIX_KNOCK_ASIDE_RIGHT_DESC",
+      "pool": "B",
+      "min_tier": 3,
+      "rarity_weight": 65,
+      "trigger_phase": "ON_DISPLACEMENT_CALC",
+      "spatial_modifier": {
+        "modifier_type": "CONVERT_TO_KNOCK_ASIDE",
+        "side_sign": 1,
+        "distance": 1
+      },
+      "allowed_categories": ["STAFF", "HAMMER", "SHIELD"],
+      "tags": ["displacement_lateral", "lateral_right"],
+      "conflicts_with": ["affix_knock_aside_left", "affix_self_pull_tether"]
+    },
+    {
+      "id": "affix_ember_trail",
+      "name_key": "AFFIX_EMBER_TRAIL_NAME",
+      "desc_key": "AFFIX_EMBER_TRAIL_DESC",
+      "pool": "B",
+      "min_tier": 3,
+      "rarity_weight": 65,
+      "trigger_phase": "ON_UNIT_SLIDE_PATH",
+      "spatial_modifier": {
+        "modifier_type": "EMBER_TRAIL_ON_SLIDE",
+        "spawned_tile_state": "burning_ember",
+        "duration_turns": 2
+      },
+      "allowed_categories": ["STAFF", "LANTERN", "CLOAK", "TRINKET"],
+      "tags": ["element_fire", "surface_fire"],
+      "conflicts_with": ["affix_slide_ice_trail", "affix_wet_splash", "affix_frost_chill"]
+    },
+    {
+      "id": "affix_smoke_screen",
+      "name_key": "AFFIX_SMOKE_SCREEN_NAME",
+      "desc_key": "AFFIX_SMOKE_SCREEN_DESC",
+      "pool": "B",
+      "min_tier": 3,
+      "rarity_weight": 60,
+      "trigger_phase": "POST_HIT_RESOLUTION",
+      "spatial_modifier": {
+        "modifier_type": "SPAWN_SMOKE_CLOUD",
+        "gas_state": "smoke_cloud",
+        "duration_turns": 2
+      },
+      "allowed_categories": ["CLOAK", "LANTERN", "TRINKET", "HOOKBLADE"],
+      "tags": ["gas_smoke", "los_block"],
+      "conflicts_with": ["affix_wind_clear_smoke"]
+    },
+    {
+      "id": "affix_wall_rebound",
+      "name_key": "AFFIX_WALL_REBOUND_NAME",
+      "desc_key": "AFFIX_WALL_REBOUND_DESC",
+      "pool": "C",
+      "min_tier": 5,
+      "rarity_weight": 55,
+      "trigger_phase": "ON_DISPLACEMENT_CALC",
+      "spatial_modifier": {
+        "modifier_type": "WALL_REBOUND",
+        "rebound_distance": 1,
+        "adjacent_stagger": true
+      },
+      "allowed_categories": ["STAFF", "HAMMER", "SHIELD", "HOOKBLADE"],
+      "tags": ["displacement_rebound", "slam_synergy"],
+      "conflicts_with": ["affix_anchor_root", "affix_swap_on_hit"]
+    },
+    {
+      "id": "affix_swap_on_hit",
+      "name_key": "AFFIX_SWAP_ON_HIT_NAME",
+      "desc_key": "AFFIX_SWAP_ON_HIT_DESC",
+      "pool": "C",
+      "min_tier": 5,
+      "rarity_weight": 45,
+      "trigger_phase": "POST_HIT_RESOLUTION",
+      "spatial_modifier": {
+        "modifier_type": "SWAP_COORDS_WITH_TARGET",
+        "ignores_ground_hazards_during_swap": true
+      },
+      "allowed_categories": ["HOOKBLADE", "STAFF", "CLOAK", "TRINKET"],
+      "tags": ["displacement_swap"],
+      "conflicts_with": ["affix_wall_rebound", "affix_anchor_root"]
+    },
+    {
+      "id": "affix_fire_ignite",
+      "name_key": "AFFIX_FIRE_IGNITE_NAME",
+      "desc_key": "AFFIX_FIRE_IGNITE_DESC",
+      "pool": "C",
+      "min_tier": 5,
+      "rarity_weight": 55,
+      "trigger_phase": "ON_ELEMENTAL_CHAIN",
+      "spatial_modifier": {
+        "modifier_type": "IGNITE_TARGET_CELL",
+        "element": "FIRE",
+        "duration_turns": 2
+      },
+      "allowed_categories": ["STAFF", "ROD", "LANTERN", "HAMMER", "TRINKET"],
+      "tags": ["element_fire", "ignition"],
+      "conflicts_with": ["affix_slide_ice_trail", "affix_wet_splash", "affix_frost_chill", "affix_wet_lightning_arc"]
+    },
+    {
+      "id": "affix_frost_chill",
+      "name_key": "AFFIX_FROST_CHILL_NAME",
+      "desc_key": "AFFIX_FROST_CHILL_DESC",
+      "pool": "C",
+      "min_tier": 5,
+      "rarity_weight": 55,
+      "trigger_phase": "ON_ELEMENTAL_CHAIN",
+      "spatial_modifier": {
+        "modifier_type": "FREEZE_TARGET_CELL",
+        "element": "FROST",
+        "duration_turns": 2
+      },
+      "allowed_categories": ["STAFF", "ROD", "CLOAK", "SHIELD", "TRINKET"],
+      "tags": ["element_frost", "freeze"],
+      "conflicts_with": ["affix_ember_trail", "affix_fire_ignite", "affix_oil_coat", "affix_wet_lightning_arc"]
+    },
+    {
+      "id": "affix_wind_clear_smoke",
+      "name_key": "AFFIX_WIND_CLEAR_SMOKE_NAME",
+      "desc_key": "AFFIX_WIND_CLEAR_SMOKE_DESC",
+      "pool": "C",
+      "min_tier": 5,
+      "rarity_weight": 50,
+      "trigger_phase": "ON_ELEMENTAL_CHAIN",
+      "spatial_modifier": {
+        "modifier_type": "WIND_GUST_CELL",
+        "element": "WIND",
+        "clear_gas": true
+      },
+      "allowed_categories": ["STAFF", "CLOAK", "LANTERN", "TRINKET"],
+      "tags": ["element_wind", "los_clear"],
+      "conflicts_with": ["affix_smoke_screen"]
+    },
+    {
+      "id": "affix_self_pull_tether",
+      "name_key": "AFFIX_SELF_PULL_TETHER_NAME",
+      "desc_key": "AFFIX_SELF_PULL_TETHER_DESC",
+      "pool": "C",
+      "min_tier": 5,
+      "rarity_weight": 45,
+      "trigger_phase": "POST_HIT_RESOLUTION",
+      "spatial_modifier": {
+        "modifier_type": "PULL_SELF_TO_TARGET",
+        "stop_adjacent": true
+      },
+      "allowed_categories": ["HOOKBLADE", "CLOAK", "SHIELD"],
+      "tags": ["displacement_pull", "self_reposition"],
+      "conflicts_with": ["affix_knockback_boost", "affix_knock_aside_left", "affix_knock_aside_right", "affix_anchor_root"]
+    },
+    {
+      "id": "affix_kinetic_chain",
+      "name_key": "AFFIX_KINETIC_CHAIN_NAME",
+      "desc_key": "AFFIX_KINETIC_CHAIN_DESC",
+      "pool": "D",
+      "min_tier": 7,
+      "rarity_weight": 40,
+      "trigger_phase": "ON_DISPLACEMENT_CALC",
+      "spatial_modifier": {
+        "modifier_type": "KINETIC_CHAIN_TRANSFER",
+        "chain_momentum": true
+      },
+      "allowed_categories": ["STAFF", "HAMMER", "SHIELD", "TRINKET"],
+      "tags": ["momentum_chain", "slam_synergy"],
+      "conflicts_with": ["affix_anchor_root"]
+    },
+    {
+      "id": "affix_pillar_raiser",
+      "name_key": "AFFIX_PILLAR_RAISER_NAME",
+      "desc_key": "AFFIX_PILLAR_RAISER_DESC",
+      "pool": "D",
+      "min_tier": 7,
+      "rarity_weight": 35,
+      "trigger_phase": "POST_HIT_RESOLUTION",
+      "spatial_modifier": {
+        "modifier_type": "RAISE_CRACKED_PILLAR",
+        "structural_hp": 1
+      },
+      "allowed_categories": ["HAMMER", "SHIELD", "STAFF"],
+      "tags": ["terrain_pillar"],
+      "conflicts_with": ["affix_phase_vault_bypass"]
+    },
+    {
+      "id": "affix_rune_refract",
+      "name_key": "AFFIX_RUNE_REFRACT_NAME",
+      "desc_key": "AFFIX_RUNE_REFRACT_DESC",
+      "pool": "D",
+      "min_tier": 7,
+      "rarity_weight": 38,
+      "trigger_phase": "ON_ELEMENTAL_CHAIN",
+      "spatial_modifier": {
+        "modifier_type": "RUNE_PULSE_BRIDGE",
+        "element": "ARCANE",
+        "bonus_ring": 1
+      },
+      "allowed_categories": ["ROD", "LANTERN", "TRINKET", "STAFF"],
+      "tags": ["element_arcane", "rune_synergy"],
+      "conflicts_with": ["affix_anchor_root"]
+    },
+    {
+      "id": "affix_anchor_root",
+      "name_key": "AFFIX_ANCHOR_ROOT_NAME",
+      "desc_key": "AFFIX_ANCHOR_ROOT_DESC",
+      "pool": "D",
+      "min_tier": 7,
+      "rarity_weight": 35,
+      "trigger_phase": "POST_HIT_RESOLUTION",
+      "spatial_modifier": {
+        "modifier_type": "APPLY_ROOT_AND_STAGGER",
+        "root_turns": 1
+      },
+      "allowed_categories": ["HAMMER", "SHIELD", "TRINKET"],
+      "tags": ["status_root", "anti_displacement"],
+      "conflicts_with": [
+        "affix_knockback_boost",
+        "affix_extended_pull",
+        "affix_wall_rebound",
+        "affix_swap_on_hit",
+        "affix_kinetic_chain",
+        "affix_opening_stride",
+        "affix_self_pull_tether"
+      ]
+    },
+    {
+      "id": "affix_gale_skate_boost",
+      "name_key": "AFFIX_GALE_SKATE_BOOST_NAME",
+      "desc_key": "AFFIX_GALE_SKATE_BOOST_DESC",
+      "pool": "D",
+      "min_tier": 7,
+      "rarity_weight": 38,
+      "trigger_phase": "ON_UNIT_SLIDE_PATH",
+      "spatial_modifier": {
+        "modifier_type": "EXTEND_SLIDE_GUST",
+        "extra_slide_cells": 2
+      },
+      "allowed_categories": ["CLOAK", "STAFF", "TRINKET"],
+      "tags": ["element_wind", "surface_ice"],
+      "conflicts_with": ["affix_ember_trail", "affix_fire_ignite"]
+    },
+    {
+      "id": "affix_echo_cast",
+      "name_key": "AFFIX_ECHO_CAST_NAME",
+      "desc_key": "AFFIX_ECHO_CAST_DESC",
+      "pool": "E",
+      "min_tier": 9,
+      "rarity_weight": 25,
+      "trigger_phase": "POST_HIT_RESOLUTION",
+      "spatial_modifier": {
+        "modifier_type": "ECHO_ELEMENTAL_PULSE",
+        "echo_damage": 1
+      },
+      "allowed_categories": ["STAFF", "ROD", "LANTERN", "TRINKET"],
+      "tags": ["element_arcane", "echo_cast"],
+      "conflicts_with": ["affix_anchor_root"]
+    },
+    {
+      "id": "affix_phase_vault_bypass",
+      "name_key": "AFFIX_PHASE_VAULT_BYPASS_NAME",
+      "desc_key": "AFFIX_PHASE_VAULT_BYPASS_DESC",
+      "pool": "E",
+      "min_tier": 9,
+      "rarity_weight": 25,
+      "trigger_phase": "ON_UNIT_SLIDE_PATH",
+      "spatial_modifier": {
+        "modifier_type": "PHASE_VAULT_THROUGH_PILLAR",
+        "preserve_pillar": true
+      },
+      "allowed_categories": ["CLOAK", "HOOKBLADE", "TRINKET"],
+      "tags": ["mobility_phase"],
+      "conflicts_with": ["affix_pillar_raiser"]
+    },
+    {
+      "id": "affix_resonance_cascade",
+      "name_key": "AFFIX_RESONANCE_CASCADE_NAME",
+      "desc_key": "AFFIX_RESONANCE_CASCADE_DESC",
+      "pool": "E",
+      "min_tier": 9,
+      "rarity_weight": 24,
+      "trigger_phase": "ON_ELEMENTAL_CHAIN",
+      "spatial_modifier": {
+        "modifier_type": "RESONANCE_OVERCHARGE",
+        "max_bfs_bonus": 4
+      },
+      "allowed_categories": ["ROD", "STAFF", "LANTERN", "TRINKET"],
+      "tags": ["element_arcane", "rune_synergy"],
+      "conflicts_with": ["affix_fire_ignite"]
+    },
+    {
+      "id": "affix_over_pull_slam",
+      "name_key": "AFFIX_OVER_PULL_SLAM_NAME",
+      "desc_key": "AFFIX_OVER_PULL_SLAM_DESC",
+      "pool": "E",
+      "min_tier": 9,
+      "rarity_weight": 25,
+      "trigger_phase": "ON_DISPLACEMENT_CALC",
+      "spatial_modifier": {
+        "modifier_type": "OVER_PULL_SLAM",
+        "over_pull_slam": true
+      },
+      "allowed_categories": ["HOOKBLADE", "HAMMER", "SHIELD"],
+      "tags": ["displacement_pull", "slam_synergy"],
+      "conflicts_with": ["affix_anchor_root", "affix_swap_on_hit"]
+    }
+  ]
+}
