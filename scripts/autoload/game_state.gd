@@ -150,6 +150,7 @@ func drop_inventory_item(instance_id: String) -> bool:
 	if idx < 0:
 		return false
 	inventory_items.remove_at(idx)
+	RunesmithTransferLogic.on_inventory_item_dropped(self, instance_id)
 	EventBus.item_dropped.emit(instance_id)
 	EventBus.inventory_changed.emit()
 	return true

@@ -89,28 +89,68 @@ static func execute_transfer(
 static func erase_pending_loot_by_id(gs: Node, instance_id: String) -> void:
 	if gs == null or instance_id.is_empty():
 		return
-	var pend: Variant = gs.get("rift_pending_loot")
-	if not (pend is Array):
-		return
-	var arr: Array = pend as Array
+	_erase_by_id(gs.get("rift_pending_loot"), instance_id)
+
+
+static func is_item_equipped(gs: Node, item: ItemInstance) -> bool:
+	if gs == null or item == null:
+		return false
+	for slot: StringName in ItemInstance.VALID_SLOTS:
+		var eq: ItemInstance = gs.call("get_equipped_item", slot) as ItemInstance
+		if eq != null and (eq == item or (not item.instance_id.is_empty() and eq.instance_id == item.instance_id)):
+			return true
+	return false
+
+
+static func erase_item_from_all_lists(gs: Node, item: ItemInstance) -> Dictionary:
+	if gs == null or item == null:
+		return {"removed": false, "run_modified": false, "stash_modified": false}
+	var inv_rm: bool = _erase_by_id_or_ref(gs.get("inventory_items"), item)
+	var pend_rm: bool = _erase_by_id_or_ref(gs.get("rift_pending_loot"), item)
+	var stash_rm: bool = _erase_by_id_or_ref(gs.get("banked_loot_stash"), item)
+	return {
+		"removed": inv_rm or pend_rm or stash_rm,
+		"run_modified": inv_rm or pend_rm,
+		"stash_modified": stash_rm,
+	}
+
+
+static func on_inventory_item_dropped(gs: Node, instance_id: String) -> void:
+	erase_pending_loot_by_id(gs, instance_id)
+	if gs != null and gs.is_inside_tree():
+		var sm: Node = gs.get_node_or_null("/root/SaveManager")
+		if sm != null and sm.has_method("has_snapshot") and bool(sm.call("has_snapshot")) and sm.has_method("autosave_turn_snapshot"):
+			sm.call("autosave_turn_snapshot")
+
+
+static func salvage_from_game_state(gs: Node, item: ItemInstance) -> bool:
+	if item == null or gs == null or is_item_equipped(gs, item):
+		return false
+	var res: Dictionary = erase_item_from_all_lists(gs, item)
+	return bool(res.get("removed", false))
+
+
+static func _erase_by_id(arr_v: Variant, instance_id: String) -> bool:
+	if not (arr_v is Array) or instance_id.is_empty():
+		return false
+	var arr: Array = arr_v as Array
+	var removed: bool = false
 	for i: int in range(arr.size() - 1, -1, -1):
 		var it: ItemInstance = arr[i] as ItemInstance
 		if it != null and it.instance_id == instance_id:
 			arr.remove_at(i)
+			removed = true
+	return removed
 
 
-static func salvage_from_game_state(gs: Node, item: ItemInstance) -> bool:
-	if item == null or gs == null:
+static func _erase_by_id_or_ref(arr_v: Variant, item: ItemInstance) -> bool:
+	if not (arr_v is Array) or item == null:
 		return false
-	var inv: Array = gs.get("inventory_items") as Array
-	var inv_idx: int = inv.find(item)
-	if inv_idx >= 0:
-		inv.remove_at(inv_idx)
-		erase_pending_loot_by_id(gs, item.instance_id)
-		return true
-	var stash: Array = gs.get("banked_loot_stash") as Array
-	var st_idx: int = stash.find(item)
-	if st_idx >= 0:
-		stash.remove_at(st_idx)
-		return true
-	return false
+	var arr: Array = arr_v as Array
+	var removed: bool = false
+	for i: int in range(arr.size() - 1, -1, -1):
+		var it: ItemInstance = arr[i] as ItemInstance
+		if it != null and (it == item or (not item.instance_id.is_empty() and it.instance_id == item.instance_id)):
+			arr.remove_at(i)
+			removed = true
+	return removed

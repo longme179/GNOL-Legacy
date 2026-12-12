@@ -77,6 +77,7 @@ func open_waypoint_modal(floor_idx: int, pending_count: int, next_tier: int) -> 
 	if gs != null:
 		gs.call("push_modal", WAYPOINT_MODAL_ID)
 	_focus_guard.set_active_focus_root(_wp_card, _btn_extract)
+	_refresh_waypoint_button_visuals()
 
 
 func close_waypoint_modal() -> void:
@@ -104,6 +105,7 @@ func step_selection(delta: int) -> void:
 	_selected_option = posmod(_selected_option + delta, 2)
 	var target: Button = _btn_extract if _selected_option == 0 else _btn_descend
 	_focus_guard.set_active_focus_root(_wp_card, target)
+	_refresh_waypoint_button_visuals()
 
 
 func confirm_selection() -> void:
@@ -169,9 +171,36 @@ func _build_waypoint_modal() -> void:
 
 	_wp_title = _make_label(vbox, 20, Color(0.99, 0.90, 0.65))
 	_wp_desc = _make_label(vbox, 14, Color(0.88, 0.90, 0.94))
-	_btn_extract = _make_button(vbox, func() -> void: _selected_option = 0; confirm_selection())
-	_btn_descend = _make_button(vbox, func() -> void: _selected_option = 1; confirm_selection())
+	_btn_extract = _make_button(vbox, _on_waypoint_button_pressed.bind(0))
+	_btn_descend = _make_button(vbox, _on_waypoint_button_pressed.bind(1))
+	_btn_extract.focus_entered.connect(_on_waypoint_button_focused.bind(0))
+	_btn_descend.focus_entered.connect(_on_waypoint_button_focused.bind(1))
 	FocusGuard.wire_vertical_focus_loop([_btn_extract, _btn_descend])
+
+
+func _on_waypoint_button_focused(option_idx: int) -> void:
+	if not _wp_open:
+		return
+	_selected_option = clampi(option_idx, 0, 1)
+	_refresh_waypoint_button_visuals()
+
+
+func _on_waypoint_button_pressed(option_idx: int) -> void:
+	if not _wp_open:
+		return
+	_selected_option = clampi(option_idx, 0, 1)
+	confirm_selection()
+
+
+func _refresh_waypoint_button_visuals() -> void:
+	if _btn_extract == null or _btn_descend == null:
+		return
+	var btns: Array[Button] = [_btn_extract, _btn_descend]
+	for i: int in range(btns.size()):
+		var active: bool = i == _selected_option
+		var col: Color = Color(0.99, 0.90, 0.56) if active else Color(0.78, 0.80, 0.86)
+		btns[i].add_theme_color_override("font_color", col)
+		btns[i].add_theme_color_override("font_focus_color", Color(1.0, 0.95, 0.65))
 
 
 func _make_style(bg: Color, border: Color, bw: int) -> StyleBoxFlat:
