@@ -83,6 +83,8 @@ func get_cosmetic(cosmetic_id: String) -> Dictionary: return cosmetics_by_id.get
 func get_cosmetics_for_slot(slot: StringName) -> Array[Dictionary]: return ResourceRegistryCosmetics.get_cosmetics_for_slot(cosmetics_by_id, slot)
 func get_all_cosmetics() -> Array[Dictionary]: return ResourceRegistryCosmetics.get_all_cosmetics(cosmetics_by_id)
 func get_dye_palette(palette_id: String) -> Dictionary: return dye_palettes_by_id.get(palette_id, {}) as Dictionary
+func get_all_dye_palettes() -> Array[Dictionary]: return ResourceRegistryCosmetics.get_all_dye_palettes(dye_palettes_by_id)
+func get_dye_palettes_by_finish(finish: String) -> Array[Dictionary]: return ResourceRegistryCosmetics.get_dye_palettes_by_finish(dye_palettes_by_id, finish)
 func get_default_hideout() -> Dictionary: return default_hideout.duplicate(true)
 func get_biome(biome_id: String) -> Dictionary: return biomes_by_id.get(biome_id, {}) as Dictionary
 func get_poi_template(poi_id: String) -> Dictionary: return poi_templates_by_id.get(poi_id, {}) as Dictionary

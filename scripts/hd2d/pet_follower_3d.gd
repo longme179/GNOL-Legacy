@@ -38,6 +38,8 @@ func _ready() -> void:
 			bus.connect(&"game_mode_changed", _on_game_mode_changed)
 		if not bus.is_connected(&"dye_palette_changed", _on_dye_palette_changed):
 			bus.connect(&"dye_palette_changed", _on_dye_palette_changed)
+		if not bus.is_connected(&"transmog_changed", _on_transmog_changed):
+			bus.connect(&"transmog_changed", _on_transmog_changed)
 	var gs: Node = get_node_or_null("/root/GameState")
 	if gs != null:
 		owner_cell = gs.get("player_cell") as Vector2i
@@ -201,3 +203,11 @@ func _on_actor_moved(actor_id: StringName, from_cell: Vector2i, to_cell: Vector2
 
 func _on_game_mode_changed(new_mode: int) -> void: sync_mode(new_mode)
 func _on_dye_palette_changed(_palette_index: int, palette_id: StringName) -> void: apply_palette_by_id(palette_id)
+func _on_transmog_changed(showcase: Dictionary) -> void:
+	var eq: Variant = showcase.get("equipped_cosmetics", {})
+	if eq is Dictionary and (eq as Dictionary).has("pet"):
+		apply_pet(str((eq as Dictionary).get("pet", "")), _cached_registry)
+	var sd: Variant = showcase.get("slot_dyes", {})
+	var gdye: String = str(showcase.get("active_dye_palette_id", "dye_guild_classic"))
+	var pdye: String = str((sd as Dictionary).get("pet", gdye)) if sd is Dictionary else gdye
+	apply_palette_by_id(StringName(pdye), _cached_registry)

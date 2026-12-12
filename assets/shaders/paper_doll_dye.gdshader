@@ -66,7 +66,8 @@ void fragment() {
 
 	if (is_dyed_pixel && glow_strength > 0.0) {
 		float glow_mask = is_accent_pixel ? 1.0 : 0.22;
-		EMISSION = final_rgb * (glow_strength * glow_mask);
+		float celestial_shimmer = (is_accent_pixel && glow_strength >= 0.55) ? (0.85 + 0.15 * sin(TIME * 2.4 + UV.y * 8.0)) : 1.0;
+		EMISSION = final_rgb * (glow_strength * glow_mask * celestial_shimmer);
 	} else {
 		EMISSION = vec3(0.0);
 	}

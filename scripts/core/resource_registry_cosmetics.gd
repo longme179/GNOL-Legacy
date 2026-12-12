@@ -70,6 +70,17 @@ static func get_all_dye_palettes(dye_palettes_by_id: Dictionary) -> Array[Dictio
 	return out
 
 
+static func get_dye_palettes_by_finish(dye_palettes_by_id: Dictionary, finish: String) -> Array[Dictionary]:
+	var target_finish: String = finish.strip_edges().to_lower()
+	if target_finish.is_empty() or target_finish == "all":
+		return get_all_dye_palettes(dye_palettes_by_id)
+	var out: Array[Dictionary] = []
+	for rec: Dictionary in get_all_dye_palettes(dye_palettes_by_id):
+		if str(rec.get("material_finish", "")).to_lower() == target_finish:
+			out.append(rec)
+	return out
+
+
 static func apply_palette_uniforms(mat: ShaderMaterial, allow_dye: bool, palette: Dictionary) -> void:
 	if mat == null:
 		return

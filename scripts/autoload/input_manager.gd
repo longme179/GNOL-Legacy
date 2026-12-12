@@ -87,6 +87,7 @@ func get_bindings(preset_id: StringName) -> Dictionary:
 		&"action_inventory": [KEY_I],
 		&"action_codex": [KEY_C],
 		&"action_runesmith": [KEY_G],
+		&"action_wardrobe": [KEY_U],
 		&"ui_tab_prev": [KEY_Q],
 		&"ui_tab_next": [KEY_E],
 		&"action_socket_rune": [KEY_R],

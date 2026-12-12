@@ -24,6 +24,7 @@ const ANIM_COLUMNS: Dictionary = {&"idle": 0, &"walk": 1, &"action": 2, &"hit": 
 const PALETTE_PRESETS: Dictionary = ResourceRegistryCosmetics.PALETTE_PRESETS
 
 @export var dye_shader: Shader
+@export var follow_global_events: bool = true
 
 var _layer_sprites: Dictionary = {}
 var _layer_sprites_by_slot: Dictionary = {}
@@ -39,15 +40,21 @@ var _cached_registry: ResourceRegistry = null
 
 func _ready() -> void:
 	_ensure_initialized()
-	var bus: Node = get_node_or_null("/root/EventBus")
-	if bus != null:
-		if not bus.is_connected(&"dye_palette_changed", _on_dye_palette_changed):
-			bus.connect(&"dye_palette_changed", _on_dye_palette_changed)
-		if not bus.is_connected(&"actor_moved", _on_actor_moved):
-			bus.connect(&"actor_moved", _on_actor_moved)
+	if follow_global_events:
+		var bus: Node = get_node_or_null("/root/EventBus")
+		if bus != null:
+			if not bus.is_connected(&"dye_palette_changed", _on_dye_palette_changed):
+				bus.connect(&"dye_palette_changed", _on_dye_palette_changed)
+			if not bus.is_connected(&"actor_moved", _on_actor_moved):
+				bus.connect(&"actor_moved", _on_actor_moved)
+			if not bus.is_connected(&"transmog_changed", _on_transmog_changed):
+				bus.connect(&"transmog_changed", _on_transmog_changed)
 	var gs: Node = get_node_or_null("/root/GameState")
-	if gs != null:
-		apply_palette_by_id(gs.call("get_active_dye_id") as StringName)
+	if gs != null and follow_global_events:
+		if gs.get("meta_progression") is Dictionary and (gs.get("meta_progression") as Dictionary).has("transmog_profile"):
+			TransmogProfile.apply_to_rig(self, gs, _cached_registry)
+		else:
+			apply_palette_by_id(gs.call("get_active_dye_id") as StringName)
 		apply_facing(gs.get("player_facing") as Vector2i)
 	else:
 		apply_palette_by_id(&"DYE_GUILD_CLASSIC")
@@ -205,6 +212,7 @@ func _get_registry(explicit: ResourceRegistry) -> ResourceRegistry:
 
 
 func _on_dye_palette_changed(_palette_index: int, palette_id: StringName) -> void: apply_palette_by_id(palette_id)
+func _on_transmog_changed(showcase: Dictionary) -> void: TransmogProfile.apply_showcase_to_rig(self, showcase, _cached_registry)
 func _on_actor_moved(actor_id: StringName, _from_cell: Vector2i, _to_cell: Vector2i, facing: Vector2i) -> void:
 	if actor_id == PLAYER_ACTOR_ID:
 		apply_facing(facing)

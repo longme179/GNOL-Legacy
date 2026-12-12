@@ -79,3 +79,6 @@ signal run_finished_or_abandoned(completed: bool)
 
 ## Emitted by TurnManager when GameState.current_mode transitions between exploration and combat.
 signal game_mode_changed(new_mode: int)
+
+## Emitted by TransmogProfile / WardrobeModal when active cosmetic preset or dye changes.
+signal transmog_changed(showcase: Dictionary)

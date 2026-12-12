@@ -36,6 +36,7 @@ static func ensure_defaults(meta: Dictionary) -> Dictionary:
 	meta["archive_shards"] = maxi(0, int(meta.get("archive_shards", 0)))
 	meta["guild_gold"] = maxi(0, int(meta.get("guild_gold", 0)))
 	meta["hideout_fame"] = maxi(0, int(meta.get("hideout_fame", 0)))
+	TransmogProfile.ensure_in_meta(meta)
 	return meta
 
 
@@ -153,6 +154,7 @@ static func serialize_meta(meta: Dictionary) -> Dictionary:
 		if entry is Dictionary:
 			stash_out.append(CombatActorState._normalize_dict_numbers((entry as Dictionary).duplicate(true)))
 	out["banked_stash"] = stash_out
+	out["transmog_profile"] = TransmogProfile.serialize_from_meta(meta)
 	return out
 
 
@@ -192,6 +194,7 @@ static func deserialize_meta(raw: Dictionary) -> Dictionary:
 		for s_entry: Variant in raw_stash as Array:
 			if s_entry is Dictionary:
 				stash_arr.append(CombatActorState._normalize_dict_numbers((s_entry as Dictionary).duplicate(true)))
+	TransmogProfile.deserialize_into_meta(out, raw.get("transmog_profile", null))
 	return out
 
 

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/wardrobe_modal.gd" id="1_wardrobe"]
+[ext_resource type="Script" path="res://scripts/ui/focus_guard.gd" id="2_focus"]
+
+[node name="WardrobeModal" type="CanvasLayer"]
+process_mode = 3
+layer = 26
+visible = false
+script = ExtResource("1_wardrobe")
+
+[node name="FocusGuard" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("2_focus")

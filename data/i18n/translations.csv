@@ -700,3 +700,82 @@ COSMETIC_FRAME_TWILIGHT_CROWN_DESC,"Regal amethyst and gold nameplate awarded to
 TITLE_FRAME_DEFAULT_TITLE,Guild Archivist
 UI_UNKNOWN_ARCHIVIST,Archivist
 HUD_MODE_HIDEOUT_BUILD,Hideout Build Mode (Keyboard-Only)
+DYE_MOSS_LINEN,Moss & Linen
+DYE_MOSS_LINEN_DESC,"Soft forest moss wool paired with natural unbleached linen and warm ochre trim."
+DYE_SLATE_VELVET,Slate Archive Velvet
+DYE_SLATE_VELVET_DESC,"Muted flagstone slate cloth finished with silver-blue piping and copper clasps."
+DYE_TERRACOTTA_CLOAK,Terracotta Kiln
+DYE_TERRACOTTA_CLOAK_DESC,"Sun-baked clay wool accented by desert sandstone and verdigris patina."
+DYE_PARCHMENT_INK,Parchment & Inkwell
+DYE_PARCHMENT_INK_DESC,"Crisp vellum cream robes contrasted against deep charcoal ink and wax-seal crimson."
+DYE_CONSERVATORY_SAGE,Conservatory Sage
+DYE_CONSERVATORY_SAGE_DESC,"Botanical sage twill woven with dry reed trim and pale seafoam thread."
+DYE_BRASS_ASTROLABE,Brass Astrolabe
+DYE_BRASS_ASTROLABE_DESC,"Deep surveyor navy paired with burnished brass plating and cyan lens accents."
+DYE_SILVER_BASTION,Silver Bastion
+DYE_SILVER_BASTION_DESC,"Polished steel-gray mail trimmed in frost white and guild heraldic rose."
+DYE_COPPER_AQUEDUCT,Copper Aqueduct
+DYE_COPPER_AQUEDUCT_DESC,"Burnished copper-plate sheen offset by patina teal trim and storm-amber rivets."
+DYE_OBSIDIAN_GILT,Obsidian & Gilt
+DYE_OBSIDIAN_GILT_DESC,"Smoked basalt armor chased with gleaming gold leaf and hearth-ember gems."
+DYE_ROSE_BRONZE,Rose Bronze
+DYE_ROSE_BRONZE_DESC,"Warm plum-bronze alloy accented with rose-gold filigree and ivory clasps."
+DYE_HEARTH_LANTERN,Hearth Lantern
+DYE_HEARTH_LANTERN_DESC,"Cozy hearthwood russet woven with glowing amber-glass lantern filaments."
+DYE_JADE_LANTERN,Jade Lantern
+DYE_JADE_LANTERN_DESC,"Deep pine silk illuminated by pale jade thread and sunlit firefly accents."
+DYE_STORM_ARC,Voltaic Storm Arc
+DYE_STORM_ARC_DESC,"Stormcloud indigo cloth crackling with luminous cyan aqueduct conduits."
+DYE_FROSTGLASS_PRISM,Frostglass Prism
+DYE_FROSTGLASS_PRISM_DESC,"Glacial sky-blue weave shimmering with pale frostlight facets."
+DYE_AMBER_SPORE,Amber Sporeglow
+DYE_AMBER_SPORE_DESC,"Woodland bark cloth dusted with bioluminescent moss spores and golden pollen."
+DYE_ASTRAL_INDIGO,Astral Indigo
+DYE_ASTRAL_INDIGO_DESC,"Deep night-sky indigo infused with shimmering celestial star-thread."
+DYE_AURORA_VEIL,Aurora Veil
+DYE_AURORA_VEIL_DESC,"Polar teal silk laced with dancing emerald shimmer and warm starlight gold."
+DYE_SOLAR_ZENITH,Solar Zenith
+DYE_SOLAR_ZENITH_DESC,"Dusk-plum velvet ablaze with radiant solar-gold constellations."
+DYE_NEBULA_ROSE,Nebula Rose
+DYE_NEBULA_ROSE_DESC,"Twilight rose-violet mantle dusted with crystalline nebula luminescence."
+DYE_STARLIGHT_SOVEREIGN,Starlight Sovereign
+DYE_STARLIGHT_SOVEREIGN_DESC,"Midnight observatory silk crowned with pulsing starlight gold sigils."
+WARDROBE_TITLE,ARCHIVIST WARDROBE & DYE STUDIO
+WARDROBE_CONTROLS_HINT,"[1-5] Presets | [Q/E] Slot / Dye Studio | [W/S/J/K] Browse | [F] Finish Filter | [A/D] Dye Target | [R] Rotate 3D | [Enter/Space] Apply | [X] Clear | [Esc/U] Close"
+WARDROBE_PRESET_BAR,"Outfit Preset {active}/5  |  Global Dye: {dye}  |  Slot Overrides: {overrides}"
+WARDROBE_SLOT_BODY,Body
+WARDROBE_SLOT_HAIR,Hair
+WARDROBE_SLOT_HAT,Hat
+WARDROBE_SLOT_ARMOR,Armor
+WARDROBE_SLOT_CLOAK_WINGS,Cloak/Wings
+WARDROBE_SLOT_WEAPON,Weapon
+WARDROBE_SLOT_AURA_VFX,Aura VFX
+WARDROBE_SLOT_PET,Pet
+WARDROBE_SLOT_TITLE_FRAME,Title Frame
+WARDROBE_SLOT_DYE_STUDIO,Dye Studio
+WARDROBE_DYE_TARGET_FULL,Target: Full Body (All Slots)
+WARDROBE_DYE_TARGET_SLOT,"Target: {slot} Override"
+WARDROBE_FINISH_ALL,All Finishes
+WARDROBE_FINISH_MATTE,Matte
+WARDROBE_FINISH_METALLIC,Metallic
+WARDROBE_FINISH_GLOW,Glow
+WARDROBE_FINISH_CELESTIAL,Celestial
+WARDROBE_PREVIEW_FACING,"3D Preview Facing: {dir} [R to Rotate]"
+WARDROBE_ENTRY_COSMETIC,"[{tag}] {name} ({rarity})"
+WARDROBE_ENTRY_DYE,"[{tag}] {name} [{finish}]"
+WARDROBE_EMPTY_LIST,No cosmetics or dye palettes match this filter.
+WARDROBE_TAG_EQUIPPED,EQUIPPED
+WARDROBE_TAG_ACTIVE,ACTIVE
+WARDROBE_TAG_UNLOCKED,UNLOCKED
+WARDROBE_TAG_LOCKED,LOCKED
+WARDROBE_STATUS_READY,Select an unlocked cosmetic or press Q/E for Dye Studio. Gear stats never overwrite your Wardrobe!
+WARDROBE_STATUS_PRESET,"Switched to Outfit Preset {preset}."
+WARDROBE_STATUS_EQUIPPED,"Equipped {name} into {slot} (saved to profile)."
+WARDROBE_STATUS_CLEARED,"Cleared {slot} slot (saved to profile)."
+WARDROBE_STATUS_DYE_GLOBAL,"Applied {dye} across all dyeable slots (saved to profile)."
+WARDROBE_STATUS_DYE_SLOT,"Applied {dye} override to {slot} (saved to profile)."
+WARDROBE_STATUS_DYE_SLOT_CLEARED,"Cleared per-slot dye override for {slot}; reverted to global dye."
+WARDROBE_ERR_LOCKED,"Locked: unlock via {source}."
+WARDROBE_ERR_NOT_DYEABLE,"This slot does not support palette dyes."
+WARDROBE_DETAIL_COSMETIC,"{name}\nSlot: {slot} | Rarity: {rarity} | Unlock: {source}\n{desc}"
+WARDROBE_DETAIL_DYE,"{name} ({finish})\nMetallic: {metallic} | Roughness: {roughness} | Glow: {glow} | Unlock: {source}\n{desc}"
