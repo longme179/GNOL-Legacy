@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "tiles": [
+    {
+      "id": "shallow_water",
+      "name_key": "TILE_SHALLOW_WATER",
+      "desc_key": "TILE_SHALLOW_WATER_DESC",
+      "category": "BASE_TERRAIN",
+      "walkable": true,
+      "blocks_los": false,
+      "default_ttl": -1,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_shallow_water.png"
+    },
+    {
+      "id": "moss_grass",
+      "name_key": "TILE_MOSS_GRASS",
+      "desc_key": "TILE_MOSS_GRASS_DESC",
+      "category": "BASE_TERRAIN",
+      "walkable": true,
+      "blocks_los": false,
+      "default_ttl": -1,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_moss_grass.png"
+    },
+    {
+      "id": "burning_ember",
+      "name_key": "TILE_BURNING_EMBER",
+      "desc_key": "TILE_BURNING_EMBER_DESC",
+      "category": "SURFACE_HAZARD",
+      "walkable": true,
+      "blocks_los": false,
+      "default_ttl": 2,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_burning_ember.png"
+    },
+    {
+      "id": "oil_slick",
+      "name_key": "TILE_OIL_SLICK",
+      "desc_key": "TILE_OIL_SLICK_DESC",
+      "category": "SURFACE_HAZARD",
+      "walkable": true,
+      "blocks_los": false,
+      "default_ttl": -1,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_oil_slick.png"
+    },
+    {
+      "id": "sheet_ice",
+      "name_key": "TILE_SHEET_ICE",
+      "desc_key": "TILE_SHEET_ICE_DESC",
+      "category": "SURFACE_HAZARD",
+      "walkable": true,
+      "blocks_los": false,
+      "default_ttl": -1,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_sheet_ice.png"
+    },
+    {
+      "id": "ruin_pillar",
+      "name_key": "TILE_RUIN_PILLAR",
+      "desc_key": "TILE_RUIN_PILLAR_DESC",
+      "category": "OBSTACLE",
+      "walkable": false,
+      "blocks_los": true,
+      "default_ttl": -1,
+      "structural_hp": 2,
+      "texture_path": "res://assets/sprites/placeholders/tile_ruin_pillar.png"
+    },
+    {
+      "id": "chasm_pit",
+      "name_key": "TILE_CHASM_PIT",
+      "desc_key": "TILE_CHASM_PIT_DESC",
+      "category": "BASE_TERRAIN",
+      "walkable": false,
+      "blocks_los": false,
+      "default_ttl": -1,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_chasm_pit.png"
+    },
+    {
+      "id": "resonance_rune",
+      "name_key": "TILE_RESONANCE_RUNE",
+      "desc_key": "TILE_RESONANCE_RUNE_DESC",
+      "category": "RUNE_TILE",
+      "walkable": true,
+      "blocks_los": false,
+      "default_ttl": -1,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_resonance_rune.png"
+    },
+    {
+      "id": "stone_floor",
+      "name_key": "TILE_STONE_FLOOR",
+      "desc_key": "TILE_STONE_FLOOR_DESC",
+      "category": "BASE_TERRAIN",
+      "walkable": true,
+      "blocks_los": false,
+      "default_ttl": -1,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_stone_floor.png"
+    },
+    {
+      "id": "deep_water",
+      "name_key": "TILE_DEEP_WATER",
+      "desc_key": "TILE_DEEP_WATER_DESC",
+      "category": "BASE_TERRAIN",
+      "walkable": false,
+      "blocks_los": false,
+      "default_ttl": -1,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_shallow_water.png"
+    },
+    {
+      "id": "solid_wall",
+      "name_key": "TILE_SOLID_WALL",
+      "desc_key": "TILE_SOLID_WALL_DESC",
+      "category": "OBSTACLE",
+      "walkable": false,
+      "blocks_los": true,
+      "default_ttl": -1,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_ruin_pillar.png"
+    },
+    {
+      "id": "closed_gate",
+      "name_key": "TILE_CLOSED_GATE",
+      "desc_key": "TILE_CLOSED_GATE_DESC",
+      "category": "OBSTACLE",
+      "walkable": false,
+      "blocks_los": true,
+      "default_ttl": -1,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_ruin_pillar.png"
+    },
+    {
+      "id": "rubble_low_cover",
+      "name_key": "TILE_RUBBLE_LOW_COVER",
+      "desc_key": "TILE_RUBBLE_LOW_COVER_DESC",
+      "category": "OBSTACLE",
+      "walkable": false,
+      "blocks_los": false,
+      "default_ttl": -1,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_stone_floor.png"
+    },
+    {
+      "id": "stone_bridge",
+      "name_key": "TILE_STONE_BRIDGE",
+      "desc_key": "TILE_STONE_BRIDGE_DESC",
+      "category": "BASE_TERRAIN",
+      "walkable": true,
+      "blocks_los": false,
+      "default_ttl": -1,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_stone_floor.png"
+    },
+    {
+      "id": "smoke_cloud",
+      "name_key": "TILE_SMOKE_CLOUD",
+      "desc_key": "TILE_SMOKE_CLOUD_DESC",
+      "category": "GAS_OVERLAY",
+      "walkable": true,
+      "blocks_los": true,
+      "default_ttl": 2,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_stone_floor.png"
+    },
+    {
+      "id": "steam_mist",
+      "name_key": "TILE_STEAM_MIST",
+      "desc_key": "TILE_STEAM_MIST_DESC",
+      "category": "GAS_OVERLAY",
+      "walkable": true,
+      "blocks_los": true,
+      "default_ttl": 1,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_shallow_water.png"
+    },
+    {
+      "id": "hardened_tar",
+      "name_key": "TILE_HARDENED_TAR",
+      "desc_key": "TILE_HARDENED_TAR_DESC",
+      "category": "SURFACE_HAZARD",
+      "walkable": true,
+      "blocks_los": false,
+      "default_ttl": 2,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_oil_slick.png"
+    },
+    {
+      "id": "frosted_grass",
+      "name_key": "TILE_FROSTED_GRASS",
+      "desc_key": "TILE_FROSTED_GRASS_DESC",
+      "category": "SURFACE_HAZARD",
+      "walkable": true,
+      "blocks_los": false,
+      "default_ttl": 2,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_sheet_ice.png"
+    },
+    {
+      "id": "thermal_updraft",
+      "name_key": "TILE_THERMAL_UPDRAFT",
+      "desc_key": "TILE_THERMAL_UPDRAFT_DESC",
+      "category": "SURFACE_HAZARD",
+      "walkable": false,
+      "blocks_los": false,
+      "default_ttl": 2,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_chasm_pit.png"
+    },
+    {
+      "id": "fragile_ice_bridge",
+      "name_key": "TILE_FRAGILE_ICE_BRIDGE",
+      "desc_key": "TILE_FRAGILE_ICE_BRIDGE_DESC",
+      "category": "BRIDGE_OVERLAY",
+      "walkable": true,
+      "blocks_los": false,
+      "default_ttl": 1,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_sheet_ice.png"
+    },
+    {
+      "id": "aether_bridge",
+      "name_key": "TILE_AETHER_BRIDGE",
+      "desc_key": "TILE_AETHER_BRIDGE_DESC",
+      "category": "BRIDGE_OVERLAY",
+      "walkable": true,
+      "blocks_los": false,
+      "default_ttl": 3,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_resonance_rune.png"
+    },
+    {
+      "id": "oil_slicked_water",
+      "name_key": "TILE_OIL_SLICKED_WATER",
+      "desc_key": "TILE_OIL_SLICKED_WATER_DESC",
+      "category": "SURFACE_HAZARD",
+      "walkable": true,
+      "blocks_los": false,
+      "default_ttl": -1,
+      "structural_hp": 0,
+      "texture_path": "res://assets/sprites/placeholders/tile_oil_slick.png"
+    }
+  ]
+}

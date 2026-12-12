@@ -25,9 +25,49 @@ PAUSE_BTN_CYCLE_DYE,Cycle Paper-Doll Dye [F2]
 PAUSE_BTN_TOGGLE_KEYS,Toggle WASD / HJKL Preset [F3]
 PAUSE_BTN_FORCE_SAVE,Save Turn Snapshot Now [F5]
 TILE_STONE_FLOOR,Ancient Stone Floor
+TILE_STONE_FLOOR_DESC,Solid archive flagstone that supports normal movement and anchors Ash Stone remnants.
 TILE_MOSS_GRASS,Overgrown Moss Grass
+TILE_MOSS_GRASS_DESC,Flammable ruin moss that ignites into Burning Ember and Smoke Cloud when struck by Fire.
 TILE_SHALLOW_WATER,Conductive Shallow Water
+TILE_SHALLOW_WATER_DESC,Copper-veined shallow water that conducts Lightning chains across connected tiles and freezes into Sheet Ice.
 TILE_RUIN_PILLAR,Cracked Ruin Pillar
+TILE_RUIN_PILLAR_DESC,Destructible masonry pillar with 2 Structural HP that topples across 2 cells when shattered.
+TILE_BURNING_EMBER,Burning Ember
+TILE_BURNING_EMBER_DESC,"Scorching coals that deal 1 Fire damage each turn to non-Flying, non-Fireproof occupants until TTL expires."
+TILE_OIL_SLICK,Oil Slick
+TILE_OIL_SLICK_DESC,Volatile tar pool that chain-ignites into Burning Ember from Fire or Lightning and causes +1 skid on impact.
+TILE_SHEET_ICE,Sheet Ice
+TILE_SHEET_ICE_DESC,Frictionless frozen surface that slides displaced units until obstacle impact and conducts linear Lightning.
+TILE_CHASM_PIT,Chasm / Pit
+TILE_CHASM_PIT_DESC,Bottomless archive drop that rings out non-Flying enemies and forces Players to grapple back for 2 HP.
+TILE_RESONANCE_RUNE,Resonance Rune Tile
+TILE_RESONANCE_RUNE_DESC,Ancient glyph tile that accumulates up to 2 Charges when occupied and channels elemental runes.
+TILE_DEEP_WATER,Deep Water Abyss
+TILE_DEEP_WATER_DESC,Deep subterranean water that drowns normal ground enemies and shocks Heavy constructs.
+TILE_SOLID_WALL,Solid Masonry Wall
+TILE_SOLID_WALL_DESC,Indestructible archive wall that blocks movement and line of sight and triggers Wall Slam collisions.
+TILE_CLOSED_GATE,Sealed Archive Gate
+TILE_CLOSED_GATE_DESC,Heavy ironbound gate blocking movement and line of sight until unlocked.
+TILE_RUBBLE_LOW_COVER,Collapsed Rubble Cover
+TILE_RUBBLE_LOW_COVER_DESC,Low stone debris from a toppled pillar that blocks ground walking while allowing Vaults and lobbed mortar arcs.
+TILE_STONE_BRIDGE,Ancient Stone Bridge
+TILE_STONE_BRIDGE_DESC,Permanent stone span formed when a toppled pillar bridges a Chasm cell.
+TILE_SMOKE_CLOUD,Smoke Cloud
+TILE_SMOKE_CLOUD_DESC,Dense ash smoke that blocks ranged line of sight until its turn duration expires.
+TILE_STEAM_MIST,Steam Mist
+TILE_STEAM_MIST_DESC,Boiling vapor cloud formed by Fire or Water reactions that blocks ranged line of sight for 1 turn.
+TILE_HARDENED_TAR,Hardened Tar
+TILE_HARDENED_TAR_DESC,Chilled tar crust that prevents linear charges and restricts ground movement until it decays.
+TILE_FROSTED_GRASS,Frosted Grass
+TILE_FROSTED_GRASS_DESC,Rime-coated moss that slows ground movement through chilled foliage.
+TILE_THERMAL_UPDRAFT,Thermal Updraft
+TILE_THERMAL_UPDRAFT_DESC,Rising heat column above a Chasm that permits 2-cell Vault leaps across the gap.
+TILE_FRAGILE_ICE_BRIDGE,Fragile Ice Bridge
+TILE_FRAGILE_ICE_BRIDGE_DESC,Thin crystalline span across a Chasm that supports one turn of passage before shattering.
+TILE_AETHER_BRIDGE,Aether Bridge
+TILE_AETHER_BRIDGE_DESC,Arcane light bridge spanning a Chasm safely until its duration expires.
+TILE_OIL_SLICKED_WATER,Oil-Slicked Water
+TILE_OIL_SLICKED_WATER_DESC,Conductive shallow pool coated in volatile oil that both floods Lightning and ignites from Fire.
 ITEM_OAK_PUSH_STAFF_NAME,Apprentice Gust Staff
 ITEM_OAK_PUSH_STAFF_DESC,"Deals 1 Wind damage to an adjacent target and pushes them 1 cell away, triggering +1 collision damage against walls or pillars."
 ITEM_STORM_CONDUIT_ROD_NAME,Conduit Diviner Rod

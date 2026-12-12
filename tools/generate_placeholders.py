@@ -372,6 +372,97 @@ def draw_tile_ruin_pillar() -> Canvas:
     return c
 
 
+def draw_tile_burning_ember() -> Canvas:
+    c = Canvas(TILE_PX, TILE_PX)
+    for y in range(TILE_PX):
+        for x in range(TILE_PX):
+            c.set(x, y, jitter((48, 34, 38, 255), 6, x, y, 91))
+    for i in range(18):
+        cx: int = 3 + (hash2(i, 1, 93) % 26)
+        cy: int = 3 + (hash2(i, 2, 93) % 26)
+        c.rect(cx - 1, cy, cx + 1, cy, (216, 74, 28, 255))
+        c.set(cx, cy - 1, (242, 134, 36, 255))
+        c.set(cx, cy, (254, 212, 86, 255))
+    for i in range(10):
+        sx: int = hash2(i, 3, 97) % 32
+        sy: int = hash2(i, 4, 97) % 32
+        c.set(sx, sy, (255, 240, 160, 255))
+    return c
+
+
+def draw_tile_oil_slick() -> Canvas:
+    c = Canvas(TILE_PX, TILE_PX)
+    for y in range(TILE_PX):
+        for x in range(TILE_PX):
+            dx: int = x - 16
+            dy: int = y - 16
+            if dx * dx + dy * dy <= 196 + (hash2(x, y, 101) % 28):
+                sheen: int = (x + y * 2) % 12
+                if sheen == 0:
+                    c.set(x, y, (84, 54, 118, 255))
+                elif sheen == 6:
+                    c.set(x, y, (44, 88, 96, 255))
+                else:
+                    c.set(x, y, jitter((24, 20, 30, 255), 4, x, y, 103))
+            else:
+                c.set(x, y, jitter((98, 94, 96, 255), 5, x, y, 105))
+    for i in range(8):
+        hx: int = 8 + (hash2(i, 5, 107) % 16)
+        hy: int = 8 + (hash2(i, 6, 107) % 16)
+        c.rect(hx, hy, hx + 1, hy, (164, 136, 208, 255))
+    return c
+
+
+def draw_tile_sheet_ice() -> Canvas:
+    c = Canvas(TILE_PX, TILE_PX)
+    for y in range(TILE_PX):
+        for x in range(TILE_PX):
+            band: int = ((x + y) // 6) % 3
+            base: Color = (176, 232, 248, 255) if band == 0 else (142, 212, 238, 255)
+            if band == 2:
+                base = (118, 192, 224, 255)
+            c.set(x, y, jitter(base, 4, x, y, 111))
+    for k in range(3, 28):
+        c.set(k, (k * 3) // 4 + 2, (238, 252, 255, 255))
+        if k % 4 == 0:
+            c.set(31 - k, k, (218, 246, 255, 255))
+    c.rect(0, 0, 31, 0, (206, 242, 252, 255))
+    c.rect(0, 31, 31, 31, (92, 160, 196, 255))
+    return c
+
+
+def draw_tile_chasm_pit() -> Canvas:
+    c = Canvas(TILE_PX, TILE_PX)
+    for y in range(TILE_PX):
+        for x in range(TILE_PX):
+            if y < 3 or x < 2 or x > 29:
+                c.set(x, y, jitter((76, 70, 82, 255), 5, x, y, 121))
+            elif y < 6 or x == 2 or x == 29:
+                c.set(x, y, jitter((40, 34, 48, 255), 3, x, y, 123))
+            else:
+                c.set(x, y, jitter((14, 10, 20, 255), 2, x, y, 125))
+    c.rect(2, 3, 29, 3, OUTLINE)
+    return c
+
+
+def draw_tile_resonance_rune() -> Canvas:
+    c = Canvas(TILE_PX, TILE_PX)
+    for y in range(TILE_PX):
+        for x in range(TILE_PX):
+            c.set(x, y, jitter((84, 86, 100, 255), 5, x, y, 131))
+    rune_glow: Color = (72, 228, 214, 255)
+    rune_core: Color = (196, 255, 246, 255)
+    for y in range(5, 27):
+        for x in range(5, 27):
+            dist_sq: int = (x - 16) * (x - 16) + (y - 16) * (y - 16)
+            if 82 <= dist_sq <= 110:
+                c.set(x, y, rune_glow)
+    c.rect(15, 6, 16, 25, rune_glow)
+    c.rect(6, 15, 25, 16, rune_glow)
+    c.rect(14, 14, 17, 17, rune_core)
+    return c
+
+
 # --------------------------------------------------------------------------- #
 # Manifest
 # --------------------------------------------------------------------------- #
@@ -388,6 +479,11 @@ TILES: Dict[str, Callable[[], Canvas]] = {
     "tile_moss_grass.png": draw_tile_moss_grass,
     "tile_shallow_water.png": draw_tile_shallow_water,
     "tile_ruin_pillar.png": draw_tile_ruin_pillar,
+    "tile_burning_ember.png": draw_tile_burning_ember,
+    "tile_oil_slick.png": draw_tile_oil_slick,
+    "tile_sheet_ice.png": draw_tile_sheet_ice,
+    "tile_chasm_pit.png": draw_tile_chasm_pit,
+    "tile_resonance_rune.png": draw_tile_resonance_rune,
 }
 
 
