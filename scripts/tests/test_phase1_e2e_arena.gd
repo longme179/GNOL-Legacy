@@ -22,17 +22,14 @@ func _process(_delta: float) -> bool:
 		print("[PASS] test_phase1_e2e_arena.gd: %d assertions passed." % _assertions_passed)
 		quit(0)
 	else:
-		for msg: String in _failures:
-			push_error("[FAIL] " + msg)
+		for msg: String in _failures: push_error("[FAIL] " + msg)
 		quit(1)
 	return true
 
 
 func _assert(cond: bool, msg: String) -> void:
-	if cond:
-		_assertions_passed += 1
-	else:
-		_failures.append(msg)
+	if cond: _assertions_passed += 1
+	else: _failures.append(msg)
 
 
 func _test_player_skill_kit_contracts() -> void:
@@ -142,8 +139,8 @@ func _test_arena_e2e_keyboard_save_restore_and_3wave_victory() -> void:
 	_assert(cursor.get_focused_actor_id() != &"" and not readout_bar.get_display_text().is_empty(), "Tab inspects enemy telegraph readout")
 	_send_key(arena, KEY_SPACE)
 
-	# Turn 3 & 4: Seed burning_ember, cast skill_1 + Enter, then wait to reach Turn 4 and autosave via SaveManager
-	pipe.grid.set_surface(Vector2i(4, 2), &"burning_ember", 2)
+	# Turn 3 & 4: Seed burning_ember with ttl=3 so Turn 4 save/restore verifies live ttl > 0
+	pipe.grid.set_surface(Vector2i(4, 2), &"burning_ember", 3)
 	_send_key(arena, KEY_1)
 	_send_key(arena, KEY_ENTER)
 	_send_key(arena, KEY_SPACE)
@@ -166,11 +163,35 @@ func _test_arena_e2e_keyboard_save_restore_and_3wave_victory() -> void:
 	arena.restore_from_snapshot(loaded_snap)
 	var restored: CombatTurnPipeline = arena.get_pipeline()
 	_assert(arena.get_wave_index() == saved_wave, "Restored wave_index matches Turn 4")
-	_assert(restored.grid.get_tile(Vector2i(4, 2)).ttl == saved_ember_ttl, "Restored burning_ember ttl matches")
+	_assert(saved_ember_ttl > 0 and restored.grid.get_tile(Vector2i(4, 2)).ttl == saved_ember_ttl, "Restored active burning_ember ttl > 0 matches")
 	_assert(restored.grid.get_tile(Vector2i(5, 7)).base_terrain == &"shallow_water", "Restored shallow_water preserved")
 	_assert((restored.actors[&"w1_beetle"] as CombatActorState).hp == saved_beetle_hp, "Restored enemy HP matches")
 	_assert(restored.locked_intents.size() == saved_intents_size, "Restored locked_intents count matches")
 	_assert(restored.checksum_logger.get_checksum_hex() == saved_checksum, "Restored turn_log_checksum matches")
+
+	# Mid-turn move_used_this_turn save/restore regression (VIM_HJKL active)
+	var p_before: Vector2i = restored.get_player().cell
+	var dir_keys: Array[Array] = [[GridCoords.DIR_NORTH, KEY_K, KEY_J], [GridCoords.DIR_SOUTH, KEY_J, KEY_K], [GridCoords.DIR_WEST, KEY_H, KEY_L], [GridCoords.DIR_EAST, KEY_L, KEY_H]]
+	var chosen: Array = []
+	for dk: Array in dir_keys:
+		var cand: Vector2i = p_before + (dk[0] as Vector2i)
+		var ct: TileState = restored.grid.get_tile(cand)
+		if ct != null and ct.is_walkable(false) and restored.grid.get_occupant(cand) == &"":
+			chosen = dk
+			break
+	var mid_cell: Vector2i = p_before + (chosen[0] as Vector2i)
+	_send_key(arena, chosen[1] as Key)
+	_assert(restored.get_player().cell == mid_cell and bool(tm.get("move_used_this_turn")), "Mid-turn move sets move_used_this_turn=true")
+	_assert(bool(sm.call("autosave_turn_snapshot")), "SaveManager autosaves mid-turn snapshot")
+	tm.call("end_tactical_combat")
+	gs.call("reset_run", "WIPED-MID")
+	arena.reset_battle("WIPED-MID")
+	arena.restore_from_snapshot(sm.call("load_latest_snapshot") as Dictionary)
+	_assert(bool(tm.get("move_used_this_turn")), "Restored mid-turn snapshot preserves move_used_this_turn=true")
+	_send_key(arena, chosen[2] as Key)
+	_assert(arena.get_pipeline().get_player().cell == mid_cell, "Post-reload mid-turn blocks second free move back to open cell")
+	_send_key(arena, KEY_SPACE)
+	_assert(not bool(tm.get("move_used_this_turn")), "Committing Turn 5 clears move_used_this_turn")
 
 	# Clear Wave 1 -> Wave 2 -> Wave 3 through VICTORY
 	_clear_wave(arena, [&"w1_beetle", &"w1_wisp"])
@@ -181,43 +202,32 @@ func _test_arena_e2e_keyboard_save_restore_and_3wave_victory() -> void:
 	_assert(arena.get_battle_outcome() == &"VICTORY", "Wave 3 cleared -> VICTORY outcome")
 	arena.queue_free()
 
-
 func _clear_wave(arena: Phase1CombatArena, ids: Array[StringName]) -> void:
 	var start_wave: int = arena.get_wave_index()
 	var pipe: CombatTurnPipeline = arena.get_pipeline()
-	var player: CombatActorState = pipe.get_player()
-	for target_id: StringName in ids:
-		var guard: int = 0
-		while guard < 24 and arena.get_wave_index() == start_wave and arena.get_battle_outcome() == &"":
-			guard += 1
-			if player.hp < player.max_hp:
-				player.hp = player.max_hp
-			var enemy: CombatActorState = DisplacementHazards.lookup_actor(pipe.actors, target_id)
-			if enemy == null or not enemy.alive:
-				break
-			if PlayerSkillKit.can_cast(pipe.grid, pipe.actors, player, &"skill_2", enemy.cell):
-				arena.execute_skill_at(&"skill_2", enemy.cell)
-			else:
-				var adj: Vector2i = _find_adjacent_walkable(pipe.grid, player, enemy.cell)
-				if adj != player.cell:
-					DisplacementHazards.move_actor_to(pipe.grid, player, adj)
-				if not arena.execute_skill_at(&"skill_1", enemy.cell, EnemyIntentResolver.normalize_cardinal(enemy.cell - player.cell)):
-					_send_key(arena, KEY_SPACE)
+	for target_id: StringName in ids: _attack_until_wave_or_dead(arena, pipe, start_wave, target_id)
 	var extra_guard: int = 0
 	while arena.get_wave_index() == start_wave and arena.get_battle_outcome() == &"" and ArenaWaveBuilder.count_living_enemies(pipe.actors) > 0 and extra_guard < 16:
 		extra_guard += 1
-		if player.hp <= 6:
-			player.hp = player.max_hp
 		var rem: CombatActorState = _first_living_enemy(pipe.actors)
 		if rem == null: break
-		if PlayerSkillKit.can_cast(pipe.grid, pipe.actors, player, &"skill_2", rem.cell):
-			arena.execute_skill_at(&"skill_2", rem.cell)
-		else:
-			var adj: Vector2i = _find_adjacent_walkable(pipe.grid, player, rem.cell)
-			if adj != player.cell:
-				DisplacementHazards.move_actor_to(pipe.grid, player, adj)
-			arena.execute_skill_at(&"skill_1", rem.cell, EnemyIntentResolver.normalize_cardinal(rem.cell - player.cell))
+		_attack_until_wave_or_dead(arena, pipe, start_wave, rem.actor_id, 1)
 
+func _attack_until_wave_or_dead(arena: Phase1CombatArena, pipe: CombatTurnPipeline, start_wave: int, target_id: StringName, max_steps: int = 24) -> void:
+	var player: CombatActorState = pipe.get_player()
+	var guard: int = 0
+	while guard < max_steps and arena.get_wave_index() == start_wave and arena.get_battle_outcome() == &"":
+		guard += 1
+		if player.hp <= 6: player.hp = player.max_hp
+		var enemy: CombatActorState = DisplacementHazards.lookup_actor(pipe.actors, target_id)
+		if enemy == null or not enemy.alive: break
+		if PlayerSkillKit.can_cast(pipe.grid, pipe.actors, player, &"skill_2", enemy.cell):
+			arena.execute_skill_at(&"skill_2", enemy.cell)
+		else:
+			var adj: Vector2i = _find_adjacent_walkable(pipe.grid, player, enemy.cell)
+			if adj != player.cell: DisplacementHazards.move_actor_to(pipe.grid, player, adj)
+			if not arena.execute_skill_at(&"skill_1", enemy.cell, EnemyIntentResolver.normalize_cardinal(enemy.cell - player.cell)):
+				_send_key(arena, KEY_SPACE)
 
 func _find_adjacent_walkable(grid: TacticalGrid, player: CombatActorState, target: Vector2i) -> Vector2i:
 	for dir: Vector2i in GridCoords.CARDINAL_DIRS:
@@ -227,17 +237,13 @@ func _find_adjacent_walkable(grid: TacticalGrid, player: CombatActorState, targe
 		if t != null and t.is_walkable(false) and grid.get_occupant(c) == &"": return c
 	return player.cell
 
-
 func _first_living_enemy(actors: Dictionary) -> CombatActorState:
 	for k: Variant in actors.keys():
 		var a: CombatActorState = DisplacementHazards.lookup_actor(actors, StringName(str(k)))
 		if a != null and a.alive and a.team == &"enemy": return a
 	return null
 
-
 func _send_key(target: Node, keycode: Key) -> void:
 	var ev: InputEventKey = InputEventKey.new()
-	ev.pressed = true
-	ev.keycode = keycode
-	ev.physical_keycode = keycode
+	ev.pressed = true; ev.keycode = keycode; ev.physical_keycode = keycode
 	target.call("_unhandled_input", ev)

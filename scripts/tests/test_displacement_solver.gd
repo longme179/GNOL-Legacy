@@ -135,6 +135,19 @@ func _test_swap_wall_bypass_and_chasm_drop() -> void:
 	_assert(grunt.loot_dropped_cell == Vector2i(1, 0), "Chasm kill ejects loot to nearest walkable land cell (1,0)")
 	_assert(grid.get_occupant(Vector2i(0, 0)) == &"", "Dead enemy cleared from chasm_pit")
 
+	var rg: TacticalGrid = TacticalGrid.new(4, 1)
+	rg.set_base_terrain(Vector2i(1, 0), &"rubble_low_cover")
+	rg.set_base_terrain(Vector2i(2, 0), &"rubble_low_cover")
+	var ra: Dictionary = {}
+	var p_ground: CombatActorState = _spawn(rg, ra, &"p_ground", &"player", Vector2i(0, 0), 10)
+	var w_rub: CombatActorState = _spawn(rg, ra, &"w_rub", &"enemy", Vector2i(1, 0), 3, &"normal", PackedStringArray(["Flying"]))
+	var w_sky: CombatActorState = _spawn(rg, ra, &"w_sky", &"enemy", Vector2i(2, 0), 3, &"normal", PackedStringArray(["Flying"]))
+	_assert(not PlayerSkillKit.can_cast(rg, ra, p_ground, &"skill_6", Vector2i(1, 0)), "skill_6 rejects swap onto rubble_low_cover for non-flying player")
+	var rub_ev: Array[CollisionEvent] = DisplacementSolver.swap(rg, ra, &"p_ground", &"w_rub")
+	_assert(_has_kind(rub_ev, CollisionEvent.Kind.BLOCKED) and p_ground.cell == Vector2i(0, 0) and w_rub.cell == Vector2i(1, 0), "Swap blocks stranding non-flying unit on rubble_low_cover")
+	var fly_ev: Array[CollisionEvent] = DisplacementSolver.swap(rg, ra, &"w_rub", &"w_sky")
+	_assert(_has_kind(fly_ev, CollisionEvent.Kind.SWAPPED) and w_rub.cell == Vector2i(2, 0) and w_sky.cell == Vector2i(1, 0), "Swap permits two Flying units across rubble_low_cover")
+
 
 func _test_vault_and_drop_vault() -> void:
 	var grid: TacticalGrid = TacticalGrid.new(6, 2)

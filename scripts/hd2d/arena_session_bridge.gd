@@ -25,13 +25,13 @@ static func is_move_used(ctx: Node, local_move_used: bool) -> bool:
 	return bool(tm.get("move_used_this_turn")) if tm != null else local_move_used
 
 
-static func export_snapshot(ctx: Node, pipe: CombatTurnPipeline, local_turn: int) -> Dictionary:
+static func export_snapshot(ctx: Node, pipe: CombatTurnPipeline, local_turn: int, local_move_used: bool = false) -> Dictionary:
 	var sm: Node = al(ctx, "SaveManager")
 	if sm != null:
 		return sm.call("build_snapshot") as Dictionary
 	if pipe == null:
 		return {}
-	return {"schema_version": 1, "save_format": 1, "current_turn": local_turn, "mode": "TACTICAL_COMBAT", "combat_snapshot": pipe.to_dict()}
+	return {"schema_version": 1, "save_format": 1, "current_turn": local_turn, "move_used_this_turn": local_move_used, "mode": "TACTICAL_COMBAT", "combat_snapshot": pipe.to_dict()}
 
 
 static func matches_action(event: InputEvent, action_name: StringName) -> bool:
@@ -163,12 +163,12 @@ static func apply_snapshot_to_session(ctx: Node, snapshot_dict: Dictionary, enem
 			var csnap: Variant = snapshot_dict.get("combat_snapshot", snapshot_dict)
 			if csnap is Dictionary:
 				var p: CombatTurnPipeline = CombatTurnPipeline.from_dict(csnap as Dictionary, enemy_defs)
-				return {"pipe": p, "turn": maxi(0, int(snapshot_dict.get("current_turn", p.last_turn_index)))}
+				return {"pipe": p, "turn": maxi(0, int(snapshot_dict.get("current_turn", p.last_turn_index))), "move_used": bool(snapshot_dict.get("move_used_this_turn", false))}
 	if tm != null:
 		if tm.get("active_pipeline") == null and gs != null and not (gs.get("combat_snapshot") as Dictionary).is_empty():
 			tm.call("restore_from_game_state", enemy_defs)
-		return {"pipe": tm.get("active_pipeline"), "turn": get_turn(ctx, 0)}
-	return {"pipe": null, "turn": 0}
+		return {"pipe": tm.get("active_pipeline"), "turn": get_turn(ctx, 0), "move_used": bool(tm.get("move_used_this_turn"))}
+	return {"pipe": null, "turn": 0, "move_used": false}
 
 
 static func commit_local_turn(pipe: CombatTurnPipeline, local_turn: int, local_move_used: bool, action_type: StringName, payload: Dictionary) -> Dictionary:

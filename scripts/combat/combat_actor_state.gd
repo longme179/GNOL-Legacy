@@ -61,8 +61,8 @@ func has_status(status_name: String) -> bool:
 	var val: Variant = statuses[key]
 	if val is bool:
 		return val as bool
-	if val is int:
-		return (val as int) > 0
+	if val is int or val is float:
+		return float(val) > 0.0
 	return val != null
 
 
@@ -141,7 +141,7 @@ static func from_dict(data: Dictionary) -> CombatActorState:
 	actor.armor = maxi(0, int(data.get("armor", 0)))
 	var raw_statuses: Variant = data.get("statuses", {})
 	if raw_statuses is Dictionary:
-		actor.statuses = (raw_statuses as Dictionary).duplicate(true)
+		actor.statuses = _normalize_dict_numbers(raw_statuses as Dictionary)
 	actor.initiative_rank = int(data.get("initiative_rank", 0))
 	actor.spawn_index = int(data.get("spawn_index", 0))
 	actor.alive = bool(data.get("alive", actor.hp > 0))
@@ -157,3 +157,26 @@ static func _parse_vec2i(raw: Variant, fallback: Vector2i) -> Vector2i:
 		if arr.size() >= 2:
 			return Vector2i(int(arr[0]), int(arr[1]))
 	return fallback
+
+
+static func _normalize_json_value(val: Variant) -> Variant:
+	if val is float:
+		var fv: float = val as float
+		if is_equal_approx(fv, round(fv)):
+			return int(round(fv))
+		return fv
+	if val is Array:
+		var out_arr: Array = []
+		for item: Variant in val as Array:
+			out_arr.append(_normalize_json_value(item))
+		return out_arr
+	if val is Dictionary:
+		return _normalize_dict_numbers(val as Dictionary)
+	return val
+
+
+static func _normalize_dict_numbers(raw: Dictionary) -> Dictionary:
+	var out: Dictionary = {}
+	for k: Variant in raw.keys():
+		out[k] = _normalize_json_value(raw[k])
+	return out

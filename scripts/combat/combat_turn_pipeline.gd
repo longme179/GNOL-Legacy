@@ -94,15 +94,21 @@ func execute_turn(turn_index: int, player_action: Dictionary = {}) -> Dictionary
 	CombatPipelineHelper.refresh_alive_and_occupancy(grid, actors)
 
 	# Step 4: ChainReactionResolver (collision chains + elemental BFS triggers)
-	if not all_collisions.is_empty():
-		var col_chains: Array[Dictionary] = chain_resolver.resolve_collision_chains(grid, actors, all_collisions, displacement_solver)
+	var step4_budget: int = ChainReactionResolver.MAX_SUB_EVENTS_PER_TURN
+	if not all_collisions.is_empty() and step4_budget > 0:
+		var col_chains: Array[Dictionary] = chain_resolver.resolve_collision_chains(grid, actors, all_collisions, displacement_solver, step4_budget)
 		events.append_array(col_chains)
+		step4_budget = maxi(0, step4_budget - col_chains.size())
 	for trig: Dictionary in element_triggers:
+		if step4_budget <= 0:
+			break
 		var trig_cell: Vector2i = EnemyIntentResolver.parse_cell(trig.get("cell", Vector2i.ZERO))
 		var trig_el: StringName = StringName(str(trig.get("element", "")))
 		var trig_dir: Vector2i = EnemyIntentResolver.parse_cell(trig.get("dir", Vector2i.ZERO))
 		if trig_el != &"":
-			events.append_array(chain_resolver.apply_element_at(grid, actors, trig_cell, trig_el, trig_dir))
+			var trig_evs: Array[Dictionary] = chain_resolver.apply_element_at(grid, actors, trig_cell, trig_el, trig_dir, ChainReactionResolver.MAX_BFS_CELLS, step4_budget)
+			events.append_array(trig_evs)
+			step4_budget = maxi(0, step4_budget - trig_evs.size())
 	CombatPipelineHelper.refresh_alive_and_occupancy(grid, actors)
 
 	# Step 5: Execute living enemy locked intents in (initiative_rank ASC, spawn_index ASC) order

@@ -54,6 +54,14 @@ static func swap(grid: TacticalGrid, actors: Dictionary, actor_a_id: StringName,
 		var blocked: CollisionEvent = CollisionEvent.create(CollisionEvent.Kind.BLOCKED, actor_a_id, actor_a.cell, actor_b.cell)
 		blocked.other_id = actor_b_id
 		return [blocked]
+	var tile_a: TileState = grid.get_tile(actor_a.cell)
+	var tile_b: TileState = grid.get_tile(actor_b.cell)
+	var a_can_land: bool = tile_b != null and (tile_b.is_walkable(actor_a.is_flying()) or tile_b.is_hazard_pit())
+	var b_can_land: bool = tile_a != null and (tile_a.is_walkable(actor_b.is_flying()) or tile_a.is_hazard_pit())
+	if not a_can_land or not b_can_land:
+		var blocked_tile: CollisionEvent = CollisionEvent.create(CollisionEvent.Kind.BLOCKED, actor_a_id, actor_a.cell, actor_b.cell)
+		blocked_tile.other_id = actor_b_id
+		return [blocked_tile]
 
 	var cell_a: Vector2i = actor_a.cell
 	var cell_b: Vector2i = actor_b.cell

@@ -78,7 +78,7 @@ func restore_from_snapshot(snapshot_dict: Dictionary = {}) -> void:
 	var restored: Dictionary = ArenaSessionBridge.apply_snapshot_to_session(self, snapshot_dict, _enemy_defs)
 	_local_pipe = restored.get("pipe", null) as CombatTurnPipeline
 	_local_turn = int(restored.get("turn", 0))
-	_local_move_used = false
+	_local_move_used = bool(restored.get("move_used", false))
 	var pipe: CombatTurnPipeline = get_pipeline()
 	if pipe == null:
 		reset_battle()
@@ -90,7 +90,7 @@ func restore_from_snapshot(snapshot_dict: Dictionary = {}) -> void:
 	_sync_all_visuals(false)
 
 
-func export_snapshot() -> Dictionary: return ArenaSessionBridge.export_snapshot(self, get_pipeline(), _local_turn)
+func export_snapshot() -> Dictionary: return ArenaSessionBridge.export_snapshot(self, get_pipeline(), _local_turn, _local_move_used)
 func get_wave_index() -> int: return get_pipeline().wave_index if get_pipeline() != null else 1
 func get_battle_outcome() -> StringName: return _battle_outcome
 func get_turn_count() -> int: return ArenaSessionBridge.get_turn(self, _local_turn)
@@ -241,6 +241,6 @@ func _sync_all_visuals(animate_player: bool) -> void:
 func _refresh_ui() -> void:
 	if _combat_hud != null:
 		_combat_hud.update_aim_cursor(self, get_pipeline(), _aim_skill, _aim_cell)
-		_combat_hud.refresh(get_pipeline(), _aim_skill, _aim_cell, _status_message, _local_move_used)
+		_combat_hud.refresh(get_pipeline(), _aim_skill, _aim_cell, _status_message, ArenaSessionBridge.is_move_used(self, _local_move_used))
 	if _hud_overlay != null and _hud_overlay.has_method("refresh_all"):
 		_hud_overlay.call("refresh_all")

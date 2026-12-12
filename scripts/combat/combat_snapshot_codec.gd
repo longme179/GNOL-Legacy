@@ -20,7 +20,8 @@ static func compute_board_digest(grid: TacticalGrid, actors: Dictionary) -> Stri
 		st_keys.sort()
 		var st_parts: PackedStringArray = PackedStringArray()
 		for sk_str: String in st_keys:
-			st_parts.append("%s=%s" % [sk_str, str(a.statuses[sk_str])])
+			var sv: Variant = CombatActorState._normalize_json_value(a.statuses[sk_str])
+			st_parts.append("%s=%s" % [sk_str, str(sv)])
 		actor_parts.append("%s:%s:%d,%d:%d/%d:%d:%d:%d,%d:[%s]" % [
 			String(a.actor_id), String(a.team), a.cell.x, a.cell.y,
 			a.hp, a.max_hp, a.armor, 1 if a.alive else 0, a.facing.x, a.facing.y,
@@ -112,7 +113,7 @@ static func deserialize_intents(raw_intents: Variant) -> Array[Dictionary]:
 	for raw_item: Variant in raw_intents as Array:
 		if not (raw_item is Dictionary):
 			continue
-		var d: Dictionary = (raw_item as Dictionary).duplicate(true)
+		var d: Dictionary = CombatActorState._normalize_dict_numbers(raw_item as Dictionary)
 		for snk: String in sn_keys:
 			if d.has(snk):
 				d[snk] = StringName(str(d[snk]))

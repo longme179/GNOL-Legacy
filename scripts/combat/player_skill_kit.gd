@@ -55,7 +55,15 @@ static func can_cast(grid: TacticalGrid, actors: Dictionary, caster: CombatActor
 			return tile != null and not TileState.BLOCKING_TERRAINS.has(tile.base_terrain)
 		&"skill_6":
 			var occ: CombatActorState = DisplacementHazards.lookup_actor(actors, grid.get_occupant(target_cell))
-			return occ != null and occ.alive and occ.actor_id != caster.actor_id and not occ.is_immovable() and not caster.is_immovable()
+			if occ == null or not occ.alive or occ.actor_id == caster.actor_id or occ.is_immovable() or caster.is_immovable():
+				return false
+			var caster_tile: TileState = grid.get_tile(caster.cell)
+			var target_tile: TileState = grid.get_tile(target_cell)
+			if caster_tile == null or target_tile == null:
+				return false
+			var caster_ok: bool = target_tile.is_walkable(caster.is_flying()) or target_tile.is_hazard_pit()
+			var occ_ok: bool = caster_tile.is_walkable(occ.is_flying()) or caster_tile.is_hazard_pit()
+			return caster_ok and occ_ok
 	return false
 
 
@@ -99,16 +107,23 @@ static func execute_skill(
 		ev_d["type"] = "displacement_" + str(ev_d.get("kind", "MOVED")).to_lower()
 		events.append(ev_d)
 	var resolver: ChainReactionResolver = chain_resolver if chain_resolver != null else ChainReactionResolver.new()
-	if not collisions.is_empty():
-		events.append_array(resolver.resolve_collision_chains(grid, actors, collisions, displacement_solver))
+	var step4_budget: int = ChainReactionResolver.MAX_SUB_EVENTS_PER_TURN
+	if not collisions.is_empty() and step4_budget > 0:
+		var col_chains: Array[Dictionary] = resolver.resolve_collision_chains(grid, actors, collisions, displacement_solver, step4_budget)
+		events.append_array(col_chains)
+		step4_budget = maxi(0, step4_budget - col_chains.size())
 	for trig_var: Variant in step2.get("element_triggers", []) as Array:
+		if step4_budget <= 0:
+			break
 		if trig_var is Dictionary:
 			var trig: Dictionary = trig_var as Dictionary
 			var c: Vector2i = EnemyIntentResolver.parse_cell(trig.get("cell", target_cell), target_cell)
 			var el: StringName = StringName(str(trig.get("element", "")))
 			var tdir: Vector2i = EnemyIntentResolver.parse_cell(trig.get("dir", norm_dir), norm_dir)
 			if el != &"":
-				events.append_array(resolver.apply_element_at(grid, actors, c, el, tdir))
+				var trig_evs: Array[Dictionary] = resolver.apply_element_at(grid, actors, c, el, tdir, ChainReactionResolver.MAX_BFS_CELLS, step4_budget)
+				events.append_array(trig_evs)
+				step4_budget = maxi(0, step4_budget - trig_evs.size())
 	CombatPipelineHelper.refresh_alive_and_occupancy(grid, actors)
 	return {"ok": bool(step2.get("ok", false)), "skill_id": String(skill_id), "events": events, "collisions": collisions}
 

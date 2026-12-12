@@ -16,10 +16,12 @@ func apply_element_at(
 	origin: Vector2i,
 	element: StringName,
 	impact_dir: Vector2i = Vector2i.ZERO,
-	max_bfs_cells: int = MAX_BFS_CELLS
+	max_bfs_cells: int = MAX_BFS_CELLS,
+	max_sub_events: int = MAX_SUB_EVENTS_PER_TURN
 ) -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
-	if grid == null or not grid.in_bounds(origin):
+	var event_cap: int = mini(MAX_SUB_EVENTS_PER_TURN, max_sub_events)
+	if grid == null or not grid.in_bounds(origin) or event_cap <= 0:
 		return events
 
 	var cap: int = clampi(max_bfs_cells, 1, MAX_BFS_CELLS)
@@ -29,7 +31,7 @@ func apply_element_at(
 	var hit_flood_units: Dictionary = {}
 	var hit_oil_units: Dictionary = {}
 
-	while not queue.is_empty() and events.size() < MAX_SUB_EVENTS_PER_TURN:
+	while not queue.is_empty() and events.size() < event_cap:
 		var task: Dictionary = queue.pop_front() as Dictionary
 		var cell: Vector2i = task["cell"] as Vector2i
 		var el: StringName = task["element"] as StringName
@@ -56,20 +58,20 @@ func apply_element_at(
 
 		var chain_kind: StringName = spec.get("bfs_chain_kind", &"") as StringName
 		if chain_kind == &"FLOOD_LIGHTNING":
-			ChainBfsHelper.run_flood_lightning(grid, actors, cell, cap, depth, hit_flood_units, queue, events, MAX_SUB_EVENTS_PER_TURN)
+			ChainBfsHelper.run_flood_lightning(grid, actors, cell, cap, depth, hit_flood_units, queue, events, event_cap)
 			if spec.get("secondary_element", &"") == ElementalMatrix.FIRE and tile.surface_state == &"oil_slicked_water":
 				queue.append({"cell": cell, "element": ElementalMatrix.FIRE, "dir": dir, "depth": depth + 1})
 		elif chain_kind == &"OIL_IGNITION":
-			ChainBfsHelper.run_oil_ignition(grid, actors, cell, cap, depth, hit_oil_units, queue, events, MAX_SUB_EVENTS_PER_TURN)
+			ChainBfsHelper.run_oil_ignition(grid, actors, cell, cap, depth, hit_oil_units, queue, events, event_cap)
 		elif String(chain_kind).begins_with("RUNE_"):
-			ChainRuneHelper.handle_rune_chain(grid, actors, cell, tile, spec, depth, queue, events, MAX_SUB_EVENTS_PER_TURN)
+			ChainRuneHelper.handle_rune_chain(grid, actors, cell, tile, spec, depth, queue, events, event_cap)
 		elif chain_kind != &"":
-			ChainSpecialHelper.handle_secondary_chain(grid, actors, cell, dir, spec, cap, depth, queue, events, MAX_SUB_EVENTS_PER_TURN)
+			ChainSpecialHelper.handle_secondary_chain(grid, actors, cell, dir, spec, cap, depth, queue, events, event_cap)
 		else:
 			_apply_single_cell(grid, actors, cell, tile, el, dir, spec, depth, queue, events)
 
-	if events.size() > MAX_SUB_EVENTS_PER_TURN:
-		events.resize(MAX_SUB_EVENTS_PER_TURN)
+	if events.size() > event_cap:
+		events.resize(event_cap)
 	return events
 
 
@@ -77,15 +79,17 @@ func resolve_collision_chains(
 	grid: TacticalGrid,
 	actors: Dictionary,
 	collision_events: Array[CollisionEvent],
-	_displacement_solver: DisplacementSolver = null
+	_displacement_solver: DisplacementSolver = null,
+	max_sub_events: int = MAX_SUB_EVENTS_PER_TURN
 ) -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
-	if grid == null or collision_events.is_empty():
+	var event_cap: int = mini(MAX_SUB_EVENTS_PER_TURN, max_sub_events)
+	if grid == null or collision_events.is_empty() or event_cap <= 0:
 		return events
 
 	var pending_topples: Array[Dictionary] = []
 	for ev: CollisionEvent in collision_events:
-		if events.size() >= MAX_SUB_EVENTS_PER_TURN:
+		if events.size() >= event_cap:
 			break
 		if ev.kind == CollisionEvent.Kind.ICE_SLIDE_TRIGGER:
 			ChainCollisionHelper.resolve_ice_slide(grid, actors, ev, MAX_CHAIN_DEPTH, pending_topples, events)
@@ -93,13 +97,13 @@ func resolve_collision_chains(
 			pending_topples.append({"pillar_cell": ev.from_cell, "dir": ev.impact_dir})
 
 	var topple_idx: int = 0
-	while topple_idx < pending_topples.size() and topple_idx < MAX_CHAIN_DEPTH and events.size() < MAX_SUB_EVENTS_PER_TURN:
+	while topple_idx < pending_topples.size() and topple_idx < MAX_CHAIN_DEPTH and events.size() < event_cap:
 		var item: Dictionary = pending_topples[topple_idx]
 		topple_idx += 1
 		ChainCollisionHelper.resolve_pillar_topple(grid, actors, item["pillar_cell"] as Vector2i, item["dir"] as Vector2i, events)
 
-	if events.size() > MAX_SUB_EVENTS_PER_TURN:
-		events.resize(MAX_SUB_EVENTS_PER_TURN)
+	if events.size() > event_cap:
+		events.resize(event_cap)
 	return events
 
 

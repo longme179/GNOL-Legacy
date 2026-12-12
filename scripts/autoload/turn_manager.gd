@@ -30,6 +30,7 @@ func _ready() -> void:
 func start_tactical_combat(pipeline: CombatTurnPipeline) -> void:
 	active_pipeline = pipeline
 	move_used_this_turn = false
+	GameState.move_used_this_turn = false
 	last_turn_report = {}
 	GameState.current_mode = GameState.Mode.TACTICAL_COMBAT
 	GameState.mode_before_pause = GameState.Mode.TACTICAL_COMBAT
@@ -42,6 +43,7 @@ func start_tactical_combat(pipeline: CombatTurnPipeline) -> void:
 func end_tactical_combat() -> void:
 	active_pipeline = null
 	move_used_this_turn = false
+	GameState.move_used_this_turn = false
 	last_turn_report = {}
 	GameState.combat_snapshot = {}
 	GameState.rng_snapshot = {}
@@ -53,7 +55,7 @@ func restore_from_game_state(enemy_defs: Dictionary = {}) -> bool:
 	if GameState.combat_snapshot.is_empty():
 		return false
 	active_pipeline = CombatTurnPipeline.from_dict(GameState.combat_snapshot, enemy_defs)
-	move_used_this_turn = false
+	move_used_this_turn = GameState.move_used_this_turn
 	_sync_game_state_from_pipeline()
 	return true
 
@@ -140,6 +142,7 @@ func _commit_tactical_turn(action_type: StringName, payload: Dictionary) -> void
 		var prev_cell: Vector2i = GameState.player_cell
 		if active_pipeline.apply_player_free_move(payload):
 			move_used_this_turn = true
+			GameState.move_used_this_turn = true
 			_sync_game_state_from_pipeline(prev_cell)
 		return
 
@@ -158,6 +161,7 @@ func _commit_tactical_turn(action_type: StringName, payload: Dictionary) -> void
 	GameState.combat_snapshot = active_pipeline.to_dict()
 	GameState.rng_snapshot = active_pipeline.rng.export_stream_states()
 	move_used_this_turn = false
+	GameState.move_used_this_turn = false
 
 	EventBus.combat_turn_resolved.emit(last_turn_report)
 	EventBus.turn_ended.emit(turn_index)

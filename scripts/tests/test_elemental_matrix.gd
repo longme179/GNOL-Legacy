@@ -12,6 +12,7 @@ func _initialize() -> void:
 	_test_directional_pillar_topple_crush_and_chasm_bridge()
 	_test_fire_oil_water_ice_convergence()
 	_test_resonance_rune_storm_oil_arcane()
+	_test_step4_multi_trigger_sub_event_budget()
 
 	_assert(_assertions_passed >= 30, "Expected >= 30 assertions, got " + str(_assertions_passed))
 	if _failures.is_empty():
@@ -196,3 +197,29 @@ func _test_resonance_rune_storm_oil_arcane() -> void:
 	resolver.apply_element_at(grid, actors, Vector2i(0, 0), ElementalMatrix.ARCANE)
 	_assert(grid.get_tile(Vector2i(0, 0)).rune_cooldown == 3, "ARCANE Overcharge Cascade sets rune_cooldown == 3")
 	_assert(r2.hp == 2, "Overcharge Cascade re-triggers active storm_rune at (4,0)")
+
+
+func _test_step4_multi_trigger_sub_event_budget() -> void:
+	var grid: TacticalGrid = TacticalGrid.new(12, 12)
+	for z: int in range(12):
+		for x: int in range(12):
+			grid.set_base_terrain(Vector2i(x, z), &"shallow_water")
+			grid.set_surface(Vector2i(x, z), &"oil_slicked_water", -1)
+	var actors: Dictionary = {&"player": CombatActorState.new(&"player", &"player", Vector2i(0, 0), 10)}
+	grid.set_occupant(Vector2i(0, 0), &"player")
+	var pipe: CombatTurnPipeline = CombatTurnPipeline.new(grid, actors, DeterministicRNG.new("GNOL-CAP-TEST"), {})
+	var report: Dictionary = pipe.execute_turn(1, {
+		"type": "custom_multi",
+		"element_triggers": [
+			{"cell": Vector2i(0, 0), "element": "LIGHTNING", "dir": GridCoords.DIR_EAST},
+			{"cell": Vector2i(11, 11), "element": "LIGHTNING", "dir": GridCoords.DIR_WEST},
+		],
+	})
+	var chain_evs: int = 0
+	for ev: Dictionary in report.get("events", []) as Array:
+		var etype: String = str(ev.get("type", ""))
+		if str(ev.get("bfs_chain_kind", "")) != "" or etype == "tile_reaction" or etype == "actor_element_hit":
+			chain_evs += 1
+	_assert(chain_evs == ChainReactionResolver.MAX_SUB_EVENTS_PER_TURN, "Step 4 caps multiple triggers in one turn at 64 sub-events, got " + str(chain_evs))
+	var capped: Array[Dictionary] = ChainReactionResolver.new().apply_element_at(grid, actors, Vector2i(0, 0), ElementalMatrix.FIRE, Vector2i.ZERO, 24, 5)
+	_assert(capped.size() <= 5, "apply_element_at respects explicit max_sub_events budget")

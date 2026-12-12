@@ -75,6 +75,7 @@ func build_snapshot() -> Dictionary:
 	if TurnManager.active_pipeline != null:
 		GameState.combat_snapshot = TurnManager.active_pipeline.to_dict()
 		GameState.rng_snapshot = TurnManager.active_pipeline.rng.export_stream_states()
+		GameState.move_used_this_turn = TurnManager.move_used_this_turn
 	var snapshot: Dictionary = GameState.to_snapshot_dict()
 	snapshot["save_format"] = SAVE_FORMAT
 	snapshot["input_preset"] = String(InputManager.current_preset)
