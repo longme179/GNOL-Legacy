@@ -1,0 +1,626 @@
+{
+  "schema_version": 1,
+  "legend": {
+    ".": "stone_floor",
+    ",": "moss_grass",
+    "~": "shallow_water",
+    "#": "ruin_pillar",
+    "W": "solid_wall",
+    "O": "oil_slick",
+    "F": "burning_ember",
+    "I": "sheet_ice",
+    "^": "chasm_pit",
+    "B": "stone_bridge",
+    "R": "resonance_rune",
+    "E": "socket_floor"
+  },
+  "poi_templates": [
+    {
+      "id": "poi_moss_pillar_courtyard",
+      "i18n_name_key": "POI_MOSS_PILLAR_COURTYARD_NAME",
+      "i18n_desc_key": "POI_MOSS_PILLAR_COURTYARD_DESC",
+      "biome_ids": ["mossy_guildlands"],
+      "width": 8,
+      "height": 8,
+      "entry_socket": {"cell": [0, 3], "dir": "W"},
+      "exit_sockets": [
+        {"id": "east_gate", "cell": [7, 4], "dir": "E"},
+        {"id": "north_gate", "cell": [3, 0], "dir": "N"}
+      ],
+      "hazard_combos": ["PILLAR_SLAM", "WET_LIGHTNING"],
+      "reward_tier_bonus": 0,
+      "layout": [
+        "WWWEWWWW",
+        "W,,..,#W",
+        "W,#~~..W",
+        "E..~~,.W",
+        "W,....#E",
+        "W.#.,,.W",
+        "W,,R,,,W",
+        "WWWWWWWW"
+      ]
+    },
+    {
+      "id": "poi_moss_overgrown_arch",
+      "i18n_name_key": "POI_MOSS_OVERGROWN_ARCH_NAME",
+      "i18n_desc_key": "POI_MOSS_OVERGROWN_ARCH_DESC",
+      "biome_ids": ["mossy_guildlands"],
+      "width": 8,
+      "height": 8,
+      "entry_socket": {"cell": [3, 7], "dir": "S"},
+      "exit_sockets": [
+        {"id": "north_gate", "cell": [4, 0], "dir": "N"},
+        {"id": "east_gate", "cell": [7, 3], "dir": "E"}
+      ],
+      "hazard_combos": ["PILLAR_SLAM", "PUSH_CORRIDOR"],
+      "reward_tier_bonus": 0,
+      "layout": [
+        "WWWWEWWW",
+        "W,#..,#W",
+        "W,,..,.W",
+        "W.~##..E",
+        "W.~~~~.W",
+        "W,#..,,W",
+        "W..R..,W",
+        "WWWEWWWW"
+      ]
+    },
+    {
+      "id": "poi_moss_shrine_basin",
+      "i18n_name_key": "POI_MOSS_SHRINE_BASIN_NAME",
+      "i18n_desc_key": "POI_MOSS_SHRINE_BASIN_DESC",
+      "biome_ids": ["mossy_guildlands", "sunken_aqueducts"],
+      "width": 9,
+      "height": 9,
+      "entry_socket": {"cell": [0, 4], "dir": "W"},
+      "exit_sockets": [
+        {"id": "east_gate", "cell": [8, 4], "dir": "E"},
+        {"id": "south_gate", "cell": [4, 8], "dir": "S"}
+      ],
+      "hazard_combos": ["WET_LIGHTNING", "RUNE_SURGE"],
+      "reward_tier_bonus": 1,
+      "layout": [
+        "WWWWWWWWW",
+        "W,,#.#,,W",
+        "W,~~~~~#W",
+        "W.~.R.~.W",
+        "E.~...~.E",
+        "W.~...~.W",
+        "W,#~~~,,W",
+        "W,,,.,,,W",
+        "WWWWEWWWW"
+      ]
+    },
+    {
+      "id": "poi_moss_ranger_causeway",
+      "i18n_name_key": "POI_MOSS_RANGER_CAUSEWAY_NAME",
+      "i18n_desc_key": "POI_MOSS_RANGER_CAUSEWAY_DESC",
+      "biome_ids": ["mossy_guildlands"],
+      "width": 8,
+      "height": 8,
+      "entry_socket": {"cell": [0, 2], "dir": "W"},
+      "exit_sockets": [
+        {"id": "east_gate", "cell": [7, 5], "dir": "E"}
+      ],
+      "hazard_combos": ["CHASM_DROP", "PULL_AMBUSH"],
+      "reward_tier_bonus": 0,
+      "layout": [
+        "WWWWWWWW",
+        "W,,^^,,W",
+        "E..BB..W",
+        "W,#^^#,W",
+        "W,.~~..W",
+        "W..BB..E",
+        "W,,^^#,W",
+        "WWWWWWWW"
+      ]
+    },
+    {
+      "id": "poi_moss_lantern_grove",
+      "i18n_name_key": "POI_MOSS_LANTERN_GROVE_NAME",
+      "i18n_desc_key": "POI_MOSS_LANTERN_GROVE_DESC",
+      "biome_ids": ["mossy_guildlands", "ember_basalt_ruins"],
+      "width": 8,
+      "height": 8,
+      "entry_socket": {"cell": [4, 7], "dir": "S"},
+      "exit_sockets": [
+        {"id": "west_gate", "cell": [0, 3], "dir": "W"},
+        {"id": "north_gate", "cell": [3, 0], "dir": "N"}
+      ],
+      "hazard_combos": ["OIL_IGNITE", "PILLAR_SLAM"],
+      "reward_tier_bonus": 1,
+      "layout": [
+        "WWWEWWWW",
+        "W,#O.,#W",
+        "W..OO..W",
+        "E,.F.,~W",
+        "W#....~W",
+        "W..R#.,W",
+        "W,,..,,W",
+        "WWWWEWWW"
+      ]
+    },
+    {
+      "id": "poi_moss_warden_circle",
+      "i18n_name_key": "POI_MOSS_WARDEN_CIRCLE_NAME",
+      "i18n_desc_key": "POI_MOSS_WARDEN_CIRCLE_DESC",
+      "biome_ids": ["mossy_guildlands"],
+      "width": 9,
+      "height": 9,
+      "entry_socket": {"cell": [4, 0], "dir": "N"},
+      "exit_sockets": [
+        {"id": "south_gate", "cell": [4, 8], "dir": "S"},
+        {"id": "west_gate", "cell": [0, 4], "dir": "W"},
+        {"id": "east_gate", "cell": [8, 4], "dir": "E"}
+      ],
+      "hazard_combos": ["PILLAR_SLAM", "SWAP_RING"],
+      "reward_tier_bonus": 1,
+      "layout": [
+        "WWWWEWWWW",
+        "W,,...,,W",
+        "W,#~~~#,W",
+        "W.~...~.W",
+        "E..#R#..E",
+        "W.~...~.W",
+        "W,#~~~#,W",
+        "W,,...,,W",
+        "WWWWEWWWW"
+      ]
+    },
+    {
+      "id": "poi_aqueduct_sluice_bridge",
+      "i18n_name_key": "POI_AQUEDUCT_SLUICE_BRIDGE_NAME",
+      "i18n_desc_key": "POI_AQUEDUCT_SLUICE_BRIDGE_DESC",
+      "biome_ids": ["sunken_aqueducts"],
+      "width": 9,
+      "height": 8,
+      "entry_socket": {"cell": [0, 3], "dir": "W"},
+      "exit_sockets": [
+        {"id": "east_gate", "cell": [8, 4], "dir": "E"},
+        {"id": "south_gate", "cell": [4, 7], "dir": "S"}
+      ],
+      "hazard_combos": ["WET_LIGHTNING", "BRIDGE_CHOKE"],
+      "reward_tier_bonus": 1,
+      "layout": [
+        "WWWWWWWWW",
+        "W~~^B^~~W",
+        "W~#...#~W",
+        "E..~~~..W",
+        "W.B~~~B.E",
+        "W~#.R.#~W",
+        "W~~...~~W",
+        "WWWWEWWWW"
+      ]
+    },
+    {
+      "id": "poi_aqueduct_cistern_lock",
+      "i18n_name_key": "POI_AQUEDUCT_CISTERN_LOCK_NAME",
+      "i18n_desc_key": "POI_AQUEDUCT_CISTERN_LOCK_DESC",
+      "biome_ids": ["sunken_aqueducts"],
+      "width": 8,
+      "height": 8,
+      "entry_socket": {"cell": [3, 0], "dir": "N"},
+      "exit_sockets": [
+        {"id": "south_gate", "cell": [4, 7], "dir": "S"},
+        {"id": "east_gate", "cell": [7, 4], "dir": "E"}
+      ],
+      "hazard_combos": ["WET_LIGHTNING", "PILLAR_SLAM"],
+      "reward_tier_bonus": 1,
+      "layout": [
+        "WWWEWWWW",
+        "W..~~..W",
+        "W#~~~~#W",
+        "W.~~~~.W",
+        "W..##..E",
+        "W~R..~~W",
+        "W~~..~~W",
+        "WWWWEWWW"
+      ]
+    },
+    {
+      "id": "poi_aqueduct_tide_gallery",
+      "i18n_name_key": "POI_AQUEDUCT_TIDE_GALLERY_NAME",
+      "i18n_desc_key": "POI_AQUEDUCT_TIDE_GALLERY_DESC",
+      "biome_ids": ["sunken_aqueducts", "frostglass_conservatory"],
+      "width": 9,
+      "height": 9,
+      "entry_socket": {"cell": [0, 4], "dir": "W"},
+      "exit_sockets": [
+        {"id": "north_gate", "cell": [4, 0], "dir": "N"},
+        {"id": "east_gate", "cell": [8, 4], "dir": "E"}
+      ],
+      "hazard_combos": ["FREEZE_WATER", "WET_LIGHTNING"],
+      "reward_tier_bonus": 1,
+      "layout": [
+        "WWWWEWWWW",
+        "W~..#..~W",
+        "W~I~.~I~W",
+        "W#.....#W",
+        "E..~R~..E",
+        "W#.....#W",
+        "W~I~~~I~W",
+        "W~~...~~W",
+        "WWWWWWWWW"
+      ]
+    },
+    {
+      "id": "poi_aqueduct_spillway_drop",
+      "i18n_name_key": "POI_AQUEDUCT_SPILLWAY_DROP_NAME",
+      "i18n_desc_key": "POI_AQUEDUCT_SPILLWAY_DROP_DESC",
+      "biome_ids": ["sunken_aqueducts"],
+      "width": 8,
+      "height": 8,
+      "entry_socket": {"cell": [0, 4], "dir": "W"},
+      "exit_sockets": [
+        {"id": "east_gate", "cell": [7, 3], "dir": "E"},
+        {"id": "south_gate", "cell": [3, 7], "dir": "S"}
+      ],
+      "hazard_combos": ["CHASM_DROP", "WET_CONDUCT"],
+      "reward_tier_bonus": 1,
+      "layout": [
+        "WWWWWWWW",
+        "W~^^#^^W",
+        "W~.B.B~W",
+        "W~....#E",
+        "E.~~~..W",
+        "W~.^^.~W",
+        "W..B..~W",
+        "WWWEWWWW"
+      ]
+    },
+    {
+      "id": "poi_aqueduct_canal_cross",
+      "i18n_name_key": "POI_AQUEDUCT_CANAL_CROSS_NAME",
+      "i18n_desc_key": "POI_AQUEDUCT_CANAL_CROSS_DESC",
+      "biome_ids": ["sunken_aqueducts"],
+      "width": 9,
+      "height": 9,
+      "entry_socket": {"cell": [4, 8], "dir": "S"},
+      "exit_sockets": [
+        {"id": "north_gate", "cell": [4, 0], "dir": "N"},
+        {"id": "west_gate", "cell": [0, 4], "dir": "W"},
+        {"id": "east_gate", "cell": [8, 4], "dir": "E"}
+      ],
+      "hazard_combos": ["WET_LIGHTNING", "SWAP_BRIDGE"],
+      "reward_tier_bonus": 1,
+      "layout": [
+        "WWWWEWWWW",
+        "W~~~B~~~W",
+        "W~#...#~W",
+        "W~.~~~.~W",
+        "E.B~R~B.E",
+        "W~.~~~.~W",
+        "W~#...#~W",
+        "W~~~B~~~W",
+        "WWWWEWWWW"
+      ]
+    },
+    {
+      "id": "poi_aqueduct_pump_vault",
+      "i18n_name_key": "POI_AQUEDUCT_PUMP_VAULT_NAME",
+      "i18n_desc_key": "POI_AQUEDUCT_PUMP_VAULT_DESC",
+      "biome_ids": ["sunken_aqueducts"],
+      "width": 8,
+      "height": 8,
+      "entry_socket": {"cell": [0, 2], "dir": "W"},
+      "exit_sockets": [
+        {"id": "east_gate", "cell": [7, 5], "dir": "E"}
+      ],
+      "hazard_combos": ["RUNE_SURGE", "OIL_WATER_SLICK"],
+      "reward_tier_bonus": 1,
+      "layout": [
+        "WWWWWWWW",
+        "W~~##~~W",
+        "E..OO..W",
+        "W~#~~#~W",
+        "W~R..~~W",
+        "W..##..E",
+        "W~~~~~~W",
+        "WWWWWWWW"
+      ]
+    },
+    {
+      "id": "poi_ember_foundry_kiln",
+      "i18n_name_key": "POI_EMBER_FOUNDRY_KILN_NAME",
+      "i18n_desc_key": "POI_EMBER_FOUNDRY_KILN_DESC",
+      "biome_ids": ["ember_basalt_ruins"],
+      "width": 9,
+      "height": 8,
+      "entry_socket": {"cell": [0, 3], "dir": "W"},
+      "exit_sockets": [
+        {"id": "east_gate", "cell": [8, 4], "dir": "E"},
+        {"id": "north_gate", "cell": [4, 0], "dir": "N"}
+      ],
+      "hazard_combos": ["OIL_IGNITE", "EMBER_PUSH"],
+      "reward_tier_bonus": 1,
+      "layout": [
+        "WWWWEWWWW",
+        "W#..F..#W",
+        "W.OO.OO.W",
+        "E..#F#..W",
+        "W..OOO..E",
+        "W#..R..#W",
+        "W..^.^..W",
+        "WWWWWWWWW"
+      ]
+    },
+    {
+      "id": "poi_ember_basalt_chasm",
+      "i18n_name_key": "POI_EMBER_BASALT_CHASM_NAME",
+      "i18n_desc_key": "POI_EMBER_BASALT_CHASM_DESC",
+      "biome_ids": ["ember_basalt_ruins"],
+      "width": 9,
+      "height": 9,
+      "entry_socket": {"cell": [4, 8], "dir": "S"},
+      "exit_sockets": [
+        {"id": "north_gate", "cell": [4, 0], "dir": "N"},
+        {"id": "east_gate", "cell": [8, 4], "dir": "E"}
+      ],
+      "hazard_combos": ["CHASM_DROP", "PILLAR_SLAM"],
+      "reward_tier_bonus": 2,
+      "layout": [
+        "WWWWEWWWW",
+        "W^^.B.^^W",
+        "W^#...#^W",
+        "W^.F.F.^W",
+        "W.B...B.E",
+        "W^.O.O.^W",
+        "W^#.R.#^W",
+        "W^^.B.^^W",
+        "WWWWEWWWW"
+      ]
+    },
+    {
+      "id": "poi_ember_oil_trench",
+      "i18n_name_key": "POI_EMBER_OIL_TRENCH_NAME",
+      "i18n_desc_key": "POI_EMBER_OIL_TRENCH_DESC",
+      "biome_ids": ["ember_basalt_ruins"],
+      "width": 8,
+      "height": 8,
+      "entry_socket": {"cell": [0, 4], "dir": "W"},
+      "exit_sockets": [
+        {"id": "east_gate", "cell": [7, 4], "dir": "E"},
+        {"id": "south_gate", "cell": [4, 7], "dir": "S"}
+      ],
+      "hazard_combos": ["OIL_IGNITE", "EMBER_CHAIN"],
+      "reward_tier_bonus": 1,
+      "layout": [
+        "WWWWWWWW",
+        "W#OOOO#W",
+        "W.F..F.W",
+        "W.#..#.W",
+        "E..OO..E",
+        "W..##..W",
+        "W.F..R.W",
+        "WWWWEWWW"
+      ]
+    },
+    {
+      "id": "poi_ember_slag_crucible",
+      "i18n_name_key": "POI_EMBER_SLAG_CRUCIBLE_NAME",
+      "i18n_desc_key": "POI_EMBER_SLAG_CRUCIBLE_DESC",
+      "biome_ids": ["ember_basalt_ruins"],
+      "width": 9,
+      "height": 9,
+      "entry_socket": {"cell": [0, 4], "dir": "W"},
+      "exit_sockets": [
+        {"id": "east_gate", "cell": [8, 4], "dir": "E"},
+        {"id": "north_gate", "cell": [4, 0], "dir": "N"},
+        {"id": "south_gate", "cell": [4, 8], "dir": "S"}
+      ],
+      "hazard_combos": ["PILLAR_SLAM", "OIL_IGNITE"],
+      "reward_tier_bonus": 2,
+      "layout": [
+        "WWWWEWWWW",
+        "W#..O..#W",
+        "W.^^F^^.W",
+        "W.^...^.W",
+        "E..#R#..E",
+        "W.^...^.W",
+        "W.^^O^^.W",
+        "W#..F..#W",
+        "WWWWEWWWW"
+      ]
+    },
+    {
+      "id": "poi_ember_ash_colonnade",
+      "i18n_name_key": "POI_EMBER_ASH_COLONNADE_NAME",
+      "i18n_desc_key": "POI_EMBER_ASH_COLONNADE_DESC",
+      "biome_ids": ["ember_basalt_ruins", "mossy_guildlands"],
+      "width": 8,
+      "height": 8,
+      "entry_socket": {"cell": [3, 0], "dir": "N"},
+      "exit_sockets": [
+        {"id": "south_gate", "cell": [4, 7], "dir": "S"}
+      ],
+      "hazard_combos": ["PILLAR_SLAM", "EMBER_CHAIN"],
+      "reward_tier_bonus": 1,
+      "layout": [
+        "WWWEWWWW",
+        "W.#..#.W",
+        "W.F..O.W",
+        "W.#..#.W",
+        "W.O..F.W",
+        "W.#R.#.W",
+        "W......W",
+        "WWWWEWWW"
+      ]
+    },
+    {
+      "id": "poi_ember_obsidian_span",
+      "i18n_name_key": "POI_EMBER_OBSIDIAN_SPAN_NAME",
+      "i18n_desc_key": "POI_EMBER_OBSIDIAN_SPAN_DESC",
+      "biome_ids": ["ember_basalt_ruins"],
+      "width": 10,
+      "height": 8,
+      "entry_socket": {"cell": [0, 3], "dir": "W"},
+      "exit_sockets": [
+        {"id": "east_gate", "cell": [9, 4], "dir": "E"}
+      ],
+      "hazard_combos": ["CHASM_DROP", "SWAP_TRAP"],
+      "reward_tier_bonus": 2,
+      "layout": [
+        "WWWWWWWWWW",
+        "W^^^BB^^^W",
+        "W^#....#^W",
+        "E..F..O..W",
+        "W..O..F..E",
+        "W^#.RR.#^W",
+        "W^^^BB^^^W",
+        "WWWWWWWWWW"
+      ]
+    },
+    {
+      "id": "poi_frost_mirror_atrium",
+      "i18n_name_key": "POI_FROST_MIRROR_ATRIUM_NAME",
+      "i18n_desc_key": "POI_FROST_MIRROR_ATRIUM_DESC",
+      "biome_ids": ["frostglass_conservatory"],
+      "width": 9,
+      "height": 9,
+      "entry_socket": {"cell": [0, 4], "dir": "W"},
+      "exit_sockets": [
+        {"id": "east_gate", "cell": [8, 4], "dir": "E"},
+        {"id": "north_gate", "cell": [4, 0], "dir": "N"}
+      ],
+      "hazard_combos": ["ICE_SLIDE", "PILLAR_SLAM"],
+      "reward_tier_bonus": 2,
+      "layout": [
+        "WWWWEWWWW",
+        "W#IIIII#W",
+        "W.I.#.I.W",
+        "W.IIIII.W",
+        "E..#R#..E",
+        "W.IIIII.W",
+        "W.I.~.I.W",
+        "W#II~II#W",
+        "WWWWWWWWW"
+      ]
+    },
+    {
+      "id": "poi_frost_glacier_rink",
+      "i18n_name_key": "POI_FROST_GLACIER_RINK_NAME",
+      "i18n_desc_key": "POI_FROST_GLACIER_RINK_DESC",
+      "biome_ids": ["frostglass_conservatory"],
+      "width": 8,
+      "height": 8,
+      "entry_socket": {"cell": [4, 7], "dir": "S"},
+      "exit_sockets": [
+        {"id": "north_gate", "cell": [3, 0], "dir": "N"},
+        {"id": "west_gate", "cell": [0, 4], "dir": "W"}
+      ],
+      "hazard_combos": ["ICE_SLIDE", "CHASM_DROP"],
+      "reward_tier_bonus": 2,
+      "layout": [
+        "WWWEWWWW",
+        "W^IIII^W",
+        "W.I##I.W",
+        "W.IIII.W",
+        "E.I..I.W",
+        "W.I~RI.W",
+        "W^IIII^W",
+        "WWWWEWWW"
+      ]
+    },
+    {
+      "id": "poi_frost_prism_vault",
+      "i18n_name_key": "POI_FROST_PRISM_VAULT_NAME",
+      "i18n_desc_key": "POI_FROST_PRISM_VAULT_DESC",
+      "biome_ids": ["frostglass_conservatory", "sunken_aqueducts"],
+      "width": 9,
+      "height": 8,
+      "entry_socket": {"cell": [0, 3], "dir": "W"},
+      "exit_sockets": [
+        {"id": "east_gate", "cell": [8, 4], "dir": "E"},
+        {"id": "south_gate", "cell": [4, 7], "dir": "S"}
+      ],
+      "hazard_combos": ["ICE_SLIDE", "WET_LIGHTNING"],
+      "reward_tier_bonus": 2,
+      "layout": [
+        "WWWWWWWWW",
+        "W~#III#~W",
+        "W~II.II~W",
+        "E..~R~..W",
+        "W..~.~..E",
+        "W#IIIII#W",
+        "W..^^^..W",
+        "WWWWEWWWW"
+      ]
+    },
+    {
+      "id": "poi_frost_solarium_ring",
+      "i18n_name_key": "POI_FROST_SOLARIUM_RING_NAME",
+      "i18n_desc_key": "POI_FROST_SOLARIUM_RING_DESC",
+      "biome_ids": ["frostglass_conservatory"],
+      "width": 9,
+      "height": 9,
+      "entry_socket": {"cell": [4, 0], "dir": "N"},
+      "exit_sockets": [
+        {"id": "south_gate", "cell": [4, 8], "dir": "S"},
+        {"id": "west_gate", "cell": [0, 4], "dir": "W"},
+        {"id": "east_gate", "cell": [8, 4], "dir": "E"}
+      ],
+      "hazard_combos": ["ICE_SLIDE", "RUNE_SURGE"],
+      "reward_tier_bonus": 2,
+      "layout": [
+        "WWWWEWWWW",
+        "W.II#II.W",
+        "W^I...I^W",
+        "W.I#.#I.W",
+        "E..R.R..E",
+        "W.I#.#I.W",
+        "W^I...I^W",
+        "W.II#II.W",
+        "WWWWEWWWW"
+      ]
+    },
+    {
+      "id": "poi_frost_shatter_bridge",
+      "i18n_name_key": "POI_FROST_SHATTER_BRIDGE_NAME",
+      "i18n_desc_key": "POI_FROST_SHATTER_BRIDGE_DESC",
+      "biome_ids": ["frostglass_conservatory"],
+      "width": 10,
+      "height": 8,
+      "entry_socket": {"cell": [0, 4], "dir": "W"},
+      "exit_sockets": [
+        {"id": "east_gate", "cell": [9, 3], "dir": "E"}
+      ],
+      "hazard_combos": ["CHASM_DROP", "ICE_SLIDE"],
+      "reward_tier_bonus": 2,
+      "layout": [
+        "WWWWWWWWWW",
+        "W^^I..I^^W",
+        "W^#I..I#^W",
+        "W..BIIB..E",
+        "E..I..I..W",
+        "W^#IRRI#^W",
+        "W^^I..I^^W",
+        "WWWWWWWWWW"
+      ]
+    },
+    {
+      "id": "poi_frost_botanical_dome",
+      "i18n_name_key": "POI_FROST_BOTANICAL_DOME_NAME",
+      "i18n_desc_key": "POI_FROST_BOTANICAL_DOME_DESC",
+      "biome_ids": ["frostglass_conservatory", "mossy_guildlands"],
+      "width": 8,
+      "height": 8,
+      "entry_socket": {"cell": [0, 3], "dir": "W"},
+      "exit_sockets": [
+        {"id": "east_gate", "cell": [7, 4], "dir": "E"},
+        {"id": "north_gate", "cell": [4, 0], "dir": "N"}
+      ],
+      "hazard_combos": ["ICE_SLIDE", "FROSTED_GRASS"],
+      "reward_tier_bonus": 1,
+      "layout": [
+        "WWWWEWWW",
+        "W,II~IIW",
+        "W,#...#W",
+        "E.I,R,IW",
+        "W.I,,,IE",
+        "W,#I.I#W",
+        "W~IIIIIW",
+        "WWWWWWWW"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "biomes": [
+    {
+      "id": "mossy_guildlands",
+      "i18n_name_key": "BIOME_MOSSY_GUILDLANDS_NAME",
+      "i18n_desc_key": "BIOME_MOSSY_GUILDLANDS_DESC",
+      "threat_tier": 1,
+      "recommended_loot_tier_range": [1, 3],
+      "tile_weights": {
+        "moss_grass": 46,
+        "stone_floor": 34,
+        "shallow_water": 10,
+        "ruin_pillar": 8,
+        "resonance_rune": 2
+      },
+      "hazard_affinities": ["WIND", "LIGHTNING", "PILLAR_SLAM"],
+      "noise_config": {
+        "frequency": 0.085,
+        "octaves": 3,
+        "lacunarity": 2.0,
+        "water_threshold": -0.26,
+        "obstacle_threshold": 0.34,
+        "hazard_threshold": 0.48
+      },
+      "ambient_palette": {
+        "background_color": "#1C2421",
+        "ambient_color": "#CFE4C2",
+        "ambient_energy": 0.58,
+        "directional_color": "#FFEEC8",
+        "directional_energy": 1.15,
+        "fill_color": "#FFD28F",
+        "tint_color": "#9BC48A"
+      }
+    },
+    {
+      "id": "sunken_aqueducts",
+      "i18n_name_key": "BIOME_SUNKEN_AQUEDUCTS_NAME",
+      "i18n_desc_key": "BIOME_SUNKEN_AQUEDUCTS_DESC",
+      "threat_tier": 2,
+      "recommended_loot_tier_range": [3, 5],
+      "tile_weights": {
+        "stone_floor": 38,
+        "shallow_water": 32,
+        "moss_grass": 14,
+        "stone_bridge": 6,
+        "ruin_pillar": 8,
+        "resonance_rune": 2
+      },
+      "hazard_affinities": ["LIGHTNING", "FROST", "WET_CONDUCT"],
+      "noise_config": {
+        "frequency": 0.095,
+        "octaves": 3,
+        "lacunarity": 2.1,
+        "water_threshold": -0.05,
+        "obstacle_threshold": 0.38,
+        "hazard_threshold": 0.44
+      },
+      "ambient_palette": {
+        "background_color": "#14202B",
+        "ambient_color": "#B6DCE8",
+        "ambient_energy": 0.55,
+        "directional_color": "#E2F4FF",
+        "directional_energy": 1.05,
+        "fill_color": "#7FD0D8",
+        "tint_color": "#6BAFC4"
+      }
+    },
+    {
+      "id": "ember_basalt_ruins",
+      "i18n_name_key": "BIOME_EMBER_BASALT_RUINS_NAME",
+      "i18n_desc_key": "BIOME_EMBER_BASALT_RUINS_DESC",
+      "threat_tier": 3,
+      "recommended_loot_tier_range": [5, 8],
+      "tile_weights": {
+        "stone_floor": 42,
+        "ruin_pillar": 18,
+        "oil_slick": 16,
+        "burning_ember": 14,
+        "chasm_pit": 8,
+        "resonance_rune": 2
+      },
+      "hazard_affinities": ["FIRE", "FORCE", "OIL_IGNITE"],
+      "noise_config": {
+        "frequency": 0.105,
+        "octaves": 4,
+        "lacunarity": 2.2,
+        "water_threshold": -0.32,
+        "obstacle_threshold": 0.28,
+        "hazard_threshold": 0.34
+      },
+      "ambient_palette": {
+        "background_color": "#231518",
+        "ambient_color": "#F0B998",
+        "ambient_energy": 0.52,
+        "directional_color": "#FFD1A3",
+        "directional_energy": 1.2,
+        "fill_color": "#FF8C4A",
+        "tint_color": "#D47A53"
+      }
+    },
+    {
+      "id": "frostglass_conservatory",
+      "i18n_name_key": "BIOME_FROSTGLASS_CONSERVATORY_NAME",
+      "i18n_desc_key": "BIOME_FROSTGLASS_CONSERVATORY_DESC",
+      "threat_tier": 4,
+      "recommended_loot_tier_range": [7, 10],
+      "tile_weights": {
+        "stone_floor": 34,
+        "sheet_ice": 34,
+        "shallow_water": 12,
+        "ruin_pillar": 10,
+        "chasm_pit": 6,
+        "resonance_rune": 4
+      },
+      "hazard_affinities": ["FROST", "ARCANE", "ICE_SLIDE"],
+      "noise_config": {
+        "frequency": 0.09,
+        "octaves": 3,
+        "lacunarity": 2.0,
+        "water_threshold": -0.22,
+        "obstacle_threshold": 0.35,
+        "hazard_threshold": 0.28
+      },
+      "ambient_palette": {
+        "background_color": "#182130",
+        "ambient_color": "#D3EAFF",
+        "ambient_energy": 0.62,
+        "directional_color": "#EEF7FF",
+        "directional_energy": 1.1,
+        "fill_color": "#9ED4FF",
+        "tint_color": "#94BFE8"
+      }
+    }
+  ]
+}

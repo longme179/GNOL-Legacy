@@ -15,12 +15,16 @@ const TACTICAL_AFFIXES_PATH: String = "res://data/items/tactical_affixes.json"
 const ENEMIES_PATH: String = "res://data/enemies/sample_enemies.json"
 const COSMETICS_PATH: String = "res://data/cosmetics/sample_cosmetics.json"
 const HIDEOUT_PATH: String = "res://data/hideout/default_hideout.json"
+const BIOMES_PATH: String = "res://data/world/biomes.json"
+const POI_TEMPLATES_PATH: String = "res://data/world/poi_templates.json"
 
 var items_by_id: Dictionary = {}
 var affixes_by_id: Dictionary = {}
 var enemies_by_id: Dictionary = {}
 var cosmetics_by_id: Dictionary = {}
 var dye_palettes_by_id: Dictionary = {}
+var biomes_by_id: Dictionary = {}
+var poi_templates_by_id: Dictionary = {}
 var default_hideout: Dictionary = {}
 var load_errors: PackedStringArray = PackedStringArray()
 
@@ -32,6 +36,8 @@ func load_all() -> bool:
 	enemies_by_id.clear()
 	cosmetics_by_id.clear()
 	dye_palettes_by_id.clear()
+	biomes_by_id.clear()
+	poi_templates_by_id.clear()
 	default_hideout.clear()
 
 	var ok_items: bool = _load_items_catalog(ITEMS_PATH)
@@ -42,7 +48,9 @@ func load_all() -> bool:
 	var ok_enemies: bool = _load_enemies_catalog(ENEMIES_PATH)
 	var ok_cosmetics: bool = _load_cosmetics_catalog(COSMETICS_PATH)
 	var ok_hideout: bool = _load_hideout_snapshot(HIDEOUT_PATH)
-	return ok_items and ok_enemies and ok_cosmetics and ok_hideout
+	var ok_biomes: bool = _load_biomes_catalog(BIOMES_PATH) if FileAccess.file_exists(BIOMES_PATH) else true
+	var ok_pois: bool = _load_poi_catalog(POI_TEMPLATES_PATH) if FileAccess.file_exists(POI_TEMPLATES_PATH) else true
+	return ok_items and ok_enemies and ok_cosmetics and ok_hideout and ok_biomes and ok_pois
 
 
 func get_item(item_id: String) -> Dictionary:
@@ -67,6 +75,34 @@ func get_dye_palette(palette_id: String) -> Dictionary:
 
 func get_default_hideout() -> Dictionary:
 	return default_hideout.duplicate(true)
+
+
+func get_biome(biome_id: String) -> Dictionary:
+	return biomes_by_id.get(biome_id, {}) as Dictionary
+
+
+func get_poi_template(poi_id: String) -> Dictionary:
+	return poi_templates_by_id.get(poi_id, {}) as Dictionary
+
+
+func get_all_biome_ids() -> Array[String]:
+	var ids: Array[String] = []
+	for k: Variant in biomes_by_id.keys():
+		ids.append(str(k))
+	ids.sort()
+	return ids
+
+
+func get_poi_ids_for_biome(biome_id: String) -> Array[String]:
+	var ids: Array[String] = []
+	for k: Variant in poi_templates_by_id.keys():
+		var poi_id: String = str(k)
+		var rec: Dictionary = poi_templates_by_id[poi_id] as Dictionary
+		var allowed: Variant = rec.get("biome_ids", [])
+		if allowed is Array and ((allowed as Array).has(biome_id) or (allowed as Array).has("any")):
+			ids.append(poi_id)
+	ids.sort()
+	return ids
 
 
 func _load_items_catalog(path: String) -> bool:
@@ -102,6 +138,22 @@ func _load_hideout_snapshot(path: String) -> bool:
 	if doc.is_empty():
 		return false
 	default_hideout = doc
+	return true
+
+
+func _load_biomes_catalog(path: String) -> bool:
+	var doc: Dictionary = _read_versioned_json(path)
+	if doc.is_empty():
+		return false
+	_index_records(doc.get("biomes", []), biomes_by_id, path, "biomes")
+	return true
+
+
+func _load_poi_catalog(path: String) -> bool:
+	var doc: Dictionary = _read_versioned_json(path)
+	if doc.is_empty():
+		return false
+	_index_records(doc.get("poi_templates", []), poi_templates_by_id, path, "poi_templates")
 	return true
 
 

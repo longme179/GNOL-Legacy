@@ -363,3 +363,66 @@ RUNE_ARC_NAME,Galvanic Resonance Rune
 RUNE_ARC_DESC,"Conducts Lightning arcs across connected Shallow Water (CONDUCT_WATER)."
 RUNE_PHASE_NAME,Chronicle Phase Rune
 RUNE_PHASE_DESC,"Enables atomic coordinate swapping on tactical strike (PHASE_SWAP)."
+BIOME_MOSSY_GUILDLANDS_NAME,Mossy Guildlands
+BIOME_MOSSY_GUILDLANDS_DESC,"Verdant stone ruins threaded with shallow streams and destructible pillars."
+BIOME_SUNKEN_AQUEDUCTS_NAME,Sunken Aqueducts
+BIOME_SUNKEN_AQUEDUCTS_DESC,"Flooded marble channels ideal for conductive Wet-Lightning chains."
+BIOME_EMBER_BASALT_RUINS_NAME,Ember Basalt Ruins
+BIOME_EMBER_BASALT_RUINS_DESC,"Scorched volcanic walkways laced with oil slicks, embers, and chasms."
+BIOME_FROSTGLASS_CONSERVATORY_NAME,Frostglass Conservatory
+BIOME_FROSTGLASS_CONSERVATORY_DESC,"Crystalline glacier halls covered in frictionless Sheet Ice."
+POI_MOSS_PILLAR_COURTYARD_NAME,Mossy Pillar Courtyard
+POI_MOSS_PILLAR_COURTYARD_DESC,"A weathered courtyard with shallow pools and brittle ruin pillars."
+POI_MOSS_OVERGROWN_ARCH_NAME,Overgrown Archway
+POI_MOSS_OVERGROWN_ARCH_DESC,"An ancient mossy arch guarding a narrow water-choked lane."
+POI_MOSS_SHRINE_BASIN_NAME,Shrine of the Shallow Basin
+POI_MOSS_SHRINE_BASIN_DESC,"A flooded shrine surrounding an active Resonance Rune."
+POI_MOSS_RANGER_CAUSEWAY_NAME,Ranger's Twin Causeway
+POI_MOSS_RANGER_CAUSEWAY_DESC,"Dual stone bridges suspended over twin mossy chasms."
+POI_MOSS_LANTERN_GROVE_NAME,Lantern Oil Grove
+POI_MOSS_LANTERN_GROVE_DESC,"A torchlit grove where spilled lantern oil meets lingering embers."
+POI_MOSS_WARDEN_CIRCLE_NAME,Warden's Pillar Ring
+POI_MOSS_WARDEN_CIRCLE_DESC,"A circular mossy arena anchored by a central Resonance Rune."
+POI_AQUEDUCT_SLUICE_BRIDGE_NAME,Sluice Bridge Crossing
+POI_AQUEDUCT_SLUICE_BRIDGE_DESC,"Narrow aqueduct bridges spanning sunken pits and conductive pools."
+POI_AQUEDUCT_CISTERN_LOCK_NAME,Flooded Cistern Lock
+POI_AQUEDUCT_CISTERN_LOCK_DESC,"A waterlogged chamber framed by cracked masonry pillars."
+POI_AQUEDUCT_TIDE_GALLERY_NAME,Tide & Frost Gallery
+POI_AQUEDUCT_TIDE_GALLERY_DESC,"Frozen ice pockets floating along the edges of a flooded gallery."
+POI_AQUEDUCT_SPILLWAY_DROP_NAME,Spillway Chasm Gate
+POI_AQUEDUCT_SPILLWAY_DROP_DESC,"Rushing spillway channels flanking deep chasm drop-offs."
+POI_AQUEDUCT_CANAL_CROSS_NAME,Four-Way Canal Junction
+POI_AQUEDUCT_CANAL_CROSS_DESC,"Intersecting stone causeways meeting at a central Resonance Rune."
+POI_AQUEDUCT_PUMP_VAULT_NAME,Sunken Pump Vault
+POI_AQUEDUCT_PUMP_VAULT_DESC,"An oily machine vault submerged beneath shallow aqueduct runoff."
+POI_EMBER_FOUNDRY_KILN_NAME,Basalt Foundry Kiln
+POI_EMBER_FOUNDRY_KILN_DESC,"An active forge room brimming with ignited embers and oil trails."
+POI_EMBER_BASALT_CHASM_NAME,Basalt Chasm Overpass
+POI_EMBER_BASALT_CHASM_DESC,"Crossed stone spans suspended above volcanic chasms."
+POI_EMBER_OIL_TRENCH_NAME,Ignited Oil Trench
+POI_EMBER_OIL_TRENCH_DESC,"Twin oil trenches ready to erupt into chain-reaction fire."
+POI_EMBER_SLAG_CRUCIBLE_NAME,Slag Crucible Arena
+POI_EMBER_SLAG_CRUCIBLE_DESC,"A four-way crucible ringed by chasms, pillars, and volatile oil."
+POI_EMBER_ASH_COLONNADE_NAME,Ash-Choked Colonnade
+POI_EMBER_ASH_COLONNADE_DESC,"Alternating rows of pillars, embers, and slick basalt tiles."
+POI_EMBER_OBSIDIAN_SPAN_NAME,Obsidian Twin Span
+POI_EMBER_OBSIDIAN_SPAN_DESC,"A fortified basalt bridge flanked by deep volcanic pits."
+POI_FROST_MIRROR_ATRIUM_NAME,Frostglass Mirror Atrium
+POI_FROST_MIRROR_ATRIUM_DESC,"Gleaming ice rings surrounding a sheltered rune sanctuary."
+POI_FROST_GLACIER_RINK_NAME,Glacier Slide Rink
+POI_FROST_GLACIER_RINK_DESC,"A frictionless ice rink bordered by treacherous chasm corners."
+POI_FROST_PRISM_VAULT_NAME,Cryo-Prism Vault
+POI_FROST_PRISM_VAULT_DESC,"A chilled vault blending meltwater channels with sheet ice."
+POI_FROST_SOLARIUM_RING_NAME,Frozen Solarium Ring
+POI_FROST_SOLARIUM_RING_DESC,"Concentric ice corridors leading toward twin Resonance Runes."
+POI_FROST_SHATTER_BRIDGE_NAME,Shattered Ice Span
+POI_FROST_SHATTER_BRIDGE_DESC,"Twin frozen causeways suspended over crystalline chasms."
+POI_FROST_BOTANICAL_DOME_NAME,Conservatory Glass Dome
+POI_FROST_BOTANICAL_DOME_DESC,"Frost-rimed garden beds preserved beneath intact crystal walls."
+WORLD_EXPEDITION_TITLE,OVERWORLD EXPEDITION
+WORLD_BIOME_LABEL,"Biome: {biome} (Tier {tier})"
+WORLD_CHUNK_POS,"Chunk ({cx}, {cz}) | World ({wx}, {wz})"
+WORLD_POI_LABEL,"Nearby POI: {poi}"
+WORLD_POI_NONE,Open Wilds
+WORLD_CONTROLS_HINT,[Move] WASD/HJKL | [Wait] Space | [Preset] F3 | [Dye] F2 | [Save] F5 | [Pause] Esc
+WORLD_BLOCKED_HINT,"Blocked by {tile}."
