@@ -35,6 +35,16 @@ __pycache__/
 .venv/
 venv/
 
+# Secrets, Tokens & Private Keys (NEVER commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*
+*.secret
+
 # OS & Editor metadata
 .DS_Store
 Thumbs.db
