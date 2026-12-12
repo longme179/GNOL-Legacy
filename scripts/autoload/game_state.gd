@@ -167,6 +167,7 @@ func get_rune_count(rune_id: StringName) -> int:
 func socket_rune_on_item(instance_id: String, rune_id: StringName) -> bool:
 	if not InventoryState.socket_rune(inventory_items, equipped_gear, rune_counts, instance_id, rune_id):
 		return false
+	RunesmithTransferLogic.on_rune_socketed(self, instance_id)
 	EventBus.rune_socketed.emit(instance_id, rune_id)
 	EventBus.inventory_changed.emit()
 	return true

@@ -186,8 +186,10 @@ func transfer_affix(donor: ItemInstance, affix_index: int, target: ItemInstance)
 	var res: Dictionary = RunesmithTransferLogic.execute_transfer(donor, affix_index, target, get_meta_dict(), loot_generator.incompatible_tag_pairs, get_transfer_shard_cost())
 	if not bool(res.get("ok", false)):
 		return res
+	RunesmithTransferLogic.sync_twin_item_copies(_gs, donor)
+	RunesmithTransferLogic.sync_twin_item_copies(_gs, target)
 	_persist_meta()
-	if _sm != null and _sm.has_method("autosave_turn_snapshot") and _sm.call("has_snapshot"):
+	if _sm != null and _sm.has_method("autosave_turn_snapshot") and _sm.has_method("has_snapshot") and bool(_sm.call("has_snapshot")):
 		_sm.call("autosave_turn_snapshot")
 	if _bus != null:
 		_bus.emit_signal("inventory_changed")

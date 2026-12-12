@@ -130,6 +130,56 @@ static func salvage_from_game_state(gs: Node, item: ItemInstance) -> bool:
 	return bool(res.get("removed", false))
 
 
+static func sync_twin_item_copies(gs: Node, source_item: ItemInstance) -> bool:
+	if gs == null or source_item == null or source_item.instance_id.is_empty():
+		return false
+	_sync_item_list(gs.get("inventory_items"), source_item)
+	_sync_item_list(gs.get("rift_pending_loot"), source_item)
+	if gs.has_method("get_equipped_item"):
+		for slot: StringName in ItemInstance.VALID_SLOTS:
+			var eq: ItemInstance = gs.call("get_equipped_item", slot) as ItemInstance
+			if eq != null and eq != source_item and eq.instance_id == source_item.instance_id:
+				_copy_mutable_item_state(eq, source_item)
+	return _sync_item_list(gs.get("banked_loot_stash"), source_item)
+
+
+static func on_rune_socketed(gs: Node, instance_id: String) -> void:
+	if gs == null or instance_id.is_empty() or not gs.has_method("find_any_item"):
+		return
+	var item: ItemInstance = gs.call("find_any_item", instance_id) as ItemInstance
+	var stash_updated: bool = sync_twin_item_copies(gs, item)
+	if gs.is_inside_tree():
+		var sm: Node = gs.get_node_or_null("/root/SaveManager")
+		if sm != null:
+			if stash_updated and sm.has_method("save_meta_progression"):
+				sm.call("save_meta_progression")
+			if sm.has_method("has_snapshot") and bool(sm.call("has_snapshot")) and sm.has_method("autosave_turn_snapshot"):
+				sm.call("autosave_turn_snapshot")
+
+
+static func _sync_item_list(arr_v: Variant, source_item: ItemInstance) -> bool:
+	if not (arr_v is Array) or source_item == null:
+		return false
+	var updated: bool = false
+	for entry: Variant in arr_v as Array:
+		var twin: ItemInstance = entry as ItemInstance
+		if twin != null and twin != source_item and twin.instance_id == source_item.instance_id:
+			_copy_mutable_item_state(twin, source_item)
+			updated = true
+	return updated
+
+
+static func _copy_mutable_item_state(dst: ItemInstance, src: ItemInstance) -> void:
+	dst.affix_ids = src.affix_ids.duplicate()
+	var copied_affixes: Array[Dictionary] = []
+	for af: Dictionary in src.affixes:
+		copied_affixes.append(af.duplicate(true))
+	dst.affixes = copied_affixes
+	dst.rune_socket_count = src.rune_socket_count
+	dst.socketed_runes = src.socketed_runes.duplicate()
+	dst.mythic_keystone_id = src.mythic_keystone_id
+
+
 static func _erase_by_id(arr_v: Variant, instance_id: String) -> bool:
 	if not (arr_v is Array) or instance_id.is_empty():
 		return false

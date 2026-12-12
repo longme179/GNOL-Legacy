@@ -98,14 +98,14 @@ func find_donatable_item_for_relic(relic_id: String, gs_override: Node = null) -
 		var inv_arr: Array = inv as Array
 		for i: int in range(inv_arr.size()):
 			var it: ItemInstance = inv_arr[i] as ItemInstance
-			if item_matches_relic(it, entry):
+			if item_matches_relic(it, entry) and not RunesmithTransferLogic.is_item_equipped(gs, it):
 				return {"item": it, "source": "inventory", "index": i}
 	var stash: Variant = gs.get("banked_loot_stash")
 	if stash is Array:
 		var stash_arr: Array = stash as Array
 		for j: int in range(stash_arr.size()):
 			var st: ItemInstance = stash_arr[j] as ItemInstance
-			if item_matches_relic(st, entry):
+			if item_matches_relic(st, entry) and not RunesmithTransferLogic.is_item_equipped(gs, st):
 				return {"item": st, "source": "stash", "index": j}
 	return {}
 
@@ -133,10 +133,13 @@ func donate_relic(
 		return {"ok": false, "reason": "ALREADY_DONATED"}
 	var match_info: Dictionary = find_donatable_item_for_relic(relic_id, gs)
 	if match_info.is_empty():
-		return {"ok": false, "reason": "MISSING_MATCHING_ITEM"}
+		var eq_reason: String = "EQUIPPED_RELIC" if _has_equipped_matching_relic(gs, relics_by_id[relic_id] as Dictionary) else "MISSING_MATCHING_ITEM"
+		return {"ok": false, "reason": eq_reason}
 
 	var entry: Dictionary = relics_by_id[relic_id] as Dictionary
 	var item: ItemInstance = match_info["item"] as ItemInstance
+	if RunesmithTransferLogic.is_item_equipped(gs, item):
+		return {"ok": false, "reason": "EQUIPPED_RELIC"}
 	var source: String = str(match_info["source"])
 	var erase_res: Dictionary = RunesmithTransferLogic.erase_item_from_all_lists(gs, item)
 	var run_modified: bool = bool(erase_res.get("run_modified", false))
@@ -163,6 +166,16 @@ func donate_relic(
 		"rewards": rewards,
 		"persisted": persisted,
 	}
+
+
+func _has_equipped_matching_relic(gs: Node, entry: Dictionary) -> bool:
+	if gs == null or not gs.has_method("get_equipped_item"):
+		return false
+	for slot: StringName in ItemInstance.VALID_SLOTS:
+		var eq: ItemInstance = gs.call("get_equipped_item", slot) as ItemInstance
+		if item_matches_relic(eq, entry):
+			return true
+	return false
 
 
 func _apply_relic_rewards(meta: Dictionary, entry: Dictionary) -> Dictionary:

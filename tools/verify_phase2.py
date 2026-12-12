@@ -59,6 +59,7 @@ PHASE2_TESTS: List[str] = [
     "scripts/tests/test_phase2_regressions.gd",
     "scripts/tests/test_phase2_persistence_regressions.gd",
     "scripts/tests/test_phase2_exit_regressions.gd",
+    "scripts/tests/test_phase2_twin_sync_regressions.gd",
 ]
 
 
