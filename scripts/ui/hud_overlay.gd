@@ -31,6 +31,7 @@ func _ready() -> void:
 	EventBus.dye_palette_changed.connect(_on_dye_palette_changed)
 	EventBus.autosave_completed.connect(_on_autosave_completed)
 	EventBus.unlock_toast_requested.connect(_on_unlock_toast_requested)
+	EventBus.game_mode_changed.connect(_on_game_mode_changed)
 	refresh_all()
 
 
@@ -43,8 +44,7 @@ func _process(delta: float) -> void:
 
 func refresh_all() -> void:
 	_lbl_title.text = TranslationHelper.t(&"GAME_TITLE")
-	var in_combat: bool = GameState.current_mode == GameState.Mode.TACTICAL_COMBAT
-	_lbl_mode.text = TranslationHelper.t(&"HUD_MODE_TACTICAL_COMBAT" if in_combat else &"HUD_MODE_EXPLORATION")
+	_refresh_mode_and_hint()
 	_refresh_turn_and_cell()
 	_refresh_preset()
 	_refresh_dye()
@@ -55,13 +55,22 @@ func refresh_all() -> void:
 		)
 	else:
 		_lbl_autosave.text = TranslationHelper.t(&"HUD_AUTOSAVE_READY")
-	_lbl_hint.text = TranslationHelper.t(&"ARENA_CONTROLS_HINT" if in_combat else &"HUD_CONTROLS_HINT")
+
+
+func _refresh_mode_and_hint() -> void:
+	if GameState.current_mode == GameState.Mode.TACTICAL_COMBAT:
+		_lbl_mode.text = TranslationHelper.t(&"HUD_MODE_TACTICAL_COMBAT")
+		_lbl_hint.text = TranslationHelper.t(&"ARENA_CONTROLS_HINT")
+	elif GameState.current_mode == GameState.Mode.HIDEOUT_BUILD:
+		_lbl_mode.text = TranslationHelper.t(&"HUD_MODE_HIDEOUT_BUILD")
+		_lbl_hint.text = TranslationHelper.t(&"HIDEOUT_BUILD_HINT")
+	else:
+		_lbl_mode.text = TranslationHelper.t(&"HUD_MODE_EXPLORATION")
+		_lbl_hint.text = TranslationHelper.t(&"HUD_CONTROLS_HINT")
 
 
 func _refresh_turn_and_cell() -> void:
-	var in_combat: bool = GameState.current_mode == GameState.Mode.TACTICAL_COMBAT
-	_lbl_mode.text = TranslationHelper.t(&"HUD_MODE_TACTICAL_COMBAT" if in_combat else &"HUD_MODE_EXPLORATION")
-	_lbl_hint.text = TranslationHelper.t(&"ARENA_CONTROLS_HINT" if in_combat else &"HUD_CONTROLS_HINT")
+	_refresh_mode_and_hint()
 	_lbl_turn.text = TranslationHelper.t(&"HUD_TURN_COUNTER", {"turn": GameState.current_turn})
 	var cell: Vector2i = GameState.player_cell
 	var dir_label: String = GridCoords.facing_to_label(GameState.player_facing)
@@ -213,3 +222,7 @@ func get_last_toast_text() -> String:
 
 func _on_unlock_toast_requested(title_text: String, body_text: String, _category: StringName) -> void:
 	show_unlock_toast(title_text, body_text)
+
+
+func _on_game_mode_changed(_new_mode: int) -> void:
+	_refresh_mode_and_hint()

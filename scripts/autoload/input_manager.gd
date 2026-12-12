@@ -93,6 +93,11 @@ func get_bindings(preset_id: StringName) -> Dictionary:
 		&"action_socket_rune": [KEY_R],
 		&"action_drop_item": [KEY_X, KEY_BACKSPACE],
 		&"action_filter_inventory": [KEY_F],
+		&"action_hideout_build": [KEY_B],
+		&"action_rotate_furniture": [KEY_R],
+		&"action_stow_furniture": [KEY_X, KEY_BACKSPACE],
+		&"action_catalog_prev": [KEY_BRACKETLEFT],
+		&"action_catalog_next": [KEY_BRACKETRIGHT],
 	}
 	var standard_skill_letters: Array[int] = [KEY_J, KEY_K, KEY_L]
 	for i: int in range(6):

@@ -512,6 +512,10 @@ def self_check(body: Canvas) -> List[str]:
         size = read_png_size(ROOT / "assets" / "sprites" / "frames" / filename)
         if size != (32, 32):
             errors.append(f"frames/{filename}: expected 32x32, got {size[0]}x{size[1]}")
+    for filename, _layer, _variant in generate_p3_sprites.PROP_MANIFEST:
+        size = read_png_size(ROOT / "assets" / "sprites" / "props" / filename)
+        if size != (64, 64):
+            errors.append(f"props/{filename}: expected 64x64, got {size[0]}x{size[1]}")
     return errors
 
 

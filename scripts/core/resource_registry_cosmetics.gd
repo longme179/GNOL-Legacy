@@ -4,6 +4,7 @@ extends RefCounted
 
 const COSMETICS_CATALOG_PATH: String = "res://data/cosmetics/cosmetics_catalog.json"
 const DYE_PALETTES_CATALOG_PATH: String = "res://data/cosmetics/dye_palettes.json"
+const FURNITURE_CATALOG_PATH: String = "res://data/hideout/furniture_catalog.json"
 const VALID_SLOTS: Array[StringName] = [
 	&"body",
 	&"hair",
@@ -126,3 +127,42 @@ static func apply_sheet_dimensions(sprite: Sprite3D, tex: Texture2D) -> void:
 	var is_sheet: bool = tex != null and tex.get_width() == 256 and tex.get_height() == 256
 	sprite.hframes = 4 if is_sheet else 1
 	sprite.vframes = 4 if is_sheet else 1
+
+
+static func load_furniture_catalog(registry: ResourceRegistry) -> bool:
+	if not FileAccess.file_exists(FURNITURE_CATALOG_PATH):
+		return true
+	var doc: Dictionary = registry._read_versioned_json(FURNITURE_CATALOG_PATH)
+	if doc.is_empty():
+		return false
+	registry._index_records(doc.get("furniture", []), registry.furniture_by_id, FURNITURE_CATALOG_PATH, "furniture")
+	for fid: Variant in registry.furniture_by_id.keys():
+		var rec: Dictionary = registry.furniture_by_id[fid] as Dictionary
+		var sc: String = str(rec.get("short_code", "")).strip_edges()
+		if sc.is_empty():
+			registry._record_error("Missing short_code on furniture '%s'." % str(fid))
+		elif registry.furniture_by_short_code.has(sc):
+			registry._record_error("Duplicate furniture short_code '%s'." % sc)
+		else:
+			registry.furniture_by_short_code[sc] = rec
+	return true
+
+
+static func get_all_furniture(furniture_by_id: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var ids: Array[String] = []
+	for key: Variant in furniture_by_id.keys():
+		ids.append(str(key))
+	ids.sort()
+	for fid: String in ids:
+		out.append((furniture_by_id[fid] as Dictionary).duplicate(true))
+	return out
+
+
+static func get_furniture_by_layer(furniture_by_id: Dictionary, layer: String) -> Array[Dictionary]:
+	var target: String = layer.strip_edges()
+	var out: Array[Dictionary] = []
+	for rec: Dictionary in get_all_furniture(furniture_by_id):
+		if str(rec.get("layer", "")) == target:
+			out.append(rec)
+	return out

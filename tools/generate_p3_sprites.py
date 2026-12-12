@@ -543,6 +543,164 @@ FRAME_MANIFEST: List[Tuple[str, str]] = [
     ("frame_twilight_crown.png", "twilight_crown"),
 ]
 
+PROP_MANIFEST: List[Tuple[str, str, str]] = [
+    ("prop_woven_guild_rug.png", "FLOOR_RUG", "woven_guild_rug"),
+    ("prop_archive_rug_crimson.png", "FLOOR_RUG", "archive_rug_crimson"),
+    ("prop_conservatory_moss_mat.png", "FLOOR_RUG", "conservatory_moss_mat"),
+    ("prop_astral_runner_indigo.png", "FLOOR_RUG", "astral_runner_indigo"),
+    ("prop_hearthside_braided_rug.png", "FLOOR_RUG", "hearthside_braided_rug"),
+    ("prop_frostglass_weave_carpet.png", "FLOOR_RUG", "frostglass_weave_carpet"),
+    ("prop_surveyor_compass_mat.png", "FLOOR_RUG", "surveyor_compass_mat"),
+    ("prop_velvet_reading_runner.png", "FLOOR_RUG", "velvet_reading_runner"),
+    ("prop_oak_study_desk.png", "SOLID_FURNITURE", "oak_study_desk"),
+    ("prop_relic_bookshelf.png", "SOLID_FURNITURE", "relic_bookshelf"),
+    ("prop_guild_oak_chair.png", "SOLID_FURNITURE", "guild_oak_chair"),
+    ("prop_cartographer_table.png", "SOLID_FURNITURE", "cartographer_table"),
+    ("prop_tea_side_table.png", "SOLID_FURNITURE", "tea_side_table"),
+    ("prop_scroll_cubby_rack.png", "SOLID_FURNITURE", "scroll_cubby_rack"),
+    ("prop_alchemist_apothecary.png", "SOLID_FURNITURE", "alchemist_apothecary"),
+    ("prop_padded_reading_bench.png", "SOLID_FURNITURE", "padded_reading_bench"),
+    ("prop_potted_fern_planter.png", "SOLID_FURNITURE", "potted_fern_planter"),
+    ("prop_archive_supply_chest.png", "SOLID_FURNITURE", "archive_supply_chest"),
+    ("prop_guild_crest_banner.png", "WALL_DECOR", "guild_crest_banner"),
+    ("prop_framed_rift_map.png", "WALL_DECOR", "framed_rift_map"),
+    ("prop_botanical_herb_rack.png", "WALL_DECOR", "botanical_herb_rack"),
+    ("prop_astrolabe_wall_clock.png", "WALL_DECOR", "astrolabe_wall_clock"),
+    ("prop_frostglass_mirror.png", "WALL_DECOR", "frostglass_mirror"),
+    ("prop_pressed_leaf_frame.png", "WALL_DECOR", "pressed_leaf_frame"),
+    ("prop_chronicle_tapestry.png", "WALL_DECOR", "chronicle_tapestry"),
+    ("prop_hearth_brazier.png", "WARM_LIGHT", "hearth_brazier"),
+    ("prop_brass_wall_lantern.png", "WARM_LIGHT", "brass_wall_lantern"),
+    ("prop_conservatory_lamp.png", "WARM_LIGHT", "conservatory_lamp"),
+    ("prop_amber_candelabra.png", "WARM_LIGHT", "amber_candelabra"),
+    ("prop_starlight_orrery_orb.png", "WARM_LIGHT", "starlight_orrery_orb"),
+    ("prop_copper_desk_candle.png", "WARM_LIGHT", "copper_desk_candle"),
+    ("prop_hearth_stone_fireplace.png", "WARM_LIGHT", "hearth_stone_fireplace"),
+]
+
+
+def _prop_palette(variant: str) -> Tuple[Ramp, Ramp, Color]:
+    palettes: Dict[str, Tuple[Ramp, Ramp, Color]] = {
+        "woven_guild_rug": (((148, 86, 62, 255), (120, 66, 46, 255), (90, 48, 34, 255)), ((220, 184, 112, 255), (186, 148, 84, 255), (144, 110, 62, 255)), (76, 128, 168, 255)),
+        "archive_rug_crimson": (((174, 58, 56, 255), (138, 40, 42, 255), (98, 26, 30, 255)), ((236, 198, 118, 255), (196, 158, 88, 255), (150, 118, 62, 255)), (250, 230, 170, 255)),
+        "conservatory_moss_mat": (((94, 148, 92, 255), (70, 118, 70, 255), (48, 86, 50, 255)), ((164, 198, 124, 255), (130, 164, 96, 255), (96, 124, 70, 255)), (222, 240, 174, 255)),
+        "astral_runner_indigo": (((74, 72, 138, 255), (54, 52, 110, 255), (38, 36, 82, 255)), ((178, 152, 224, 255), (138, 114, 186, 255), (102, 82, 146, 255)), (248, 226, 138, 255)),
+        "hearthside_braided_rug": (((184, 112, 68, 255), (146, 86, 50, 255), (110, 62, 36, 255)), ((228, 180, 126, 255), (192, 144, 96, 255), (150, 108, 70, 255)), (204, 78, 54, 255)),
+        "frostglass_weave_carpet": (((104, 166, 198, 255), (78, 132, 164, 255), (56, 98, 128, 255)), ((206, 238, 248, 255), (168, 208, 226, 255), (132, 172, 194, 255)), (178, 156, 228, 255)),
+        "surveyor_compass_mat": (((92, 118, 148, 255), (68, 92, 118, 255), (48, 68, 90, 255)), ((216, 178, 104, 255), (180, 144, 80, 255), (140, 108, 58, 255)), (118, 214, 202, 255)),
+        "velvet_reading_runner": (((126, 68, 112, 255), (96, 48, 86, 255), (68, 34, 62, 255)), ((218, 184, 122, 255), (180, 146, 92, 255), (138, 108, 66, 255)), (246, 216, 156, 255)),
+    }
+    return palettes.get(variant, (WOOD, METAL, (242, 198, 108, 255)))
+
+
+def _draw_prop_cell(layer: str, variant: str) -> GridCanvas:
+    c = GridCanvas(64, 64)
+    if layer == "FLOOR_RUG":
+        main_r, trim_r, gem = _prop_palette(variant)
+        c.shaded_rect(6, 14, 57, 50, main_r, corner=2)
+        c.shaded_rect(10, 18, 53, 46, trim_r, corner=1)
+        c.shaded_rect(13, 21, 50, 43, main_r, corner=1)
+        c.rect(28, 28, 35, 35, gem)
+        for fx in range(8, 56, 4):
+            c.rect(fx, 12, fx + 1, 13, trim_r[0])
+            c.rect(fx, 51, fx + 1, 52, trim_r[1])
+        c.outline()
+        return c
+
+    if layer == "WALL_DECOR":
+        brass: Ramp = ((222, 186, 106, 255), (186, 148, 76, 255), (138, 104, 52, 255))
+        if variant in ("guild_crest_banner", "chronicle_tapestry"):
+            cloth: Ramp = ((156, 56, 58, 255), (122, 40, 44, 255), (86, 26, 30, 255)) if variant == "guild_crest_banner" else ((68, 92, 138, 255), (50, 70, 110, 255), (36, 50, 82, 255))
+            c.shaded_rect(14, 8, 49, 12, brass)
+            c.shaded_rect(18, 13, 45, 48, cloth)
+            c.rect(26, 22, 37, 34, brass[0])
+            c.rect(29, 25, 34, 31, (108, 206, 196, 255))
+        elif variant in ("astrolabe_wall_clock", "frostglass_mirror"):
+            rim: Ramp = brass if variant == "astrolabe_wall_clock" else ((136, 198, 224, 255), (96, 158, 188, 255), (68, 118, 146, 255))
+            face: Color = (238, 226, 198, 255) if variant == "astrolabe_wall_clock" else (194, 240, 252, 255)
+            c.shaded_rect(18, 12, 45, 42, rim, corner=6)
+            c.rect(22, 16, 41, 38, face)
+            c.rect(31, 20, 32, 28, OUTLINE)
+            c.rect(31, 27, 38, 28, OUTLINE)
+        else:
+            frame_c: Ramp = WOOD
+            c.shaded_rect(12, 12, 51, 42, frame_c, corner=1)
+            c.rect(16, 16, 47, 38, (226, 212, 182, 255))
+            leaf: Color = (76, 146, 82, 255) if variant != "framed_rift_map" else (186, 88, 62, 255)
+            c.rect(22, 22, 41, 32, leaf)
+            c.rect(28, 24, 35, 30, (108, 196, 184, 255))
+        c.outline()
+        return c
+
+    if layer == "WARM_LIGHT":
+        flame_hi: Color = (255, 242, 168, 255)
+        flame_mid: Color = (252, 168, 68, 255)
+        if variant == "conservatory_lamp":
+            flame_mid = (118, 238, 198, 255)
+        elif variant == "starlight_orrery_orb":
+            flame_mid = (144, 188, 255, 255)
+        brass = ((222, 186, 106, 255), (186, 148, 76, 255), (138, 104, 52, 255))
+        if variant == "hearth_stone_fireplace":
+            stone: Ramp = ((132, 128, 138, 255), (102, 98, 108, 255), (72, 68, 78, 255))
+            c.shaded_rect(10, 18, 53, 62, stone, corner=2)
+            c.shaded_rect(8, 14, 55, 20, WOOD)
+            c.rect(20, 36, 43, 58, (34, 24, 28, 255))
+            c.rect(24, 44, 39, 55, flame_mid)
+            c.rect(28, 40, 35, 52, flame_hi)
+        elif variant == "brass_wall_lantern":
+            c.shaded_rect(26, 10, 37, 16, brass)
+            c.shaded_rect(22, 16, 41, 38, brass, corner=2)
+            c.rect(25, 20, 38, 34, flame_mid)
+            c.rect(28, 23, 35, 31, flame_hi)
+        else:
+            c.shaded_rect(26, 42, 37, 62, METAL)
+            c.shaded_rect(20, 34, 43, 44, brass, corner=2)
+            c.rect(24, 22, 39, 35, flame_mid)
+            c.rect(28, 18, 35, 31, flame_hi)
+        c.outline()
+        c.rect(24, 63, 39, 63, OUTLINE)
+        return c
+
+    # SOLID_FURNITURE
+    fabric: Ramp = ((136, 62, 62, 255), (104, 44, 46, 255), (76, 30, 34, 255))
+    if variant in ("relic_bookshelf", "scroll_cubby_rack", "alchemist_apothecary"):
+        c.shaded_rect(14, 10, 49, 62, WOOD, corner=1)
+        for sy in (18, 32, 46):
+            c.rect(18, sy, 45, sy + 2, WOOD[2])
+            for bx in range(19, 44, 5):
+                col_bk: Color = (168, 72, 66, 255) if bx % 2 == 1 else (76, 142, 152, 255)
+                if variant == "scroll_cubby_rack":
+                    col_bk = (232, 214, 174, 255)
+                elif variant == "alchemist_apothecary":
+                    col_bk = (98, 212, 176, 255) if bx % 2 == 1 else (178, 126, 224, 255)
+                c.rect(bx, sy - 6, bx + 3, sy - 1, col_bk)
+    elif variant == "potted_fern_planter":
+        pot: Ramp = ((176, 98, 66, 255), (142, 74, 48, 255), (106, 52, 34, 255))
+        fern: Ramp = ((96, 178, 92, 255), (68, 142, 68, 255), (46, 104, 48, 255))
+        c.shaded_rect(22, 42, 41, 62, pot, corner=2)
+        c.shaded_rect(16, 20, 47, 42, fern, corner=4)
+        c.shaded_rect(22, 12, 41, 32, fern, corner=3)
+    elif variant in ("guild_oak_chair", "padded_reading_bench"):
+        x0, x1 = (20, 43) if variant == "guild_oak_chair" else (12, 51)
+        c.shaded_rect(x0, 22, x1, 42, WOOD, corner=1)
+        c.shaded_rect(x0 - 1, 40, x1 + 1, 50, fabric, corner=1)
+        c.rect(x0 + 2, 50, x0 + 5, 62, WOOD[2])
+        c.rect(x1 - 5, 50, x1 - 2, 62, WOOD[2])
+    elif variant == "archive_supply_chest":
+        c.shaded_rect(16, 30, 47, 60, WOOD, corner=2)
+        c.shaded_rect(16, 30, 47, 36, METAL)
+        c.rect(29, 36, 34, 44, (226, 188, 96, 255))
+    else:  # oak_study_desk, cartographer_table, tea_side_table
+        x0, x1 = (20, 43) if variant == "tea_side_table" else (12, 51)
+        c.shaded_rect(x0, 28, x1, 42, WOOD, corner=1)
+        c.rect(x0 + 2, 42, x0 + 6, 62, WOOD[2])
+        c.rect(x1 - 6, 42, x1 - 2, 62, WOOD[2])
+        c.rect(x0 + 6, 30, x0 + 14, 37, (236, 224, 194, 255))
+        c.rect(x1 - 12, 29, x1 - 8, 36, (108, 192, 182, 255))
+    c.outline()
+    c.rect(24, 63, 39, 63, OUTLINE)
+    return c
+
 
 def _draw_sheet_cell(slot: str, variant: str, row: int, col: int) -> GridCanvas:
     if slot == "body":
@@ -590,6 +748,12 @@ def generate_phase3_assets(root: Path) -> Tuple[int, List[str]]:
     for filename, variant in FRAME_MANIFEST:
         emblem = _draw_frame_emblem(variant)
         write_rgba_png(frames_dir / filename, 32, 32, emblem.buf)
+        count += 1
+
+    props_dir: Path = root / "assets" / "sprites" / "props"
+    for filename, layer, variant in PROP_MANIFEST:
+        prop_canvas = _draw_prop_cell(layer, variant)
+        write_rgba_png(props_dir / filename, 64, 64, prop_canvas.buf)
         count += 1
 
     return count, errors

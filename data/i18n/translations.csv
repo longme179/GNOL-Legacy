@@ -779,3 +779,84 @@ WARDROBE_ERR_LOCKED,"Locked: unlock via {source}."
 WARDROBE_ERR_NOT_DYEABLE,"This slot does not support palette dyes."
 WARDROBE_DETAIL_COSMETIC,"{name}\nSlot: {slot} | Rarity: {rarity} | Unlock: {source}\n{desc}"
 WARDROBE_DETAIL_DYE,"{name} ({finish})\nMetallic: {metallic} | Roughness: {roughness} | Glow: {glow} | Unlock: {source}\n{desc}"
+FURNITURE_ARCHIVE_RUG_CRIMSON_NAME,Crimson Archive Runner
+FURNITURE_ARCHIVE_RUG_CRIMSON_DESC,"Plush scarlet carpet trimmed with gold fringe for grand library aisles."
+FURNITURE_CONSERVATORY_MOSS_MAT_NAME,Conservatory Moss Mat
+FURNITURE_CONSERVATORY_MOSS_MAT_DESC,"Woven botanical rush mat scented with dried cedar and sage."
+FURNITURE_ASTRAL_RUNNER_INDIGO_NAME,Astral Indigo Runner
+FURNITURE_ASTRAL_RUNNER_INDIGO_DESC,"Deep twilight hallway runner stitched with gilded constellation thread."
+FURNITURE_HEARTHSIDE_BRAIDED_RUG_NAME,Hearthside Braided Rug
+FURNITURE_HEARTHSIDE_BRAIDED_RUG_DESC,"Warm spiral-braided wool rug woven for cozy fireside reading."
+FURNITURE_FROSTGLASS_WEAVE_CARPET_NAME,Frostglass Weave Carpet
+FURNITURE_FROSTGLASS_WEAVE_CARPET_DESC,"Cool glacial-blue tapestry carpet patterned after crystal aqueducts."
+FURNITURE_SURVEYOR_COMPASS_MAT_NAME,Surveyor's Compass Mat
+FURNITURE_SURVEYOR_COMPASS_MAT_DESC,"Draftsman's woven floor mat marked with cardinal compass points."
+FURNITURE_VELVET_READING_RUNNER_NAME,Velvet Reading Runner
+FURNITURE_VELVET_READING_RUNNER_DESC,"Soft plum-velvet hearth mat sized to tuck beneath desks or benches."
+FURNITURE_GUILD_OAK_CHAIR_NAME,Guild Oak Chair
+FURNITURE_GUILD_OAK_CHAIR_DESC,"Sturdy carved oak study chair with a cushioned crimson seat."
+FURNITURE_CARTOGRAPHER_TABLE_NAME,Cartographer's Survey Table
+FURNITURE_CARTOGRAPHER_TABLE_DESC,"Broad drafting table pinned with Rift charts and brass compasses."
+FURNITURE_TEA_SIDE_TABLE_NAME,Archivist's Tea Table
+FURNITURE_TEA_SIDE_TABLE_DESC,"Compact round parlor table holding a ceramic teapot and field journal."
+FURNITURE_SCROLL_CUBBY_RACK_NAME,Scroll Cubby Rack
+FURNITURE_SCROLL_CUBBY_RACK_DESC,"Pigeonhole timber cabinet organizing dozens of rolled expedition scrolls."
+FURNITURE_ALCHEMIST_APOTHECARY_NAME,Apothecary Tonic Cabinet
+FURNITURE_ALCHEMIST_APOTHECARY_DESC,"Vial-lined oak shelf stocked with glowing moss and frostglass tonics."
+FURNITURE_PADDED_READING_BENCH_NAME,Padded Reading Bench
+FURNITURE_PADDED_READING_BENCH_DESC,"Two-seat cushioned bench built for late-night archive study."
+FURNITURE_POTTED_FERN_PLANTER_NAME,Potted Conservatory Fern
+FURNITURE_POTTED_FERN_PLANTER_DESC,"Lush terracotta planter thriving beside warm brazier light."
+FURNITURE_ARCHIVE_SUPPLY_CHEST_NAME,Brass-Bound Supply Chest
+FURNITURE_ARCHIVE_SUPPLY_CHEST_DESC,"Iron-banded oak chest keeping spare lanterns and field ink dry."
+FURNITURE_GUILD_CREST_BANNER_NAME,Guild Crest Wall Banner
+FURNITURE_GUILD_CREST_BANNER_DESC,"Crimson pennant displaying the Golden Astrolabe seal of the Guild."
+FURNITURE_FRAMED_RIFT_MAP_NAME,Framed Rift Survey Map
+FURNITURE_FRAMED_RIFT_MAP_DESC,"Glass-mounted parchment chart tracing the Endless Archive strata."
+FURNITURE_BOTANICAL_HERB_RACK_NAME,Pressed Herb Wall Rack
+FURNITURE_BOTANICAL_HERB_RACK_DESC,"Cedar wall frame displaying dried Guildlands flora and labels."
+FURNITURE_ASTROLABE_WALL_CLOCK_NAME,Astrolabe Wall Clock
+FURNITURE_ASTROLABE_WALL_CLOCK_DESC,"Quiet ticking brass timepiece synchronized with the Guild belltower."
+FURNITURE_FROSTGLASS_MIRROR_NAME,Frostglass Wall Mirror
+FURNITURE_FROSTGLASS_MIRROR_DESC,"Beveled crystal mirror catching warm candlelight across the room."
+FURNITURE_PRESSED_LEAF_FRAME_NAME,Botanical Specimen Frame
+FURNITURE_PRESSED_LEAF_FRAME_DESC,"Small mounted specimen plate gifted by Conservatory botanists."
+FURNITURE_CHRONICLE_TAPESTRY_NAME,Chronicle Wall Tapestry
+FURNITURE_CHRONICLE_TAPESTRY_DESC,"Woven indigo wall hanging depicting the founding of the Archive."
+FURNITURE_BRASS_WALL_LANTERN_NAME,Brass Wall Lantern
+FURNITURE_BRASS_WALL_LANTERN_DESC,"Warm amber wall sconce casting cozy golden light across your corner."
+FURNITURE_CONSERVATORY_LAMP_NAME,Conservatory Glow Lamp
+FURNITURE_CONSERVATORY_LAMP_DESC,"Teal-glass botanical standing lamp humming with gentle sporelight."
+FURNITURE_AMBER_CANDELABRA_NAME,Amber Standing Candelabra
+FURNITURE_AMBER_CANDELABRA_DESC,"Three-branched wrought brass candelabra warming nearby bookshelves."
+FURNITURE_STARLIGHT_ORRERY_ORB_NAME,Starlight Orrery Lamp
+FURNITURE_STARLIGHT_ORRERY_ORB_DESC,"Floating celestial glass orb casting cool indigo starlight."
+FURNITURE_COPPER_DESK_CANDLE_NAME,Copper Pillar Candle
+FURNITURE_COPPER_DESK_CANDLE_DESC,"Compact beeswax lantern stand emitting a soft fireside glow."
+FURNITURE_HEARTH_STONE_FIREPLACE_NAME,Corner Stone Hearth
+FURNITURE_HEARTH_STONE_FIREPLACE_DESC,"Crackling masonry fireplace anchoring a 24x24 Archivist sanctuary."
+HIDEOUT_TITLE,"PERSONAL CORNER HIDEOUT ({w}x{h})"
+HIDEOUT_BUILD_HINT,"[WASD/HJKL] Move Cursor | [Q/E] Layer | [[ / ]] Item | [R] Rotate 90° | [Enter/Space] Place/Move | [X/Bksp] Stow | [B/Esc] Save & Exit"
+HIDEOUT_EXPLORE_HINT,"[WASD/HJKL] Walk | [B] Build Mode | [U] Wardrobe | [F2] Dye | [F3] Keys | [Esc] Pause"
+HIDEOUT_LAYER_FLOOR_RUG,Floor Rug
+HIDEOUT_LAYER_SOLID_FURNITURE,Solid Furniture
+HIDEOUT_LAYER_WALL_DECOR,Wall Decor
+HIDEOUT_LAYER_WARM_LIGHT,Warm Light
+HIDEOUT_CATALOG_ITEM_LINE,"[{index}/{total}] {name}  |  {desc}"
+HIDEOUT_CATALOG_FOOTPRINT_LINE,"Layer: {layer}  |  Footprint: {w}x{d}  |  Rot: {rot}°"
+HIDEOUT_STATUS_VALID,Valid placement — press Enter/Space to place.
+HIDEOUT_STATUS_PLACED,"Placed {name} at ({x}, {z})."
+HIDEOUT_STATUS_STOWED,"Stowed {name} back to storage."
+HIDEOUT_STATUS_PICKED_UP,"Picked up {name} — move cursor and press Enter to place, R to rotate, X to stow."
+HIDEOUT_STATUS_MOVED,"Moved {name} to ({x}, {z}) [{rot}°]."
+HIDEOUT_STATUS_SAVED,Hideout layout saved atomically to user://saves/hideout.json.
+HIDEOUT_STATUS_ROTATED,"Rotated cursor to {rot}°."
+HIDEOUT_ERR_OUT_OF_BOUNDS,Cannot place: footprint extends outside hideout bounds.
+HIDEOUT_ERR_RUG_OVERLAP,Cannot place: another floor rug already occupies those cells.
+HIDEOUT_ERR_SOLID_OVERLAP,Cannot place: cell is occupied by solid furniture or display stand.
+HIDEOUT_ERR_WALL_PERIMETER,Cannot place: wall decor must attach to North (z=0) or side perimeter walls.
+HIDEOUT_ERR_WALL_OVERLAP,Cannot place: another wall decor piece is mounted there.
+HIDEOUT_ERR_LIGHT_OVERLAP,Cannot place: cell is occupied by another light or solid fixture.
+HIDEOUT_ERR_DOORWAY_BLOCKED,Cannot place: must keep doorway and 4-directional path to spawn clear!
+HIDEOUT_ERR_UNKNOWN_ITEM,Unknown furniture catalog item.
+HIDEOUT_ERR_NOTHING_TO_STOW,No placed furniture at cursor to stow.

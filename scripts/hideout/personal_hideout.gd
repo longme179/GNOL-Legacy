@@ -1,0 +1,198 @@
+class_name PersonalHideout
+extends Node3D
+## PersonalHideout — 12x12..24x24 Cozy Fantasy Personal Corner Hideout & HIDEOUT_BUILD scene controller (P3-T3).
+
+const MODE_EXPLORATION: int = 0
+const MODE_HIDEOUT_BUILD: int = 2
+const PLAYER_ACTOR_ID: StringName = &"player"
+const HOP_DURATION: float = 0.09
+const HOP_HEIGHT: float = 0.08
+const BUMP_DISTANCE: float = 0.14
+
+var grid_manager: HideoutGridManager = null
+var spawned_lights: Array[OmniLight3D] = []
+
+var _registry: ResourceRegistry = null
+var _floor_root: Node3D = null
+var _props_root: Node3D = null
+var _player_actor: Node3D = null
+var _paper_doll_rig: PaperDollRig = null
+var _pet_follower: PetFollower3D = null
+var _build_cursor: HideoutBuildCursor = null
+var _camera_rig: Node3D = null
+var _hud_overlay: CanvasLayer = null
+var _catalog_bar: HideoutCatalogBar = null
+var _move_tween: Tween = null
+
+
+func _ready() -> void:
+	_registry = ResourceRegistry.new()
+	_registry.load_all()
+	grid_manager = HideoutGridManager.new(_registry)
+	var gs: Node = HideoutPropBuilder.al(self, "GameState")
+	var meta: Dictionary = gs.get("meta_progression") as Dictionary if gs != null else {}
+	grid_manager.load_hideout(meta)
+	_bind_nodes()
+
+	var pcell: Vector2i = gs.get("player_cell") as Vector2i if gs != null else Vector2i(5, 5)
+	if not grid_manager.is_cell_walkable(pcell):
+		pcell = grid_manager.get_spawn_cell()
+		if gs != null:
+			gs.set("player_cell", pcell)
+	if _player_actor != null:
+		_player_actor.position = GridCoords.cell_to_world(pcell, 0.0)
+	if _paper_doll_rig != null and gs != null:
+		TransmogProfile.apply_to_rig(_paper_doll_rig, gs, _registry, _pet_follower)
+
+	if gs != null:
+		gs.set("current_mode", MODE_EXPLORATION)
+		gs.set("mode_before_pause", MODE_EXPLORATION)
+	var bus: Node = HideoutPropBuilder.al(self, "EventBus")
+	if bus != null:
+		bus.emit_signal(&"game_mode_changed", MODE_EXPLORATION)
+		bus.connect(&"actor_moved", _on_actor_moved)
+
+	HideoutPropBuilder.build_floor_and_walls(_floor_root, grid_manager)
+	_rebuild_props()
+
+	if _build_cursor != null:
+		_build_cursor.setup(grid_manager)
+		_build_cursor.layout_changed.connect(_on_layout_changed)
+		_build_cursor.cursor_updated.connect(_on_cursor_updated)
+		_build_cursor.build_exit_requested.connect(exit_build_mode)
+	if _camera_rig != null:
+		_camera_rig.call("snap_to_target")
+	if _hud_overlay != null:
+		_hud_overlay.call("refresh_all")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var gs: Node = HideoutPropBuilder.al(self, "GameState")
+	if gs == null or bool(gs.call("is_paused")) or bool(gs.call("has_open_modals")) or int(gs.get("current_mode")) == MODE_HIDEOUT_BUILD:
+		return
+	if event.is_action_pressed(&"action_hideout_build", false):
+		enter_build_mode()
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed(&"action_cycle_dye", false):
+		gs.call("cycle_dye_palette"); get_viewport().set_input_as_handled(); return
+	var im: Node = HideoutPropBuilder.al(self, "InputManager")
+	if event.is_action_pressed(&"action_toggle_preset", false) and im != null:
+		im.call("toggle_preset"); get_viewport().set_input_as_handled(); return
+	var sm: Node = HideoutPropBuilder.al(self, "SaveManager")
+	if event.is_action_pressed(&"action_quick_save", false):
+		if sm != null: sm.call("autosave_turn_snapshot")
+		grid_manager.save_hideout()
+		get_viewport().set_input_as_handled(); return
+	var tm: Node = HideoutPropBuilder.al(self, "TurnManager")
+	if event.is_action_pressed(&"action_wait", false) and tm != null:
+		tm.call("commit_player_turn", &"wait", {"facing": gs.get("player_facing")})
+		get_viewport().set_input_as_handled(); return
+	var step: Vector2i = im.call("get_cardinal_step_from_event", event) as Vector2i if im != null else Vector2i.ZERO
+	if step == Vector2i.ZERO:
+		return
+	get_viewport().set_input_as_handled()
+	var target_cell: Vector2i = GridCoords.step_in_direction(gs.get("player_cell") as Vector2i, step, 1)
+	if grid_manager.is_cell_walkable(target_cell) and tm != null:
+		tm.call("commit_player_turn", &"move", {"actor_id": PLAYER_ACTOR_ID, "to_cell": target_cell, "facing": step})
+	else:
+		_play_blocked_bump(step)
+
+
+func enter_build_mode() -> void:
+	var gs: Node = HideoutPropBuilder.al(self, "GameState")
+	if gs == null or int(gs.get("current_mode")) == MODE_HIDEOUT_BUILD:
+		return
+	gs.set("current_mode", MODE_HIDEOUT_BUILD)
+	gs.set("mode_before_pause", MODE_HIDEOUT_BUILD)
+	var bus: Node = HideoutPropBuilder.al(self, "EventBus")
+	if bus != null:
+		bus.emit_signal(&"game_mode_changed", MODE_HIDEOUT_BUILD)
+	if _build_cursor != null:
+		_build_cursor.activate(gs.get("player_cell") as Vector2i)
+	if _camera_rig != null and _build_cursor != null:
+		_camera_rig.set("target_path", _camera_rig.get_path_to(_build_cursor))
+		_camera_rig.call("_resolve_target")
+	_on_cursor_updated()
+
+
+func exit_build_mode() -> void:
+	var gs: Node = HideoutPropBuilder.al(self, "GameState")
+	if gs == null or int(gs.get("current_mode")) != MODE_HIDEOUT_BUILD:
+		return
+	grid_manager.save_hideout()
+	gs.set("current_mode", MODE_EXPLORATION)
+	gs.set("mode_before_pause", MODE_EXPLORATION)
+	var bus: Node = HideoutPropBuilder.al(self, "EventBus")
+	if bus != null:
+		bus.emit_signal(&"game_mode_changed", MODE_EXPLORATION)
+	if _build_cursor != null:
+		_build_cursor.deactivate()
+	if _camera_rig != null and _player_actor != null:
+		_camera_rig.set("target_path", _camera_rig.get_path_to(_player_actor))
+		_camera_rig.call("_resolve_target")
+	if _catalog_bar != null:
+		_catalog_bar.visible = false
+	if _hud_overlay != null:
+		_hud_overlay.call("refresh_all")
+
+
+func get_build_cursor() -> HideoutBuildCursor: return _build_cursor
+func get_catalog_bar() -> HideoutCatalogBar: return _catalog_bar
+func get_props_root() -> Node3D: return _props_root
+func get_spawned_lights() -> Array[OmniLight3D]: return spawned_lights
+
+
+func _bind_nodes() -> void:
+	_floor_root = get_node_or_null("FloorRoot") as Node3D
+	_props_root = get_node_or_null("PropsRoot") as Node3D
+	_player_actor = get_node_or_null("PlayerActor") as Node3D
+	_paper_doll_rig = get_node_or_null("PlayerActor/PaperDollRig") as PaperDollRig
+	_pet_follower = get_node_or_null("PlayerActor/PetFollower3D") as PetFollower3D
+	_build_cursor = get_node_or_null("HideoutBuildCursor") as HideoutBuildCursor
+	_camera_rig = get_node_or_null("HD2DCameraRig") as Node3D
+	_hud_overlay = get_node_or_null("HUDOverlay") as CanvasLayer
+	_catalog_bar = get_node_or_null("HideoutCatalogBar") as HideoutCatalogBar
+
+
+func _rebuild_props() -> void:
+	HideoutPropBuilder.rebuild_props(_props_root, grid_manager, _registry, spawned_lights)
+
+
+func _on_layout_changed() -> void:
+	_rebuild_props()
+
+
+func _on_cursor_updated() -> void:
+	if _catalog_bar != null:
+		_catalog_bar.refresh_from_cursor(_build_cursor)
+
+
+func _on_actor_moved(actor_id: StringName, _from: Vector2i, to_cell: Vector2i, _facing: Vector2i) -> void:
+	if actor_id != PLAYER_ACTOR_ID or _player_actor == null:
+		return
+	var dest: Vector3 = GridCoords.cell_to_world(to_cell, 0.0)
+	if not is_inside_tree() or DisplayServer.get_name() == "headless":
+		_player_actor.position = dest
+		return
+	if _move_tween != null and _move_tween.is_running():
+		_move_tween.kill()
+	var mid: Vector3 = (_player_actor.position + dest) * 0.5 + Vector3(0.0, HOP_HEIGHT, 0.0)
+	_move_tween = create_tween()
+	_move_tween.tween_property(_player_actor, "position", mid, HOP_DURATION * 0.5)
+	_move_tween.tween_property(_player_actor, "position", dest, HOP_DURATION * 0.5)
+
+
+func _play_blocked_bump(step: Vector2i) -> void:
+	if _paper_doll_rig != null:
+		_paper_doll_rig.apply_facing(step)
+	var gs: Node = HideoutPropBuilder.al(self, "GameState")
+	if _player_actor == null or gs == null or DisplayServer.get_name() == "headless":
+		return
+	var origin: Vector3 = GridCoords.cell_to_world(gs.get("player_cell") as Vector2i, 0.0)
+	var nudge: Vector3 = origin + Vector3(float(step.x), 0.0, float(step.y)) * BUMP_DISTANCE
+	if _move_tween != null and _move_tween.is_running():
+		_move_tween.kill()
+	_move_tween = create_tween()
+	_move_tween.tween_property(_player_actor, "position", nudge, 0.045)
+	_move_tween.tween_property(_player_actor, "position", origin, 0.055)

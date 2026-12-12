@@ -26,6 +26,8 @@ var affixes_by_id: Dictionary = {}
 var enemies_by_id: Dictionary = {}
 var cosmetics_by_id: Dictionary = {}
 var dye_palettes_by_id: Dictionary = {}
+var furniture_by_id: Dictionary = {}
+var furniture_by_short_code: Dictionary = {}
 var biomes_by_id: Dictionary = {}
 var poi_templates_by_id: Dictionary = {}
 var rift_modifiers: Dictionary = {}
@@ -42,21 +44,11 @@ var load_errors: PackedStringArray = PackedStringArray()
 
 func load_all() -> bool:
 	load_errors.clear()
-	items_by_id.clear()
-	affixes_by_id.clear()
-	enemies_by_id.clear()
-	cosmetics_by_id.clear()
-	dye_palettes_by_id.clear()
-	biomes_by_id.clear()
-	poi_templates_by_id.clear()
-	rift_modifiers.clear()
-	rift_hazard_combos_by_id.clear()
-	rift_squad_synergies_by_id.clear()
-	rift_budget_tiers_by_id.clear()
-	relics_by_id.clear()
-	relic_order.clear()
-	mastery_quests_by_id.clear()
-	mastery_quest_order.clear()
+	items_by_id.clear(); affixes_by_id.clear(); enemies_by_id.clear()
+	cosmetics_by_id.clear(); dye_palettes_by_id.clear(); furniture_by_id.clear(); furniture_by_short_code.clear()
+	biomes_by_id.clear(); poi_templates_by_id.clear(); rift_modifiers.clear()
+	rift_hazard_combos_by_id.clear(); rift_squad_synergies_by_id.clear(); rift_budget_tiers_by_id.clear()
+	relics_by_id.clear(); relic_order.clear(); mastery_quests_by_id.clear(); mastery_quest_order.clear()
 	default_hideout.clear()
 
 	var ok_items: bool = _load_items_catalog(ITEMS_PATH)
@@ -68,6 +60,7 @@ func load_all() -> bool:
 	var ok_cosmetics: bool = _load_cosmetics_catalog(COSMETICS_PATH)
 	ok_cosmetics = ResourceRegistryCosmetics.load_catalogs(self) and ok_cosmetics
 	var ok_hideout: bool = _load_hideout_snapshot(HIDEOUT_PATH)
+	ok_hideout = ResourceRegistryCosmetics.load_furniture_catalog(self) and ok_hideout
 	var ok_biomes: bool = _load_biomes_catalog(BIOMES_PATH) if FileAccess.file_exists(BIOMES_PATH) else true
 	var ok_pois: bool = _load_poi_catalog(POI_TEMPLATES_PATH) if FileAccess.file_exists(POI_TEMPLATES_PATH) else true
 	var ok_rifts: bool = _load_rift_modifiers_catalog(RIFT_MODIFIERS_PATH) if FileAccess.file_exists(RIFT_MODIFIERS_PATH) else true
@@ -85,6 +78,10 @@ func get_all_cosmetics() -> Array[Dictionary]: return ResourceRegistryCosmetics.
 func get_dye_palette(palette_id: String) -> Dictionary: return dye_palettes_by_id.get(palette_id, {}) as Dictionary
 func get_all_dye_palettes() -> Array[Dictionary]: return ResourceRegistryCosmetics.get_all_dye_palettes(dye_palettes_by_id)
 func get_dye_palettes_by_finish(finish: String) -> Array[Dictionary]: return ResourceRegistryCosmetics.get_dye_palettes_by_finish(dye_palettes_by_id, finish)
+func get_furniture(furniture_id: String) -> Dictionary: return furniture_by_id.get(furniture_id, {}) as Dictionary
+func get_all_furniture() -> Array[Dictionary]: return ResourceRegistryCosmetics.get_all_furniture(furniture_by_id)
+func get_furniture_by_short_code(code: String) -> Dictionary: return furniture_by_short_code.get(code.strip_edges(), {}) as Dictionary
+func get_furniture_by_layer(layer: String) -> Array[Dictionary]: return ResourceRegistryCosmetics.get_furniture_by_layer(furniture_by_id, layer)
 func get_default_hideout() -> Dictionary: return default_hideout.duplicate(true)
 func get_biome(biome_id: String) -> Dictionary: return biomes_by_id.get(biome_id, {}) as Dictionary
 func get_poi_template(poi_id: String) -> Dictionary: return poi_templates_by_id.get(poi_id, {}) as Dictionary
