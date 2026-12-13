@@ -4,6 +4,7 @@ extends RefCounted
 
 
 static func build_ui(modal: CanvasLayer, tab_count: int) -> Dictionary:
+	modal.add_to_group(&"gnol_modals")
 	var focus_guard: FocusGuard = modal.get_node_or_null("FocusGuard") as FocusGuard
 	if focus_guard == null:
 		focus_guard = FocusGuard.new()
@@ -204,6 +205,15 @@ static func wire_grid_focus_neighbors(buttons: Array[Button], cols: int) -> void
 		btn.focus_neighbor_bottom = btn.get_path_to(buttons[down_idx])
 		btn.focus_previous = btn.get_path_to(buttons[left_idx])
 		btn.focus_next = btn.get_path_to(buttons[right_idx])
+
+
+static func clear_focus_roots(fg: FocusGuard, rune_panel: Control, panel_card: Control) -> void:
+	if fg == null:
+		return
+	if rune_panel != null:
+		fg.clear_active_focus_root(rune_panel)
+	if panel_card != null:
+		fg.clear_active_focus_root(panel_card)
 
 
 static func item_label(ctx: Node, item: ItemInstance) -> String:

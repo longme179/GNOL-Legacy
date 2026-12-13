@@ -21,6 +21,8 @@ var active_pipeline: CombatTurnPipeline = null
 var move_used_this_turn: bool = false
 var last_turn_report: Dictionary = {}
 var _is_committing: bool = false
+var _skip_post_turn_autosave: bool = false
+var run_ended: bool = false
 
 
 func _ready() -> void:
@@ -34,8 +36,11 @@ func sync_equipped_affixes() -> void:
 		active_pipeline.set_equipped_items(GameState.get_equipped_items_array())
 
 
-func start_tactical_combat(pipeline: CombatTurnPipeline) -> void:
+func start_tactical_combat(pipeline: CombatTurnPipeline, origin_scene: StringName = &"") -> void:
+	run_ended = false
 	active_pipeline = pipeline
+	if active_pipeline != null and origin_scene != &"":
+		active_pipeline.origin_scene = origin_scene
 	move_used_this_turn = false
 	GameState.move_used_this_turn = false
 	last_turn_report = {}
@@ -50,6 +55,7 @@ func start_tactical_combat(pipeline: CombatTurnPipeline) -> void:
 
 
 func end_tactical_combat() -> void:
+	run_ended = false
 	active_pipeline = null
 	move_used_this_turn = false
 	GameState.move_used_this_turn = false
@@ -64,6 +70,7 @@ func end_tactical_combat() -> void:
 func restore_from_game_state(enemy_defs: Dictionary = {}) -> bool:
 	if GameState.combat_snapshot.is_empty():
 		return false
+	run_ended = false
 	active_pipeline = CombatTurnPipeline.from_dict(GameState.combat_snapshot, enemy_defs)
 	move_used_this_turn = GameState.move_used_this_turn
 	sync_equipped_affixes()
@@ -115,6 +122,18 @@ func toggle_pause() -> bool:
 
 func is_resolving_turn() -> bool:
 	return _is_committing
+
+
+func suppress_next_autosave() -> void:
+	_skip_post_turn_autosave = true
+
+
+func mark_run_ended() -> void:
+	run_ended = true
+
+
+func set_run_active(active: bool = true) -> void:
+	run_ended = not active
 
 
 func _apply_player_action(action_type: StringName, payload: Dictionary) -> void:
@@ -178,9 +197,13 @@ func _commit_tactical_turn(action_type: StringName, payload: Dictionary) -> void
 	move_used_this_turn = false
 	GameState.move_used_this_turn = false
 
+	_skip_post_turn_autosave = false
 	EventBus.combat_turn_resolved.emit(last_turn_report)
 	EventBus.turn_ended.emit(turn_index)
-	SaveManager.autosave_turn_snapshot()
+	if _skip_post_turn_autosave:
+		_skip_post_turn_autosave = false
+	else:
+		SaveManager.autosave_turn_snapshot()
 	_is_committing = false
 
 

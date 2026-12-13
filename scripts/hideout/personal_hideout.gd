@@ -34,6 +34,19 @@ func _ready() -> void:
 	grid_manager.load_hideout(meta)
 	_bind_nodes()
 
+	var tm: Node = HideoutPropBuilder.al(self, "TurnManager")
+	var sm: Node = HideoutPropBuilder.al(self, "SaveManager")
+	var was_run_ended: bool = tm != null and bool(tm.get("run_ended"))
+	var had_rift_state: bool = was_run_ended or (tm != null and tm.get("active_pipeline") != null) or (gs != null and (not (gs.get("combat_snapshot") as Dictionary).is_empty() or int(gs.get("rift_floor")) > 1 or not (gs.get("rift_pending_loot") as Array).is_empty() or not (gs.get("inventory_items") as Array).is_empty() or not (gs.get("equipped_gear") as Dictionary).is_empty())) or not DailyRunSession.export_snapshot_state().is_empty()
+	ArenaSessionBridge.reset_scene_input_state(self)
+	if tm != null and tm.has_method("end_tactical_combat"): tm.call("end_tactical_combat")
+	DailyRunSession.clear_active_run()
+	if sm != null: sm.set("restored_from_disk", false)
+	if had_rift_state and gs != null and gs.has_method("reset_run"): gs.call("reset_run")
+	if gs != null:
+		gs.set("current_mode", MODE_EXPLORATION)
+		gs.set("mode_before_pause", MODE_EXPLORATION)
+
 	var pcell: Vector2i = gs.get("player_cell") as Vector2i if gs != null else Vector2i(5, 5)
 	if not grid_manager.is_cell_walkable(pcell):
 		pcell = grid_manager.get_spawn_cell()
@@ -44,9 +57,6 @@ func _ready() -> void:
 	if _paper_doll_rig != null and gs != null:
 		TransmogProfile.apply_to_rig(_paper_doll_rig, gs, _registry, _pet_follower)
 
-	if gs != null:
-		gs.set("current_mode", MODE_EXPLORATION)
-		gs.set("mode_before_pause", MODE_EXPLORATION)
 	var bus: Node = HideoutPropBuilder.al(self, "EventBus")
 	if bus != null:
 		bus.emit_signal(&"game_mode_changed", MODE_EXPLORATION)

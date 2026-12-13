@@ -45,6 +45,38 @@ func get_checksum_hex() -> String:
 	return sha256_hex
 
 
+func chain_from(prev_logger: TurnChecksumLogger) -> void:
+	if prev_logger == null:
+		return
+	run_seed = prev_logger.run_seed
+	fnv_checksum = prev_logger.fnv_checksum
+	if prev_logger.sha256_hex.length() == 64:
+		sha256_hex = prev_logger.sha256_hex
+	turn_log = prev_logger.turn_log.duplicate(true)
+
+
+func export_checkpoint_state() -> Dictionary:
+	return {
+		"run_seed": run_seed,
+		"fnv_checksum": fnv_checksum,
+		"sha256_hex": sha256_hex,
+		"turn_count": turn_log.size(),
+	}
+
+
+func import_checkpoint_state(state: Dictionary) -> void:
+	if state.is_empty():
+		return
+	var p_seed: String = str(state.get("run_seed", ""))
+	if not p_seed.is_empty():
+		run_seed = p_seed
+	if state.has("fnv_checksum"):
+		fnv_checksum = int(state["fnv_checksum"])
+	var p_hex: String = str(state.get("sha256_hex", ""))
+	if p_hex.length() == 64:
+		sha256_hex = p_hex
+
+
 func to_dict() -> Dictionary:
 	return {
 		"run_seed": run_seed,

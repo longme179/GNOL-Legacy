@@ -98,8 +98,8 @@ func close_modal() -> void:
 	visible = false
 	if _backdrop != null:
 		_backdrop.visible = false
-	if _focus_guard != null and _panel_card != null:
-		_focus_guard.clear_active_focus_root(_panel_card)
+	if _focus_guard != null:
+		InventoryModalView.clear_focus_roots(_focus_guard, _rune_picker_panel, _panel_card)
 
 func cycle_tab(delta: int) -> void:
 	_active_tab_idx = posmod(_active_tab_idx + delta, TABS.size())

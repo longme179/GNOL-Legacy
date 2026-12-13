@@ -85,7 +85,13 @@ static func descend_deeper(
 	var next_tier: int = RiftSquadPlanner.compute_loot_tier_for_floor(next_floor)
 	var is_wp: bool = is_waypoint_floor(next_floor)
 
+	var tm: Node = _resolve_autoload(game_state, save_manager, "TurnManager")
+	if tm != null and tm.has_method("end_tactical_combat"):
+		tm.call("end_tactical_combat")
 	if game_state != null:
+		game_state.set("combat_snapshot", {})
+		game_state.set("rng_snapshot", {})
+		game_state.set("move_used_this_turn", false)
 		game_state.set("rift_floor", next_floor)
 		game_state.set("rift_max_floor_reached", maxi(next_floor, int(game_state.get("rift_max_floor_reached"))))
 
@@ -129,6 +135,8 @@ static func write_rift_snapshot(
 			if item != null:
 				p_arr.append(item.to_dict())
 		snapshot["rift_pending_loot"] = p_arr
+	if DailyRunSession.is_active_for_seed(str(snapshot.get("run_seed", ""))):
+		snapshot["daily_run_state"] = DailyRunSession.export_snapshot_state()
 
 
 static func read_rift_snapshot(data: Dictionary) -> Dictionary:
@@ -138,6 +146,11 @@ static func read_rift_snapshot(data: Dictionary) -> Dictionary:
 		for entry: Variant in raw_pending as Array:
 			if entry is Dictionary:
 				pending.append(ItemInstance.from_dict(entry as Dictionary))
+	var raw_daily: Variant = data.get("daily_run_state", null)
+	if raw_daily is Dictionary and not (raw_daily as Dictionary).is_empty():
+		DailyRunSession.import_snapshot_state(raw_daily as Dictionary)
+	elif not DailyRunSession.is_active_for_seed(str(data.get("run_seed", ""))):
+		DailyRunSession.clear_active_run()
 
 	return {
 		"rift_floor": maxi(1, int(data.get("rift_floor", 1))),
@@ -148,7 +161,11 @@ static func read_rift_snapshot(data: Dictionary) -> Dictionary:
 
 
 static func _resolve_event_bus(game_state: Node, save_manager: Node) -> Node:
+	return _resolve_autoload(game_state, save_manager, "EventBus")
+
+
+static func _resolve_autoload(game_state: Node, save_manager: Node, node_name: String) -> Node:
 	var ctx: Node = game_state if game_state != null else save_manager
 	if ctx != null and ctx.is_inside_tree():
-		return ctx.get_node_or_null("/root/EventBus")
+		return ctx.get_node_or_null("/root/" + node_name)
 	return null

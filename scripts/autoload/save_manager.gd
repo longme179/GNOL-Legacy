@@ -46,6 +46,9 @@ func _notification(what: int) -> void:
 
 ## Atomic write: .tmp -> rename. Returns true when autosave.json holds the current snapshot.
 func autosave_turn_snapshot() -> bool:
+	var tm: Node = get_node_or_null("/root/TurnManager") if is_inside_tree() else null
+	if tm != null and bool(tm.get("run_ended")):
+		return false
 	if not _ensure_save_dir():
 		return false
 	var json_text: String = JSON.stringify(build_snapshot(), "\t")

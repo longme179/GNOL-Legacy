@@ -143,6 +143,7 @@ func _build_banner() -> void:
 
 
 func _build_waypoint_modal() -> void:
+	add_to_group(&"gnol_modals")
 	_focus_guard = FocusGuard.new()
 	_focus_guard.name = "WaypointFocusGuard"
 	add_child(_focus_guard)

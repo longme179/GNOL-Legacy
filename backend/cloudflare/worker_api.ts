@@ -57,6 +57,8 @@ const HEX_64_RE = /^[0-9a-f]{64}$/;
 const ID_SAFE_RE = /^[A-Za-z0-9_-]{8,64}$/;
 const SHARE_CODE_RE = /^GNOL-[A-Z2-9]{4,8}$/;
 const DISPLAY_NAME_RE = /^[\p{L}\p{N} _.-]{2,24}$/u;
+const CONTROL_CHAR_RE = /[\u0000-\u001f\u007f]/;
+const DATE_ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
 const VALID_CATEGORIES = new Set(["DAILY_SEED", "ENDLESS_RIFT", "RELIC_MASTERY"]);
 const VALID_OUTCOMES = new Set(["VICTORY", "DEFEATED", "RETIRED"]);
 const VALID_EMOTES = new Set(["COZY_TEA", "MASTER_TACTICIAN", "FASHION_ICON", "RELIC_CURATOR"]);
@@ -99,6 +101,10 @@ function checkRateLimit(key: string, maxRequests: number, windowMs: number): boo
 
 function byteLength(input: string): number {
   return new TextEncoder().encode(input).byteLength;
+}
+
+function codepointLength(input: string): number {
+  return Array.from(input).length;
 }
 
 async function sha256Hex(input: string): Promise<string> {
@@ -205,6 +211,30 @@ function jsonResponse(
   });
 }
 
+function containsNulChar(root: unknown): boolean {
+  const stack: unknown[] = [root];
+  while (stack.length > 0) {
+    const cur = stack.pop();
+    if (typeof cur === "string") {
+      if (cur.includes("\u0000")) {
+        return true;
+      }
+    } else if (Array.isArray(cur)) {
+      for (let i = 0; i < cur.length; i++) {
+        stack.push(cur[i]);
+      }
+    } else if (typeof cur === "object" && cur !== null) {
+      for (const [k, v] of Object.entries(cur as Record<string, unknown>)) {
+        if (k.includes("\u0000")) {
+          return true;
+        }
+        stack.push(v);
+      }
+    }
+  }
+  return false;
+}
+
 async function readBoundedJson(
   request: Request
 ): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; status: number; error: string }> {
@@ -221,21 +251,132 @@ async function readBoundedJson(
     if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
       return { ok: false, status: 400, error: "INVALID_JSON_OBJECT" };
     }
+    if (containsNulChar(parsed)) {
+      return { ok: false, status: 400, error: "INVALID_CONTROL_CHARACTER" };
+    }
     return { ok: true, data: parsed as Record<string, unknown> };
   } catch {
     return { ok: false, status: 400, error: "MALFORMED_JSON" };
   }
 }
 
-function serializeBoundedJsonField(value: unknown, maxBytes = MAX_BLOB_BYTES): string | null {
-  if (typeof value !== "object" || value === null) {
+function validateTextField(
+  raw: unknown,
+  opts: {
+    defaultValue?: string;
+    minLen: number;
+    maxLen: number;
+    pattern?: RegExp;
+    trim?: boolean;
+    normalize?: (s: string) => string;
+  }
+): { ok: true; value: string } | { ok: false } {
+  if (raw === undefined) {
+    return opts.defaultValue !== undefined ? { ok: true, value: opts.defaultValue } : { ok: false };
+  }
+  if (typeof raw !== "string") {
+    return { ok: false };
+  }
+  const trimmed = (opts.trim ?? true) ? raw.trim() : raw;
+  if (CONTROL_CHAR_RE.test(raw) || CONTROL_CHAR_RE.test(trimmed)) {
+    return { ok: false };
+  }
+  const value = opts.normalize ? opts.normalize(trimmed) : trimmed;
+  const len = codepointLength(value);
+  if (len < opts.minLen || len > opts.maxLen) {
+    return { ok: false };
+  }
+  if (opts.pattern && !opts.pattern.test(value)) {
+    return { ok: false };
+  }
+  return { ok: true, value };
+}
+
+function validateEnumField(
+  raw: unknown,
+  validSet: Set<string>,
+  opts: { defaultValue?: string; normalize?: (s: string) => string } = {}
+): { ok: true; value: string } | { ok: false } {
+  const res = validateTextField(raw, {
+    defaultValue: opts.defaultValue,
+    minLen: 1,
+    maxLen: 64,
+    normalize: opts.normalize,
+  });
+  if (!res.ok || !validSet.has(res.value)) {
+    return { ok: false };
+  }
+  return res;
+}
+
+function resolvePlayerId(
+  bodyValue: unknown,
+  headerValue: string | null
+): { ok: true; playerId: string } | { ok: false; status: number; error: string } {
+  if (bodyValue !== undefined) {
+    const res = validateTextField(bodyValue, { minLen: 8, maxLen: 64, pattern: ID_SAFE_RE });
+    if (!res.ok) {
+      return { ok: false, status: 400, error: "INVALID_PLAYER_ID" };
+    }
+    return { ok: true, playerId: res.value };
+  }
+  return { ok: true, playerId: (headerValue ?? "").trim() };
+}
+
+function validateJsonBlobField(
+  raw: unknown,
+  opts: { maxBytes?: number; defaultIfUndefined?: boolean; allowArray?: boolean } = {}
+): string | null {
+  const maxBytes = opts.maxBytes ?? MAX_BLOB_BYTES;
+  const defaultIfUndefined = opts.defaultIfUndefined ?? true;
+  const allowArray = opts.allowArray ?? false;
+  if (raw === undefined) {
+    return defaultIfUndefined ? "{}" : null;
+  }
+  if (typeof raw !== "object" || raw === null || (!allowArray && Array.isArray(raw))) {
     return null;
   }
-  const serialized = JSON.stringify(value);
-  if (byteLength(serialized) > maxBytes) {
+  const serialized = JSON.stringify(raw);
+  if (typeof serialized !== "string" || byteLength(serialized) > maxBytes) {
     return null;
   }
   return serialized;
+}
+
+function validateIntField(
+  raw: unknown,
+  opts: { defaultValue?: number; min: number; max: number }
+): { ok: true; value: number } | { ok: false } {
+  if (raw === undefined) {
+    return opts.defaultValue !== undefined ? { ok: true, value: opts.defaultValue } : { ok: false };
+  }
+  if (typeof raw !== "number" || !Number.isSafeInteger(raw) || raw < opts.min || raw > opts.max) {
+    return { ok: false };
+  }
+  return { ok: true, value: raw };
+}
+
+function classifySqliteConstraintError(err: unknown): { status: number; error: string } | null {
+  if (typeof err !== "object" || err === null) {
+    return null;
+  }
+  const errObj = err as { errcode?: unknown; message?: unknown };
+  const errcode = typeof errObj.errcode === "number" ? errObj.errcode : 0;
+  const msg = typeof errObj.message === "string" ? errObj.message : "";
+  if (errcode === 2067 || msg.includes("UNIQUE constraint failed")) {
+    return { status: 409, error: "CONSTRAINT_CONFLICT" };
+  }
+  if (
+    errcode === 275 ||
+    errcode === 1299 ||
+    errcode === 787 ||
+    msg.includes("CHECK constraint failed") ||
+    msg.includes("NOT NULL constraint failed") ||
+    msg.includes("FOREIGN KEY constraint failed")
+  ) {
+    return { status: 400, error: "CONSTRAINT_VALIDATION_FAILED" };
+  }
+  return null;
 }
 
 function safeParseJson<T>(raw: unknown, fallback: T): T {
@@ -353,6 +494,12 @@ async function verifyDeterministicRunEnvelope(params: {
   if (params.outcome === "VICTORY" && params.floorsCleared < params.targetFloors) {
     return { valid: false, status: "REJECTED", reason: "VICTORY_BELOW_TARGET_FLOORS" };
   }
+  if (params.environmentalKills > 100_000) {
+    return { valid: false, status: "REJECTED", reason: "ENVIRONMENTAL_KILLS_EXCEEDS_MAX_CAP" };
+  }
+  if (params.score > 100_000_000) {
+    return { valid: false, status: "REJECTED", reason: "SCORE_EXCEEDS_MAX_CAP" };
+  }
   // Upper-bound tactical score ceiling: floor bonus + environmental kill bonus + turn efficiency cap
   const theoreticalMaxScore =
     params.floorsCleared * 2500 + params.environmentalKills * 450 + 5000;
@@ -429,27 +576,115 @@ export default {
         }
 
         const body = parsed.data;
-        const playerId = typeof body.player_id === "string" ? body.player_id.trim() : `plr_${randomTokenHex(12)}`;
-        const displayName = typeof body.display_name === "string" ? body.display_name.trim() : "Wandering Archivist";
-        const titleId = typeof body.title_id === "string" ? body.title_id.trim() : "TITLE_NOVICE_ARCHIVIST";
-        const showcaseJson = serializeBoundedJsonField(body.showcase ?? {});
-
-        if (!ID_SAFE_RE.test(playerId)) {
+        const pidRes =
+          body.player_id === undefined
+            ? { ok: true as const, value: `plr_${randomTokenHex(12)}` }
+            : validateTextField(body.player_id, { minLen: 8, maxLen: 64, pattern: ID_SAFE_RE });
+        if (!pidRes.ok) {
           return jsonResponse({ ok: false, error: "INVALID_PLAYER_ID" }, 400, corsHeaders);
         }
-        if (!DISPLAY_NAME_RE.test(displayName)) {
+        const nameRes = validateTextField(body.display_name, {
+          defaultValue: "Wandering Archivist",
+          minLen: 2,
+          maxLen: 24,
+          pattern: DISPLAY_NAME_RE,
+        });
+        if (!nameRes.ok) {
           return jsonResponse({ ok: false, error: "INVALID_DISPLAY_NAME" }, 400, corsHeaders);
         }
+        const titleRes = validateTextField(body.title_id, {
+          defaultValue: "TITLE_NOVICE_ARCHIVIST",
+          minLen: 1,
+          maxLen: 64,
+        });
+        if (!titleRes.ok) {
+          return jsonResponse({ ok: false, error: "INVALID_TITLE_ID" }, 400, corsHeaders);
+        }
+        const showcaseJson = validateJsonBlobField(body.showcase, {
+          maxBytes: MAX_BLOB_BYTES,
+          defaultIfUndefined: true,
+          allowArray: false,
+        });
         if (showcaseJson === null) {
           return jsonResponse({ ok: false, error: "INVALID_OR_OVERSIZED_SHOWCASE" }, 400, corsHeaders);
         }
+        if (
+          body.claim_recovery_code !== undefined &&
+          (typeof body.claim_recovery_code !== "string" || CONTROL_CHAR_RE.test(body.claim_recovery_code))
+        ) {
+          return jsonResponse({ ok: false, error: "INVALID_RECOVERY_CODE" }, 400, corsHeaders);
+        }
+        if (
+          body.recovery_code !== undefined &&
+          (typeof body.recovery_code !== "string" || CONTROL_CHAR_RE.test(body.recovery_code))
+        ) {
+          return jsonResponse({ ok: false, error: "INVALID_RECOVERY_CODE" }, 400, corsHeaders);
+        }
 
+        const playerId = pidRes.value;
+        const displayName = nameRes.value;
+        const titleId = titleRes.value;
         const headerToken = extractDeviceToken(request);
+        const claimRecoveryCode =
+          typeof body.claim_recovery_code === "string" ? body.claim_recovery_code.trim() : null;
+
+        if (claimRecoveryCode !== null) {
+          if (claimRecoveryCode.length === 0) {
+            return jsonResponse({ ok: false, error: "INVALID_RECOVERY_CODE" }, 403, corsHeaders);
+          }
+          const claimHash = await sha256Hex(claimRecoveryCode);
+          const recoveredRow = await env.DB.prepare(
+            `SELECT player_id, display_name, title_id, showcase_json, is_banned
+             FROM players WHERE recovery_code_hash = ?1`
+          )
+            .bind(claimHash)
+            .first<{
+              player_id: string;
+              display_name: string;
+              title_id: string;
+              showcase_json: string;
+              is_banned: number;
+            }>();
+          if (!recoveredRow) {
+            return jsonResponse({ ok: false, error: "INVALID_RECOVERY_CODE" }, 403, corsHeaders);
+          }
+          if (recoveredRow.is_banned === 1) {
+            return jsonResponse({ ok: false, error: "PLAYER_SUSPENDED" }, 403, corsHeaders);
+          }
+          const rotatedToken = randomTokenHex(32);
+          const rotatedHash = await sha256Hex(rotatedToken);
+          await env.DB.prepare(
+            `UPDATE players
+             SET device_token_hash = ?1, last_seen_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+             WHERE player_id = ?2`
+          )
+            .bind(rotatedHash, recoveredRow.player_id)
+            .run();
+
+          return jsonResponse(
+            {
+              ok: true,
+              created: false,
+              recovered: true,
+              player_id: recoveredRow.player_id,
+              display_name: recoveredRow.display_name,
+              title_id: recoveredRow.title_id,
+              device_token: rotatedToken,
+            },
+            200,
+            corsHeaders
+          );
+        }
+
         const existingPlayer = await env.DB.prepare(
           "SELECT player_id, device_token_hash, recovery_code_hash FROM players WHERE player_id = ?1"
         )
           .bind(playerId)
-          .first<{ player_id: string; device_token_hash: string; recovery_code_hash: string | null }>();
+          .first<{
+            player_id: string;
+            device_token_hash: string;
+            recovery_code_hash: string | null;
+          }>();
 
         if (!existingPlayer) {
           const issuedToken = headerToken && headerToken.length >= 32 ? headerToken : randomTokenHex(32);
@@ -466,7 +701,7 @@ export default {
                (player_id, display_name, title_id, device_token_hash, recovery_code_hash, showcase_json)
              VALUES (?1, ?2, ?3, ?4, ?5, ?6)`
           )
-            .bind(playerId, displayName, titleId.slice(0, 64), tokenHash, recoveryHash, showcaseJson)
+            .bind(playerId, displayName, titleId, tokenHash, recoveryHash, showcaseJson)
             .run();
 
           return jsonResponse(
@@ -483,30 +718,6 @@ export default {
           );
         }
 
-        // Profile update or Cross-PC Recovery Claim
-        if (typeof body.claim_recovery_code === "string" && existingPlayer.recovery_code_hash) {
-          const claimHash = await sha256Hex(body.claim_recovery_code.trim());
-          if (!timingSafeEqualHex(claimHash, existingPlayer.recovery_code_hash)) {
-            return jsonResponse({ ok: false, error: "INVALID_RECOVERY_CODE" }, 403, corsHeaders);
-          }
-          const rotatedToken = randomTokenHex(32);
-          const rotatedHash = await sha256Hex(rotatedToken);
-          await env.DB.prepare(
-            `UPDATE players
-             SET device_token_hash = ?1, display_name = ?2, title_id = ?3,
-                 showcase_json = ?4, last_seen_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-             WHERE player_id = ?5`
-          )
-            .bind(rotatedHash, displayName, titleId.slice(0, 64), showcaseJson, playerId)
-            .run();
-
-          return jsonResponse(
-            { ok: true, recovered: true, player_id: playerId, device_token: rotatedToken },
-            200,
-            corsHeaders
-          );
-        }
-
         const auth = await verifyPlayerOwnership(env, playerId, headerToken);
         if (!auth.ok) {
           return jsonResponse({ ok: false, error: auth.error }, auth.status, corsHeaders);
@@ -518,7 +729,7 @@ export default {
                last_seen_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
            WHERE player_id = ?4`
         )
-          .bind(displayName, titleId.slice(0, 64), showcaseJson, playerId)
+          .bind(displayName, titleId, showcaseJson, playerId)
           .run();
 
         return jsonResponse({ ok: true, created: false, player_id: playerId }, 200, corsHeaders);
@@ -535,44 +746,84 @@ export default {
         }
 
         const b = parsed.data;
-        const playerId = String(b.player_id ?? request.headers.get("X-Player-Id") ?? "");
+        const pidRes = resolvePlayerId(b.player_id, request.headers.get("X-Player-Id"));
+        if (!pidRes.ok) {
+          return jsonResponse({ ok: false, error: pidRes.error }, pidRes.status, corsHeaders);
+        }
+        const playerId = pidRes.playerId;
         const auth = await verifyPlayerOwnership(env, playerId, extractDeviceToken(request));
         if (!auth.ok) {
           return jsonResponse({ ok: false, error: auth.error }, auth.status, corsHeaders);
         }
 
-        const category = normalizeCategory(String(b.category ?? "DAILY_SEED"));
-        const outcome = String(b.outcome ?? "VICTORY").trim().toUpperCase();
-        if (!VALID_CATEGORIES.has(category) || !VALID_OUTCOMES.has(outcome)) {
+        const catRes = validateEnumField(b.category, VALID_CATEGORIES, { normalize: normalizeCategory });
+        const outRes = validateEnumField(b.outcome, VALID_OUTCOMES, { normalize: (s) => s.toUpperCase() });
+        if (!catRes.ok || !outRes.ok) {
           return jsonResponse({ ok: false, error: "INVALID_CATEGORY_OR_OUTCOME" }, 400, corsHeaders);
         }
+        const category = catRes.value;
+        const outcome = outRes.value;
 
-        const score = Number(b.score ?? -1);
-        const floorsCleared = Number(b.floors_cleared ?? -1);
-        const totalTurns = Number(b.total_turns ?? 0);
-        const damageTaken = Number(b.damage_taken ?? 0);
-        const envKills = Number(b.environmental_kills ?? 0);
-        const seedString = String(b.seed_string ?? "");
-        const rulesetVersion = String(b.ruleset_version ?? env.RULESET_VERSION ?? "v1.0.0").slice(0, 24);
-        const turnLogChecksum = String(b.turn_log_checksum ?? "").toLowerCase();
-        const showcaseJson = serializeBoundedJsonField(b.showcase ?? {});
-        const turnDigestJson = serializeBoundedJsonField(
-          Array.isArray(b.turn_digest) ? { checkpoints: b.turn_digest } : b.turn_digest ?? {},
-          2048
-        );
+        const seedRes = validateTextField(b.seed_string, { minLen: 8, maxLen: 64 });
+        if (!seedRes.ok) {
+          return jsonResponse({ ok: false, error: "INVALID_SEED_STRING" }, 400, corsHeaders);
+        }
+        const seedString = seedRes.value;
+
+        const rulesetRes = validateTextField(b.ruleset_version, {
+          defaultValue: env.RULESET_VERSION ?? "v1.0.0",
+          minLen: 1,
+          maxLen: 24,
+        });
+        if (!rulesetRes.ok) {
+          return jsonResponse({ ok: false, error: "INVALID_RULESET_VERSION" }, 400, corsHeaders);
+        }
+        const rulesetVersion = rulesetRes.value;
+
+        if (typeof b.turn_log_checksum !== "string") {
+          return jsonResponse({ ok: false, error: "INVALID_TURN_LOG_CHECKSUM" }, 400, corsHeaders);
+        }
+        const turnLogChecksum = b.turn_log_checksum.toLowerCase();
+
+        const showcaseJson = validateJsonBlobField(b.showcase, {
+          maxBytes: MAX_BLOB_BYTES,
+          defaultIfUndefined: true,
+          allowArray: false,
+        });
+        const turnDigestJson =
+          b.turn_digest === undefined
+            ? "{}"
+            : validateJsonBlobField(
+                Array.isArray(b.turn_digest) ? { checkpoints: b.turn_digest } : b.turn_digest,
+                { maxBytes: 2048, defaultIfUndefined: false, allowArray: false }
+              );
+
+        const scoreRes = validateIntField(b.score, { min: 0, max: Number.MAX_SAFE_INTEGER });
+        const floorsRes = validateIntField(b.floors_cleared, { min: 0, max: 999 });
+        const turnsRes = validateIntField(b.total_turns, { min: 1, max: Number.MAX_SAFE_INTEGER });
+        const dmgRes = validateIntField(b.damage_taken, { defaultValue: 0, min: 0, max: 1_000_000_000 });
+        const envRes = validateIntField(b.environmental_kills, {
+          defaultValue: 0,
+          min: 0,
+          max: Number.MAX_SAFE_INTEGER,
+        });
 
         if (
-          !Number.isInteger(score) ||
-          score < 0 ||
-          !Number.isInteger(floorsCleared) ||
-          floorsCleared < 0 ||
-          !Number.isInteger(totalTurns) ||
-          totalTurns < 1 ||
+          !scoreRes.ok ||
+          !floorsRes.ok ||
+          !turnsRes.ok ||
+          !dmgRes.ok ||
+          !envRes.ok ||
           showcaseJson === null ||
           turnDigestJson === null
         ) {
           return jsonResponse({ ok: false, error: "INVALID_RUN_METRICS_OR_SHOWCASE" }, 400, corsHeaders);
         }
+        const score = scoreRes.value;
+        const floorsCleared = floorsRes.value;
+        const totalTurns = turnsRes.value;
+        const damageTaken = dmgRes.value;
+        const envKills = envRes.value;
 
         let seedDate: string | null = null;
         let minTurns = 3;
@@ -580,7 +831,16 @@ export default {
         let targetFloors = 1;
 
         if (category === "DAILY_SEED") {
-          seedDate = typeof b.seed_date === "string" ? b.seed_date : utcDateToday();
+          const dateRes = validateTextField(b.seed_date, {
+            defaultValue: utcDateToday(),
+            minLen: 10,
+            maxLen: 10,
+            pattern: DATE_ISO_RE,
+          });
+          if (!dateRes.ok) {
+            return jsonResponse({ ok: false, error: "DAILY_SEED_MISMATCH" }, 400, corsHeaders);
+          }
+          seedDate = dateRes.value;
           const dailyRow = await env.DB.prepare(
             `SELECT seed_string, min_possible_turns, max_turn_budget, target_floors
              FROM daily_seeds WHERE seed_date = ?1`
@@ -597,7 +857,7 @@ export default {
             return jsonResponse({ ok: false, error: "DAILY_SEED_MISMATCH" }, 400, corsHeaders);
           }
           minTurns = dailyRow.min_possible_turns;
-          maxTurns = dailyRow.max_turn_budget;
+          maxTurns = Math.min(50_000, dailyRow.max_turn_budget);
           targetFloors = dailyRow.target_floors;
         }
 
@@ -683,8 +943,34 @@ export default {
         if (!VALID_CATEGORIES.has(category)) {
           return jsonResponse({ ok: false, error: "INVALID_CATEGORY" }, 400, corsHeaders);
         }
-        const limit = Math.min(100, Math.max(1, Number(url.searchParams.get("limit") ?? "50")));
-        const seedDate = url.searchParams.get("seed_date") ?? utcDateToday();
+        const rawLimit = url.searchParams.get("limit");
+        let limit = 50;
+        if (rawLimit !== null) {
+          const trimmedLimit = rawLimit.trim();
+          const parsedLimit = Number(trimmedLimit);
+          if (
+            trimmedLimit.length === 0 ||
+            !Number.isFinite(parsedLimit) ||
+            !Number.isInteger(parsedLimit) ||
+            parsedLimit < 1
+          ) {
+            return jsonResponse({ ok: false, error: "INVALID_QUERY_PARAMS" }, 400, corsHeaders);
+          }
+          limit = Math.min(100, parsedLimit);
+        }
+        const rawSeedDate = url.searchParams.get("seed_date");
+        let seedDate = utcDateToday();
+        if (rawSeedDate !== null && category === "DAILY_SEED") {
+          const dateRes = validateTextField(rawSeedDate, {
+            minLen: 10,
+            maxLen: 10,
+            pattern: DATE_ISO_RE,
+          });
+          if (!dateRes.ok) {
+            return jsonResponse({ ok: false, error: "INVALID_QUERY_PARAMS" }, 400, corsHeaders);
+          }
+          seedDate = dateRes.value;
+        }
 
         let queryResult: D1Result<Record<string, unknown>>;
         if (category === "DAILY_SEED") {
@@ -760,32 +1046,53 @@ export default {
         }
 
         const b = parsed.data;
-        const playerId = String(b.player_id ?? request.headers.get("X-Player-Id") ?? "");
+        const pidRes = resolvePlayerId(b.player_id, request.headers.get("X-Player-Id"));
+        if (!pidRes.ok) {
+          return jsonResponse({ ok: false, error: pidRes.error }, pidRes.status, corsHeaders);
+        }
+        const playerId = pidRes.playerId;
         const auth = await verifyPlayerOwnership(env, playerId, extractDeviceToken(request));
         if (!auth.ok) {
           return jsonResponse({ ok: false, error: auth.error }, auth.status, corsHeaders);
         }
 
-        const hideoutName = String(b.hideout_name ?? "Quiet Corner Archive").trim().slice(0, 48);
-        const themeId = String(b.theme_id ?? "COZY_GUILD_OAK").trim().slice(0, 64);
-        const gridWidth = Number(b.grid_width ?? 12);
-        const gridHeight = Number(b.grid_height ?? 12);
-        const layoutJson = serializeBoundedJsonField(b.layout ?? {});
-        const ownerShowcaseJson = serializeBoundedJsonField(b.owner_showcase ?? {});
+        const nameRes = validateTextField(b.hideout_name, {
+          defaultValue: "Quiet Corner Archive",
+          minLen: 1,
+          maxLen: 48,
+        });
+        const themeRes = validateTextField(b.theme_id, {
+          defaultValue: "COZY_GUILD_OAK",
+          minLen: 1,
+          maxLen: 64,
+        });
+        const widthRes = validateIntField(b.grid_width, { defaultValue: 12, min: 8, max: 24 });
+        const heightRes = validateIntField(b.grid_height, { defaultValue: 12, min: 8, max: 24 });
+        const layoutJson = validateJsonBlobField(b.layout, {
+          maxBytes: MAX_BLOB_BYTES,
+          defaultIfUndefined: true,
+          allowArray: false,
+        });
+        const ownerShowcaseJson = validateJsonBlobField(b.owner_showcase, {
+          maxBytes: MAX_BLOB_BYTES,
+          defaultIfUndefined: true,
+          allowArray: false,
+        });
 
         if (
-          hideoutName.length < 1 ||
-          !Number.isInteger(gridWidth) ||
-          gridWidth < 8 ||
-          gridWidth > 24 ||
-          !Number.isInteger(gridHeight) ||
-          gridHeight < 8 ||
-          gridHeight > 24 ||
+          !nameRes.ok ||
+          !themeRes.ok ||
+          !widthRes.ok ||
+          !heightRes.ok ||
           layoutJson === null ||
           ownerShowcaseJson === null
         ) {
           return jsonResponse({ ok: false, error: "INVALID_OR_OVERSIZED_HIDEOUT_SNAPSHOT" }, 400, corsHeaders);
         }
+        const hideoutName = nameRes.value;
+        const themeId = themeRes.value;
+        const gridWidth = widthRes.value;
+        const gridHeight = heightRes.value;
 
         const existingHideout = await env.DB.prepare(
           "SELECT share_code FROM hideout_snapshots WHERE player_id = ?1"
@@ -882,11 +1189,19 @@ export default {
           return jsonResponse({ ok: false, error: parsed.error }, parsed.status, corsHeaders);
         }
 
-        const voterPlayerId = String(parsed.data.voter_player_id ?? request.headers.get("X-Player-Id") ?? "");
-        const emoteTag = String(parsed.data.emote_tag ?? "COZY_TEA");
-        if (!VALID_EMOTES.has(emoteTag)) {
+        const voterRes = resolvePlayerId(parsed.data.voter_player_id, request.headers.get("X-Player-Id"));
+        if (!voterRes.ok) {
+          return jsonResponse({ ok: false, error: voterRes.error }, voterRes.status, corsHeaders);
+        }
+        const voterPlayerId = voterRes.playerId;
+
+        const emoteRes = validateEnumField(parsed.data.emote_tag, VALID_EMOTES, {
+          normalize: (s) => s.toUpperCase(),
+        });
+        if (!emoteRes.ok) {
           return jsonResponse({ ok: false, error: "INVALID_EMOTE_TAG" }, 400, corsHeaders);
         }
+        const emoteTag = emoteRes.value;
 
         const auth = await verifyPlayerOwnership(env, voterPlayerId, extractDeviceToken(request));
         if (!auth.ok) {
@@ -938,6 +1253,10 @@ export default {
 
       return jsonResponse({ ok: false, error: "ENDPOINT_NOT_FOUND" }, 404, corsHeaders);
     } catch (err) {
+      const constraintErr = classifySqliteConstraintError(err);
+      if (constraintErr !== null) {
+        return jsonResponse({ ok: false, error: constraintErr.error }, constraintErr.status, corsHeaders);
+      }
       const detail = err instanceof Error ? err.message : "UNKNOWN_INTERNAL_ERROR";
       return jsonResponse({ ok: false, error: "INTERNAL_SERVER_ERROR", detail }, 500, corsHeaders);
     }

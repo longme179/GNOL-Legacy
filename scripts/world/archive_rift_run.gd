@@ -33,6 +33,7 @@ func _ready() -> void:
 	_nodes = RiftRunCombat.cache_nodes(self)
 	_connect_signals()
 	if not InputMap.has_action(&"move_north"): ArenaSessionBridge.register_fallback_input_map(&"STANDARD_WASD")
+	ArenaSessionBridge.reset_scene_input_state(self)
 	var gs: Node = ArenaSessionBridge.al(self, "GameState")
 	var boot_mode: StringName = RiftRunCombat.detect_boot_mode(self)
 	if boot_mode == &"RESTORE_COMBAT": restore_from_snapshot()
@@ -61,6 +62,8 @@ func restore_from_snapshot() -> void:
 func start_rift_run(seed_text: String = "", floor_index: int = 1) -> void:
 	_run_seed = seed_text if not seed_text.is_empty() else RiftFloorGenerator.DEFAULT_RUN_SEED
 	_run_extracted = false
+	var tm: Node = ArenaSessionBridge.al(self, "TurnManager")
+	if tm != null and tm.has_method("set_run_active"): tm.call("set_run_active", true)
 	var gs: Node = ArenaSessionBridge.al(self, "GameState")
 	if gs != null:
 		gs.call("reset_run", _run_seed)
@@ -76,14 +79,7 @@ func load_floor(floor_index: int) -> void:
 	_floor_data = _rift_gen.generate_floor(_run_seed, _current_floor)
 	_local_pipe = _rift_gen.build_combat_pipeline(_floor_data)
 	RiftRunCombat.clear_enemy_nodes(_enemy_nodes)
-	var gs: Node = ArenaSessionBridge.al(self, "GameState")
-	if gs != null:
-		gs.set("rift_floor", _current_floor)
-		gs.set("rift_max_floor_reached", maxi(_current_floor, int(gs.get("rift_max_floor_reached"))))
-	var tm: Node = ArenaSessionBridge.al(self, "TurnManager")
-	if tm != null: tm.call("start_tactical_combat", _local_pipe)
-	elif gs != null and gs.has_method("get_equipped_items_array"): _local_pipe.set_equipped_items(gs.call("get_equipped_items_array") as Array[ItemInstance])
-	RiftRunCombat.apply_floor_lighting(_nodes, _floor_data)
+	RiftRunCombat.setup_loaded_floor(self, _local_pipe, _floor_data, _current_floor, _nodes)
 	_status_message = ""
 	_sync_all_visuals(false)
 
@@ -96,10 +92,10 @@ func complete_current_floor(award_loot: bool = true) -> void:
 		if gs != null:
 			gs.call("add_rift_pending_loot", drop)
 			gs.call("add_inventory_item", drop)
-	if RiftFloorGenerator.is_waypoint_floor(_current_floor): open_waypoint_choice()
-	else: _status_message = ArenaSessionBridge.t(self, &"RIFT_FLOOR_CLEARED_DESCEND", {"floor": _current_floor, "next_floor": _current_floor + 1})
-	var bus: Node = ArenaSessionBridge.al(self, "EventBus")
-	if bus != null: bus.emit_signal("biome_floor_cleared", StringName(str(_floor_data.get("biome_id", "mossy_guildlands"))), _current_floor)
+	var daily_done: Dictionary = RiftRunCombat.on_floor_cleared(self, get_pipeline(), _floor_data, _current_floor)
+	if daily_done.is_empty():
+		if RiftFloorGenerator.is_waypoint_floor(_current_floor): open_waypoint_choice()
+		else: _status_message = ArenaSessionBridge.t(self, &"RIFT_FLOOR_CLEARED_DESCEND", {"floor": _current_floor, "next_floor": _current_floor + 1})
 	_refresh_ui()
 
 func open_waypoint_choice() -> void:
@@ -110,6 +106,7 @@ func open_waypoint_choice() -> void:
 	rift_hud.open_waypoint_modal(_current_floor, pending_count, RiftFloorGenerator.compute_loot_tier_for_floor(_current_floor + 1))
 
 func choose_waypoint_option(option_index: int) -> Dictionary:
+	if _run_extracted: return {}
 	var rift_hud: RiftRunHud = _nodes.get("rift_hud", null) as RiftRunHud
 	if rift_hud != null and rift_hud.is_waypoint_open(): rift_hud.close_waypoint_modal()
 	return _on_waypoint_choice_confirmed(option_index)
@@ -147,12 +144,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			_refresh_ui()
 		ArenaSessionBridge.mark_handled(self)
 		return
-	if _floor_cleared and (ArenaSessionBridge.matches_action(event, &"action_confirm") or ArenaSessionBridge.matches_action(event, &"action_wait")):
+	if _floor_cleared and not _run_extracted and (ArenaSessionBridge.matches_action(event, &"action_confirm") or ArenaSessionBridge.matches_action(event, &"action_wait")):
 		ArenaSessionBridge.mark_handled(self)
-		if RiftFloorGenerator.is_waypoint_floor(_current_floor) and not _run_extracted: open_waypoint_choice()
+		if RiftFloorGenerator.is_waypoint_floor(_current_floor): open_waypoint_choice()
 		else: _descend_to_next_floor()
 		return
-	if _floor_cleared or get_pipeline() == null: return
+	var pipe: CombatTurnPipeline = get_pipeline()
+	var player: CombatActorState = pipe.get_player() if pipe != null else null
+	if _floor_cleared or _run_extracted or player == null or not player.alive: return
 	for sid: StringName in PlayerSkillKit.SKILL_ORDER:
 		if ArenaSessionBridge.matches_action(event, sid):
 			_handle_skill_key(sid)
@@ -161,8 +160,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _aim_skill != &"" and ArenaSessionBridge.matches_action(event, &"action_confirm"):
 		_execute_skill_at(_aim_skill, _aim_cell); ArenaSessionBridge.mark_handled(self)
 	elif _aim_skill == &"" and ArenaSessionBridge.matches_action(event, &"action_wait"):
-		var p: CombatActorState = get_pipeline().get_player()
-		_commit_turn(&"wait", {"facing": p.facing if p != null else GridCoords.DIR_EAST})
+		_commit_turn(&"wait", {"facing": player.facing})
 		ArenaSessionBridge.mark_handled(self)
 	else:
 		var step: Vector2i = ArenaSessionBridge.read_cardinal_step(self, event)
@@ -170,12 +168,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			ArenaSessionBridge.mark_handled(self); _handle_cardinal_input(step)
 
 func _on_waypoint_choice_confirmed(option_index: int) -> Dictionary:
-	var gs: Node = ArenaSessionBridge.al(self, "GameState")
-	var sm: Node = ArenaSessionBridge.al(self, "SaveManager")
 	if option_index == 0:
-		var res: Dictionary = WaypointExtractor.extract_and_bank(gs, sm, _current_floor)
-		_run_extracted = bool(res.get("ok", false))
-		_status_message = ArenaSessionBridge.t(self, &"WAYPOINT_EXTRACTED_STATUS", {"floor": _current_floor, "banked": int(res.get("banked_count", 0)), "total": int(res.get("total_banked", 0))})
+		var res: Dictionary = RiftRunCombat.extract_at_waypoint(self, _current_floor)
 		_refresh_ui()
 		return res
 	return _descend_to_next_floor()
@@ -222,9 +216,10 @@ func _commit_turn(action_type: StringName, payload: Dictionary) -> void:
 	if bool(res.get("resolved", false)): _on_combat_turn_resolved(res.get("report", {}) as Dictionary)
 	else: _refresh_ui()
 
-func _on_combat_turn_resolved(_report: Dictionary) -> void:
+func _on_combat_turn_resolved(report: Dictionary) -> void:
 	var pipe: CombatTurnPipeline = get_pipeline()
-	if not _floor_cleared and pipe != null and ArenaWaveBuilder.count_living_enemies(pipe.actors) == 0: complete_current_floor(true)
+	var outcome: String = RiftRunCombat.on_turn_resolved(self, pipe, report)
+	if outcome != "DEFEATED" and not _floor_cleared and pipe != null and ArenaWaveBuilder.count_living_enemies(pipe.actors) == 0: complete_current_floor(true)
 	_sync_all_visuals(true)
 
 func _on_actor_moved(actor_id: StringName, from_cell: Vector2i, to_cell: Vector2i, _facing: Vector2i) -> void:

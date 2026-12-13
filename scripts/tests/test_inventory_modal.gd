@@ -180,6 +180,17 @@ func _run_all_tests() -> void:
 	_assert(rest_eq != null and rest_eq.socketed_runes.size() == 1 and rest_eq.socketed_runes[0] == &"rune_frost", "Snapshot roundtrip preserves socketed rune_frost")
 	_assert(int(gs.call("get_rune_count", &"rune_gale")) == 2 and gs.call("find_inventory_item", "inst_starter_t1") != null, "Snapshot roundtrip restores rune_counts and inventory_items")
 
+	# 10. Closing InventoryModal while RunePicker is open clears FocusGuard._active_root
+	gs.call("reset_run", "GNOL-RP-CLOSE")
+	var t3_rp: ItemInstance = gen.generate_item(rng, 3, &"UNCOMMON", &"weapon", &"item_oak_push_staff")
+	t3_rp.instance_id = "inst_t3_rp"
+	gs.call("add_inventory_item", t3_rp)
+	gs.call("add_rune", &"rune_gale", 1)
+	modal.open_modal()
+	_assert(modal.try_open_rune_picker() and modal.is_rune_picker_open() and modal.get_focus_guard().get("_active_root") != null, "RunePicker open sets FocusGuard._active_root")
+	modal.close_modal()
+	_assert(not modal.is_modal_open() and not modal.is_rune_picker_open() and modal.get_focus_guard().get("_active_root") == null and root.gui_get_focus_owner() == null, "close_modal() with open RunePicker clears FocusGuard._active_root")
+
 	modal.queue_free()
 	pause_modal.queue_free()
 

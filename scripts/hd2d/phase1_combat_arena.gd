@@ -48,10 +48,12 @@ func _ready() -> void:
 		bus.connect("tactical_target_changed", _on_tactical_target_changed)
 	elif not InputMap.has_action(&"move_north"):
 		ArenaSessionBridge.register_fallback_input_map(&"STANDARD_WASD")
+	ArenaSessionBridge.prepare_fresh_combat_scene(self)
 	var gs: Node = ArenaSessionBridge.al(self, "GameState")
 	var tm: Node = ArenaSessionBridge.al(self, "TurnManager")
 	var has_snap: bool = gs != null and not (gs.get("combat_snapshot") as Dictionary).is_empty()
-	if has_snap and ((tm != null and tm.get("active_pipeline") != null) or int(gs.get("current_mode")) == 1):
+	var run_ended: bool = tm != null and bool(tm.get("run_ended"))
+	if not run_ended and has_snap and ((tm != null and tm.get("active_pipeline") != null) or int(gs.get("current_mode")) == 1):
 		restore_from_snapshot()
 	else:
 		reset_battle(str(gs.get("run_seed")) if gs != null else "GNOL-PHASE0-SEED")
@@ -68,9 +70,10 @@ func reset_battle(seed_text: String = "") -> void:
 	if gs != null:
 		gs.call("reset_run", use_seed)
 	_local_pipe = ArenaWaveBuilder.build_initial_pipeline(use_seed, _enemy_defs)
+	if _local_pipe != null: _local_pipe.origin_scene = &"phase1_combat_arena"
 	var tm: Node = ArenaSessionBridge.al(self, "TurnManager")
 	if tm != null:
-		tm.call("start_tactical_combat", _local_pipe)
+		tm.call("start_tactical_combat", _local_pipe, &"phase1_combat_arena")
 	_sync_all_visuals(false)
 
 

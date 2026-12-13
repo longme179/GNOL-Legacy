@@ -1,247 +1,192 @@
 extends Node
 ## AsyncClient — Cloudflare Workers + D1 REST client with offline fallback (Autoload #7).
-##
-## Game never blocks on network calls:
-## - Single-player exploration, tactical combat, and hideout building work 100% offline.
-## - When base_url is unconfigured or offline, fetch_daily_seed() falls back to UTC date seed
-##   ("GNOL-DAILY-YYYY-MM-DD") and write payloads queue to user://saves/async_queue.json (< 4 KB).
 
 signal daily_seed_received(seed_string: String, is_offline_fallback: bool)
+signal daily_challenge_received(payload: Dictionary, is_offline_fallback: bool)
+signal player_registered(ok: bool, response: Dictionary)
 signal run_submitted(ok: bool, response: Dictionary)
 signal leaderboard_received(category: String, entries: Array)
 signal hideout_received(share_code: String, snapshot: Dictionary)
 signal hideout_published(ok: bool, share_code: String)
+signal hideout_commended(ok: bool, share_code: String, newly_commended: bool, count: int)
+signal offline_queue_flushed(flushed_count: int, remaining_count: int)
 
-const IDENTITY_PATH: String = "user://saves/player_identity.json"
-const OFFLINE_QUEUE_PATH: String = "user://saves/async_queue.json"
-const MAX_PAYLOAD_BYTES: int = 4096
-const MAX_QUEUE_ENTRIES: int = 16
+const MAX_PAYLOAD_BYTES: int = AsyncClientHelper.MAX_BLOB_BYTES
 const REQUEST_TIMEOUT_SEC: float = 8.0
 
 var base_url: String = ""
 var player_id: String = ""
 var device_token: String = ""
+var recovery_code: String = ""
+var share_code: String = ""
+var last_daily_payload: Dictionary = {}
 var offline_queue: Array[Dictionary] = []
+var _flushing_queue: bool = false
+var _flush_success_count: int = 0
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_load_or_create_identity()
-	_load_offline_queue()
+	_reload_identity_from_disk()
+	offline_queue = AsyncClientHelper.load_offline_queue()
 
 
-func configure_endpoint(endpoint_url: String) -> void:
-	base_url = endpoint_url.rstrip("/")
-
-
-func get_offline_daily_seed() -> String:
-	var utc_date: String = Time.get_date_string_from_system(true)
-	return "GNOL-DAILY-%s" % utc_date
+func configure_endpoint(endpoint_url: String) -> void: base_url = endpoint_url.strip_edges().rstrip("/")
+func get_offline_daily_seed() -> String: return "GNOL-DAILY-%s" % Time.get_date_string_from_system(true)
+func get_identity_summary() -> Dictionary:
+	return {"player_id": player_id, "device_token": device_token, "recovery_code": recovery_code, "share_code": share_code}
 
 
 func fetch_daily_seed() -> void:
-	if base_url.is_empty():
-		daily_seed_received.emit(get_offline_daily_seed(), true)
-		return
+	if base_url.is_empty(): _emit_offline_daily(); return
 	_send_json_request(HTTPClient.Method.METHOD_GET, "/api/v1/daily", {}, &"daily_seed", {})
 
 
-func register_player(display_name: String = "Archivist") -> void:
-	var body: Dictionary = {
-		"player_id": player_id,
-		"display_name": display_name.left(24),
-	}
+func register_player(display_name: String = "Archivist", title_id: String = "TITLE_NOVICE_ARCHIVIST", showcase: Dictionary = {}, claim_recovery_code: String = "") -> void:
+	var body: Dictionary = AsyncClientHelper.build_register_body(player_id, display_name, title_id, showcase, claim_recovery_code)
+	if not AsyncClientHelper.check_payload_budget(body): player_registered.emit(false, {"error": "payload_too_large"}); return
 	if base_url.is_empty():
-		_enqueue_offline("POST", "/api/v1/players/register", body)
-		return
+		if body.has("claim_recovery_code"): player_registered.emit(false, {"error": "OFFLINE_RECOVERY_REQUIRES_NETWORK"}); return
+		AsyncClientHelper.enqueue_item(offline_queue, "POST", "/api/v1/players/register", body, &"register", _flushing_queue)
+		player_registered.emit(false, {"queued_offline": true}); return
 	_send_json_request(HTTPClient.Method.METHOD_POST, "/api/v1/players/register", body, &"register", {})
 
 
 func submit_run(payload: Dictionary) -> void:
-	if not _check_payload_budget(payload):
-		run_submitted.emit(false, {"error": "payload_too_large"})
-		return
+	if not AsyncClientHelper.check_payload_budget(payload): run_submitted.emit(false, {"error": "payload_too_large"}); return
 	if base_url.is_empty():
-		_enqueue_offline("POST", "/api/v1/runs/submit", payload)
-		run_submitted.emit(false, {"queued_offline": true})
-		return
+		AsyncClientHelper.enqueue_item(offline_queue, "POST", "/api/v1/runs/submit", payload, &"submit_run", _flushing_queue)
+		run_submitted.emit(false, {"queued_offline": true}); return
 	_send_json_request(HTTPClient.Method.METHOD_POST, "/api/v1/runs/submit", payload, &"submit_run", {})
 
 
-func fetch_leaderboard(category: String = "DAILY_SEED") -> void:
-	var clean_cat: String = category.uri_encode()
-	if base_url.is_empty():
-		leaderboard_received.emit(category, [])
-		return
-	var path: String = "/api/v1/leaderboard?category=%s" % clean_cat
+func fetch_leaderboard(category: String = "DAILY_SEED", seed_date: String = "", limit: int = 50) -> void:
+	if base_url.is_empty(): leaderboard_received.emit(category, []); return
+	var path: String = "/api/v1/leaderboard?category=%s&limit=%d" % [category.uri_encode(), clampi(limit, 1, 100)]
+	if not seed_date.strip_edges().is_empty(): path += "&seed_date=%s" % seed_date.strip_edges().uri_encode()
 	_send_json_request(HTTPClient.Method.METHOD_GET, path, {}, &"leaderboard", {"category": category})
 
 
-func fetch_hideout(share_code: String) -> void:
-	var clean_code: String = share_code.strip_edges().uri_encode()
-	if base_url.is_empty() or clean_code.is_empty():
-		hideout_received.emit(share_code, {})
-		return
-	var path: String = "/api/v1/hideout/%s" % clean_code
-	_send_json_request(HTTPClient.Method.METHOD_GET, path, {}, &"fetch_hideout", {"share_code": share_code})
+func fetch_hideout(p_share_code: String) -> void:
+	var clean_code: String = p_share_code.strip_edges().uri_encode()
+	if base_url.is_empty() or clean_code.is_empty(): hideout_received.emit(p_share_code, {}); return
+	_send_json_request(HTTPClient.Method.METHOD_GET, "/api/v1/hideout/%s" % clean_code, {}, &"fetch_hideout", {"share_code": p_share_code})
 
 
 func publish_hideout(snapshot: Dictionary) -> void:
-	if not _check_payload_budget(snapshot):
-		hideout_published.emit(false, "")
-		return
+	if not AsyncClientHelper.check_payload_budget(snapshot): hideout_published.emit(false, ""); return
 	if base_url.is_empty():
-		_enqueue_offline("PUT", "/api/v1/hideout", snapshot)
-		hideout_published.emit(false, "")
-		return
+		AsyncClientHelper.enqueue_item(offline_queue, "PUT", "/api/v1/hideout", snapshot, &"publish_hideout", _flushing_queue)
+		hideout_published.emit(false, ""); return
 	_send_json_request(HTTPClient.Method.METHOD_PUT, "/api/v1/hideout", snapshot, &"publish_hideout", {})
 
 
-func commend_hideout(share_code: String) -> void:
-	var clean_code: String = share_code.strip_edges().uri_encode()
-	if base_url.is_empty() or clean_code.is_empty():
-		return
+func commend_hideout(p_share_code: String, emote_tag: String = "COZY_TEA") -> void:
+	var clean_code: String = p_share_code.strip_edges().uri_encode()
+	if clean_code.is_empty(): hideout_commended.emit(false, p_share_code, false, 0); return
 	var path: String = "/api/v1/hideout/%s/commend" % clean_code
-	_send_json_request(HTTPClient.Method.METHOD_POST, path, {"player_id": player_id}, &"commend", {})
+	var body: Dictionary = AsyncClientHelper.build_commend_body(player_id, emote_tag)
+	if base_url.is_empty():
+		AsyncClientHelper.enqueue_item(offline_queue, "POST", path, body, &"commend", _flushing_queue)
+		hideout_commended.emit(false, p_share_code, false, 0); return
+	_send_json_request(HTTPClient.Method.METHOD_POST, path, body, &"commend", {"share_code": p_share_code})
 
 
-func _check_payload_budget(payload: Dictionary) -> bool:
-	var raw_len: int = JSON.stringify(payload).to_utf8_buffer().size()
-	if raw_len > MAX_PAYLOAD_BYTES:
-		push_warning("AsyncClient: payload (%d B) exceeds 4096 B D1 budget." % raw_len)
-		return false
-	return true
+func flush_offline_queue() -> int:
+	if _flushing_queue: return 0
+	if base_url.is_empty() or offline_queue.is_empty(): offline_queue_flushed.emit(0, offline_queue.size()); return 0
+	_flushing_queue = true; _flush_success_count = 0
+	var initial_size: int = offline_queue.size()
+	_dispatch_next_queued_item()
+	return initial_size
 
 
-func _build_headers() -> PackedStringArray:
-	return PackedStringArray([
-		"Content-Type: application/json",
-		"Accept: application/json",
-		"X-Player-Id: %s" % player_id,
-		"Authorization: Bearer %s" % device_token,
-	])
+func _dispatch_next_queued_item() -> void:
+	if base_url.is_empty() or offline_queue.is_empty():
+		_flushing_queue = false; offline_queue_flushed.emit(_flush_success_count, offline_queue.size()); return
+	var entry: Dictionary = offline_queue[0]
+	var method: HTTPClient.Method = HTTPClient.Method.METHOD_PUT if str(entry.get("method", "POST")).to_upper() == "PUT" else HTTPClient.Method.METHOD_POST
+	var path: String = str(entry.get("path", ""))
+	var tag: StringName = StringName(str(entry.get("tag", AsyncClientHelper.infer_tag_from_path(path))))
+	_send_json_request(method, path, entry.get("payload", {}) as Dictionary, tag, {"from_flush": true, "share_code": ""})
 
 
-func _send_json_request(
-	method: HTTPClient.Method,
-	path: String,
-	body_dict: Dictionary,
-	tag: StringName,
-	meta: Dictionary
-) -> void:
+func _send_json_request(method: HTTPClient.Method, path: String, body_dict: Dictionary, tag: StringName, meta: Dictionary) -> void:
 	var req: HTTPRequest = HTTPRequest.new()
 	req.timeout = REQUEST_TIMEOUT_SEC
 	add_child(req)
 	req.request_completed.connect(_on_request_completed.bind(req, tag, path, method, body_dict, meta))
 	var body_str: String = "" if method == HTTPClient.Method.METHOD_GET else JSON.stringify(body_dict)
-	var err: Error = req.request(base_url + path, _build_headers(), method, body_str)
-	if err != OK:
+	if req.request(base_url + path, AsyncClientHelper.build_headers(player_id, device_token), method, body_str) != OK:
 		req.queue_free()
-		_handle_failure(tag, path, method, body_dict, meta)
+		_handle_failure(HTTPRequest.RESULT_CANT_CONNECT, 0, "", tag, path, method, body_dict, meta)
 
 
-func _on_request_completed(
-	result: int,
-	response_code: int,
-	_headers: PackedStringArray,
-	body: PackedByteArray,
-	req: HTTPRequest,
-	tag: StringName,
-	path: String,
-	method: HTTPClient.Method,
-	req_body: Dictionary,
-	meta: Dictionary
-) -> void:
+func _on_request_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray, req: HTTPRequest, tag: StringName, path: String, method: HTTPClient.Method, req_body: Dictionary, meta: Dictionary) -> void:
 	req.queue_free()
-	var ok_http: bool = result == HTTPRequest.RESULT_SUCCESS and response_code >= 200 and response_code < 300
-	if not ok_http:
-		_handle_failure(tag, path, method, req_body, meta)
-		return
-	var parsed: Dictionary = _parse_json_object(body.get_string_from_utf8())
+	var body_text: String = body.get_string_from_utf8()
+	if result != HTTPRequest.RESULT_SUCCESS or response_code < 200 or response_code >= 300:
+		_handle_failure(result, response_code, body_text, tag, path, method, req_body, meta); return
+	_apply_success(tag, AsyncClientHelper.parse_json_object(body_text), req_body, meta)
+	if bool(meta.get("from_flush", false)):
+		if not offline_queue.is_empty(): offline_queue.pop_front(); AsyncClientHelper.save_offline_queue(offline_queue)
+		_flush_success_count += 1; _dispatch_next_queued_item()
+
+
+func _apply_success(tag: StringName, parsed: Dictionary, req_body: Dictionary, meta: Dictionary) -> void:
 	match tag:
 		&"daily_seed":
-			var seed_val: String = str(parsed.get("seed_string", parsed.get("seed", get_offline_daily_seed())))
-			daily_seed_received.emit(seed_val, false)
-		&"submit_run":
-			run_submitted.emit(true, parsed)
+			last_daily_payload = AsyncClientHelper.normalize_daily_payload(parsed, Time.get_date_string_from_system(true), false)
+			daily_seed_received.emit(str(last_daily_payload["seed_string"]), false)
+			daily_challenge_received.emit(last_daily_payload.duplicate(true), false)
+		&"register":
+			AsyncClientHelper.apply_register_response(self, parsed, req_body)
+			player_registered.emit(true, parsed)
+		&"submit_run": run_submitted.emit(true, parsed)
 		&"leaderboard":
 			var entries: Variant = parsed.get("entries", [])
-			var arr: Array = entries as Array if entries is Array else []
-			leaderboard_received.emit(str(meta.get("category", "DAILY_SEED")), arr)
-		&"fetch_hideout":
-			hideout_received.emit(str(meta.get("share_code", "")), parsed)
+			leaderboard_received.emit(str(meta.get("category", "DAILY_SEED")), entries as Array if entries is Array else [])
+		&"fetch_hideout": hideout_received.emit(str(meta.get("share_code", "")), parsed)
 		&"publish_hideout":
-			hideout_published.emit(true, str(parsed.get("share_code", "")))
+			var sc: String = str(parsed.get("share_code", ""))
+			if not sc.is_empty(): share_code = sc; AsyncClientHelper.save_identity(get_identity_summary())
+			hideout_published.emit(true, sc)
+		&"commend":
+			var sc: String = str(parsed.get("share_code", meta.get("share_code", "")))
+			hideout_commended.emit(true, sc, bool(parsed.get("newly_commended", false)), int(parsed.get("commendations_count", 0)))
 
 
-func _handle_failure(
-	tag: StringName,
-	path: String,
-	method: HTTPClient.Method,
-	req_body: Dictionary,
-	meta: Dictionary
-) -> void:
-	if method == HTTPClient.Method.METHOD_POST or method == HTTPClient.Method.METHOD_PUT:
-		var verb: String = "PUT" if method == HTTPClient.Method.METHOD_PUT else "POST"
-		_enqueue_offline(verb, path, req_body)
+func _handle_failure(result: int, response_code: int, body_text: String, tag: StringName, path: String, method: HTTPClient.Method, req_body: Dictionary, meta: Dictionary) -> void:
+	var err_resp: Dictionary = AsyncClientHelper.parse_json_object(body_text)
+	err_resp["http_status"] = response_code
+	var is_recovery_claim: bool = req_body.has("claim_recovery_code")
+	var retryable: bool = not is_recovery_claim and AsyncClientHelper.should_requeue_failure(result, response_code, method)
+	var from_flush: bool = bool(meta.get("from_flush", false))
+	err_resp["queued_offline"] = retryable
+	if not from_flush and retryable:
+		AsyncClientHelper.enqueue_item(offline_queue, "PUT" if method == HTTPClient.Method.METHOD_PUT else "POST", path, req_body, tag, _flushing_queue)
 	match tag:
-		&"daily_seed":
-			daily_seed_received.emit(get_offline_daily_seed(), true)
-		&"submit_run":
-			run_submitted.emit(false, {"queued_offline": true})
-		&"leaderboard":
-			leaderboard_received.emit(str(meta.get("category", "DAILY_SEED")), [])
-		&"fetch_hideout":
-			hideout_received.emit(str(meta.get("share_code", "")), {})
-		&"publish_hideout":
-			hideout_published.emit(false, "")
+		&"daily_seed": _emit_offline_daily()
+		&"register": player_registered.emit(false, err_resp)
+		&"submit_run": run_submitted.emit(false, err_resp)
+		&"leaderboard": leaderboard_received.emit(str(meta.get("category", "DAILY_SEED")), [])
+		&"fetch_hideout": hideout_received.emit(str(meta.get("share_code", "")), {})
+		&"publish_hideout": hideout_published.emit(false, "")
+		&"commend": hideout_commended.emit(false, str(meta.get("share_code", "")), false, 0)
+	if from_flush:
+		if not retryable and not offline_queue.is_empty():
+			offline_queue.pop_front(); AsyncClientHelper.save_offline_queue(offline_queue); _dispatch_next_queued_item()
+		else:
+			_flushing_queue = false; offline_queue_flushed.emit(_flush_success_count, offline_queue.size())
 
 
-func _parse_json_object(text: String) -> Dictionary:
-	if text.is_empty():
-		return {}
-	var json: JSON = JSON.new()
-	if json.parse(text) == OK and json.data is Dictionary:
-		return json.data as Dictionary
-	return {}
+func _emit_offline_daily() -> void:
+	last_daily_payload = AsyncClientHelper.build_offline_daily_payload(Time.get_date_string_from_system(true))
+	daily_seed_received.emit(str(last_daily_payload["seed_string"]), true)
+	daily_challenge_received.emit(last_daily_payload.duplicate(true), true)
 
 
-func _load_or_create_identity() -> void:
-	if FileAccess.file_exists(IDENTITY_PATH):
-		var saved: Dictionary = _parse_json_object(FileAccess.get_file_as_string(IDENTITY_PATH))
-		player_id = str(saved.get("player_id", ""))
-		device_token = str(saved.get("device_token", ""))
-	if player_id.is_empty() or device_token.is_empty():
-		var crypto: Crypto = Crypto.new()
-		player_id = "plr_" + crypto.generate_random_bytes(8).hex_encode()
-		device_token = crypto.generate_random_bytes(24).hex_encode()
-		var file: FileAccess = FileAccess.open(IDENTITY_PATH, FileAccess.WRITE)
-		if file != null:
-			file.store_string(JSON.stringify({"player_id": player_id, "device_token": device_token}, "\t"))
-			file.close()
-
-
-func _enqueue_offline(verb: String, path: String, payload: Dictionary) -> void:
-	if offline_queue.size() >= MAX_QUEUE_ENTRIES:
-		offline_queue.pop_front()
-	offline_queue.append({
-		"method": verb,
-		"path": path,
-		"payload": payload,
-		"queued_unix": int(Time.get_unix_time_from_system()),
-	})
-	var file: FileAccess = FileAccess.open(OFFLINE_QUEUE_PATH, FileAccess.WRITE)
-	if file != null:
-		file.store_string(JSON.stringify({"items": offline_queue}, "\t"))
-		file.close()
-
-
-func _load_offline_queue() -> void:
-	if not FileAccess.file_exists(OFFLINE_QUEUE_PATH):
-		return
-	var data: Dictionary = _parse_json_object(FileAccess.get_file_as_string(OFFLINE_QUEUE_PATH))
-	var items: Variant = data.get("items", [])
-	if items is Array:
-		for entry: Variant in items as Array:
-			if entry is Dictionary:
-				offline_queue.append(entry as Dictionary)
+func _reload_identity_from_disk() -> void:
+	var id_dict: Dictionary = AsyncClientHelper.load_or_create_identity()
+	player_id = str(id_dict.get("player_id", "")); device_token = str(id_dict.get("device_token", ""))
+	recovery_code = str(id_dict.get("recovery_code", "")); share_code = str(id_dict.get("share_code", ""))

@@ -18,6 +18,7 @@ var last_turn_index: int = 0
 var wave_index: int = 1
 var biome_id: StringName = &""
 var equipped_affixes: Array[Dictionary] = []
+var origin_scene: StringName = &""
 
 
 func _init(
@@ -164,6 +165,8 @@ func to_dict() -> Dictionary:
 	}
 	if not equipped_affixes.is_empty():
 		out["equipped_affixes"] = equipped_affixes.duplicate(true)
+	if origin_scene != &"":
+		out["origin_scene"] = String(origin_scene)
 	return out
 
 
@@ -178,6 +181,7 @@ static func from_dict(data: Dictionary, p_enemy_defs: Dictionary = {}) -> Combat
 	var pipe: CombatTurnPipeline = CombatTurnPipeline.new(restored_grid, restored_actors, restored_rng, p_enemy_defs, restored_intents)
 	pipe.last_turn_index = maxi(0, int(data.get("last_turn_index", 0)))
 	pipe.wave_index = maxi(1, int(data.get("wave_index", 1)))
+	pipe.origin_scene = StringName(str(data.get("origin_scene", "")))
 	var raw_logger: Variant = data.get("checksum_logger", {})
 	if raw_logger is Dictionary and not (raw_logger as Dictionary).is_empty():
 		pipe.checksum_logger = TurnChecksumLogger.from_dict(raw_logger as Dictionary)

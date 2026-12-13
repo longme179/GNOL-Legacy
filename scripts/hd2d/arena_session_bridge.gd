@@ -52,6 +52,53 @@ static func read_cardinal_step(ctx: Node, event: InputEvent) -> Vector2i:
 	return Vector2i.ZERO
 
 
+static func reset_scene_input_state(ctx: Node) -> void:
+	var tm: Node = al(ctx, "TurnManager")
+	if tm != null and tm.has_method("set_paused"): tm.call("set_paused", false)
+	if ctx != null and ctx.is_inside_tree() and ctx.get_tree() != null:
+		ctx.get_tree().paused = false
+		for node: Node in ctx.get_tree().get_nodes_in_group(&"gnol_modals"):
+			if node.has_method("close_waypoint_modal") and node.has_method("is_waypoint_open") and bool(node.call("is_waypoint_open")):
+				node.call("close_waypoint_modal")
+			elif node.has_method("close_modal") and bool(node.get("visible")):
+				node.call("close_modal")
+	var gs: Node = al(ctx, "GameState")
+	if gs != null and gs.has_method("clear_modal_stack"): gs.call("clear_modal_stack")
+
+
+static func get_combat_origin(gs: Node, tm: Node) -> StringName:
+	if tm != null:
+		var pipe: CombatTurnPipeline = tm.get("active_pipeline") as CombatTurnPipeline
+		if pipe != null and pipe.origin_scene != &"":
+			return pipe.origin_scene
+	if gs != null:
+		var snap: Variant = gs.get("combat_snapshot")
+		if snap is Dictionary:
+			return StringName(str((snap as Dictionary).get("origin_scene", "")))
+	return &""
+
+
+static func reset_combat_session(gs: Node, tm: Node, sm: Node) -> void:
+	if tm != null and tm.has_method("end_tactical_combat"): tm.call("end_tactical_combat")
+	if sm != null: sm.set("restored_from_disk", false)
+	if gs != null and gs.has_method("reset_run"): gs.call("reset_run")
+
+
+static func prepare_fresh_combat_scene(ctx: Node) -> void:
+	reset_scene_input_state(ctx)
+	var tm: Node = al(ctx, "TurnManager")
+	var gs: Node = al(ctx, "GameState")
+	var sm: Node = al(ctx, "SaveManager")
+	var had_daily: bool = not DailyRunSession.export_snapshot_state().is_empty()
+	DailyRunSession.clear_active_run()
+	var was_ended: bool = tm != null and bool(tm.get("run_ended"))
+	var has_rift: bool = gs != null and (int(gs.get("rift_floor")) > 1 or not (gs.get("rift_pending_loot") as Array).is_empty())
+	var origin: StringName = get_combat_origin(gs, tm)
+	var foreign_origin: bool = origin != &"" and origin != &"phase1_combat_arena"
+	if was_ended or had_daily or has_rift or foreign_origin:
+		reset_combat_session(gs, tm, sm)
+
+
 static func mark_handled(ctx: Node) -> void:
 	if ctx != null and ctx.is_inside_tree() and ctx.get_viewport() != null:
 		ctx.get_viewport().set_input_as_handled()

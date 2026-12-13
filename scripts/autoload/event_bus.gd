@@ -82,3 +82,6 @@ signal game_mode_changed(new_mode: int)
 
 ## Emitted by TransmogProfile / WardrobeModal when active cosmetic preset or dye changes.
 signal transmog_changed(showcase: Dictionary)
+
+## Emitted by DailyRunSession when a Daily Seeded Run finishes (VICTORY / DEFEATED / RETIRED).
+signal daily_run_completed(summary: Dictionary)

@@ -1,6 +1,91 @@
 class_name RiftRunCombat
 extends RefCounted
-## RiftRunCombat — visual lighting, node lookup & aim helpers for ArchiveRiftRun (P2-T4).
+## RiftRunCombat — visual lighting, node lookup, aim & Daily Run hooks for ArchiveRiftRun (P2-T4/P3-T5).
+
+static var _prev_hp_by_pipe: Dictionary = {}
+
+
+static func setup_loaded_floor(ctx: Node3D, pipe: CombatTurnPipeline, floor_data: Dictionary, floor_index: int, nodes: Dictionary) -> void:
+	var gs: Node = ArenaSessionBridge.al(ctx, "GameState")
+	if gs != null:
+		gs.set("rift_floor", floor_index)
+		gs.set("rift_max_floor_reached", maxi(floor_index, int(gs.get("rift_max_floor_reached"))))
+	DailyRunSession.attach_to_floor_pipeline(gs, pipe, floor_index)
+	if pipe != null: pipe.origin_scene = &"archive_rift_run"
+	var tm: Node = ArenaSessionBridge.al(ctx, "TurnManager")
+	if tm != null:
+		tm.call("start_tactical_combat", pipe, &"archive_rift_run")
+	elif gs != null and gs.has_method("get_equipped_items_array"):
+		pipe.set_equipped_items(gs.call("get_equipped_items_array") as Array[ItemInstance])
+	record_player_hp(pipe)
+	apply_floor_lighting(nodes, floor_data)
+	var sm: Node = ArenaSessionBridge.al(ctx, "SaveManager")
+	if sm != null and ctx != null and ctx.is_inside_tree() and sm.has_method("autosave_turn_snapshot"):
+		sm.call("autosave_turn_snapshot")
+
+
+static func extract_at_waypoint(ctx: Node, floor_index: int) -> Dictionary:
+	var gs: Node = ArenaSessionBridge.al(ctx, "GameState")
+	var res: Dictionary = WaypointExtractor.extract_and_bank(gs, ArenaSessionBridge.al(ctx, "SaveManager"), floor_index)
+	var extracted: bool = bool(res.get("ok", false))
+	ctx.set("_run_extracted", extracted)
+	if extracted and DailyRunSession.is_active_for_run(gs):
+		res["daily_summary"] = DailyRunSession.finish_and_submit(ctx, "RETIRED")
+	ctx.set("_status_message", ArenaSessionBridge.t(ctx, &"WAYPOINT_EXTRACTED_STATUS", {"floor": floor_index, "banked": int(res.get("banked_count", 0)), "total": int(res.get("total_banked", 0))}))
+	return res
+
+
+static func record_player_hp(pipe: CombatTurnPipeline) -> void:
+	if pipe == null:
+		return
+	var player: CombatActorState = pipe.get_player()
+	_prev_hp_by_pipe[pipe.get_instance_id()] = player.hp if (player != null and player.alive) else 0
+
+
+static func on_turn_resolved(ctx: Node, pipe: CombatTurnPipeline, report: Dictionary) -> String:
+	if pipe == null:
+		return ""
+	var gs: Node = ArenaSessionBridge.al(ctx, "GameState")
+	var pid_key: int = pipe.get_instance_id()
+	var prev_hp: int = int(_prev_hp_by_pipe.get(pid_key, -1))
+	DailyRunSession.record_turn(gs, pipe, report, prev_hp)
+	record_player_hp(pipe)
+	var player: CombatActorState = pipe.get_player()
+	if player == null or not player.alive:
+		if DailyRunSession.is_active_for_run(gs):
+			var summary: Dictionary = DailyRunSession.finish_and_submit(ctx, "DEFEATED")
+			ctx.set("_run_extracted", true)
+			ctx.set("_status_message", ArenaSessionBridge.t(ctx, &"DAILY_RUN_DEFEAT_BANNER", {"score": int(summary.get("score", 0)), "floors": int(summary.get("floors_cleared", 0)), "turns": int(summary.get("total_turns", 0))}))
+		else:
+			_end_non_daily_defeat(ctx)
+		return "DEFEATED"
+	return ""
+
+
+static func _end_non_daily_defeat(ctx: Node) -> void:
+	ctx.set("_run_extracted", true)
+	var tm: Node = ArenaSessionBridge.al(ctx, "TurnManager")
+	if tm != null:
+		if tm.has_method("mark_run_ended"): tm.call("mark_run_ended")
+		if tm.has_method("suppress_next_autosave") and bool(tm.call("is_resolving_turn")): tm.call("suppress_next_autosave")
+	var sm: Node = ArenaSessionBridge.al(ctx, "SaveManager")
+	if sm != null and sm.has_method("clear_active_run_autosave"): sm.call("clear_active_run_autosave")
+
+
+static func on_floor_cleared(ctx: Node, pipe: CombatTurnPipeline, floor_data: Dictionary, floor_index: int) -> Dictionary:
+	var gs: Node = ArenaSessionBridge.al(ctx, "GameState")
+	var bus: Node = ArenaSessionBridge.al(ctx, "EventBus")
+	if bus != null:
+		bus.emit_signal("biome_floor_cleared", StringName(str(floor_data.get("biome_id", "mossy_guildlands"))), floor_index)
+	if not DailyRunSession.is_active_for_run(gs):
+		return {}
+	DailyRunSession.record_floor_cleared(gs, pipe, floor_index)
+	if DailyRunSession.is_daily_target_reached(gs, floor_index):
+		var summary: Dictionary = DailyRunSession.finish_and_submit(ctx, "VICTORY")
+		ctx.set("_run_extracted", true)
+		ctx.set("_status_message", ArenaSessionBridge.t(ctx, &"DAILY_RUN_VICTORY_BANNER", {"score": int(summary.get("score", 0)), "floors": int(summary.get("floors_cleared", 0)), "target": int(summary.get("target_floors", 5)), "turns": int(summary.get("total_turns", 0)), "kills": int(summary.get("environmental_kills", 0))}))
+		return summary
+	return {}
 
 
 static func cache_nodes(root: Node3D) -> Dictionary:
@@ -67,31 +152,12 @@ static func handle_waypoint_input(ctx: Node, rift_hud: RiftRunHud, event: InputE
 		ArenaSessionBridge.mark_handled(ctx)
 
 
-static func sync_visuals(
-	nodes: Dictionary,
-	pipe: CombatTurnPipeline,
-	enemy_scene: PackedScene,
-	enemy_defs: Dictionary,
-	enemy_nodes: Dictionary,
-	tex_cache: Dictionary,
-	mat_cache: Dictionary,
-	animate_player: bool
-) -> void:
+static func sync_visuals(nodes: Dictionary, pipe: CombatTurnPipeline, enemy_scene: PackedScene, enemy_defs: Dictionary, enemy_nodes: Dictionary, tex_cache: Dictionary, mat_cache: Dictionary, animate_player: bool) -> void:
 	ArenaSessionBridge.sync_visuals(
-		pipe,
-		nodes.get("tiles", null) as Node3D,
-		nodes.get("actors", null) as Node3D,
-		nodes.get("player", null) as Node3D,
-		enemy_scene,
-		enemy_defs,
-		enemy_nodes,
-		tex_cache,
-		mat_cache,
-		nodes.get("telegraph", null) as TelegraphOverlay3D,
-		nodes.get("cursor", null) as TacticalCursorController,
-		nodes.get("readout", null) as TelegraphReadoutBar,
-		nodes.get("tween", null) as CombatTweenDirector,
-		animate_player
+		pipe, nodes.get("tiles", null) as Node3D, nodes.get("actors", null) as Node3D, nodes.get("player", null) as Node3D,
+		enemy_scene, enemy_defs, enemy_nodes, tex_cache, mat_cache,
+		nodes.get("telegraph", null) as TelegraphOverlay3D, nodes.get("cursor", null) as TacticalCursorController,
+		nodes.get("readout", null) as TelegraphReadoutBar, nodes.get("tween", null) as CombatTweenDirector, animate_player
 	)
 
 
@@ -123,6 +189,12 @@ static func detect_boot_mode(ctx: Node3D) -> StringName:
 	var gs: Node = ArenaSessionBridge.al(ctx, "GameState")
 	var tm: Node = ArenaSessionBridge.al(ctx, "TurnManager")
 	var sm: Node = ArenaSessionBridge.al(ctx, "SaveManager")
+	var origin: StringName = ArenaSessionBridge.get_combat_origin(gs, tm)
+	if origin != &"" and origin != &"archive_rift_run":
+		ArenaSessionBridge.reset_combat_session(gs, tm, sm)
+		return &"NEW_RUN"
+	if tm != null and bool(tm.get("run_ended")):
+		return &"NEW_RUN"
 	var has_snap: bool = gs != null and not (gs.get("combat_snapshot") as Dictionary).is_empty()
 	if has_snap and ((tm != null and tm.get("active_pipeline") != null) or int(gs.get("current_mode")) == 1):
 		return &"RESTORE_COMBAT"
@@ -161,6 +233,7 @@ static func restore_snapshot_into_rift(
 			floor_cleared = true
 			if not RiftFloorGenerator.is_waypoint_floor(floor_idx):
 				status_msg = ArenaSessionBridge.t(ctx, &"RIFT_FLOOR_CLEARED_DESCEND", {"floor": floor_idx, "next_floor": floor_idx + 1})
+	record_player_hp(pipe)
 	apply_floor_lighting(nodes, floor_data)
 	sync_visuals(nodes, pipe, enemy_scene, enemy_defs, enemy_nodes, tex_cache, mat_cache, false)
 	return {

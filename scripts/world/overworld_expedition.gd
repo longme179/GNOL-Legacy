@@ -51,6 +51,12 @@ func reset_expedition(seed_text: String = "") -> void:
 	_player_world_cell = OverworldGenerator.START_LOCAL_CELL
 	_player_facing = GridCoords.DIR_SOUTH
 
+	ArenaSessionBridge.reset_scene_input_state(self)
+	var tm: Node = ArenaSessionBridge.al(self, "TurnManager")
+	if tm != null and tm.has_method("end_tactical_combat"): tm.call("end_tactical_combat")
+	var sm: Node = ArenaSessionBridge.al(self, "SaveManager")
+	if sm != null: sm.set("restored_from_disk", false)
+	DailyRunSession.clear_active_run()
 	var gs: Node = ArenaSessionBridge.al(self, "GameState")
 	if gs != null:
 		gs.call("reset_run", use_seed)

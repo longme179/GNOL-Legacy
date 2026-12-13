@@ -837,7 +837,7 @@ FURNITURE_HEARTH_STONE_FIREPLACE_NAME,Corner Stone Hearth
 FURNITURE_HEARTH_STONE_FIREPLACE_DESC,"Crackling masonry fireplace anchoring a 24x24 Archivist sanctuary."
 HIDEOUT_TITLE,"PERSONAL CORNER HIDEOUT ({w}x{h})"
 HIDEOUT_BUILD_HINT,"[WASD/HJKL] Move Cursor | [Q/E] Layer | [[ / ]] Item | [R] Rotate 90° | [Enter/Space] Place/Move | [X/Bksp] Stow | [B/Esc] Save & Exit"
-HIDEOUT_EXPLORE_HINT,"[WASD/HJKL] Walk | [B] Build Mode | [U] Wardrobe | [F2] Dye | [F3] Keys | [Esc] Pause"
+HIDEOUT_EXPLORE_HINT,"[WASD/HJKL] Walk | [B] Build Mode | [U] Wardrobe | [T] Daily | [F2] Dye | [F3] Keys | [Esc] Pause"
 HIDEOUT_LAYER_FLOOR_RUG,Floor Rug
 HIDEOUT_LAYER_SOLID_FURNITURE,Solid Furniture
 HIDEOUT_LAYER_WALL_DECOR,Wall Decor
@@ -879,3 +879,46 @@ HIDEOUT_STATUS_FIXTURE_STOWED,"Stowed {name} back to storage."
 HIDEOUT_ERR_MAX_PEDESTALS,"Cannot place: maximum of {max} Relic Pedestals reached."
 HIDEOUT_ERR_MAX_MANNEQUINS,"Cannot place: maximum of {max} Trophy Mannequins reached."
 HIDEOUT_ERR_NO_DONATED_RELICS,No donated relics in Archive yet — pedestal set to empty.
+DAILY_TERMINAL_TITLE,DAILY ARCHIVE TERMINAL
+DAILY_TERMINAL_CONTROLS_HINT,[Up/Down / W/S] Select | [Enter/Space] Activate | [Esc / T] Close
+DAILY_TERMINAL_EDIT_HINT,Type Recovery Code (REC-...) | [Enter] Claim | [Esc] Cancel
+DAILY_NET_ONLINE,Network: Connected ({url})
+DAILY_NET_OFFLINE,Network: Offline Fallback (Local UTC Seed)
+DAILY_SEED_DATE_LINE,"UTC Date: {date}  |  Ruleset: {version}  |  Target: {floors} Floors"
+DAILY_SEED_STRING_LINE,Daily Seed: {seed}
+DAILY_MODIFIERS_LINE,Daily Modifiers: {modifiers}
+DAILY_IDENTITY_LINE,"Archivist ID: {player_id}  |  Recovery Code: {recovery_code}"
+DAILY_RECOVERY_UNSET,Unregistered (Sync to generate)
+DAILY_RECOVERY_PLACEHOLDER,REC-XXXXXXXXXXXXXXXX
+DAILY_QUEUE_STATUS,Offline Submission Queue: {count} pending
+DAILY_BTN_START_RUN,Start Daily Seeded Run
+DAILY_BTN_REFRESH,Sync Profile & Refresh Daily Seed
+DAILY_BTN_CLAIM_RECOVERY,Claim Cross-PC Recovery Code
+DAILY_BTN_FLUSH_QUEUE,Flush Offline Queue ({count})
+DAILY_BTN_CLOSE,Close Terminal
+DAILY_STATUS_READY,Daily Archive Terminal ready. Same UTC seed across Desktop & HTML5.
+DAILY_STATUS_FETCHING,Requesting today's UTC Daily Seed from Guild Archive...
+DAILY_STATUS_SEED_ONLINE,Loaded live Daily Seed for {date}.
+DAILY_STATUS_SEED_OFFLINE,"Offline mode: using deterministic local UTC seed for {date}."
+DAILY_STATUS_REGISTER_OK,Profile synced! Recovery Code: {code}
+DAILY_STATUS_RECOVER_OK,Account recovered! Device token rotated securely.
+DAILY_STATUS_REGISTER_ERR,Profile sync failed: {error}
+DAILY_STATUS_RECOVERY_EMPTY,Enter a valid REC-... recovery code before claiming.
+DAILY_STATUS_RECOVERY_OFFLINE,Recovery claim requires an active network connection.
+DAILY_STATUS_QUEUE_FLUSHED,"Flushed {flushed} queued payload(s); {remaining} remaining."
+DAILY_STATUS_RUN_LAUNCHING,Launching Daily Seeded Run ({seed})...
+DAILY_RUN_VICTORY_BANNER,DAILY VICTORY! Score: {score} | Floors: {floors}/{target} | Turns: {turns} | Env Kills: {kills}
+DAILY_RUN_DEFEAT_BANNER,DAILY RUN ENDED (Defeated) | Score: {score} | Floors: {floors} | Turns: {turns}
+DAILY_RUN_SUBMIT_OK,Run verified & submitted ({status})! Run ID: {run_id}
+DAILY_RUN_SUBMIT_QUEUED,Offline: Daily run saved to async queue ({count} pending).
+DAILY_RUN_SUBMIT_ERR,Run submission rejected ({reason}).
+MODIFIER_CONDUCTIVE_RAIN,Conductive Rain
+MODIFIER_CRACKED_PILLARS,Cracked Pillars
+MODIFIER_EMBER_WINDS,Ember Winds
+MODIFIER_HEAVY_KNOCKBACK,Heavy Knockback
+MODIFIER_FROST_FLOOR,Frost Floor
+MODIFIER_RESONANCE_SURGE,Resonance Surge
+MODIFIER_OIL_LANTERNS,Oil Lanterns
+MODIFIER_VANGUARD_ARMOR,Vanguard Armor
+MODIFIER_MOSS_OVERGROWTH,Moss Overgrowth
+MODIFIER_SWIFT_CURRENTS,Swift Currents

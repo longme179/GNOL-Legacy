@@ -4,6 +4,7 @@ extends RefCounted
 
 
 static func build_ui(modal: CanvasLayer, tab_count: int) -> Dictionary:
+	modal.add_to_group(&"gnol_modals")
 	var focus_guard: FocusGuard = modal.get_node_or_null("FocusGuard") as FocusGuard
 	if focus_guard == null:
 		focus_guard = FocusGuard.new()
