@@ -38,6 +38,7 @@ static func ensure_defaults(meta: Dictionary) -> Dictionary:
 	meta["hideout_fame"] = maxi(0, int(meta.get("hideout_fame", 0)))
 	TransmogProfile.ensure_in_meta(meta)
 	GameSettings.ensure_in_meta(meta)
+	ResonancePrestigeModifier.ensure_in_meta(meta)
 	return meta
 
 
@@ -157,6 +158,7 @@ static func serialize_meta(meta: Dictionary) -> Dictionary:
 	out["banked_stash"] = stash_out
 	out["transmog_profile"] = TransmogProfile.serialize_from_meta(meta)
 	out["settings"] = GameSettings.serialize_from_meta(meta)
+	out["prestige"] = ResonancePrestigeModifier.serialize_from_meta(meta)
 	return out
 
 
@@ -198,6 +200,7 @@ static func deserialize_meta(raw: Dictionary) -> Dictionary:
 				stash_arr.append(CombatActorState._normalize_dict_numbers((s_entry as Dictionary).duplicate(true)))
 	TransmogProfile.deserialize_into_meta(out, raw.get("transmog_profile", null))
 	GameSettings.deserialize_into_meta(out, raw.get("settings", null))
+	ResonancePrestigeModifier.deserialize_into_meta(out, raw.get("prestige", null))
 	return out
 
 

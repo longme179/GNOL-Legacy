@@ -19,6 +19,7 @@ var wave_index: int = 1
 var biome_id: StringName = &""
 var equipped_affixes: Array[Dictionary] = []
 var origin_scene: StringName = &""
+var prestige_heat: int = 0
 
 
 func _init(
@@ -86,6 +87,7 @@ func execute_turn(turn_index: int, player_action: Dictionary = {}) -> Dictionary
 	var step1_evs: Array[Dictionary] = grid.tick_environment_step1(actors)
 	events.append_array(step1_evs)
 	CombatPipelineHelper.refresh_alive_and_occupancy(grid, actors)
+	ResonancePrestigeRules.apply_turn_hazards(grid, actors, rng, turn_index, prestige_heat, events)
 
 	# Step 2: Player action & affix hooks (on_cast / on_hit)
 	var step2_res: Dictionary = CombatPipelineHelper.execute_player_step2(grid, actors, player_action, events)
@@ -167,6 +169,7 @@ func to_dict() -> Dictionary:
 		out["equipped_affixes"] = equipped_affixes.duplicate(true)
 	if origin_scene != &"":
 		out["origin_scene"] = String(origin_scene)
+	if prestige_heat > 0: out["prestige_heat"] = prestige_heat
 	return out
 
 
@@ -182,6 +185,7 @@ static func from_dict(data: Dictionary, p_enemy_defs: Dictionary = {}) -> Combat
 	pipe.last_turn_index = maxi(0, int(data.get("last_turn_index", 0)))
 	pipe.wave_index = maxi(1, int(data.get("wave_index", 1)))
 	pipe.origin_scene = StringName(str(data.get("origin_scene", "")))
+	pipe.prestige_heat = ResonancePrestigeModifier.safe_heat(data.get("prestige_heat", 0))
 	var raw_logger: Variant = data.get("checksum_logger", {})
 	if raw_logger is Dictionary and not (raw_logger as Dictionary).is_empty():
 		pipe.checksum_logger = TurnChecksumLogger.from_dict(raw_logger as Dictionary)

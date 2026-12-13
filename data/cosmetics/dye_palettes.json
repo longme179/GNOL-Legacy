@@ -336,6 +336,48 @@
       "roughness": 0.24,
       "glow_strength": 0.8,
       "unlock_source": "DAILY_SEED_HALL_OF_FAME"
+    },
+    {
+      "id": "dye_resonance_ember",
+      "enum_key": "DYE_RESONANCE_EMBER",
+      "name_key": "DYE_RESONANCE_EMBER",
+      "desc_key": "DYE_RESONANCE_EMBER_DESC",
+      "primary_hex": "#6E1D2A",
+      "secondary_hex": "#F28F3B",
+      "accent_hex": "#FFD166",
+      "material_finish": "celestial",
+      "metallic": 0.56,
+      "roughness": 0.26,
+      "glow_strength": 0.72,
+      "unlock_source": "PRESTIGE_HEAT_2"
+    },
+    {
+      "id": "dye_resonance_eclipse",
+      "enum_key": "DYE_RESONANCE_ECLIPSE",
+      "name_key": "DYE_RESONANCE_ECLIPSE",
+      "desc_key": "DYE_RESONANCE_ECLIPSE_DESC",
+      "primary_hex": "#1F244B",
+      "secondary_hex": "#6C6EA0",
+      "accent_hex": "#64DFDF",
+      "material_finish": "celestial",
+      "metallic": 0.58,
+      "roughness": 0.24,
+      "glow_strength": 0.78,
+      "unlock_source": "PRESTIGE_HEAT_7"
+    },
+    {
+      "id": "dye_resonance_sovereign",
+      "enum_key": "DYE_RESONANCE_SOVEREIGN",
+      "name_key": "DYE_RESONANCE_SOVEREIGN",
+      "desc_key": "DYE_RESONANCE_SOVEREIGN_DESC",
+      "primary_hex": "#331832",
+      "secondary_hex": "#D8B4E2",
+      "accent_hex": "#FFE66D",
+      "material_finish": "celestial",
+      "metallic": 0.62,
+      "roughness": 0.22,
+      "glow_strength": 0.86,
+      "unlock_source": "PRESTIGE_HEAT_10"
     }
   ]
 }

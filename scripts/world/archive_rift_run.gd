@@ -76,7 +76,7 @@ func load_floor(floor_index: int) -> void:
 	_aim_skill = &""
 	_local_turn = 0
 	_local_move_used = false
-	_floor_data = _rift_gen.generate_floor(_run_seed, _current_floor)
+	_floor_data = _rift_gen.generate_floor(_run_seed, _current_floor, ResonancePrestigeModifier.get_active_heat(ArenaSessionBridge.al(self, "GameState")))
 	_local_pipe = _rift_gen.build_combat_pipeline(_floor_data)
 	RiftRunCombat.clear_enemy_nodes(_enemy_nodes)
 	RiftRunCombat.setup_loaded_floor(self, _local_pipe, _floor_data, _current_floor, _nodes)

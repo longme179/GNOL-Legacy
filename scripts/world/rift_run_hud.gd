@@ -31,13 +31,15 @@ func refresh_banner(floor_data: Dictionary, pending_count: int, banked_count: in
 	var floor_idx: int = int(floor_data.get("floor_index", 1))
 	var loot_tier: int = int(floor_data.get("loot_tier", 1))
 	var budget: int = int(floor_data.get("threat_budget", 4))
+	var heat: int = int(floor_data.get("prestige_heat", 0))
+	var heat_badge: String = ArenaSessionBridge.t(self, &"RIFT_HEAT_BADGE", {"heat": heat, "mythic": ResonancePrestigeModifier.get_mythic_weight_bonus(heat)}) if heat > 0 else ""
 	_lbl_floor.text = ArenaSessionBridge.t(self, &"RIFT_FLOOR_BANNER", {
 		"floor": floor_idx,
 		"tier": loot_tier,
 		"budget": budget,
 		"pending": pending_count,
 		"banked": banked_count,
-	})
+	}) + heat_badge
 
 	var biome_def: Dictionary = floor_data.get("biome_def", {}) as Dictionary
 	var biome_name: String = ArenaSessionBridge.t(self, StringName(str(biome_def.get("i18n_name_key", "BIOME_MOSSY_GUILDLANDS_NAME"))))

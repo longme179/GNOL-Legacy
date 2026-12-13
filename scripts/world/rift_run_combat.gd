@@ -77,6 +77,7 @@ static func on_floor_cleared(ctx: Node, pipe: CombatTurnPipeline, floor_data: Di
 	var bus: Node = ArenaSessionBridge.al(ctx, "EventBus")
 	if bus != null:
 		bus.emit_signal("biome_floor_cleared", StringName(str(floor_data.get("biome_id", "mossy_guildlands"))), floor_index)
+	ResonancePrestigeModifier.on_rift_floor_cleared(gs, ArenaSessionBridge.al(ctx, "SaveManager"), bus, ArenaSessionBridge.al(ctx, "TranslationHelper"), int(floor_data.get("prestige_heat", 0)), floor_index)
 	if not DailyRunSession.is_active_for_run(gs):
 		return {}
 	DailyRunSession.record_floor_cleared(gs, pipe, floor_index)
@@ -214,7 +215,7 @@ static func restore_snapshot_into_rift(
 	var tm: Node = ArenaSessionBridge.al(ctx, "TurnManager")
 	var run_seed: String = str(gs.get("run_seed")) if gs != null else RiftFloorGenerator.DEFAULT_RUN_SEED
 	var floor_idx: int = maxi(1, int(gs.get("rift_floor")) if gs != null else 1)
-	var floor_data: Dictionary = rift_gen.generate_floor(run_seed, floor_idx)
+	var floor_data: Dictionary = rift_gen.generate_floor(run_seed, floor_idx, ResonancePrestigeModifier.get_active_heat(gs))
 	clear_enemy_nodes(enemy_nodes)
 	var restored: Dictionary = ArenaSessionBridge.apply_snapshot_to_session(ctx, {}, enemy_defs)
 	var pipe: CombatTurnPipeline = restored.get("pipe", null) as CombatTurnPipeline
@@ -222,6 +223,7 @@ static func restore_snapshot_into_rift(
 	var status_msg: String = ""
 	if pipe != null:
 		pipe.enemy_defs = enemy_defs
+		floor_data["prestige_heat"] = pipe.prestige_heat
 		if tm != null and tm.has_method("sync_equipped_affixes"):
 			tm.call("sync_equipped_affixes")
 		elif gs != null and gs.has_method("get_equipped_items_array"):

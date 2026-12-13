@@ -47,18 +47,19 @@ static func compute_loot_tier_for_floor(floor_index: int) -> int:
 	return RiftSquadPlanner.compute_loot_tier_for_floor(floor_index)
 
 
-func generate_floor(run_seed: String, floor_index: int) -> Dictionary:
+func generate_floor(run_seed: String, floor_index: int, prestige_heat: int = 0) -> Dictionary:
 	var safe_seed: String = run_seed if not run_seed.is_empty() else DEFAULT_RUN_SEED
 	var safe_floor: int = maxi(1, floor_index)
+	var safe_heat: int = clampi(prestige_heat, 0, ResonancePrestigeModifier.MAX_HEAT)
 	var floor_rng: DeterministicRNG = DeterministicRNG.new("%s::RIFT_FLOOR_%d" % [safe_seed, safe_floor])
 
 	var tiers: Array = rift_modifiers.get("threat_budget_tiers", []) as Array
 	var combos: Array = rift_modifiers.get("hazard_combos", []) as Array
 	var synergies: Array = rift_modifiers.get("squad_synergies", []) as Array
 
-	var tier_cfg: Dictionary = RiftSquadPlanner.find_tier_config(tiers, safe_floor)
+	var tier_cfg: Dictionary = ResonancePrestigeRules.apply_tier_cfg_adjustments(RiftSquadPlanner.find_tier_config(tiers, safe_floor), safe_heat)
 	var loot_tier: int = compute_loot_tier_for_floor(safe_floor)
-	var threat_budget: int = RiftSquadPlanner.compute_threat_budget(tier_cfg, safe_floor)
+	var threat_budget: int = RiftSquadPlanner.compute_threat_budget(tier_cfg, safe_floor) + ResonancePrestigeRules.compute_threat_budget_bonus(safe_heat)
 
 	var hazard_combo: Dictionary = RiftSquadPlanner.select_hazard_combo(combos, safe_floor, floor_rng.world_stream)
 	var biome_id: StringName = StringName(str(hazard_combo.get("biome_id", "mossy_guildlands")))
@@ -70,6 +71,7 @@ func generate_floor(run_seed: String, floor_index: int) -> Dictionary:
 	var waypoint_floor: bool = is_waypoint_floor(safe_floor)
 	var wp_cell: Vector2i = WAYPOINT_CELL if waypoint_floor else Vector2i(-1, -1)
 	_prepare_anchor_tiles(grid, PLAYER_START_CELL, wp_cell)
+	ResonancePrestigeRules.apply_floor_mutations(grid, floor_rng.world_stream, safe_heat, PLAYER_START_CELL, wp_cell)
 
 	var elite_pct: int = int(tier_cfg.get("elite_squad_chance_pct", 10))
 	var squad_synergy: Dictionary = RiftSquadPlanner.select_squad_synergy(
@@ -90,13 +92,14 @@ func generate_floor(run_seed: String, floor_index: int) -> Dictionary:
 
 	var interactive_count: int = _count_interactive_tiles(grid)
 	var interactive_density: float = float(interactive_count) / float(ARENA_SIZE * ARENA_SIZE)
-	var preview_rarity: StringName = LootGenerator.roll_rarity_for_tier(floor_rng, loot_tier)
+	var preview_rarity: StringName = LootGenerator.roll_rarity_for_tier(floor_rng, loot_tier, safe_heat)
 	var checksum: String = _compute_floor_checksum(safe_floor, loot_tier, biome_id, grid, enemy_list)
 
 	return {
 		"schema_version": 1,
 		"run_seed": safe_seed,
 		"floor_index": safe_floor,
+		"prestige_heat": safe_heat,
 		"loot_tier": loot_tier,
 		"reward_rarity": preview_rarity,
 		"threat_budget": threat_budget,
@@ -127,7 +130,7 @@ func generate_floor_reward(floor_data: Dictionary, loot_gen: LootGenerator = nul
 	var tier: int = clampi(int(floor_data.get("loot_tier", 1)), 1, 10)
 	var rarity: StringName = floor_data.get("reward_rarity", &"") as StringName
 	var loot_rng: DeterministicRNG = DeterministicRNG.new("%s::RIFT_REWARD_F%d" % [seed_str, f_idx])
-	var item: ItemInstance = gen.generate_item(loot_rng, tier, rarity)
+	var item: ItemInstance = gen.generate_item(loot_rng, tier, rarity, &"", &"", int(floor_data.get("prestige_heat", 0)))
 	item.instance_id = "rift_f%d_t%d_%s" % [f_idx, tier, item.instance_id]
 	return item
 
@@ -166,6 +169,7 @@ func build_combat_pipeline(floor_data: Dictionary) -> CombatTurnPipeline:
 	var pipe: CombatTurnPipeline = CombatTurnPipeline.new(grid, actors, DeterministicRNG.new(seed_text), enemies_by_id)
 	pipe.wave_index = int(floor_data.get("floor_index", 1))
 	pipe.biome_id = floor_data.get("biome_id", &"") as StringName
+	pipe.prestige_heat = clampi(int(floor_data.get("prestige_heat", 0)), 0, ResonancePrestigeModifier.MAX_HEAT)
 	pipe.plan_initial_intents()
 	return pipe
 

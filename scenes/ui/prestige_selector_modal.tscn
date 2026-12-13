@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/prestige_selector_modal.gd" id="1_prestige_modal"]
+[ext_resource type="Script" path="res://scripts/ui/focus_guard.gd" id="2_focus"]
+
+[node name="PrestigeSelectorModal" type="CanvasLayer"]
+process_mode = 3
+layer = 27
+visible = false
+script = ExtResource("1_prestige_modal")
+
+[node name="FocusGuard" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("2_focus")

@@ -65,7 +65,8 @@ func generate_item(
 	tier: int,
 	forced_rarity: StringName = &"",
 	forced_slot: StringName = &"",
-	forced_base_id: StringName = &""
+	forced_base_id: StringName = &"",
+	prestige_heat: int = 0
 ) -> ItemInstance:
 	if not loaded:
 		load_catalogs()
@@ -73,7 +74,7 @@ func generate_item(
 	var eff_tier: int = maxi(1, tier)
 	var stream_tag: int = DeterministicRNG.fnv1a_32("%s:%d:%s" % [effective_rng.master_seed_text, eff_tier, str(effective_rng.loot_stream.state)])
 	var base_def: Dictionary = _pick_base_item(effective_rng, eff_tier, forced_slot, forced_base_id)
-	var final_rarity: StringName = forced_rarity if ItemInstance.VALID_RARITIES.has(forced_rarity) else roll_rarity_for_tier(effective_rng, eff_tier)
+	var final_rarity: StringName = forced_rarity if ItemInstance.VALID_RARITIES.has(forced_rarity) else roll_rarity_for_tier(effective_rng, eff_tier, prestige_heat)
 
 	var inst: ItemInstance = ItemInstance.new()
 	inst.instance_id = "inst_%s_t%d_%08x" % [str(base_def.get("id", "item")), eff_tier, stream_tag]
@@ -109,7 +110,7 @@ func generate_item(
 	return inst
 
 
-static func roll_rarity_for_tier(rng: DeterministicRNG, tier: int) -> StringName:
+static func roll_rarity_for_tier(rng: DeterministicRNG, tier: int, prestige_heat: int = 0) -> StringName:
 	var table: Array[StringName] = [&"COMMON", &"UNCOMMON", &"RARE", &"RELIC", &"MYTHIC"]
 	var weights: Array[int] = [60, 35, 5, 0, 0]
 	if tier >= 3 and tier <= 4:
@@ -120,6 +121,8 @@ static func roll_rarity_for_tier(rng: DeterministicRNG, tier: int) -> StringName
 		weights = [0, 15, 45, 25, 15]
 	elif tier >= 9:
 		weights = [0, 0, 30, 35, 35]
+	if prestige_heat > 0:
+		weights[4] += ResonancePrestigeModifier.get_mythic_weight_bonus(prestige_heat)
 	var idx: int = DeterministicRNG.pick_weighted_index(rng.loot_stream, weights)
 	return table[clampi(idx, 0, table.size() - 1)]
 

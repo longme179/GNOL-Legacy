@@ -20,6 +20,7 @@ const POI_TEMPLATES_PATH: String = "res://data/world/poi_templates.json"
 const RIFT_MODIFIERS_PATH: String = "res://data/world/rift_modifiers.json"
 const RELIC_ARCHIVE_PATH: String = "res://data/progression/relic_archive.json"
 const MASTERY_QUESTS_PATH: String = "res://data/progression/mastery_quests.json"
+const PRESTIGE_TIERS_PATH: String = "res://data/progression/prestige_tiers.json"
 
 var items_by_id: Dictionary = {}
 var affixes_by_id: Dictionary = {}
@@ -38,6 +39,8 @@ var relics_by_id: Dictionary = {}
 var relic_order: Array[String] = []
 var mastery_quests_by_id: Dictionary = {}
 var mastery_quest_order: Array[String] = []
+var prestige_tiers_by_heat: Dictionary = {}
+var prestige_tier_order: Array[int] = []
 var default_hideout: Dictionary = {}
 var load_errors: PackedStringArray = PackedStringArray()
 
@@ -49,6 +52,7 @@ func load_all() -> bool:
 	biomes_by_id.clear(); poi_templates_by_id.clear(); rift_modifiers.clear()
 	rift_hazard_combos_by_id.clear(); rift_squad_synergies_by_id.clear(); rift_budget_tiers_by_id.clear()
 	relics_by_id.clear(); relic_order.clear(); mastery_quests_by_id.clear(); mastery_quest_order.clear()
+	prestige_tiers_by_heat.clear(); prestige_tier_order.clear()
 	default_hideout.clear()
 
 	var ok_items: bool = _load_items_catalog(ITEMS_PATH)
@@ -66,7 +70,8 @@ func load_all() -> bool:
 	var ok_rifts: bool = _load_rift_modifiers_catalog(RIFT_MODIFIERS_PATH) if FileAccess.file_exists(RIFT_MODIFIERS_PATH) else true
 	var ok_relics: bool = _load_prog(RELIC_ARCHIVE_PATH, "relics", relics_by_id, relic_order) if FileAccess.file_exists(RELIC_ARCHIVE_PATH) else true
 	var ok_quests: bool = _load_prog(MASTERY_QUESTS_PATH, "quests", mastery_quests_by_id, mastery_quest_order) if FileAccess.file_exists(MASTERY_QUESTS_PATH) else true
-	return ok_items and ok_enemies and ok_cosmetics and ok_hideout and ok_biomes and ok_pois and ok_rifts and ok_relics and ok_quests
+	var ok_prestige: bool = ResonancePrestigeModifier.load_into_registry(self, PRESTIGE_TIERS_PATH) if FileAccess.file_exists(PRESTIGE_TIERS_PATH) else true
+	return ok_items and ok_enemies and ok_cosmetics and ok_hideout and ok_biomes and ok_pois and ok_rifts and ok_relics and ok_quests and ok_prestige
 
 
 func get_item(item_id: String) -> Dictionary: return items_by_id.get(item_id, {}) as Dictionary
@@ -88,6 +93,8 @@ func get_poi_template(poi_id: String) -> Dictionary: return poi_templates_by_id.
 func get_rift_modifiers() -> Dictionary: return rift_modifiers.duplicate(true)
 func get_relic(relic_id: String) -> Dictionary: return relics_by_id.get(relic_id, {}) as Dictionary
 func get_mastery_quest(quest_id: String) -> Dictionary: return mastery_quests_by_id.get(quest_id, {}) as Dictionary
+func get_prestige_tier(heat_level: int) -> Dictionary: return prestige_tiers_by_heat.get(heat_level, {}) as Dictionary
+func get_all_prestige_tiers() -> Array[Dictionary]: return ResonancePrestigeModifier.get_ordered_tiers(self)
 
 
 func get_all_biome_ids() -> Array[String]:

@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "tiers": [
+    {
+      "id": "prestige_heat_0",
+      "heat_level": 0,
+      "name_key": "PRESTIGE_HEAT_0_NAME",
+      "desc_key": "PRESTIGE_HEAT_0_DESC",
+      "modifier_type": "BASELINE",
+      "modifier_params": {},
+      "mythic_weight_bonus": 0,
+      "rewards": []
+    },
+    {
+      "id": "prestige_heat_1",
+      "heat_level": 1,
+      "name_key": "PRESTIGE_HEAT_1_NAME",
+      "desc_key": "PRESTIGE_HEAT_1_DESC",
+      "modifier_type": "THREAT_BUDGET_BONUS",
+      "modifier_params": {
+        "threat_budget_delta": 2
+      },
+      "mythic_weight_bonus": 4,
+      "rewards": [
+        {
+          "reward_type": "TITLE_KEY",
+          "reward_id": "PRESTIGE_TITLE_INITIATE",
+          "fame": 15
+        }
+      ]
+    },
+    {
+      "id": "prestige_heat_2",
+      "heat_level": 2,
+      "name_key": "PRESTIGE_HEAT_2_NAME",
+      "desc_key": "PRESTIGE_HEAT_2_DESC",
+      "modifier_type": "SEISMIC_INSTABILITY",
+      "modifier_params": {
+        "turn_interval": 3,
+        "spawn_terrain": "ruin_pillar",
+        "structural_hp": 2
+      },
+      "mythic_weight_bonus": 8,
+      "rewards": [
+        {
+          "reward_type": "DYE_PALETTE",
+          "reward_id": "dye_resonance_ember",
+          "fame": 25
+        }
+      ]
+    },
+    {
+      "id": "prestige_heat_3",
+      "heat_level": 3,
+      "name_key": "PRESTIGE_HEAT_3_NAME",
+      "desc_key": "PRESTIGE_HEAT_3_DESC",
+      "modifier_type": "FRAGILE_PERIMETER",
+      "modifier_params": {
+        "perimeter_chasm_count": 4
+      },
+      "mythic_weight_bonus": 12,
+      "rewards": [
+        {
+          "reward_type": "COSMETIC",
+          "reward_id": "cosmetic_frame_brass_astrolabe",
+          "fame": 30
+        }
+      ]
+    },
+    {
+      "id": "prestige_heat_4",
+      "heat_level": 4,
+      "name_key": "PRESTIGE_HEAT_4_NAME",
+      "desc_key": "PRESTIGE_HEAT_4_DESC",
+      "modifier_type": "SYNCHRONIZED_WARDENS",
+      "modifier_params": {
+        "elite_chance_delta": 25
+      },
+      "mythic_weight_bonus": 16,
+      "rewards": [
+        {
+          "reward_type": "DYE_PALETTE",
+          "reward_id": "dye_nebula_rose",
+          "fame": 35
+        }
+      ]
+    },
+    {
+      "id": "prestige_heat_5",
+      "heat_level": 5,
+      "name_key": "PRESTIGE_HEAT_5_NAME",
+      "desc_key": "PRESTIGE_HEAT_5_DESC",
+      "modifier_type": "AQUEDUCT_SURGE",
+      "modifier_params": {
+        "terrain_id": "shallow_water",
+        "tile_count": 3
+      },
+      "mythic_weight_bonus": 20,
+      "rewards": [
+        {
+          "reward_type": "TITLE_KEY",
+          "reward_id": "PRESTIGE_TITLE_WARDEN",
+          "fame": 45
+        }
+      ]
+    },
+    {
+      "id": "prestige_heat_6",
+      "heat_level": 6,
+      "name_key": "PRESTIGE_HEAT_6_NAME",
+      "desc_key": "PRESTIGE_HEAT_6_DESC",
+      "modifier_type": "ALCHEMICAL_SEEP",
+      "modifier_params": {
+        "surface_id": "oil_slick",
+        "tile_count": 3
+      },
+      "mythic_weight_bonus": 24,
+      "rewards": [
+        {
+          "reward_type": "COSMETIC",
+          "reward_id": "cosmetic_frame_storm_crest",
+          "fame": 55
+        }
+      ]
+    },
+    {
+      "id": "prestige_heat_7",
+      "heat_level": 7,
+      "name_key": "PRESTIGE_HEAT_7_NAME",
+      "desc_key": "PRESTIGE_HEAT_7_DESC",
+      "modifier_type": "GLACIAL_DRIFT",
+      "modifier_params": {
+        "surface_id": "sheet_ice",
+        "tile_count": 3
+      },
+      "mythic_weight_bonus": 28,
+      "rewards": [
+        {
+          "reward_type": "DYE_PALETTE",
+          "reward_id": "dye_resonance_eclipse",
+          "fame": 65
+        }
+      ]
+    },
+    {
+      "id": "prestige_heat_8",
+      "heat_level": 8,
+      "name_key": "PRESTIGE_HEAT_8_NAME",
+      "desc_key": "PRESTIGE_HEAT_8_DESC",
+      "modifier_type": "EMBER_VENTING",
+      "modifier_params": {
+        "turn_interval": 4,
+        "surface_id": "burning_ember",
+        "ttl": 2
+      },
+      "mythic_weight_bonus": 32,
+      "rewards": [
+        {
+          "reward_type": "COSMETIC",
+          "reward_id": "cosmetic_frame_frostglass",
+          "fame": 75
+        }
+      ]
+    },
+    {
+      "id": "prestige_heat_9",
+      "heat_level": 9,
+      "name_key": "PRESTIGE_HEAT_9_NAME",
+      "desc_key": "PRESTIGE_HEAT_9_DESC",
+      "modifier_type": "RUNE_FLUX",
+      "modifier_params": {
+        "terrain_id": "resonance_rune",
+        "tile_count": 2
+      },
+      "mythic_weight_bonus": 36,
+      "rewards": [
+        {
+          "reward_type": "DYE_PALETTE",
+          "reward_id": "dye_solar_zenith",
+          "fame": 85
+        }
+      ]
+    },
+    {
+      "id": "prestige_heat_10",
+      "heat_level": 10,
+      "name_key": "PRESTIGE_HEAT_10_NAME",
+      "desc_key": "PRESTIGE_HEAT_10_DESC",
+      "modifier_type": "ARCHIVE_CONCLAVE",
+      "modifier_params": {
+        "threat_budget_delta": 2,
+        "min_max_enemies": 6
+      },
+      "mythic_weight_bonus": 40,
+      "rewards": [
+        {
+          "reward_type": "DYE_PALETTE",
+          "reward_id": "dye_resonance_sovereign",
+          "fame": 100
+        },
+        {
+          "reward_type": "COSMETIC",
+          "reward_id": "cosmetic_frame_twilight_crown",
+          "fame": 0
+        },
+        {
+          "reward_type": "TITLE_KEY",
+          "reward_id": "PRESTIGE_TITLE_APEX_ARCHIVIST",
+          "fame": 0
+        }
+      ]
+    }
+  ]
+}

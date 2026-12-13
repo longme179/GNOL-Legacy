@@ -100,3 +100,6 @@ signal mute_toggled(is_muted: bool)
 
 ## Emitted when UI or gameplay requests a named SFX clip via AudioDirector (P4-T3).
 signal sfx_requested(sfx_id: StringName)
+
+## Emitted when Archive Resonance Prestige Heat level changes (P4-T4).
+signal prestige_heat_changed(heat_level: int, tier_data: Dictionary)

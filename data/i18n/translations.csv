@@ -837,7 +837,7 @@ FURNITURE_HEARTH_STONE_FIREPLACE_NAME,Corner Stone Hearth
 FURNITURE_HEARTH_STONE_FIREPLACE_DESC,"Crackling masonry fireplace anchoring a 24x24 Archivist sanctuary."
 HIDEOUT_TITLE,"PERSONAL CORNER HIDEOUT ({w}x{h})"
 HIDEOUT_BUILD_HINT,"[WASD/HJKL] Move Cursor | [Q/E] Layer | [[ / ]] Item | [R] Rotate 90° | [Enter/Space] Place/Move | [X/Bksp] Stow | [B/Esc] Save & Exit"
-HIDEOUT_EXPLORE_HINT,"[WASD/HJKL] Walk | [B] Build Mode | [U] Wardrobe | [T] Daily | [F2] Dye | [F3] Keys | [Esc] Pause"
+HIDEOUT_EXPLORE_HINT,"[WASD/HJKL] Walk | [B] Build Mode | [U] Wardrobe | [T] Daily | [P] Prestige | [F2] Dye | [F3] Keys | [Esc] Pause"
 HIDEOUT_LAYER_FLOOR_RUG,Floor Rug
 HIDEOUT_LAYER_SOLID_FURNITURE,Solid Furniture
 HIDEOUT_LAYER_WALL_DECOR,Wall Decor
@@ -1003,3 +1003,54 @@ PAUSE_BTN_SHAKE_OFF,Screen Shake: OFF
 HUD_MUTED_BADGE,[Muted] Audio Off [M]
 PAUSE_BTN_MUTE_ON,Audio: [Muted] [M]
 PAUSE_BTN_MUTE_OFF,Audio: ON [M]
+PRESTIGE_HEAT_0_NAME,Heat 0 — Baseline Archive
+PRESTIGE_HEAT_0_DESC,"Standard Endless Archive Rift ruleset with no added Resonance Depth modifiers."
+PRESTIGE_HEAT_1_NAME,Heat 1 — Elevated Threat
+PRESTIGE_HEAT_1_DESC,"Raises floor threat budget by +2 for denser tactical squads. Enemies keep small-integer HP."
+PRESTIGE_HEAT_2_NAME,Heat 2 — Seismic Instability
+PRESTIGE_HEAT_2_DESC,"Every 3 turns, a Cracked Ruin Pillar rises onto an empty floor tile (friendly fire applies)."
+PRESTIGE_HEAT_3_NAME,Heat 3 — Fragile Perimeter
+PRESTIGE_HEAT_3_DESC,"Four outer perimeter flagstones collapse into bottomless Chasm Pits at floor generation."
+PRESTIGE_HEAT_4_NAME,Heat 4 — Synchronized Wardens
+PRESTIGE_HEAT_4_DESC,"Increases Elite squad synergy frequency (+25 roll weight) with coordinated role combos."
+PRESTIGE_HEAT_5_NAME,Heat 5 — Aqueduct Surge
+PRESTIGE_HEAT_5_DESC,"Floods 3 interior flagstones into Shallow Water pools, amplifying conductive chains."
+PRESTIGE_HEAT_6_NAME,Heat 6 — Volatile Oil Seep
+PRESTIGE_HEAT_6_DESC,"Coats 3 interior tiles with persistent Oil Slicks ready to ignite for both sides."
+PRESTIGE_HEAT_7_NAME,Heat 7 — Glacial Drift
+PRESTIGE_HEAT_7_DESC,"Freezes 3 interior flagstones into Sheet Ice lanes that trigger sliding collisions."
+PRESTIGE_HEAT_8_NAME,Heat 8 — Ember Venting
+PRESTIGE_HEAT_8_DESC,"Every 4 turns, an empty floor tile ignites into Burning Ember for 2 turns."
+PRESTIGE_HEAT_9_NAME,Heat 9 — Rune Flux
+PRESTIGE_HEAT_9_DESC,"Carves 2 extra Resonance Runes into the arena floor, amplifying arcane chain pulses."
+PRESTIGE_HEAT_10_NAME,Heat 10 — Archive Conclave
+PRESTIGE_HEAT_10_DESC,"Adds +2 threat budget and unlocks full 6-unit tactical conclaves (zero HP sponges)."
+PRESTIGE_TITLE_INITIATE,Resonance Initiate
+PRESTIGE_TITLE_WARDEN,Archive Warden
+PRESTIGE_TITLE_APEX_ARCHIVIST,Apex Resonance Archivist
+DYE_RESONANCE_EMBER,Resonance Ember
+DYE_RESONANCE_EMBER_DESC,"Deep crimson obsidian robes glowing with molten hearth-amber celestial trim."
+DYE_RESONANCE_ECLIPSE,Resonance Eclipse
+DYE_RESONANCE_ECLIPSE_DESC,"Midnight observatory indigo illuminated by luminous cyan eclipse filaments."
+DYE_RESONANCE_SOVEREIGN,Resonance Sovereign
+DYE_RESONANCE_SOVEREIGN_DESC,"Regal twilight plum silk crowned with radiant sovereign starlight gold."
+PRESTIGE_MODAL_TITLE,ARCHIVE RESONANCE PRESTIGE (HEAT 0..10)
+PRESTIGE_MODAL_CONTROLS_HINT,"[W/S/J/K] Browse Heat | [[ / ]] Step | [Enter/Space] Apply Heat | [Esc / P] Close"
+PRESTIGE_ACTIVE_SUMMARY,"Active: Heat {active}  |  Unlocked: Heat {unlocked}/10  |  Best Clear: Heat {cleared}  |  Mythic Bonus: +{mythic}"
+PRESTIGE_ROW_FMT,"[{tag}] Heat {heat}: {name}"
+PRESTIGE_TAG_ACTIVE,ACTIVE
+PRESTIGE_TAG_CLEARED,CLEARED
+PRESTIGE_TAG_UNLOCKED,OPEN
+PRESTIGE_TAG_LOCKED,LOCKED
+PRESTIGE_DETAIL_HEADER,"Heat {heat} — {name} (Mythic Drop Weight +{mythic})"
+PRESTIGE_DETAIL_MODIFIERS,"Cumulative Resonance Rules (Heat 1..{heat}):\n{rules}"
+PRESTIGE_DETAIL_REWARD,"Clear Reward: {reward}"
+PRESTIGE_DETAIL_REWARD_NONE,None (Baseline Archive Rift)
+PRESTIGE_STATUS_READY,"Select an unlocked Heat (0..10) and press Enter/Space to arm your next Rift."
+PRESTIGE_STATUS_APPLIED,"Armed Archive Resonance Heat {heat} (saved to profile)."
+PRESTIGE_STATUS_LOCKED,"Heat {heat} is locked — clear Heat {req} in an Archive Rift to unlock it."
+PRESTIGE_BTN_APPLY,Apply Selected Heat
+PRESTIGE_BTN_CLOSE,Close Prestige Menu
+PRESTIGE_TOAST_TITLE,Prestige Heat Cleared!
+PRESTIGE_TOAST_BODY,"Heat {heat} cleared — unlocked {reward}"
+RIFT_HEAT_BADGE," | Heat {heat} (+{mythic} Mythic)"
