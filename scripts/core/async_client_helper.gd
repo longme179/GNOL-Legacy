@@ -30,6 +30,7 @@ static func atomic_write_json(path: String, tmp_path: String, data: Variant) -> 
 	if DirAccess.rename_absolute(tmp_path, path) != OK:
 		if not _write_text(path, json_text): return false
 		DirAccess.remove_absolute(tmp_path)
+	SaveWebSync.sync_to_idbfs()
 	return true
 
 

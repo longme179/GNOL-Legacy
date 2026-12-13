@@ -84,6 +84,7 @@ func get_bindings(preset_id: StringName) -> Dictionary:
 		&"action_cycle_dye": [KEY_F2],
 		&"action_toggle_preset": [KEY_F3],
 		&"action_quick_save": [KEY_F5],
+		&"action_photo_mode": [KEY_F12],
 		&"target_next": [KEY_TAB],
 		&"action_inventory": [KEY_I],
 		&"action_codex": [KEY_C],

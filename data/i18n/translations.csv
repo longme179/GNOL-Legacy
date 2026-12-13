@@ -1054,3 +1054,35 @@ PRESTIGE_BTN_CLOSE,Close Prestige Menu
 PRESTIGE_TOAST_TITLE,Prestige Heat Cleared!
 PRESTIGE_TOAST_BODY,"Heat {heat} cleared — unlocked {reward}"
 RIFT_HEAT_BADGE," | Heat {heat} (+{mythic} Mythic)"
+MENU_TITLE,GNOL LEGACY
+MENU_SUBTITLE,Cozy Fantasy Adventurer's Guild & Relic Archive
+MENU_BTN_CONTINUE,Continue Saved Run
+MENU_BTN_CONTINUE_INFO,"Continue ({info})"
+MENU_BTN_NEW_EXPEDITION,New Expedition
+MENU_BTN_HIDEOUT,Personal Hideout
+MENU_BTN_ARCHIVE_RIFT,Archive Rift
+MENU_BTN_SETTINGS,Settings
+MENU_BTN_QUIT,Quit
+MENU_CONTROLS_HINT,"[W/S / J/K / Arrows] Navigate  |  [Enter/Space] Select  |  [F3] Input Preset  |  [M] Mute"
+MENU_STATUS_NO_SAVE,No active run autosave found — start a New Expedition or visit your Hideout.
+MENU_SETTINGS_TITLE,GUILD ARCHIVE SETTINGS
+MENU_SET_MUTE_ON,Audio Master: [Muted] (Enter/Left/Right)
+MENU_SET_MUTE_OFF,Audio Master: ON (Enter/Left/Right)
+MENU_SET_BGM_FMT,"BGM Volume: {pct}% (Left/Right/Enter)"
+MENU_SET_SFX_FMT,"SFX Volume: {pct}% (Left/Right/Enter)"
+MENU_SET_SHAKE_ON,Screen Shake: ON (Enter/Left/Right)
+MENU_SET_SHAKE_OFF,Screen Shake: OFF (Enter/Left/Right)
+MENU_SET_PRESET_FMT,"Controls: {preset} (Enter/Left/Right)"
+MENU_SET_BACK,Back to Main Menu [Esc]
+PAUSE_BTN_PHOTO_MODE,Photo Mode [F12]
+PAUSE_BTN_MAIN_MENU,Return to Main Menu
+PHOTO_MODE_BADGE,PHOTO MODE
+PHOTO_HINT_BAR,"[WASD/HJKL/Arrows] Pan  |  [Q/E / [/]] Zoom  |  [1-4] Angle  |  [R] Reset  |  [Tab/F] UI  |  [Enter/Space] Save PNG  |  [F12/Esc] Exit"
+PHOTO_PRESET_LABEL,"Angle: {preset}  |  Zoom: {zoom}x"
+PHOTO_ANGLE_1,Standard HD-2D
+PHOTO_ANGLE_2,Heroic Low
+PHOTO_ANGLE_3,Diorama Top
+PHOTO_ANGLE_4,Portrait 3/4
+PHOTO_SAVED_TITLE,Photo Captured!
+PHOTO_SAVED_BODY,"Saved screenshot to {path}"
+PHOTO_SAVE_FAILED,Could not save screenshot PNG.

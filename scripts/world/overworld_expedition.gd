@@ -42,28 +42,35 @@ func _ready() -> void:
 		_streamer.chunk_loaded.connect(_on_chunk_loaded)
 
 	var gs: Node = ArenaSessionBridge.al(self, "GameState")
+	var sm: Node = ArenaSessionBridge.al(self, "SaveManager")
+	var resume: bool = gs != null and sm != null and bool(sm.get("restored_from_disk")) and int(gs.get("current_mode")) == 0 and int(gs.get("current_turn")) > 0
 	var seed_text: String = str(gs.get("run_seed")) if gs != null else OverworldGenerator.DEFAULT_RUN_SEED
-	reset_expedition(seed_text)
+	reset_expedition(seed_text, resume)
 
 
-func reset_expedition(seed_text: String = "") -> void:
+func reset_expedition(seed_text: String = "", preserve_state: bool = false) -> void:
 	var use_seed: String = seed_text if not seed_text.is_empty() else OverworldGenerator.DEFAULT_RUN_SEED
 	_registry = ResourceRegistry.new()
 	_registry.load_all()
-	_player_world_cell = OverworldGenerator.START_LOCAL_CELL
-	_player_facing = GridCoords.DIR_SOUTH
-
-	ArenaSessionBridge.reset_scene_input_state(self)
-	var tm: Node = ArenaSessionBridge.al(self, "TurnManager")
-	if tm != null and tm.has_method("end_tactical_combat"): tm.call("end_tactical_combat")
+	var gs: Node = ArenaSessionBridge.al(self, "GameState")
 	var sm: Node = ArenaSessionBridge.al(self, "SaveManager")
 	if sm != null: sm.set("restored_from_disk", false)
-	DailyRunSession.clear_active_run()
-	var gs: Node = ArenaSessionBridge.al(self, "GameState")
-	if gs != null:
-		gs.call("reset_run", use_seed)
-		gs.set("player_cell", _player_world_cell)
-		gs.set("player_facing", _player_facing)
+	ArenaSessionBridge.reset_scene_input_state(self)
+	if preserve_state and gs != null:
+		_player_world_cell = gs.get("player_cell") as Vector2i
+		_player_facing = gs.get("player_facing") as Vector2i
+		if _paper_doll != null and _paper_doll.has_method("apply_facing"):
+			_paper_doll.call("apply_facing", _player_facing)
+	else:
+		_player_world_cell = OverworldGenerator.START_LOCAL_CELL
+		_player_facing = GridCoords.DIR_SOUTH
+		var tm: Node = ArenaSessionBridge.al(self, "TurnManager")
+		if tm != null and tm.has_method("end_tactical_combat"): tm.call("end_tactical_combat")
+		DailyRunSession.clear_active_run()
+		if gs != null:
+			gs.call("reset_run", use_seed)
+			gs.set("player_cell", _player_world_cell)
+			gs.set("player_facing", _player_facing)
 
 	if _streamer != null:
 		_streamer.configure(use_seed, _registry)

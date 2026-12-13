@@ -20,6 +20,12 @@ var _camera: Camera3D = null
 var _target: Node3D = null
 var _trauma: float = 0.0
 var _shake_time: float = 0.0
+var _photo_mode: bool = false
+var _photo_anchor: Vector3 = Vector3.ZERO
+var _photo_pan: Vector3 = Vector3.ZERO
+var _photo_zoom: float = 1.0
+var _photo_pitch: float = -38.0
+var _photo_yaw: float = 0.0
 
 
 func _ready() -> void:
@@ -32,11 +38,49 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _target == null:
 		_resolve_target()
+	if _photo_mode:
+		var base_pos: Vector3 = Vector3(_target.global_position.x, 0.0, _target.global_position.z) if _target != null else _photo_anchor
+		global_position = base_pos + _photo_pan
+		if _camera != null:
+			_camera.position = camera_offset * _photo_zoom
+			_camera.rotation_degrees = Vector3(_photo_pitch, _photo_yaw, 0.0)
+		return
 	if _target != null:
 		var desired: Vector3 = Vector3(_target.global_position.x, 0.0, _target.global_position.z)
 		var blend: float = 1.0 - exp(-follow_speed * delta)
 		global_position = global_position.lerp(desired, clampf(blend, 0.0, 1.0))
 	step_shake(delta)
+
+
+func set_photo_framing(active: bool, pan: Vector3 = Vector3.ZERO, zoom: float = 1.0, pitch_deg: float = -38.0, yaw_deg: float = 0.0) -> void:
+	if active and not _photo_mode:
+		_photo_anchor = Vector3(_target.global_position.x, 0.0, _target.global_position.z) if _target != null else global_position
+	_photo_mode = active
+	_photo_pan = pan
+	_photo_zoom = clampf(zoom, 0.55, 1.60)
+	_photo_pitch = clampf(pitch_deg, -75.0, -10.0)
+	_photo_yaw = yaw_deg
+	if not _photo_mode:
+		_reset_camera_shake()
+		snap_to_target()
+		return
+	var base_pos: Vector3 = Vector3(_target.global_position.x, 0.0, _target.global_position.z) if _target != null else _photo_anchor
+	global_position = base_pos + _photo_pan
+	if _camera != null:
+		_camera.position = camera_offset * _photo_zoom
+		_camera.rotation_degrees = Vector3(_photo_pitch, _photo_yaw, 0.0)
+
+
+func reset_photo_framing() -> void:
+	set_photo_framing(false)
+
+
+func is_photo_mode_active() -> bool:
+	return _photo_mode
+
+
+func get_photo_state() -> Dictionary:
+	return {"active": _photo_mode, "pan": _photo_pan, "zoom": _photo_zoom, "pitch": _photo_pitch, "yaw": _photo_yaw}
 
 
 func add_trauma(amount: float) -> void:

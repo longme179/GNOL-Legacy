@@ -12,6 +12,8 @@ const HIT_EVENTS: Array[String] = ["player_skill_hit", "intent_hit", "reactive_c
 var _muted: bool = false
 var _unlocked: bool = false
 var _bgm_enabled: bool = true
+var _bgm_volume: float = 1.0
+var _sfx_volume: float = 1.0
 var _sfx_bank: Dictionary = {}
 var _bgm_player: AudioStreamPlayer = null
 var _sfx_players: Array[AudioStreamPlayer] = []
@@ -76,6 +78,9 @@ func toggle_mute() -> bool:
 	return _muted
 
 func sync_from_settings() -> void:
+	_bgm_volume = GameSettings.get_bgm_volume(GameState)
+	_sfx_volume = GameSettings.get_sfx_volume(GameState)
+	_apply_bus_volumes(GameState.is_paused())
 	_apply_mute_state(GameSettings.is_muted(GameState))
 	EventBus.mute_toggled.emit(_muted)
 
@@ -95,6 +100,18 @@ func _apply_mute_state(muted: bool) -> void:
 	var master_idx: int = AudioServer.get_bus_index(&"Master")
 	if master_idx >= 0: AudioServer.set_bus_mute(master_idx, muted)
 	_sync_bgm_playback()
+
+
+func _apply_bus_volumes(is_paused: bool) -> void:
+	var bgm_idx: int = AudioServer.get_bus_index(&"BGM")
+	if bgm_idx >= 0:
+		var base_bgm: float = BGM_PAUSED_DB if is_paused else BGM_DEFAULT_DB
+		AudioServer.set_bus_mute(bgm_idx, _bgm_volume <= 0.001)
+		AudioServer.set_bus_volume_db(bgm_idx, base_bgm + linear_to_db(maxf(_bgm_volume, 0.0001)))
+	var sfx_idx: int = AudioServer.get_bus_index(&"SFX")
+	if sfx_idx >= 0:
+		AudioServer.set_bus_mute(sfx_idx, _sfx_volume <= 0.001)
+		AudioServer.set_bus_volume_db(sfx_idx, SFX_DEFAULT_DB + linear_to_db(maxf(_sfx_volume, 0.0001)))
 
 func _sync_bgm_playback() -> void:
 	if _bgm_player == null: return
@@ -186,8 +203,7 @@ func _on_combat_turn_resolved(report: Dictionary) -> void:
 
 
 func _on_pause_toggled(is_paused: bool) -> void:
-	var bgm_idx: int = AudioServer.get_bus_index(&"BGM")
-	if bgm_idx >= 0: AudioServer.set_bus_volume_db(bgm_idx, BGM_PAUSED_DB if is_paused else BGM_DEFAULT_DB)
+	_apply_bus_volumes(is_paused)
 	if _unlocked: play_sfx(&"ui_confirm")
 
 func _on_modal_stack_changed(top_modal: StringName) -> void:
@@ -199,6 +215,9 @@ func _on_confirm_event(_a: Variant = null, _b: Variant = null) -> void:
 func _on_sfx_requested(sfx_id: StringName) -> void: play_sfx(sfx_id)
 
 func _on_settings_changed(_settings: Dictionary) -> void:
+	_bgm_volume = GameSettings.get_bgm_volume(GameState)
+	_sfx_volume = GameSettings.get_sfx_volume(GameState)
+	_apply_bus_volumes(GameState.is_paused())
 	var next_muted: bool = GameSettings.is_muted(GameState)
 	if next_muted != _muted:
 		_apply_mute_state(next_muted)

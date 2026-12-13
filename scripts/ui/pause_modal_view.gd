@@ -11,8 +11,8 @@ static func make_modal_style() -> StyleBoxFlat:
 	style.set_corner_radius_all(8)
 	style.content_margin_left = 24.0
 	style.content_margin_right = 24.0
-	style.content_margin_top = 20.0
-	style.content_margin_bottom = 20.0
+	style.content_margin_top = 14.0
+	style.content_margin_bottom = 14.0
 	return style
 
 
@@ -28,7 +28,7 @@ static func make_header_label(parent: Container, font_size: int, color: Color) -
 
 static func make_action_button(parent: Container, label_key: StringName, callback: Callable) -> Button:
 	var btn: Button = Button.new()
-	btn.custom_minimum_size = Vector2(0.0, 40.0)
+	btn.custom_minimum_size = Vector2(0.0, 34.0)
 	btn.focus_mode = Control.FOCUS_ALL
 	btn.text = TranslationHelper.t(label_key)
 	btn.add_theme_font_size_override("font_size", 15)

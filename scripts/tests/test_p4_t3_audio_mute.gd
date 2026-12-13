@@ -182,10 +182,12 @@ func _test_ui_pause_hud_and_focus_loop(ad: Node, tm: Node) -> void:
 
 	var cur: Button = mute_btn
 	var visited: Array[Button] = []
-	for _i: int in range(7):
+	for _i: int in range(16):
 		visited.append(cur)
 		cur = cur.get_node(cur.focus_neighbor_bottom) as Button
-	_assert(visited.size() == 7 and cur == mute_btn, "FocusGuard loops cleanly across all 7 PauseModal buttons")
+		if cur == mute_btn:
+			break
+	_assert(visited.size() >= 7 and cur == mute_btn, "FocusGuard loops cleanly across all %d PauseModal buttons" % visited.size())
 	tm.call("set_paused", false)
 	_assert(is_equal_approx(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"BGM")), -8.0), "BGM restores to -8.0 dB on resume")
 	hud.queue_free()

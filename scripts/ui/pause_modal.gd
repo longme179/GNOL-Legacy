@@ -15,12 +15,14 @@ var _lbl_subtitle: Label = null
 var _lbl_live_dye: Label = null
 var _lbl_live_preset: Label = null
 var _btn_resume: Button = null
+var _btn_photo_mode: Button = null
 var _btn_cycle_dye: Button = null
 var _btn_toggle_keys: Button = null
 var _btn_toggle_shake: Button = null
 var _btn_toggle_mute: Button = null
 var _btn_force_save: Button = null
 var _btn_hall_of_fame: Button = null
+var _btn_main_menu: Button = null
 
 
 func _ready() -> void:
@@ -60,6 +62,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"action_hall_of_fame", false):
 		_on_hall_of_fame_pressed()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"action_photo_mode", false):
+		_on_photo_mode_pressed()
+		get_viewport().set_input_as_handled()
 
 
 func _build_modal_ui() -> void:
@@ -87,7 +92,7 @@ func _build_modal_ui() -> void:
 	center.add_child(card)
 
 	var vbox: VBoxContainer = VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 10)
+	vbox.add_theme_constant_override("separation", 6)
 	card.add_child(vbox)
 
 	_lbl_title = PauseModalView.make_header_label(vbox, 22, Color(0.99, 0.90, 0.65))
@@ -96,14 +101,16 @@ func _build_modal_ui() -> void:
 	_lbl_live_preset = PauseModalView.make_header_label(vbox, 14, Color(0.78, 0.88, 0.96))
 
 	_btn_resume = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_RESUME", _on_resume_pressed)
+	_btn_photo_mode = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_PHOTO_MODE", _on_photo_mode_pressed)
 	_btn_cycle_dye = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_CYCLE_DYE", _on_cycle_dye_pressed)
 	_btn_toggle_keys = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_TOGGLE_KEYS", _on_toggle_keys_pressed)
 	_btn_toggle_shake = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_SHAKE_ON", _on_toggle_shake_pressed)
 	_btn_toggle_mute = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_MUTE_OFF", _on_toggle_mute_pressed)
 	_btn_force_save = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_FORCE_SAVE", _on_force_save_pressed)
 	_btn_hall_of_fame = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_HALL_OF_FAME", _on_hall_of_fame_pressed)
+	_btn_main_menu = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_MAIN_MENU", _on_main_menu_pressed)
 
-	var buttons: Array[Button] = [_btn_resume, _btn_cycle_dye, _btn_toggle_keys, _btn_toggle_shake, _btn_toggle_mute, _btn_force_save, _btn_hall_of_fame]
+	var buttons: Array[Button] = [_btn_resume, _btn_photo_mode, _btn_cycle_dye, _btn_toggle_keys, _btn_toggle_shake, _btn_toggle_mute, _btn_force_save, _btn_hall_of_fame, _btn_main_menu]
 	FocusGuard.wire_vertical_focus_loop(buttons)
 	_refresh_texts()
 
@@ -116,6 +123,7 @@ func _refresh_texts() -> void:
 	var preset_name: String = TranslationHelper.t(InputManager.get_preset_title_key())
 	_lbl_live_preset.text = TranslationHelper.t(&"HUD_PRESET_LABEL", {"preset": preset_name})
 	_btn_resume.text = TranslationHelper.t(&"PAUSE_BTN_RESUME")
+	_btn_photo_mode.text = TranslationHelper.t(&"PAUSE_BTN_PHOTO_MODE")
 	_btn_cycle_dye.text = TranslationHelper.t(&"PAUSE_BTN_CYCLE_DYE")
 	_btn_toggle_keys.text = TranslationHelper.t(&"PAUSE_BTN_TOGGLE_KEYS")
 	var shake_on: bool = GameSettings.is_screen_shake_enabled(GameState)
@@ -125,6 +133,7 @@ func _refresh_texts() -> void:
 	_btn_toggle_mute.text = TranslationHelper.t(&"PAUSE_BTN_MUTE_ON" if muted else &"PAUSE_BTN_MUTE_OFF")
 	_btn_force_save.text = TranslationHelper.t(&"PAUSE_BTN_FORCE_SAVE")
 	_btn_hall_of_fame.text = TranslationHelper.t(&"PAUSE_BTN_HALL_OF_FAME")
+	_btn_main_menu.text = TranslationHelper.t(&"PAUSE_BTN_MAIN_MENU")
 
 
 func _apply_open_state(is_paused: bool) -> void:
@@ -169,8 +178,25 @@ func get_mute_toggle_button() -> Button:
 	return _btn_toggle_mute
 
 
+func get_photo_mode_button() -> Button:
+	return _btn_photo_mode
+
+
+func get_main_menu_button() -> Button:
+	return _btn_main_menu
+
+
 func _on_resume_pressed() -> void:
 	TurnManager.set_paused(false)
+
+
+func _on_photo_mode_pressed() -> void:
+	var photo_overlay: Node = get_parent().get_node_or_null("PhotoModeOverlay") if get_parent() != null else null
+	if photo_overlay == null or not photo_overlay.has_method("can_open_photo_mode") or not bool(photo_overlay.call("can_open_photo_mode")):
+		return
+	TurnManager.set_paused(false)
+	if photo_overlay.has_method("open_photo_mode"):
+		photo_overlay.call("open_photo_mode")
 
 
 func _on_cycle_dye_pressed() -> void:
@@ -208,3 +234,8 @@ func _on_hall_of_fame_pressed() -> void:
 	ArenaSessionBridge.reset_scene_input_state(self)
 	if is_inside_tree() and get_tree() != null:
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/main/hall_of_fame_gallery.tscn")
+
+
+func _on_main_menu_pressed() -> void:
+	TurnManager.set_paused(false)
+	RunFlowHelper.return_to_main_menu(self)

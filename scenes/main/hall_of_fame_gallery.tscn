@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://scripts/hideout/hall_of_fame_gallery.gd" id="1_gallery"]
 [ext_resource type="Script" path="res://scripts/hd2d/paper_doll_rig.gd" id="2_rig"]
@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/daily_run_terminal_modal.tscn" id="17_daily_modal"]
 [ext_resource type="Script" path="res://scripts/ui/pause_modal.gd" id="18_pause"]
 [ext_resource type="Script" path="res://scripts/ui/focus_guard.gd" id="19_focus"]
+[ext_resource type="PackedScene" path="res://scenes/ui/photo_mode_overlay.tscn" id="20_photo_mode"]
 
 [sub_resource type="Environment" id="Environment_guild_hall"]
 background_mode = 1
@@ -196,3 +197,5 @@ script = ExtResource("18_pause")
 [node name="FocusGuard" type="Node" parent="PauseModal"]
 process_mode = 3
 script = ExtResource("19_focus")
+
+[node name="PhotoModeOverlay" parent="." instance=ExtResource("20_photo_mode")]

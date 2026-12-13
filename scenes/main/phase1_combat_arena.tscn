@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/hd2d/phase1_combat_arena.gd" id="1_arena"]
 [ext_resource type="Script" path="res://scripts/hd2d/paper_doll_rig.gd" id="2_rig"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scripts/ui/pause_modal.gd" id="10_pause"]
 [ext_resource type="Script" path="res://scripts/ui/focus_guard.gd" id="11_focus"]
 [ext_resource type="Script" path="res://scripts/ui/arena_combat_hud.gd" id="12_arenahud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/photo_mode_overlay.tscn" id="13_photo_mode"]
 
 [sub_resource type="Environment" id="Environment_phase1_hd2d"]
 background_mode = 1
@@ -111,3 +112,5 @@ script = ExtResource("10_pause")
 [node name="FocusGuard" type="Node" parent="PauseModal"]
 process_mode = 3
 script = ExtResource("11_focus")
+
+[node name="PhotoModeOverlay" parent="." instance=ExtResource("13_photo_mode")]

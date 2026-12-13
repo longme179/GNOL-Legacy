@@ -41,7 +41,9 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED:
-			autosave_turn_snapshot()
+			if RunFlowHelper.capture_active_scene_path(self) != "":
+				autosave_turn_snapshot()
+			SaveWebSync.sync_to_idbfs()
 
 
 ## Atomic write: .tmp -> rename. Returns true when autosave.json holds the current snapshot.
@@ -52,14 +54,8 @@ func autosave_turn_snapshot() -> bool:
 	if not _ensure_save_dir():
 		return false
 	var json_text: String = JSON.stringify(build_snapshot(), "\t")
-	if not _write_text(AUTOSAVE_TMP, json_text):
+	if not SaveWebSync.write_atomic_text(AUTOSAVE_TMP, AUTOSAVE_PATH, json_text):
 		return false
-	var err: Error = DirAccess.rename_absolute(AUTOSAVE_TMP, AUTOSAVE_PATH)
-	if err != OK:
-		# Web (IndexedDB-backed user://) or a locked target: overwrite in place, then drop the tmp.
-		if not _write_text(AUTOSAVE_PATH, json_text):
-			return false
-		DirAccess.remove_absolute(AUTOSAVE_TMP)
 	last_saved_turn = GameState.current_turn
 	last_save_iso = Time.get_datetime_string_from_system(false, false)
 	EventBus.autosave_completed.emit(last_saved_turn, last_save_iso)
@@ -91,6 +87,9 @@ func build_snapshot() -> Dictionary:
 	snapshot["input_preset"] = String(InputManager.current_preset)
 	snapshot["saved_at_unix"] = int(Time.get_unix_time_from_system())
 	snapshot["engine_version"] = str(Engine.get_version_info().get("string", ""))
+	var active_scene: String = RunFlowHelper.capture_active_scene_path(self)
+	if not active_scene.is_empty():
+		snapshot["scene_path"] = active_scene
 	return snapshot
 
 
@@ -115,6 +114,7 @@ func clear_active_run_autosave() -> void:
 	last_saved_turn = -1
 	last_save_iso = ""
 	restored_from_disk = false
+	SaveWebSync.sync_to_idbfs()
 
 
 func finish_or_abandon_run(completed: bool = false, next_seed: String = GameState.DEFAULT_RUN_SEED) -> Dictionary:
@@ -142,14 +142,7 @@ func save_meta_progression() -> bool:
 	MetaProgressionState.sync_stash_to_meta(GameState.meta_progression, GameState.banked_loot_stash)
 	var payload: Dictionary = MetaProgressionState.serialize_meta(GameState.meta_progression)
 	var json_text: String = JSON.stringify(payload, "\t")
-	if not _write_text(META_TMP, json_text):
-		return false
-	var err: Error = DirAccess.rename_absolute(META_TMP, META_PATH)
-	if err != OK:
-		if not _write_text(META_PATH, json_text):
-			return false
-		DirAccess.remove_absolute(META_TMP)
-	return true
+	return SaveWebSync.write_atomic_text(META_TMP, META_PATH, json_text)
 
 
 func load_meta_progression() -> Dictionary:
@@ -168,6 +161,7 @@ func delete_meta_progression() -> void:
 			DirAccess.remove_absolute(path)
 	GameState.meta_progression = MetaProgressionState.ensure_defaults({})
 	GameState.banked_loot_stash.clear()
+	SaveWebSync.sync_to_idbfs()
 
 
 func get_relic_archive_manager() -> RelicArchiveManager:
@@ -213,17 +207,6 @@ func _ensure_save_dir() -> bool:
 	if err != OK:
 		push_error("SaveManager: cannot create %s (error %d)." % [SAVE_DIR, err])
 		return false
-	return true
-
-
-func _write_text(path: String, text: String) -> bool:
-	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
-	if file == null:
-		push_error("SaveManager: cannot open %s (error %d)." % [path, FileAccess.get_open_error()])
-		return false
-	file.store_string(text)
-	file.flush()
-	file.close()
 	return true
 
 

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/photo_mode_overlay.gd" id="1_photo"]
+
+[node name="PhotoModeOverlay" type="CanvasLayer"]
+process_mode = 3
+layer = 32
+visible = false
+script = ExtResource("1_photo")

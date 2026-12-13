@@ -23,6 +23,7 @@ static func save_atomic(mgr: HideoutGridManager, save_tmp: String, save_path: St
 		f2.flush()
 		f2.close()
 		DirAccess.remove_absolute(save_tmp)
+	SaveWebSync.sync_to_idbfs()
 	return true
 
 

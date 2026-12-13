@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/overworld_expedition.gd" id="1_exp"]
 [ext_resource type="Script" path="res://scripts/world/chunk_streamer_3d.gd" id="2_chunk"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/ui/hud_overlay.gd" id="6_hud"]
 [ext_resource type="Script" path="res://scripts/ui/pause_modal.gd" id="7_pause"]
 [ext_resource type="Script" path="res://scripts/ui/focus_guard.gd" id="8_focus"]
+[ext_resource type="PackedScene" path="res://scenes/ui/photo_mode_overlay.tscn" id="9_photo_mode"]
 
 [sub_resource type="Environment" id="Environment_overworld_hd2d"]
 background_mode = 1
@@ -79,3 +80,5 @@ script = ExtResource("7_pause")
 [node name="FocusGuard" type="Node" parent="PauseModal"]
 process_mode = 3
 script = ExtResource("8_focus")
+
+[node name="PhotoModeOverlay" parent="." instance=ExtResource("9_photo_mode")]
