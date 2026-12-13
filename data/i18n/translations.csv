@@ -1000,3 +1000,6 @@ HIDEOUT_STATUS_PUBLISH_QUEUED,Offline: Hideout snapshot queued for upload.
 HIDEOUT_ERR_PUBLISH_FAILED,Failed to publish Hideout snapshot ({error}).
 PAUSE_BTN_SHAKE_ON,Screen Shake: ON
 PAUSE_BTN_SHAKE_OFF,Screen Shake: OFF
+HUD_MUTED_BADGE,[Muted] Audio Off [M]
+PAUSE_BTN_MUTE_ON,Audio: [Muted] [M]
+PAUSE_BTN_MUTE_OFF,Audio: ON [M]

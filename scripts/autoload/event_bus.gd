@@ -94,3 +94,9 @@ signal hideout_commendation_sent(share_code: String, emote_tag: String, count: i
 
 ## Emitted by GameSettings when player settings (e.g. screen shake, audio) change.
 signal settings_changed(settings: Dictionary)
+
+## Emitted when master audio mute state changes (P4-T3).
+signal mute_toggled(is_muted: bool)
+
+## Emitted when UI or gameplay requests a named SFX clip via AudioDirector (P4-T3).
+signal sfx_requested(sfx_id: StringName)

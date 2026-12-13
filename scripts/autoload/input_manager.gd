@@ -80,6 +80,7 @@ func get_bindings(preset_id: StringName) -> Dictionary:
 		&"action_confirm": [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE],
 		&"action_wait": [KEY_SPACE, KEY_PERIOD],
 		&"action_pause": [KEY_ESCAPE],
+		&"action_toggle_mute": [KEY_M],
 		&"action_cycle_dye": [KEY_F2],
 		&"action_toggle_preset": [KEY_F3],
 		&"action_quick_save": [KEY_F5],

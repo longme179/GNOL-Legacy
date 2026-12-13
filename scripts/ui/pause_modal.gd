@@ -18,6 +18,7 @@ var _btn_resume: Button = null
 var _btn_cycle_dye: Button = null
 var _btn_toggle_keys: Button = null
 var _btn_toggle_shake: Button = null
+var _btn_toggle_mute: Button = null
 var _btn_force_save: Button = null
 var _btn_hall_of_fame: Button = null
 
@@ -30,6 +31,7 @@ func _ready() -> void:
 	EventBus.dye_palette_changed.connect(_on_live_setting_changed_dye)
 	EventBus.input_preset_changed.connect(_on_live_setting_changed_preset)
 	EventBus.settings_changed.connect(_on_live_setting_changed_settings)
+	EventBus.mute_toggled.connect(_on_mute_toggled)
 	_apply_open_state(GameState.is_paused())
 
 
@@ -81,26 +83,27 @@ func _build_modal_ui() -> void:
 
 	var card: PanelContainer = PanelContainer.new()
 	card.custom_minimum_size = Vector2(460.0, 0.0)
-	card.add_theme_stylebox_override("panel", _make_modal_style())
+	card.add_theme_stylebox_override("panel", PauseModalView.make_modal_style())
 	center.add_child(card)
 
 	var vbox: VBoxContainer = VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 10)
 	card.add_child(vbox)
 
-	_lbl_title = _make_header_label(vbox, 22, Color(0.99, 0.90, 0.65))
-	_lbl_subtitle = _make_header_label(vbox, 14, Color(0.82, 0.84, 0.90))
-	_lbl_live_dye = _make_header_label(vbox, 14, Color(0.95, 0.85, 0.62))
-	_lbl_live_preset = _make_header_label(vbox, 14, Color(0.78, 0.88, 0.96))
+	_lbl_title = PauseModalView.make_header_label(vbox, 22, Color(0.99, 0.90, 0.65))
+	_lbl_subtitle = PauseModalView.make_header_label(vbox, 14, Color(0.82, 0.84, 0.90))
+	_lbl_live_dye = PauseModalView.make_header_label(vbox, 14, Color(0.95, 0.85, 0.62))
+	_lbl_live_preset = PauseModalView.make_header_label(vbox, 14, Color(0.78, 0.88, 0.96))
 
-	_btn_resume = _make_action_button(vbox, &"PAUSE_BTN_RESUME", _on_resume_pressed)
-	_btn_cycle_dye = _make_action_button(vbox, &"PAUSE_BTN_CYCLE_DYE", _on_cycle_dye_pressed)
-	_btn_toggle_keys = _make_action_button(vbox, &"PAUSE_BTN_TOGGLE_KEYS", _on_toggle_keys_pressed)
-	_btn_toggle_shake = _make_action_button(vbox, &"PAUSE_BTN_SHAKE_ON", _on_toggle_shake_pressed)
-	_btn_force_save = _make_action_button(vbox, &"PAUSE_BTN_FORCE_SAVE", _on_force_save_pressed)
-	_btn_hall_of_fame = _make_action_button(vbox, &"PAUSE_BTN_HALL_OF_FAME", _on_hall_of_fame_pressed)
+	_btn_resume = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_RESUME", _on_resume_pressed)
+	_btn_cycle_dye = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_CYCLE_DYE", _on_cycle_dye_pressed)
+	_btn_toggle_keys = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_TOGGLE_KEYS", _on_toggle_keys_pressed)
+	_btn_toggle_shake = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_SHAKE_ON", _on_toggle_shake_pressed)
+	_btn_toggle_mute = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_MUTE_OFF", _on_toggle_mute_pressed)
+	_btn_force_save = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_FORCE_SAVE", _on_force_save_pressed)
+	_btn_hall_of_fame = PauseModalView.make_action_button(vbox, &"PAUSE_BTN_HALL_OF_FAME", _on_hall_of_fame_pressed)
 
-	var buttons: Array[Button] = [_btn_resume, _btn_cycle_dye, _btn_toggle_keys, _btn_toggle_shake, _btn_force_save, _btn_hall_of_fame]
+	var buttons: Array[Button] = [_btn_resume, _btn_cycle_dye, _btn_toggle_keys, _btn_toggle_shake, _btn_toggle_mute, _btn_force_save, _btn_hall_of_fame]
 	FocusGuard.wire_vertical_focus_loop(buttons)
 	_refresh_texts()
 
@@ -117,59 +120,11 @@ func _refresh_texts() -> void:
 	_btn_toggle_keys.text = TranslationHelper.t(&"PAUSE_BTN_TOGGLE_KEYS")
 	var shake_on: bool = GameSettings.is_screen_shake_enabled(GameState)
 	_btn_toggle_shake.text = TranslationHelper.t(&"PAUSE_BTN_SHAKE_ON" if shake_on else &"PAUSE_BTN_SHAKE_OFF")
+	var ad: Node = get_node_or_null("/root/AudioDirector")
+	var muted: bool = bool(ad.call("is_muted")) if ad != null else GameSettings.is_muted(GameState)
+	_btn_toggle_mute.text = TranslationHelper.t(&"PAUSE_BTN_MUTE_ON" if muted else &"PAUSE_BTN_MUTE_OFF")
 	_btn_force_save.text = TranslationHelper.t(&"PAUSE_BTN_FORCE_SAVE")
 	_btn_hall_of_fame.text = TranslationHelper.t(&"PAUSE_BTN_HALL_OF_FAME")
-
-
-func _make_modal_style() -> StyleBoxFlat:
-	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = Color(0.11, 0.10, 0.16, 0.96)
-	style.border_color = Color(0.85, 0.70, 0.42, 0.92)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(8)
-	style.content_margin_left = 24.0
-	style.content_margin_right = 24.0
-	style.content_margin_top = 20.0
-	style.content_margin_bottom = 20.0
-	return style
-
-
-func _make_header_label(parent: Container, font_size: int, color: Color) -> Label:
-	var lbl: Label = Label.new()
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	lbl.add_theme_font_size_override("font_size", font_size)
-	lbl.add_theme_color_override("font_color", color)
-	parent.add_child(lbl)
-	return lbl
-
-
-func _make_action_button(parent: Container, label_key: StringName, callback: Callable) -> Button:
-	var btn: Button = Button.new()
-	btn.custom_minimum_size = Vector2(0.0, 40.0)
-	btn.focus_mode = Control.FOCUS_ALL
-	btn.text = TranslationHelper.t(label_key)
-	btn.add_theme_font_size_override("font_size", 15)
-
-	var normal_box: StyleBoxFlat = StyleBoxFlat.new()
-	normal_box.bg_color = Color(0.18, 0.17, 0.25, 1.0)
-	normal_box.border_color = Color(0.42, 0.38, 0.52, 1.0)
-	normal_box.set_border_width_all(1)
-	normal_box.set_corner_radius_all(5)
-
-	var focus_box: StyleBoxFlat = StyleBoxFlat.new()
-	focus_box.bg_color = Color(0.28, 0.24, 0.38, 1.0)
-	focus_box.border_color = Color(0.98, 0.84, 0.46, 1.0)
-	focus_box.set_border_width_all(2)
-	focus_box.set_corner_radius_all(5)
-
-	btn.add_theme_stylebox_override("normal", normal_box)
-	btn.add_theme_stylebox_override("hover", normal_box)
-	btn.add_theme_stylebox_override("focus", focus_box)
-	btn.add_theme_stylebox_override("pressed", focus_box)
-	btn.pressed.connect(callback)
-	parent.add_child(btn)
-	return btn
 
 
 func _apply_open_state(is_paused: bool) -> void:
@@ -201,8 +156,17 @@ func _on_live_setting_changed_settings(_settings: Dictionary) -> void:
 		_refresh_texts()
 
 
+func _on_mute_toggled(_is_muted: bool) -> void:
+	if visible:
+		_refresh_texts()
+
+
 func get_shake_toggle_button() -> Button:
 	return _btn_toggle_shake
+
+
+func get_mute_toggle_button() -> Button:
+	return _btn_toggle_mute
 
 
 func _on_resume_pressed() -> void:
@@ -219,6 +183,15 @@ func _on_toggle_keys_pressed() -> void:
 
 func _on_toggle_shake_pressed() -> void:
 	GameSettings.toggle_screen_shake(GameState, SaveManager, EventBus)
+	_refresh_texts()
+
+
+func _on_toggle_mute_pressed() -> void:
+	var ad: Node = get_node_or_null("/root/AudioDirector")
+	if ad != null and ad.has_method("toggle_mute"):
+		ad.call("toggle_mute")
+	else:
+		GameSettings.toggle_muted(GameState, SaveManager, EventBus)
 	_refresh_texts()
 
 

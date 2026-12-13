@@ -14,6 +14,7 @@ var _lbl_tile: Label = null
 var _lbl_preset: Label = null
 var _lbl_dye: Label = null
 var _lbl_autosave: Label = null
+var _lbl_mute: Label = null
 var _lbl_hint: Label = null
 var _toast_panel: PanelContainer = null
 var _lbl_toast_title: Label = null
@@ -32,6 +33,8 @@ func _ready() -> void:
 	EventBus.autosave_completed.connect(_on_autosave_completed)
 	EventBus.unlock_toast_requested.connect(_on_unlock_toast_requested)
 	EventBus.game_mode_changed.connect(_on_game_mode_changed)
+	EventBus.mute_toggled.connect(_on_mute_state_changed)
+	EventBus.settings_changed.connect(_on_mute_state_changed)
 	refresh_all()
 
 
@@ -55,6 +58,7 @@ func refresh_all() -> void:
 		)
 	else:
 		_lbl_autosave.text = TranslationHelper.t(&"HUD_AUTOSAVE_READY")
+	_refresh_mute()
 
 
 func _refresh_mode_and_hint() -> void:
@@ -106,7 +110,7 @@ func _refresh_dye() -> void:
 func _build_hud_tree() -> void:
 	var root: Control = Control.new()
 	root.name = "HUDRoot"
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 
@@ -124,6 +128,8 @@ func _build_hud_tree() -> void:
 	_lbl_dye = _make_label(right_vbox, 15, Color(0.98, 0.88, 0.66))
 	_lbl_preset = _make_label(right_vbox, 14, Color(0.88, 0.92, 0.98))
 	_lbl_autosave = _make_label(right_vbox, 13, Color(0.68, 0.90, 0.76))
+	_lbl_mute = _make_label(right_vbox, 14, Color(0.99, 0.74, 0.44))
+	_lbl_mute.visible = false
 
 	var bottom_card: PanelContainer = _make_card(root, Vector2(0.0, -16.0), Control.PRESET_CENTER_BOTTOM)
 	bottom_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -156,8 +162,11 @@ func _make_card(parent: Control, pos_offset: Vector2, anchor_preset: Control.Lay
 	style.content_margin_bottom = 10.0
 	panel.add_theme_stylebox_override("panel", style)
 	parent.add_child(panel)
-	panel.set_anchors_preset(anchor_preset)
-	panel.position += pos_offset
+	panel.set_anchors_and_offsets_preset(anchor_preset)
+	panel.offset_left += pos_offset.x
+	panel.offset_right += pos_offset.x
+	panel.offset_top += pos_offset.y
+	panel.offset_bottom += pos_offset.y
 	return panel
 
 
@@ -212,17 +221,18 @@ func show_unlock_toast(title_text: String, body_text: String, duration: float = 
 	_toast_timer = maxf(0.5, duration)
 
 
-func is_toast_visible() -> bool:
-	return _toast_panel != null and _toast_panel.visible
+func is_toast_visible() -> bool: return _toast_panel != null and _toast_panel.visible
+func get_last_toast_text() -> String: return _last_toast_text
+func _on_unlock_toast_requested(title_text: String, body_text: String, _category: StringName) -> void: show_unlock_toast(title_text, body_text)
+func _on_game_mode_changed(_new_mode: int) -> void: _refresh_mode_and_hint()
+func _on_mute_state_changed(_arg: Variant = null) -> void: _refresh_mute()
+func is_mute_badge_visible() -> bool: return _lbl_mute != null and _lbl_mute.visible
+func get_mute_badge_text() -> String: return _lbl_mute.text if _lbl_mute != null else ""
+func get_mute_label() -> Label: return _lbl_mute
 
-
-func get_last_toast_text() -> String:
-	return _last_toast_text
-
-
-func _on_unlock_toast_requested(title_text: String, body_text: String, _category: StringName) -> void:
-	show_unlock_toast(title_text, body_text)
-
-
-func _on_game_mode_changed(_new_mode: int) -> void:
-	_refresh_mode_and_hint()
+func _refresh_mute() -> void:
+	if _lbl_mute == null: return
+	var ad: Node = get_node_or_null("/root/AudioDirector")
+	var muted: bool = bool(ad.call("is_muted")) if ad != null else GameSettings.is_muted(GameState)
+	_lbl_mute.text = TranslationHelper.t(&"HUD_MUTED_BADGE")
+	_lbl_mute.visible = muted

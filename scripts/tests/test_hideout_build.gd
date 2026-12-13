@@ -85,11 +85,12 @@ func _test_catalog_and_input(reg: ResourceRegistry, im: Node, th: Node) -> void:
 	var bindings: Dictionary = im.call("get_bindings", &"STANDARD_WASD") as Dictionary
 	for act: StringName in [&"action_hideout_build", &"action_rotate_furniture", &"action_stow_furniture", &"action_catalog_prev", &"action_catalog_next"]:
 		_assert(bindings.has(act), "InputManager binds " + String(act))
-	var uses_m: bool = false
+	_assert(bindings.get(&"action_toggle_mute", []) == [KEY_M], "InputManager binds action_toggle_mute exclusively to KEY_M")
+	var other_uses_m: bool = false
 	for k: Variant in bindings.keys():
-		if (bindings[k] as Array).has(KEY_M):
-			uses_m = true
-	_assert(not uses_m, "KEY_M remains reserved for Phase 4")
+		if k != &"action_toggle_mute" and (bindings[k] as Array).has(KEY_M):
+			other_uses_m = true
+	_assert(not other_uses_m, "No action other than action_toggle_mute uses KEY_M")
 
 
 func _test_grid_tiers_and_placement(reg: ResourceRegistry) -> void:

@@ -92,6 +92,8 @@ func close_modal() -> void:
 func cycle_tab(delta: int) -> void:
 	_active_tab_idx = posmod(_active_tab_idx + delta, TABS.size())
 	_selected_idx = 0
+	var bus: Node = _al("EventBus")
+	if bus != null: bus.emit_signal(&"sfx_requested", &"page_flip")
 	refresh_view()
 
 

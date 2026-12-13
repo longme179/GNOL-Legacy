@@ -4,6 +4,7 @@ extends RefCounted
 
 const SCHEMA_VERSION: int = 1
 const DEFAULT_SCREEN_SHAKE: bool = true
+const DEFAULT_MUTED: bool = false
 
 
 static func _coerce_bool(val: Variant, fallback: bool) -> bool:
@@ -31,6 +32,7 @@ static func ensure_in_meta(meta: Dictionary) -> Dictionary:
 	var cfg: Dictionary = raw as Dictionary if raw is Dictionary else {}
 	cfg["schema_version"] = SCHEMA_VERSION
 	cfg["screen_shake_enabled"] = _coerce_bool(cfg.get("screen_shake_enabled", DEFAULT_SCREEN_SHAKE), DEFAULT_SCREEN_SHAKE)
+	cfg["muted"] = _coerce_bool(cfg.get("muted", DEFAULT_MUTED), DEFAULT_MUTED)
 	meta["settings"] = cfg
 	return cfg
 
@@ -40,6 +42,7 @@ static func serialize_from_meta(meta: Dictionary) -> Dictionary:
 	return {
 		"schema_version": SCHEMA_VERSION,
 		"screen_shake_enabled": _coerce_bool(cfg.get("screen_shake_enabled", DEFAULT_SCREEN_SHAKE), DEFAULT_SCREEN_SHAKE),
+		"muted": _coerce_bool(cfg.get("muted", DEFAULT_MUTED), DEFAULT_MUTED),
 	}
 
 
@@ -79,3 +82,34 @@ static func set_screen_shake_enabled(gs: Variant, enabled: bool, sm: Node = null
 static func toggle_screen_shake(gs: Variant, sm: Node = null, bus: Node = null) -> bool:
 	var next_val: bool = not is_screen_shake_enabled(gs)
 	return set_screen_shake_enabled(gs, next_val, sm, bus)
+
+
+static func is_muted(meta_or_gs: Variant = null) -> bool:
+	var resolved: Variant = _resolve_meta(meta_or_gs)
+	if not (resolved is Dictionary):
+		return DEFAULT_MUTED
+	var meta: Dictionary = resolved as Dictionary
+	if meta.is_empty():
+		return DEFAULT_MUTED
+	var cfg: Dictionary = ensure_in_meta(meta)
+	return _coerce_bool(cfg.get("muted", DEFAULT_MUTED), DEFAULT_MUTED)
+
+
+static func set_muted(gs: Variant, muted: bool, sm: Node = null, bus: Node = null) -> bool:
+	var resolved: Variant = _resolve_meta(gs)
+	if not (resolved is Dictionary):
+		return muted
+	var meta: Dictionary = resolved as Dictionary
+	var cfg: Dictionary = ensure_in_meta(meta)
+	cfg["muted"] = muted
+	if sm != null and sm.has_method("save_meta_progression"):
+		sm.call("save_meta_progression")
+	if bus != null:
+		bus.emit_signal(&"settings_changed", cfg.duplicate(true))
+		bus.emit_signal(&"mute_toggled", muted)
+	return muted
+
+
+static func toggle_muted(gs: Variant, sm: Node = null, bus: Node = null) -> bool:
+	var next_val: bool = not is_muted(gs)
+	return set_muted(gs, next_val, sm, bus)

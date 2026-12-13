@@ -27,6 +27,11 @@ TurnManager="*res://scripts/autoload/turn_manager.gd"
 SaveManager="*res://scripts/autoload/save_manager.gd"
 TranslationHelper="*res://scripts/autoload/translation_helper.gd"
 AsyncClient="*res://scripts/autoload/async_client.gd"
+AudioDirector="*res://scripts/autoload/audio_director.gd"
+
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"
 
 [debug]
 

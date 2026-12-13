@@ -88,8 +88,11 @@ def check_1_phase2_regression() -> List[str]:
 def check_2_gdscript_guardrails() -> List[str]:
     errors = verify_phase2.check_2_gdscript_guardrails()
     im_path = REPO_ROOT / "scripts" / "autoload" / "input_manager.gd"
-    if im_path.is_file() and "KEY_M" in verify_phase0.strip_gdscript_comments(im_path.read_text(encoding="utf-8")):
-        errors.append("[Check 2] input_manager.gd must keep KEY_M reserved for Phase 4")
+    if im_path.is_file():
+        clean_im = verify_phase0.strip_gdscript_comments(im_path.read_text(encoding="utf-8"))
+        m_lines = [ln.strip() for ln in clean_im.splitlines() if "KEY_M" in ln]
+        if not m_lines or any("action_toggle_mute" not in ln for ln in m_lines):
+            errors.append("[Check 2] input_manager.gd must bind KEY_M exclusively to action_toggle_mute")
     return errors
 
 
