@@ -14,6 +14,7 @@ var _camera_rig: Node3D = null
 var _world_env: WorldEnvironment = null
 var _dir_light: DirectionalLight3D = null
 var _fill_light: OmniLight3D = null
+var _dust_motes: CozyDustMotes = null
 var _lbl_biome: Label = null
 var _lbl_chunk: Label = null
 var _lbl_poi: Label = null
@@ -32,6 +33,7 @@ func _ready() -> void:
 	_world_env = get_node_or_null("WorldEnvironment") as WorldEnvironment
 	_dir_light = get_node_or_null("DirectionalLight3D") as DirectionalLight3D
 	_fill_light = get_node_or_null("HearthFillLight") as OmniLight3D
+	_dust_motes = BiomeLightingDirector.ensure_dust_motes(self, Vector3(16.0, 1.5, 16.0))
 	_build_expedition_banner()
 
 	if not InputMap.has_action(&"move_north"):
@@ -66,12 +68,14 @@ func reset_expedition(seed_text: String = "") -> void:
 	if _streamer != null:
 		_streamer.configure(use_seed, _registry)
 		var chunk_data: Dictionary = _streamer.stream_around_world_cell(_player_world_cell)
-		_apply_biome_lighting(chunk_data)
+		BiomeLightingDirector.apply_biome_palette(_world_env, _dir_light, _fill_light, chunk_data.get("biome_def", {}) as Dictionary, _dust_motes)
 
 	if _player_actor != null:
 		_player_actor.position = GridCoords.cell_to_world(_player_world_cell, 0.0)
 	if _fill_light != null:
 		_fill_light.position = GridCoords.cell_to_world(_player_world_cell, 2.4)
+	if _dust_motes != null:
+		_dust_motes.position = GridCoords.cell_to_world(_player_world_cell, 1.5)
 	if _camera_rig != null and _camera_rig.has_method("snap_to_target"):
 		_camera_rig.call("snap_to_target")
 	_refresh_banner("")
@@ -114,7 +118,7 @@ func step_direction(step: Vector2i) -> bool:
 	var chunk_data: Dictionary = _streamer.stream_around_world_cell(_player_world_cell)
 	_animate_player_step(prev_cell, target_cell)
 	_commit_world_turn(&"move", target_cell, step)
-	_apply_biome_lighting(chunk_data)
+	BiomeLightingDirector.apply_biome_palette(_world_env, _dir_light, _fill_light, chunk_data.get("biome_def", {}) as Dictionary, _dust_motes)
 	_refresh_banner("")
 	return true
 
@@ -164,27 +168,14 @@ func _animate_player_step(from_cell: Vector2i, to_cell: Vector2i) -> void:
 	_move_tween.tween_property(_player_actor, "position", to_world, HOP_DURATION * 0.5)
 	if _fill_light != null:
 		_fill_light.position = Vector3(to_world.x, 2.4, to_world.z)
+	if _dust_motes != null:
+		_dust_motes.position = Vector3(to_world.x, 1.5, to_world.z)
 
 
 func _on_chunk_loaded(_chunk_coord: Vector2i, _biome_id: StringName) -> void:
 	if _streamer != null:
-		_apply_biome_lighting(_streamer.get_active_chunk_data())
-
-
-func _apply_biome_lighting(chunk_data: Dictionary) -> void:
-	var biome_def: Dictionary = chunk_data.get("biome_def", {}) as Dictionary
-	var pal: Dictionary = biome_def.get("ambient_palette", {}) as Dictionary
-	if pal.is_empty():
-		return
-	if _world_env != null and _world_env.environment != null:
-		_world_env.environment.background_color = Color.html(str(pal.get("background_color", "#1C2421")))
-		_world_env.environment.ambient_light_color = Color.html(str(pal.get("ambient_color", "#CFE4C2")))
-		_world_env.environment.ambient_light_energy = float(pal.get("ambient_energy", 0.58))
-	if _dir_light != null:
-		_dir_light.light_color = Color.html(str(pal.get("directional_color", "#FFEEC8")))
-		_dir_light.light_energy = float(pal.get("directional_energy", 1.15))
-	if _fill_light != null:
-		_fill_light.light_color = Color.html(str(pal.get("fill_color", "#FFD28F")))
+		var chunk_data: Dictionary = _streamer.get_active_chunk_data()
+		BiomeLightingDirector.apply_biome_palette(_world_env, _dir_light, _fill_light, chunk_data.get("biome_def", {}) as Dictionary, _dust_motes)
 
 
 func _build_expedition_banner() -> void:

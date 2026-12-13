@@ -45,6 +45,7 @@ func _ready() -> void:
 	var bus: Node = HideoutPropBuilder.al(self, "EventBus")
 	if bus != null: bus.emit_signal(&"game_mode_changed", MODE_EXPLORATION); bus.connect(&"actor_moved", _on_actor_moved)
 	HideoutPropBuilder.build_floor_and_walls(_floor_root, grid_manager); _rebuild_props()
+	apply_lighting_preset(&"dusk")
 	if _build_cursor != null:
 		_build_cursor.setup(grid_manager); _build_cursor.layout_changed.connect(_on_layout_changed)
 		_build_cursor.cursor_updated.connect(_on_cursor_updated); _build_cursor.build_exit_requested.connect(exit_build_mode)
@@ -129,6 +130,9 @@ func exit_visit_mode(navigate_back: bool = false) -> void:
 	if _visitor_ctrl != null: _visitor_ctrl.exit_visit_mode(navigate_back)
 func publish_hideout() -> bool: return _visitor_ctrl != null and _visitor_ctrl.publish_own_hideout()
 func is_inspecting() -> bool: return _catalog_bar != null and _catalog_bar.is_inspection_visible()
+func apply_lighting_preset(preset_id: StringName = &"dusk") -> void:
+	BiomeLightingDirector.ensure_dust_motes(self, Vector3(6.0, 1.4, 6.0))
+	BiomeLightingDirector.apply_hideout_time_of_day(self, preset_id)
 
 
 func apply_visited_layout(snap: Dictionary) -> void:

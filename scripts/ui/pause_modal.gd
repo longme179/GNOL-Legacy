@@ -17,6 +17,7 @@ var _lbl_live_preset: Label = null
 var _btn_resume: Button = null
 var _btn_cycle_dye: Button = null
 var _btn_toggle_keys: Button = null
+var _btn_toggle_shake: Button = null
 var _btn_force_save: Button = null
 var _btn_hall_of_fame: Button = null
 
@@ -28,6 +29,7 @@ func _ready() -> void:
 	EventBus.pause_toggled.connect(_on_pause_toggled)
 	EventBus.dye_palette_changed.connect(_on_live_setting_changed_dye)
 	EventBus.input_preset_changed.connect(_on_live_setting_changed_preset)
+	EventBus.settings_changed.connect(_on_live_setting_changed_settings)
 	_apply_open_state(GameState.is_paused())
 
 
@@ -94,10 +96,11 @@ func _build_modal_ui() -> void:
 	_btn_resume = _make_action_button(vbox, &"PAUSE_BTN_RESUME", _on_resume_pressed)
 	_btn_cycle_dye = _make_action_button(vbox, &"PAUSE_BTN_CYCLE_DYE", _on_cycle_dye_pressed)
 	_btn_toggle_keys = _make_action_button(vbox, &"PAUSE_BTN_TOGGLE_KEYS", _on_toggle_keys_pressed)
+	_btn_toggle_shake = _make_action_button(vbox, &"PAUSE_BTN_SHAKE_ON", _on_toggle_shake_pressed)
 	_btn_force_save = _make_action_button(vbox, &"PAUSE_BTN_FORCE_SAVE", _on_force_save_pressed)
 	_btn_hall_of_fame = _make_action_button(vbox, &"PAUSE_BTN_HALL_OF_FAME", _on_hall_of_fame_pressed)
 
-	var buttons: Array[Button] = [_btn_resume, _btn_cycle_dye, _btn_toggle_keys, _btn_force_save, _btn_hall_of_fame]
+	var buttons: Array[Button] = [_btn_resume, _btn_cycle_dye, _btn_toggle_keys, _btn_toggle_shake, _btn_force_save, _btn_hall_of_fame]
 	FocusGuard.wire_vertical_focus_loop(buttons)
 	_refresh_texts()
 
@@ -112,6 +115,8 @@ func _refresh_texts() -> void:
 	_btn_resume.text = TranslationHelper.t(&"PAUSE_BTN_RESUME")
 	_btn_cycle_dye.text = TranslationHelper.t(&"PAUSE_BTN_CYCLE_DYE")
 	_btn_toggle_keys.text = TranslationHelper.t(&"PAUSE_BTN_TOGGLE_KEYS")
+	var shake_on: bool = GameSettings.is_screen_shake_enabled(GameState)
+	_btn_toggle_shake.text = TranslationHelper.t(&"PAUSE_BTN_SHAKE_ON" if shake_on else &"PAUSE_BTN_SHAKE_OFF")
 	_btn_force_save.text = TranslationHelper.t(&"PAUSE_BTN_FORCE_SAVE")
 	_btn_hall_of_fame.text = TranslationHelper.t(&"PAUSE_BTN_HALL_OF_FAME")
 
@@ -191,6 +196,15 @@ func _on_live_setting_changed_preset(_preset_id: StringName) -> void:
 		_refresh_texts()
 
 
+func _on_live_setting_changed_settings(_settings: Dictionary) -> void:
+	if visible:
+		_refresh_texts()
+
+
+func get_shake_toggle_button() -> Button:
+	return _btn_toggle_shake
+
+
 func _on_resume_pressed() -> void:
 	TurnManager.set_paused(false)
 
@@ -201,6 +215,11 @@ func _on_cycle_dye_pressed() -> void:
 
 func _on_toggle_keys_pressed() -> void:
 	InputManager.toggle_preset()
+
+
+func _on_toggle_shake_pressed() -> void:
+	GameSettings.toggle_screen_shake(GameState, SaveManager, EventBus)
+	_refresh_texts()
 
 
 func _on_force_save_pressed() -> void:

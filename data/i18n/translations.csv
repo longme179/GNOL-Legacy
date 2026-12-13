@@ -998,3 +998,5 @@ HIDEOUT_PUBLISH_BTN,Publish Hideout Snapshot (D1)
 HIDEOUT_STATUS_PUBLISHED,"Published Hideout! Share Code: {code}"
 HIDEOUT_STATUS_PUBLISH_QUEUED,Offline: Hideout snapshot queued for upload.
 HIDEOUT_ERR_PUBLISH_FAILED,Failed to publish Hideout snapshot ({error}).
+PAUSE_BTN_SHAKE_ON,Screen Shake: ON
+PAUSE_BTN_SHAKE_OFF,Screen Shake: OFF

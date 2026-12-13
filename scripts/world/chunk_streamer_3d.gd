@@ -24,7 +24,7 @@ var run_seed: String = OverworldGenerator.DEFAULT_RUN_SEED
 var generator: OverworldGenerator = null
 var active_chunk_coord: Vector2i = Vector2i(999999, 999999)
 var _chunk_cache: Dictionary = {} # Vector2i -> Dictionary
-var _mat_cache: Dictionary = {} # StringName -> StandardMaterial3D
+var _mat_cache: Dictionary = {} # StringName -> Material
 var _floor_mesh: PlaneMesh = null
 var _pillar_mesh: BoxMesh = null
 var _wall_mesh: BoxMesh = null
@@ -182,7 +182,7 @@ func _rebuild_multimeshes(chunk_data: Dictionary) -> void:
 		_spawn_multimesh("Obstacles_SolidWall", _wall_mesh, _get_material(&"solid_wall"), wall_positions, true)
 
 
-func _spawn_multimesh(node_name: String, mesh: Mesh, mat: StandardMaterial3D, positions: Array, cast_shadow: bool) -> void:
+func _spawn_multimesh(node_name: String, mesh: Mesh, mat: Material, positions: Array, cast_shadow: bool) -> void:
 	var mm: MultiMesh = MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = mesh
@@ -209,16 +209,24 @@ func _resolve_floor_visual_key(tile: TileState) -> StringName:
 	return &"stone_floor"
 
 
-func _get_material(key: StringName) -> StandardMaterial3D:
+func _get_material(key: StringName) -> Material:
 	if _mat_cache.has(key):
-		return _mat_cache[key] as StandardMaterial3D
+		return _mat_cache[key] as Material
 	var tex_path: String = str(TILE_TEXTURE_PATHS.get(key, TILE_TEXTURE_PATHS[&"stone_floor"]))
 	var tex: Texture2D = load(tex_path) as Texture2D
+	if key == &"shallow_water" or key == &"deep_water":
+		var w_shader: Shader = load(ArenaGridBatcher.WATER_SHADER_PATH) as Shader
+		var w_mat: ShaderMaterial = ShaderMaterial.new()
+		w_mat.shader = w_shader
+		w_mat.set_shader_parameter("albedo_texture", tex)
+		w_mat.set_shader_parameter("tint_color", Color(0.68, 0.82, 0.95, 1.0) if key == &"deep_water" else Color(1.0, 1.0, 1.0, 1.0))
+		_mat_cache[key] = w_mat
+		return w_mat
 	var mat: StandardMaterial3D = StandardMaterial3D.new()
 	mat.albedo_texture = tex
 	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	mat.roughness = 0.25 if key == &"shallow_water" or key == &"sheet_ice" else 0.90
-	mat.metallic = 0.10 if key == &"shallow_water" or key == &"sheet_ice" else 0.0
+	mat.roughness = 0.25 if key == &"sheet_ice" else 0.90
+	mat.metallic = 0.10 if key == &"sheet_ice" else 0.0
 	if key == &"solid_wall":
 		mat.albedo_color = Color(0.72, 0.72, 0.78, 1.0)
 	_mat_cache[key] = mat

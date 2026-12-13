@@ -97,6 +97,11 @@ static func prepare_fresh_combat_scene(ctx: Node) -> void:
 	var foreign_origin: bool = origin != &"" and origin != &"phase1_combat_arena"
 	if was_ended or had_daily or has_rift or foreign_origin:
 		reset_combat_session(gs, tm, sm)
+	if ctx is Node3D:
+		var ctx3d: Node3D = ctx as Node3D
+		BiomeLightingDirector.ensure_dust_motes(ctx3d, Vector3(5.5, 1.4, 5.5))
+		BiomeLightingDirector.apply_preset(ctx3d, &"arena_tactical")
+		CombatVfxPool.ensure_in_scene(ctx3d, ctx3d.get_node_or_null("ArenaTiles") as Node3D)
 
 
 static func mark_handled(ctx: Node) -> void:
@@ -184,6 +189,8 @@ static func sync_visuals(
 	if pipe == null:
 		return
 	ArenaWaveBuilder.sync_grid_visuals(tiles_root, pipe.grid, tex_cache, mat_cache)
+	if tiles_root != null and tiles_root.get_parent() is Node3D:
+		CombatVfxPool.ensure_in_scene(tiles_root.get_parent() as Node3D, tiles_root)
 	if enemy_scene != null:
 		ArenaWaveBuilder.sync_enemy_nodes(actors_root, enemy_scene, pipe.actors, pipe.locked_intents, enemy_nodes)
 	var player: CombatActorState = pipe.get_player()

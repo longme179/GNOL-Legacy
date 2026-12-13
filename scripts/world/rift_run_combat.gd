@@ -89,8 +89,9 @@ static func on_floor_cleared(ctx: Node, pipe: CombatTurnPipeline, floor_data: Di
 
 
 static func cache_nodes(root: Node3D) -> Dictionary:
+	var tiles_node: Node3D = root.get_node_or_null("ArenaTiles") as Node3D
 	return {
-		"tiles": root.get_node_or_null("ArenaTiles") as Node3D,
+		"tiles": tiles_node,
 		"actors": root.get_node_or_null("ArenaActors") as Node3D,
 		"player": root.get_node_or_null("PlayerActor") as Node3D,
 		"telegraph": root.get_node_or_null("TelegraphOverlay3D") as TelegraphOverlay3D,
@@ -103,23 +104,19 @@ static func cache_nodes(root: Node3D) -> Dictionary:
 		"world_env": root.get_node_or_null("WorldEnvironment") as WorldEnvironment,
 		"dir_light": root.get_node_or_null("DirectionalLight3D") as DirectionalLight3D,
 		"fill_light": root.get_node_or_null("HearthFillLight") as OmniLight3D,
+		"dust_motes": BiomeLightingDirector.ensure_dust_motes(root, Vector3(5.5, 1.4, 5.5)),
+		"vfx_pool": CombatVfxPool.ensure_in_scene(root, tiles_node),
 	}
 
 
 static func apply_floor_lighting(nodes: Dictionary, floor_data: Dictionary) -> void:
-	var pal: Dictionary = (floor_data.get("biome_def", {}) as Dictionary).get("ambient_palette", {}) as Dictionary
-	if pal.is_empty():
-		return
-	var world_env: WorldEnvironment = nodes.get("world_env", null) as WorldEnvironment
-	var dir_light: DirectionalLight3D = nodes.get("dir_light", null) as DirectionalLight3D
-	var fill_light: OmniLight3D = nodes.get("fill_light", null) as OmniLight3D
-	if world_env != null and world_env.environment != null:
-		world_env.environment.background_color = Color.html(str(pal.get("background_color", "#14111A")))
-		world_env.environment.ambient_light_color = Color.html(str(pal.get("ambient_color", "#E6D8C8")))
-	if dir_light != null:
-		dir_light.light_color = Color.html(str(pal.get("directional_color", "#FFEEC8")))
-	if fill_light != null:
-		fill_light.light_color = Color.html(str(pal.get("fill_color", "#FFD28F")))
+	BiomeLightingDirector.apply_biome_palette(
+		nodes.get("world_env", null) as WorldEnvironment,
+		nodes.get("dir_light", null) as DirectionalLight3D,
+		nodes.get("fill_light", null) as OmniLight3D,
+		floor_data.get("biome_def", {}) as Dictionary,
+		nodes.get("dust_motes", null) as Node
+	)
 
 
 static func clear_enemy_nodes(enemy_nodes: Dictionary) -> void:

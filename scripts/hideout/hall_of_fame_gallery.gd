@@ -47,6 +47,8 @@ func _ready() -> void:
 		_paper_doll_rig.apply_facing(GridCoords.DIR_NORTH)
 	HallOfFameStatueBuilder.build_guild_floor(_floor_root)
 	_plinths = HallOfFameStatueBuilder.build_statue_plinths(_statues_root)
+	BiomeLightingDirector.ensure_dust_motes(self, Vector3(6.0, 1.4, 6.0))
+	BiomeLightingDirector.apply_preset(self, &"guild_library")
 	var bus: Node = HideoutPropBuilder.al(self, "EventBus")
 	if bus != null:
 		bus.emit_signal(&"game_mode_changed", 0)

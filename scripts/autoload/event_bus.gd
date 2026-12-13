@@ -91,3 +91,6 @@ signal hideout_visit_changed(is_visiting: bool, share_code: String)
 
 ## Emitted by AsyncVisitorController when a Cozy Commendation succeeds.
 signal hideout_commendation_sent(share_code: String, emote_tag: String, count: int)
+
+## Emitted by GameSettings when player settings (e.g. screen shake, audio) change.
+signal settings_changed(settings: Dictionary)

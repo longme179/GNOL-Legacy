@@ -11,32 +11,141 @@ extends Node3D
 @export var pitch_degrees: float = -38.0
 @export var camera_fov: float = 35.0
 @export var follow_speed: float = 10.0
+@export var shake_enabled: bool = true
+@export var shake_decay: float = 3.2
+@export var max_shake_offset: Vector3 = Vector3(0.16, 0.11, 0.08)
+@export var max_shake_roll_deg: float = 0.45
 
 var _camera: Camera3D = null
 var _target: Node3D = null
+var _trauma: float = 0.0
+var _shake_time: float = 0.0
 
 
 func _ready() -> void:
 	_resolve_camera()
 	_resolve_target()
 	snap_to_target()
+	_sync_settings_and_signals()
 
 
 func _process(delta: float) -> void:
 	if _target == null:
 		_resolve_target()
-		if _target == null:
-			return
-	var desired: Vector3 = Vector3(_target.global_position.x, 0.0, _target.global_position.z)
-	var blend: float = 1.0 - exp(-follow_speed * delta)
-	global_position = global_position.lerp(desired, clampf(blend, 0.0, 1.0))
+	if _target != null:
+		var desired: Vector3 = Vector3(_target.global_position.x, 0.0, _target.global_position.z)
+		var blend: float = 1.0 - exp(-follow_speed * delta)
+		global_position = global_position.lerp(desired, clampf(blend, 0.0, 1.0))
+	step_shake(delta)
+
+
+func add_trauma(amount: float) -> void:
+	if not shake_enabled:
+		_trauma = 0.0
+		_reset_camera_shake()
+		return
+	_trauma = clampf(_trauma + maxf(0.0, amount), 0.0, 1.0)
+
+
+func trigger_micro_shake(intensity: float = 0.25) -> void:
+	add_trauma(intensity)
+
+
+func set_shake_enabled(enabled: bool) -> void:
+	shake_enabled = enabled
+	if not shake_enabled:
+		_trauma = 0.0
+		_reset_camera_shake()
+
+
+func get_trauma() -> float:
+	return _trauma
+
+
+func get_camera() -> Camera3D:
+	return _camera
+
+
+func step_shake(delta: float) -> void:
+	if _camera == null:
+		return
+	if not shake_enabled or _trauma <= 0.0:
+		if _trauma != 0.0:
+			_trauma = 0.0
+		_reset_camera_shake()
+		return
+	var real_dt: float = delta / maxf(Engine.time_scale, 0.0001)
+	_trauma = maxf(_trauma - shake_decay * real_dt, 0.0)
+	if _trauma <= 0.0:
+		_trauma = 0.0
+		_reset_camera_shake()
+		return
+	_shake_time += real_dt * 30.0
+	var shake: float = _trauma * _trauma
+	var ox: float = max_shake_offset.x * shake * sin(_shake_time * 1.7)
+	var oy: float = max_shake_offset.y * shake * sin(_shake_time * 2.3)
+	var oz: float = max_shake_offset.z * shake * sin(_shake_time * 1.3)
+	var roll: float = max_shake_roll_deg * shake * sin(_shake_time * 1.1)
+	_camera.position = camera_offset + Vector3(ox, oy, oz)
+	_camera.rotation_degrees = Vector3(pitch_degrees, 0.0, roll)
+
+
+func _reset_camera_shake() -> void:
+	if _camera == null:
+		return
+	_camera.position = camera_offset
+	_camera.rotation_degrees = Vector3(pitch_degrees, 0.0, 0.0)
+
+
+func _sync_settings_and_signals() -> void:
+	var gs: Node = get_node_or_null("/root/GameState") if is_inside_tree() else null
+	if gs != null:
+		set_shake_enabled(GameSettings.is_screen_shake_enabled(gs))
+	var bus: Node = get_node_or_null("/root/EventBus") if is_inside_tree() else null
+	if bus == null:
+		return
+	if bus.has_signal(&"settings_changed"):
+		var cb_cfg: Callable = Callable(self, "_on_settings_changed")
+		if not bus.is_connected(&"settings_changed", cb_cfg):
+			bus.connect(&"settings_changed", cb_cfg)
+	if bus.has_signal(&"combat_turn_resolved"):
+		var cb_turn: Callable = Callable(self, "_on_combat_turn_resolved")
+		if not bus.is_connected(&"combat_turn_resolved", cb_turn):
+			bus.connect(&"combat_turn_resolved", cb_turn)
+
+
+func _on_settings_changed(settings: Dictionary) -> void:
+	set_shake_enabled(bool(settings.get("screen_shake_enabled", true)))
+
+
+func _on_combat_turn_resolved(report: Dictionary) -> void:
+	if not shake_enabled:
+		return
+	var raw_events: Variant = report.get("events", [])
+	if not (raw_events is Array):
+		return
+	var total_trauma: float = 0.0
+	for ev_var: Variant in raw_events as Array:
+		if not (ev_var is Dictionary):
+			continue
+		var ev_type: String = str((ev_var as Dictionary).get("type", ""))
+		if ev_type in ["displacement_wall_slam", "displacement_pillar_slam", "displacement_pillar_toppled", "pillar_crush", "displacement_unit_collision"]:
+			total_trauma += 0.28
+		elif ev_type in ["lightning_hit", "lightning_arc", "oil_ignited", "tile_reaction", "rune_triggered", "rune_storm_arc", "firestorm_spread", "mortar_hit"]:
+			total_trauma += 0.20
+		elif ev_type == "player_skill_hit":
+			total_trauma += 0.14
+	if total_trauma > 0.0:
+		add_trauma(minf(total_trauma, 0.50))
 
 
 func snap_to_target() -> void:
 	if _target != null:
 		global_position = Vector3(_target.global_position.x, 0.0, _target.global_position.z)
 	else:
-		global_position = GridCoords.cell_to_world(GameState.player_cell, 0.0)
+		var gs: Node = get_node_or_null("/root/GameState") if is_inside_tree() else null
+		var pcell: Vector2i = (gs.get("player_cell") as Vector2i) if gs != null else Vector2i.ZERO
+		global_position = GridCoords.cell_to_world(pcell, 0.0)
 
 
 func _resolve_camera() -> void:

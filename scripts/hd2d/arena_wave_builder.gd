@@ -133,39 +133,7 @@ static func evaluate_battle_state(pipe: CombatTurnPipeline, enemy_defs: Dictiona
 
 
 static func sync_grid_visuals(arena_tiles_root: Node3D, grid: TacticalGrid, tex_cache: Dictionary, mat_cache: Dictionary) -> void:
-	if arena_tiles_root == null or grid == null:
-		return
-	for child: Node in arena_tiles_root.get_children():
-		arena_tiles_root.remove_child(child)
-		child.queue_free()
-	var plane: PlaneMesh = PlaneMesh.new()
-	plane.size = Vector2(GridCoords.TILE_SIZE, GridCoords.TILE_SIZE)
-	var pillar_box: BoxMesh = BoxMesh.new()
-	pillar_box.size = Vector3(0.82, 1.15, 0.82)
-	var rubble_box: BoxMesh = BoxMesh.new()
-	rubble_box.size = Vector3(0.76, 0.34, 0.76)
-
-	for tile: TileState in grid.cells:
-		var floor_key: StringName = tile.base_terrain
-		if floor_key == &"ruin_pillar" or floor_key == &"rubble_low_cover":
-			floor_key = &"stone_floor"
-		var floor_inst: MeshInstance3D = MeshInstance3D.new()
-		floor_inst.mesh = plane
-		floor_inst.material_override = _get_tile_mat(floor_key, tex_cache, mat_cache, false)
-		floor_inst.position = GridCoords.cell_to_world(tile.coords, -0.05 if tile.base_terrain == &"chasm_pit" else 0.0)
-		arena_tiles_root.add_child(floor_inst)
-
-		if tile.surface_state != &"" and tile.surface_state != &"none":
-			var surf_inst: MeshInstance3D = MeshInstance3D.new()
-			surf_inst.mesh = plane
-			surf_inst.material_override = _get_tile_mat(tile.surface_state, tex_cache, mat_cache, true)
-			surf_inst.position = GridCoords.cell_to_world(tile.coords, 0.01)
-			arena_tiles_root.add_child(surf_inst)
-
-		if tile.base_terrain == &"ruin_pillar":
-			_add_obstacle_box(arena_tiles_root, pillar_box, tile.coords, 0.575, _get_tile_mat(&"ruin_pillar", tex_cache, mat_cache, false))
-		elif tile.base_terrain == &"rubble_low_cover":
-			_add_obstacle_box(arena_tiles_root, rubble_box, tile.coords, 0.17, _get_tile_mat(&"rubble_low_cover", tex_cache, mat_cache, false))
+	ArenaGridBatcher.sync_grid_visuals(arena_tiles_root, grid, tex_cache, mat_cache, TILE_TEXTURE_PATHS)
 
 
 static func sync_enemy_nodes(
@@ -203,30 +171,3 @@ static func _find_spawn_cell(grid: TacticalGrid, preferred: Vector2i, is_flying:
 	if pref_tile != null and pref_tile.is_walkable(is_flying) and grid.get_occupant(preferred) == &"":
 		return preferred
 	return DisplacementHazards.find_nearest_walkable_land_cell(grid, preferred, false)
-
-
-static func _add_obstacle_box(parent: Node3D, mesh: BoxMesh, cell: Vector2i, y: float, mat: StandardMaterial3D) -> void:
-	var inst: MeshInstance3D = MeshInstance3D.new()
-	inst.mesh = mesh
-	inst.material_override = mat
-	inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-	inst.position = GridCoords.cell_to_world(cell, y)
-	parent.add_child(inst)
-
-
-static func _get_tile_mat(key: StringName, tex_cache: Dictionary, mat_cache: Dictionary, is_overlay: bool) -> StandardMaterial3D:
-	var cache_key: String = "%s:%s" % [String(key), "1" if is_overlay else "0"]
-	if mat_cache.has(cache_key):
-		return mat_cache[cache_key] as StandardMaterial3D
-	var path: String = str(TILE_TEXTURE_PATHS.get(key, TILE_TEXTURE_PATHS[&"stone_floor"]))
-	if not tex_cache.has(path):
-		tex_cache[path] = load(path) as Texture2D
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.albedo_texture = tex_cache[path] as Texture2D
-	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	mat.roughness = 0.25 if key == &"shallow_water" else 0.88
-	if is_overlay:
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.albedo_color = Color(1.0, 1.0, 1.0, 0.86)
-	mat_cache[cache_key] = mat
-	return mat
