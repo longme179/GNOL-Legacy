@@ -20,6 +20,9 @@ var device_token: String = ""
 var recovery_code: String = ""
 var share_code: String = ""
 var last_daily_payload: Dictionary = {}
+var last_leaderboard_error: String = ""
+var last_hideout_error: String = ""
+var last_commend_error: String = ""
 var offline_queue: Array[Dictionary] = []
 var _flushing_queue: bool = false
 var _flush_success_count: int = 0
@@ -61,16 +64,19 @@ func submit_run(payload: Dictionary) -> void:
 
 
 func fetch_leaderboard(category: String = "DAILY_SEED", seed_date: String = "", limit: int = 50) -> void:
-	if base_url.is_empty(): leaderboard_received.emit(category, []); return
+	if base_url.is_empty(): last_leaderboard_error = "OFFLINE"; leaderboard_received.emit(category, []); return
+	last_leaderboard_error = ""
 	var path: String = "/api/v1/leaderboard?category=%s&limit=%d" % [category.uri_encode(), clampi(limit, 1, 100)]
 	if not seed_date.strip_edges().is_empty(): path += "&seed_date=%s" % seed_date.strip_edges().uri_encode()
 	_send_json_request(HTTPClient.Method.METHOD_GET, path, {}, &"leaderboard", {"category": category})
 
 
 func fetch_hideout(p_share_code: String) -> void:
-	var clean_code: String = p_share_code.strip_edges().uri_encode()
-	if base_url.is_empty() or clean_code.is_empty(): hideout_received.emit(p_share_code, {}); return
-	_send_json_request(HTTPClient.Method.METHOD_GET, "/api/v1/hideout/%s" % clean_code, {}, &"fetch_hideout", {"share_code": p_share_code})
+	var norm_code: String = p_share_code.strip_edges().to_upper()
+	if base_url.is_empty(): last_hideout_error = "OFFLINE"; hideout_received.emit(norm_code, {}); return
+	if norm_code.is_empty(): last_hideout_error = "INVALID_SHARE_CODE"; hideout_received.emit(norm_code, {}); return
+	last_hideout_error = ""
+	_send_json_request(HTTPClient.Method.METHOD_GET, "/api/v1/hideout/%s" % norm_code.uri_encode(), {}, &"fetch_hideout", {"share_code": norm_code})
 
 
 func publish_hideout(snapshot: Dictionary) -> void:
@@ -82,14 +88,20 @@ func publish_hideout(snapshot: Dictionary) -> void:
 
 
 func commend_hideout(p_share_code: String, emote_tag: String = "COZY_TEA") -> void:
-	var clean_code: String = p_share_code.strip_edges().uri_encode()
-	if clean_code.is_empty(): hideout_commended.emit(false, p_share_code, false, 0); return
-	var path: String = "/api/v1/hideout/%s/commend" % clean_code
-	var body: Dictionary = AsyncClientHelper.build_commend_body(player_id, emote_tag)
+	var norm_code: String = p_share_code.strip_edges().to_upper()
+	var norm_emote: String = AsyncClientHelper.normalize_emote_tag(emote_tag)
+	if norm_code.is_empty(): last_commend_error = "INVALID_SHARE_CODE"; hideout_commended.emit(false, norm_code, false, 0); return
+	if not share_code.is_empty() and norm_code == share_code: last_commend_error = "CANNOT_COMMEND_OWN_HIDEOUT"; hideout_commended.emit(false, norm_code, false, 0); return
+	if AsyncClientHelper.has_commended_today(norm_code): last_commend_error = "ALREADY_COMMENDED_TODAY"; hideout_commended.emit(false, norm_code, false, 0); return
+	var path: String = "/api/v1/hideout/%s/commend" % norm_code.uri_encode()
+	var body: Dictionary = AsyncClientHelper.build_commend_body(player_id, norm_emote)
 	if base_url.is_empty():
-		AsyncClientHelper.enqueue_item(offline_queue, "POST", path, body, &"commend", _flushing_queue)
-		hideout_commended.emit(false, p_share_code, false, 0); return
-	_send_json_request(HTTPClient.Method.METHOD_POST, path, body, &"commend", {"share_code": p_share_code})
+		AsyncClientHelper.record_commendation_today(norm_code, norm_emote)
+		if not _has_queued_commend(path):
+			AsyncClientHelper.enqueue_item(offline_queue, "POST", path, body, &"commend", _flushing_queue)
+		last_commend_error = "OFFLINE_QUEUED"; hideout_commended.emit(false, norm_code, false, 0); return
+	last_commend_error = ""
+	_send_json_request(HTTPClient.Method.METHOD_POST, path, body, &"commend", {"share_code": norm_code, "emote_tag": norm_emote})
 
 
 func flush_offline_queue() -> int:
@@ -108,7 +120,7 @@ func _dispatch_next_queued_item() -> void:
 	var method: HTTPClient.Method = HTTPClient.Method.METHOD_PUT if str(entry.get("method", "POST")).to_upper() == "PUT" else HTTPClient.Method.METHOD_POST
 	var path: String = str(entry.get("path", ""))
 	var tag: StringName = StringName(str(entry.get("tag", AsyncClientHelper.infer_tag_from_path(path))))
-	_send_json_request(method, path, entry.get("payload", {}) as Dictionary, tag, {"from_flush": true, "share_code": ""})
+	_send_json_request(method, path, entry.get("payload", {}) as Dictionary, tag, {"from_flush": true, "share_code": AsyncClientHelper.infer_share_code_from_path(path)})
 
 
 func _send_json_request(method: HTTPClient.Method, path: String, body_dict: Dictionary, tag: StringName, meta: Dictionary) -> void:
@@ -144,15 +156,21 @@ func _apply_success(tag: StringName, parsed: Dictionary, req_body: Dictionary, m
 			player_registered.emit(true, parsed)
 		&"submit_run": run_submitted.emit(true, parsed)
 		&"leaderboard":
+			last_leaderboard_error = ""
 			var entries: Variant = parsed.get("entries", [])
 			leaderboard_received.emit(str(meta.get("category", "DAILY_SEED")), entries as Array if entries is Array else [])
-		&"fetch_hideout": hideout_received.emit(str(meta.get("share_code", "")), parsed)
+		&"fetch_hideout":
+			last_hideout_error = ""
+			hideout_received.emit(str(meta.get("share_code", "")), parsed)
 		&"publish_hideout":
 			var sc: String = str(parsed.get("share_code", ""))
 			if not sc.is_empty(): share_code = sc; AsyncClientHelper.save_identity(get_identity_summary())
 			hideout_published.emit(true, sc)
 		&"commend":
+			last_commend_error = ""
 			var sc: String = str(parsed.get("share_code", meta.get("share_code", "")))
+			var emote_used: String = str(parsed.get("emote_tag", req_body.get("emote_tag", "COZY_TEA")))
+			AsyncClientHelper.record_commendation_today(sc, emote_used, str(parsed.get("commended_utc_date", "")))
 			hideout_commended.emit(true, sc, bool(parsed.get("newly_commended", false)), int(parsed.get("commendations_count", 0)))
 
 
@@ -164,15 +182,21 @@ func _handle_failure(result: int, response_code: int, body_text: String, tag: St
 	var from_flush: bool = bool(meta.get("from_flush", false))
 	err_resp["queued_offline"] = retryable
 	if not from_flush and retryable:
-		AsyncClientHelper.enqueue_item(offline_queue, "PUT" if method == HTTPClient.Method.METHOD_PUT else "POST", path, req_body, tag, _flushing_queue)
+		if tag != &"commend" or not _has_queued_commend(path):
+			AsyncClientHelper.enqueue_item(offline_queue, "PUT" if method == HTTPClient.Method.METHOD_PUT else "POST", path, req_body, tag, _flushing_queue)
+	var err_code: String = str(err_resp.get("error", "NETWORK_ERROR"))
+	if tag == &"commend" and not from_flush and retryable:
+		var sc: String = str(meta.get("share_code", ""))
+		AsyncClientHelper.record_commendation_today(sc, str(meta.get("emote_tag", req_body.get("emote_tag", "COZY_TEA"))))
+		err_code = "OFFLINE_QUEUED"
 	match tag:
 		&"daily_seed": _emit_offline_daily()
 		&"register": player_registered.emit(false, err_resp)
 		&"submit_run": run_submitted.emit(false, err_resp)
-		&"leaderboard": leaderboard_received.emit(str(meta.get("category", "DAILY_SEED")), [])
-		&"fetch_hideout": hideout_received.emit(str(meta.get("share_code", "")), {})
+		&"leaderboard": last_leaderboard_error = err_code; leaderboard_received.emit(str(meta.get("category", "DAILY_SEED")), [])
+		&"fetch_hideout": last_hideout_error = err_code; hideout_received.emit(str(meta.get("share_code", "")), {})
 		&"publish_hideout": hideout_published.emit(false, "")
-		&"commend": hideout_commended.emit(false, str(meta.get("share_code", "")), false, 0)
+		&"commend": last_commend_error = err_code; hideout_commended.emit(false, str(meta.get("share_code", "")), false, 0)
 	if from_flush:
 		if not retryable and not offline_queue.is_empty():
 			offline_queue.pop_front(); AsyncClientHelper.save_offline_queue(offline_queue); _dispatch_next_queued_item()
@@ -190,3 +214,9 @@ func _reload_identity_from_disk() -> void:
 	var id_dict: Dictionary = AsyncClientHelper.load_or_create_identity()
 	player_id = str(id_dict.get("player_id", "")); device_token = str(id_dict.get("device_token", ""))
 	recovery_code = str(id_dict.get("recovery_code", "")); share_code = str(id_dict.get("share_code", ""))
+
+
+func _has_queued_commend(path: String) -> bool:
+	for entry: Dictionary in offline_queue:
+		if str(entry.get("tag", "")) == "commend" and str(entry.get("path", "")) == path: return true
+	return false

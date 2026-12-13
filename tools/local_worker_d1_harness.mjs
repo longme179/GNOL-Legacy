@@ -563,13 +563,82 @@ async function runSelftest() {
     assert.equal(getHideout.json.hideout_name, "Cozy Candle Nook");
     assert.equal(getHideout.json.commendations_count, 0);
 
-    // 8. POST /api/v1/hideout/:share_code/commend
+    // 7b. Leaderboard exposes published share_code & Top-3 hall_of_fame_statue_slot for ENDLESS_RIFT + RELIC_MASTERY
+    const lbWithCode = await callWorker(
+      env,
+      "GET",
+      `/api/v1/leaderboard?category=DAILY_SEED&seed_date=${daily.json.seed_date}`,
+      { headers: { "CF-Connecting-IP": "10.0.4.2" } }
+    );
+    assert.equal(lbWithCode.status, 200);
+    assert.equal(lbWithCode.json.entries[0].share_code, shareCode);
+
+    for (const [idx, cat] of [
+      [1, "ENDLESS_RIFT"],
+      [2, "ENDLESS_RIFT"],
+      [3, "ENDLESS_RIFT"],
+      [1, "RELIC_MASTERY"],
+      [2, "RELIC_MASTERY"],
+      [3, "RELIC_MASTERY"],
+      [4, "RELIC_MASTERY"],
+    ]) {
+      const pid = `plr_hof_cat_${idx}`;
+      const tok = `${idx}`.repeat(64);
+      if (cat === "ENDLESS_RIFT" || idx === 4) {
+        const regRes = await callWorker(env, "POST", "/api/v1/players/register", {
+          headers: { "CF-Connecting-IP": `10.0.4.${10 + idx}`, "X-Device-Token": tok },
+          body: { player_id: pid, display_name: `Champ${idx}` },
+        });
+        assert.ok(regRes.status === 200 || regRes.status === 201);
+      }
+      const subRes = await callWorker(env, "POST", "/api/v1/runs/submit", {
+        headers: { "CF-Connecting-IP": `10.0.4.${20 + idx}`, Authorization: `Bearer ${tok}` },
+        body: {
+          ...endlessBase,
+          player_id: pid,
+          category: cat,
+          seed_string: `GNOL-${cat}-${idx}`,
+          floors_cleared: 6 - idx,
+          score: 9000 - idx * 500,
+          total_turns: 20 + idx,
+          showcase: { player_id: pid, display_name: `Champ${idx}` },
+        },
+      });
+      assert.equal(subRes.status, 201);
+    }
+    const lbEndless = await callWorker(env, "GET", "/api/v1/leaderboard?category=ENDLESS_RIFT&limit=10", {
+      headers: { "CF-Connecting-IP": "10.0.4.30" },
+    });
+    assert.equal(lbEndless.status, 200);
+    assert.equal(lbEndless.json.entries.length, 3);
+    assert.deepEqual(
+      lbEndless.json.entries.map((e) => e.hall_of_fame_statue_slot),
+      [1, 2, 3]
+    );
+    const lbRelic = await callWorker(env, "GET", "/api/v1/leaderboard?category=RELIC_MASTERY&limit=10", {
+      headers: { "CF-Connecting-IP": "10.0.4.31" },
+    });
+    assert.equal(lbRelic.status, 200);
+    assert.equal(lbRelic.json.entries.length, 4);
+    assert.deepEqual(
+      lbRelic.json.entries.map((e) => e.hall_of_fame_statue_slot),
+      [1, 2, 3, null]
+    );
+
+    // 8. POST /api/v1/hideout/:share_code/commend (1/day UTC + all 4 VALID_EMOTES)
     const selfCommend = await callWorker(env, "POST", `/api/v1/hideout/${shareCode}/commend`, {
       headers: { "CF-Connecting-IP": "10.0.5.1", Authorization: `Bearer ${tokenA2Ref}` },
       body: { voter_player_id: "plr_selftest_a01", emote_tag: "COZY_TEA" },
     });
     assert.equal(selfCommend.status, 400);
     assert.equal(selfCommend.json.error, "CANNOT_COMMEND_OWN_HIDEOUT");
+
+    const badEmote = await callWorker(env, "POST", `/api/v1/hideout/${shareCode}/commend`, {
+      headers: { "CF-Connecting-IP": "10.0.5.1", Authorization: `Bearer ${tokenB}` },
+      body: { voter_player_id: "plr_selftest_b02", emote_tag: "BAD_EMOTE" },
+    });
+    assert.equal(badEmote.status, 400);
+    assert.equal(badEmote.json.error, "INVALID_EMOTE_TAG");
 
     const firstCommend = await callWorker(env, "POST", `/api/v1/hideout/${shareCode}/commend`, {
       headers: { "CF-Connecting-IP": "10.0.5.2", Authorization: `Bearer ${tokenB}` },
@@ -578,6 +647,8 @@ async function runSelftest() {
     assert.equal(firstCommend.status, 200);
     assert.equal(firstCommend.json.newly_commended, true);
     assert.equal(firstCommend.json.commendations_count, 1);
+    assert.equal(firstCommend.json.emote_tag, "COZY_TEA");
+    assert.match(firstCommend.json.commended_utc_date, /^\d{4}-\d{2}-\d{2}$/);
 
     const secondCommend = await callWorker(env, "POST", `/api/v1/hideout/${shareCode}/commend`, {
       headers: { "CF-Connecting-IP": "10.0.5.2", Authorization: `Bearer ${tokenB}` },
@@ -586,6 +657,34 @@ async function runSelftest() {
     assert.equal(secondCommend.status, 200);
     assert.equal(secondCommend.json.newly_commended, false);
     assert.equal(secondCommend.json.commendations_count, 1);
+
+    // Simulate next UTC day reset & exercise remaining VALID_EMOTES (FASHION_ICON, RELIC_CURATOR)
+    db.prepare("UPDATE hideout_commendations SET commended_utc_date = '2000-01-01' WHERE share_code = ? AND voter_player_id = ?").run(
+      shareCode,
+      "plr_selftest_b02"
+    );
+    const nextDayFashion = await callWorker(env, "POST", `/api/v1/hideout/${shareCode}/commend`, {
+      headers: { "CF-Connecting-IP": "10.0.5.3", Authorization: `Bearer ${tokenB}` },
+      body: { voter_player_id: "plr_selftest_b02", emote_tag: "FASHION_ICON" },
+    });
+    assert.equal(nextDayFashion.status, 200);
+    assert.equal(nextDayFashion.json.newly_commended, true);
+    assert.equal(nextDayFashion.json.commendations_count, 2);
+    assert.equal(nextDayFashion.json.emote_tag, "FASHION_ICON");
+
+    const voter4Token = "4".repeat(64);
+    await callWorker(env, "POST", "/api/v1/players/register", {
+      headers: { "CF-Connecting-IP": "10.0.5.4", "X-Device-Token": voter4Token },
+      body: { player_id: "plr_hof_cat_4", display_name: "Champ4" },
+    });
+    const curatorCommend = await callWorker(env, "POST", `/api/v1/hideout/${shareCode}/commend`, {
+      headers: { "CF-Connecting-IP": "10.0.5.5", Authorization: `Bearer ${voter4Token}` },
+      body: { voter_player_id: "plr_hof_cat_4", emote_tag: "RELIC_CURATOR" },
+    });
+    assert.equal(curatorCommend.status, 200);
+    assert.equal(curatorCommend.json.newly_commended, true);
+    assert.equal(curatorCommend.json.commendations_count, 3);
+    assert.equal(curatorCommend.json.emote_tag, "RELIC_CURATOR");
 
     // 9. Adversarial 3-layer validation tests (NUL/control chars, explicit null, wrong types, malformed query -> 400, never 500)
     let ipCounter = 1;

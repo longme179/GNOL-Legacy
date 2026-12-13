@@ -18,6 +18,7 @@ var _btn_resume: Button = null
 var _btn_cycle_dye: Button = null
 var _btn_toggle_keys: Button = null
 var _btn_force_save: Button = null
+var _btn_hall_of_fame: Button = null
 
 
 func _ready() -> void:
@@ -51,6 +52,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"action_quick_save", false):
 		_on_force_save_pressed()
 		_btn_force_save.grab_focus()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"action_hall_of_fame", false):
+		_on_hall_of_fame_pressed()
 		get_viewport().set_input_as_handled()
 
 
@@ -91,8 +95,9 @@ func _build_modal_ui() -> void:
 	_btn_cycle_dye = _make_action_button(vbox, &"PAUSE_BTN_CYCLE_DYE", _on_cycle_dye_pressed)
 	_btn_toggle_keys = _make_action_button(vbox, &"PAUSE_BTN_TOGGLE_KEYS", _on_toggle_keys_pressed)
 	_btn_force_save = _make_action_button(vbox, &"PAUSE_BTN_FORCE_SAVE", _on_force_save_pressed)
+	_btn_hall_of_fame = _make_action_button(vbox, &"PAUSE_BTN_HALL_OF_FAME", _on_hall_of_fame_pressed)
 
-	var buttons: Array[Button] = [_btn_resume, _btn_cycle_dye, _btn_toggle_keys, _btn_force_save]
+	var buttons: Array[Button] = [_btn_resume, _btn_cycle_dye, _btn_toggle_keys, _btn_force_save, _btn_hall_of_fame]
 	FocusGuard.wire_vertical_focus_loop(buttons)
 	_refresh_texts()
 
@@ -108,6 +113,7 @@ func _refresh_texts() -> void:
 	_btn_cycle_dye.text = TranslationHelper.t(&"PAUSE_BTN_CYCLE_DYE")
 	_btn_toggle_keys.text = TranslationHelper.t(&"PAUSE_BTN_TOGGLE_KEYS")
 	_btn_force_save.text = TranslationHelper.t(&"PAUSE_BTN_FORCE_SAVE")
+	_btn_hall_of_fame.text = TranslationHelper.t(&"PAUSE_BTN_HALL_OF_FAME")
 
 
 func _make_modal_style() -> StyleBoxFlat:
@@ -199,3 +205,14 @@ func _on_toggle_keys_pressed() -> void:
 
 func _on_force_save_pressed() -> void:
 	SaveManager.autosave_turn_snapshot()
+
+
+func _on_hall_of_fame_pressed() -> void:
+	TurnManager.set_paused(false)
+	var hof: Node = get_parent().get_node_or_null("HallOfFameModal") if get_parent() != null else null
+	if hof != null and hof.has_method("open_modal"):
+		hof.call("open_modal")
+		return
+	ArenaSessionBridge.reset_scene_input_state(self)
+	if is_inside_tree() and get_tree() != null:
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/main/hall_of_fame_gallery.tscn")

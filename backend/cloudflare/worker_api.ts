@@ -976,10 +976,12 @@ export default {
         if (category === "DAILY_SEED") {
           queryResult = await env.DB.prepare(
             `SELECT r.run_id, r.player_id, p.display_name, p.title_id,
+                    h.share_code,
                     r.score, r.floors_cleared, r.total_turns, r.environmental_kills,
                     r.outcome, r.showcase_json, r.submitted_at
              FROM leaderboard_runs r
              JOIN players p ON p.player_id = r.player_id
+             LEFT JOIN hideout_snapshots h ON h.player_id = r.player_id
              WHERE r.category = 'DAILY_SEED'
                AND r.seed_date = ?1
                AND r.verification_status = 'VERIFIED'
@@ -992,10 +994,12 @@ export default {
         } else {
           queryResult = await env.DB.prepare(
             `SELECT r.run_id, r.player_id, p.display_name, p.title_id,
+                    h.share_code,
                     r.score, r.floors_cleared, r.total_turns, r.environmental_kills,
                     r.outcome, r.showcase_json, r.submitted_at
              FROM leaderboard_runs r
              JOIN players p ON p.player_id = r.player_id
+             LEFT JOIN hideout_snapshots h ON h.player_id = r.player_id
              WHERE r.category = ?1
                AND r.verification_status = 'VERIFIED'
                AND p.is_banned = 0
@@ -1013,6 +1017,7 @@ export default {
           player_id: row.player_id,
           display_name: row.display_name,
           title_id: row.title_id,
+          share_code: typeof row.share_code === "string" ? row.share_code : null,
           score: row.score,
           floors_cleared: row.floors_cleared,
           total_turns: row.total_turns,
@@ -1221,11 +1226,12 @@ export default {
           return jsonResponse({ ok: false, error: "CANNOT_COMMEND_OWN_HIDEOUT" }, 400, corsHeaders);
         }
 
+        const commendedDate = utcDateToday();
         const insertRes = await env.DB.prepare(
-          `INSERT OR IGNORE INTO hideout_commendations (share_code, voter_player_id, emote_tag)
-           VALUES (?1, ?2, ?3)`
+          `INSERT OR IGNORE INTO hideout_commendations (share_code, voter_player_id, emote_tag, commended_utc_date)
+           VALUES (?1, ?2, ?3, ?4)`
         )
-          .bind(shareCode, voterPlayerId, emoteTag)
+          .bind(shareCode, voterPlayerId, emoteTag, commendedDate)
           .run();
 
         const newlyAdded = (insertRes.meta.changes ?? 0) > 0;
@@ -1245,6 +1251,8 @@ export default {
             share_code: shareCode,
             newly_commended: newlyAdded,
             commendations_count: hideoutOwner.commendations_count + (newlyAdded ? 1 : 0),
+            commended_utc_date: commendedDate,
+            emote_tag: emoteTag,
           },
           200,
           corsHeaders

@@ -22,162 +22,139 @@ var _build_cursor: HideoutBuildCursor = null
 var _camera_rig: Node3D = null
 var _hud_overlay: CanvasLayer = null
 var _catalog_bar: HideoutCatalogBar = null
+var _hall_modal: HallOfFameModal = null
+var _visit_hud: HideoutVisitHud = null
+var _visitor_ctrl: AsyncVisitorController = null
 var _move_tween: Tween = null
 
 
 func _ready() -> void:
-	_registry = ResourceRegistry.new()
-	_registry.load_all()
+	_registry = ResourceRegistry.new(); _registry.load_all()
 	grid_manager = HideoutGridManager.new(_registry)
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
 	var meta: Dictionary = gs.get("meta_progression") as Dictionary if gs != null else {}
 	grid_manager.load_hideout(meta)
-	_bind_nodes()
-
-	var tm: Node = HideoutPropBuilder.al(self, "TurnManager")
-	var sm: Node = HideoutPropBuilder.al(self, "SaveManager")
-	var was_run_ended: bool = tm != null and bool(tm.get("run_ended"))
-	var had_rift_state: bool = was_run_ended or (tm != null and tm.get("active_pipeline") != null) or (gs != null and (not (gs.get("combat_snapshot") as Dictionary).is_empty() or int(gs.get("rift_floor")) > 1 or not (gs.get("rift_pending_loot") as Array).is_empty() or not (gs.get("inventory_items") as Array).is_empty() or not (gs.get("equipped_gear") as Dictionary).is_empty())) or not DailyRunSession.export_snapshot_state().is_empty()
-	ArenaSessionBridge.reset_scene_input_state(self)
-	if tm != null and tm.has_method("end_tactical_combat"): tm.call("end_tactical_combat")
-	DailyRunSession.clear_active_run()
-	if sm != null: sm.set("restored_from_disk", false)
-	if had_rift_state and gs != null and gs.has_method("reset_run"): gs.call("reset_run")
-	if gs != null:
-		gs.set("current_mode", MODE_EXPLORATION)
-		gs.set("mode_before_pause", MODE_EXPLORATION)
-
+	_bind_nodes(); HideoutPropBuilder.prepare_hideout_entry(self)
+	if _visitor_ctrl != null: _visitor_ctrl.setup(self, grid_manager, _registry, _visit_hud)
 	var pcell: Vector2i = gs.get("player_cell") as Vector2i if gs != null else Vector2i(5, 5)
 	if not grid_manager.is_cell_walkable(pcell):
 		pcell = grid_manager.get_spawn_cell()
-		if gs != null:
-			gs.set("player_cell", pcell)
-	if _player_actor != null:
-		_player_actor.position = GridCoords.cell_to_world(pcell, 0.0)
-	if _paper_doll_rig != null and gs != null:
-		TransmogProfile.apply_to_rig(_paper_doll_rig, gs, _registry, _pet_follower)
-
+		if gs != null: gs.set("player_cell", pcell)
+	if _player_actor != null: _player_actor.position = GridCoords.cell_to_world(pcell, 0.0)
+	if _paper_doll_rig != null and gs != null: TransmogProfile.apply_to_rig(_paper_doll_rig, gs, _registry, _pet_follower)
 	var bus: Node = HideoutPropBuilder.al(self, "EventBus")
-	if bus != null:
-		bus.emit_signal(&"game_mode_changed", MODE_EXPLORATION)
-		bus.connect(&"actor_moved", _on_actor_moved)
-
-	HideoutPropBuilder.build_floor_and_walls(_floor_root, grid_manager)
-	_rebuild_props()
-
+	if bus != null: bus.emit_signal(&"game_mode_changed", MODE_EXPLORATION); bus.connect(&"actor_moved", _on_actor_moved)
+	HideoutPropBuilder.build_floor_and_walls(_floor_root, grid_manager); _rebuild_props()
 	if _build_cursor != null:
-		_build_cursor.setup(grid_manager)
-		_build_cursor.layout_changed.connect(_on_layout_changed)
-		_build_cursor.cursor_updated.connect(_on_cursor_updated)
-		_build_cursor.build_exit_requested.connect(exit_build_mode)
-	if _camera_rig != null:
-		_camera_rig.call("snap_to_target")
-	if _hud_overlay != null:
-		_hud_overlay.call("refresh_all")
-
+		_build_cursor.setup(grid_manager); _build_cursor.layout_changed.connect(_on_layout_changed)
+		_build_cursor.cursor_updated.connect(_on_cursor_updated); _build_cursor.build_exit_requested.connect(exit_build_mode)
+	if _visitor_ctrl != null: _visitor_ctrl.try_boot_pending_visit()
+	if _camera_rig != null: _camera_rig.call("snap_to_target")
+	if _hud_overlay != null: _hud_overlay.call("refresh_all")
 
 func _input(event: InputEvent) -> void:
+	var gs: Node = HideoutPropBuilder.al(self, "GameState")
+	if gs != null and (bool(gs.call("is_paused")) or bool(gs.call("has_open_modals"))):
+		return
+	if _visit_hud != null and _visit_hud.is_picker_open():
+		return
 	if is_inspecting() and (event.is_action_pressed(&"action_confirm", false) or event.is_action_pressed(&"action_pause", false)):
-		dismiss_inspection()
-		get_viewport().set_input_as_handled()
-
+		dismiss_inspection(); get_viewport().set_input_as_handled()
 
 func _unhandled_input(event: InputEvent) -> void:
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
-	if gs == null or bool(gs.call("is_paused")) or bool(gs.call("has_open_modals")) or int(gs.get("current_mode")) == MODE_HIDEOUT_BUILD:
-		return
+	if gs == null or bool(gs.call("is_paused")) or bool(gs.call("has_open_modals")) or int(gs.get("current_mode")) == MODE_HIDEOUT_BUILD: return
 	if event.is_action_pressed(&"action_hideout_build", false):
+		if is_visiting(): _visitor_ctrl.notify_readonly_blocked(&"VISIT_ERR_BUILD_BLOCKED"); get_viewport().set_input_as_handled(); return
 		enter_build_mode(); get_viewport().set_input_as_handled(); return
-	if event.is_action_pressed(&"action_cycle_dye", false):
-		gs.call("cycle_dye_palette"); get_viewport().set_input_as_handled(); return
+	if event.is_action_pressed(&"action_hall_of_fame", false) and _hall_modal != null:
+		_hall_modal.open_modal(); get_viewport().set_input_as_handled(); return
+	if event.is_action_pressed(&"action_stow_furniture", false) and is_visiting():
+		_visitor_ctrl.exit_visit_mode(false); get_viewport().set_input_as_handled(); return
+	if event.is_action_pressed(&"action_cycle_dye", false): gs.call("cycle_dye_palette"); get_viewport().set_input_as_handled(); return
 	var im: Node = HideoutPropBuilder.al(self, "InputManager")
-	if event.is_action_pressed(&"action_toggle_preset", false) and im != null:
-		im.call("toggle_preset"); get_viewport().set_input_as_handled(); return
+	if event.is_action_pressed(&"action_toggle_preset", false) and im != null: im.call("toggle_preset"); get_viewport().set_input_as_handled(); return
 	var sm: Node = HideoutPropBuilder.al(self, "SaveManager")
 	if event.is_action_pressed(&"action_quick_save", false):
+		if is_visiting(): _visitor_ctrl.notify_readonly_blocked(&"VISIT_ERR_SAVE_BLOCKED"); get_viewport().set_input_as_handled(); return
 		if sm != null: sm.call("autosave_turn_snapshot")
 		grid_manager.save_hideout(); get_viewport().set_input_as_handled(); return
-	if event.is_action_pressed(&"action_confirm", false) and not inspect_adjacent_fixture().is_empty():
-		get_viewport().set_input_as_handled(); return
+	if event.is_action_pressed(&"action_confirm", false) and not inspect_adjacent_fixture().is_empty(): get_viewport().set_input_as_handled(); return
 	var tm: Node = HideoutPropBuilder.al(self, "TurnManager")
 	if event.is_action_pressed(&"action_wait", false) and tm != null:
-		tm.call("commit_player_turn", &"wait", {"facing": gs.get("player_facing")})
-		get_viewport().set_input_as_handled(); return
+		tm.call("commit_player_turn", &"wait", {"facing": gs.get("player_facing")}); get_viewport().set_input_as_handled(); return
 	var step: Vector2i = im.call("get_cardinal_step_from_event", event) as Vector2i if im != null else Vector2i.ZERO
-	if step == Vector2i.ZERO:
-		return
-	dismiss_inspection()
-	get_viewport().set_input_as_handled()
+	if step == Vector2i.ZERO: return
+	dismiss_inspection(); get_viewport().set_input_as_handled()
 	var target_cell: Vector2i = GridCoords.step_in_direction(gs.get("player_cell") as Vector2i, step, 1)
 	if grid_manager.is_cell_walkable(target_cell) and tm != null:
 		tm.call("commit_player_turn", &"move", {"actor_id": PLAYER_ACTOR_ID, "to_cell": target_cell, "facing": step})
-	else:
-		_play_blocked_bump(step)
-
+	else: _play_blocked_bump(step)
 
 func enter_build_mode() -> void:
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
-	if gs == null or int(gs.get("current_mode")) == MODE_HIDEOUT_BUILD:
-		return
-	dismiss_inspection()
-	gs.set("current_mode", MODE_HIDEOUT_BUILD)
-	gs.set("mode_before_pause", MODE_HIDEOUT_BUILD)
+	if gs == null or int(gs.get("current_mode")) == MODE_HIDEOUT_BUILD: return
+	dismiss_inspection(); gs.set("current_mode", MODE_HIDEOUT_BUILD); gs.set("mode_before_pause", MODE_HIDEOUT_BUILD)
 	var bus: Node = HideoutPropBuilder.al(self, "EventBus")
-	if bus != null:
-		bus.emit_signal(&"game_mode_changed", MODE_HIDEOUT_BUILD)
-	if _build_cursor != null:
-		_build_cursor.activate(gs.get("player_cell") as Vector2i)
+	if bus != null: bus.emit_signal(&"game_mode_changed", MODE_HIDEOUT_BUILD)
+	if _build_cursor != null: _build_cursor.activate(gs.get("player_cell") as Vector2i)
 	if _camera_rig != null and _build_cursor != null:
-		_camera_rig.set("target_path", _camera_rig.get_path_to(_build_cursor))
-		_camera_rig.call("_resolve_target")
+		_camera_rig.set("target_path", _camera_rig.get_path_to(_build_cursor)); _camera_rig.call("_resolve_target")
 	_on_cursor_updated()
-
 
 func exit_build_mode() -> void:
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
-	if gs == null or int(gs.get("current_mode")) != MODE_HIDEOUT_BUILD:
-		return
+	if gs == null or int(gs.get("current_mode")) != MODE_HIDEOUT_BUILD: return
 	grid_manager.owner_showcase = TransmogProfile.build_showcase_payload(gs, _registry)
-	grid_manager.save_hideout()
-	gs.set("current_mode", MODE_EXPLORATION)
-	gs.set("mode_before_pause", MODE_EXPLORATION)
+	grid_manager.save_hideout(); gs.set("current_mode", MODE_EXPLORATION); gs.set("mode_before_pause", MODE_EXPLORATION)
 	var bus: Node = HideoutPropBuilder.al(self, "EventBus")
-	if bus != null:
-		bus.emit_signal(&"game_mode_changed", MODE_EXPLORATION)
-	if _build_cursor != null:
-		_build_cursor.deactivate()
+	if bus != null: bus.emit_signal(&"game_mode_changed", MODE_EXPLORATION)
+	if _build_cursor != null: _build_cursor.deactivate()
 	if _camera_rig != null and _player_actor != null:
-		_camera_rig.set("target_path", _camera_rig.get_path_to(_player_actor))
-		_camera_rig.call("_resolve_target")
-	if _catalog_bar != null:
-		_catalog_bar.visible = false
-	if _hud_overlay != null:
-		_hud_overlay.call("refresh_all")
+		_camera_rig.set("target_path", _camera_rig.get_path_to(_player_actor)); _camera_rig.call("_resolve_target")
+	if _catalog_bar != null: _catalog_bar.visible = false
+	if _hud_overlay != null: _hud_overlay.call("refresh_all")
 
 
 func get_build_cursor() -> HideoutBuildCursor: return _build_cursor
 func get_catalog_bar() -> HideoutCatalogBar: return _catalog_bar
 func get_props_root() -> Node3D: return _props_root
 func get_spawned_lights() -> Array[OmniLight3D]: return spawned_lights
+func get_visitor_controller() -> AsyncVisitorController: return _visitor_ctrl
+func get_visit_hud() -> HideoutVisitHud: return _visit_hud
+func is_visiting() -> bool: return _visitor_ctrl != null and _visitor_ctrl.is_visiting
+func enter_visit_mode(code: String, snap: Dictionary = {}, return_scene: String = "") -> void:
+	if _visitor_ctrl != null: _visitor_ctrl.enter_visit_mode(code, snap, return_scene)
+func exit_visit_mode(navigate_back: bool = false) -> void:
+	if _visitor_ctrl != null: _visitor_ctrl.exit_visit_mode(navigate_back)
+func publish_hideout() -> bool: return _visitor_ctrl != null and _visitor_ctrl.publish_own_hideout()
 func is_inspecting() -> bool: return _catalog_bar != null and _catalog_bar.is_inspection_visible()
 
 
+func apply_visited_layout(snap: Dictionary) -> void:
+	grid_manager.apply_dict(snap); _refresh_world(grid_manager.get_doorway_cell(), GridCoords.DIR_NORTH)
+
+func reload_own_hideout() -> void:
+	var gs: Node = HideoutPropBuilder.al(self, "GameState")
+	grid_manager.load_hideout(gs.get("meta_progression") as Dictionary if gs != null else {})
+	_refresh_world(grid_manager.get_spawn_cell(), GridCoords.DIR_SOUTH)
+	if _hud_overlay != null: _hud_overlay.call("refresh_all")
+
+func _refresh_world(preferred: Vector2i, facing: Vector2i) -> void:
+	dismiss_inspection(); HideoutPropBuilder.build_floor_and_walls(_floor_root, grid_manager); _rebuild_props()
+	_relocate_player(preferred, facing)
+
 func inspect_adjacent_fixture() -> String:
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
-	if gs == null or _props_root == null:
-		return ""
+	if gs == null or _props_root == null: return ""
 	var node: Node3D = HideoutPropBuilder.find_adjacent_fixture_node(_props_root, gs.get("player_cell") as Vector2i, gs.get("player_facing") as Vector2i)
-	if node == null or not node.has_method("get_inspection_text"):
-		return ""
+	if node == null or not node.has_method("get_inspection_text"): return ""
 	var text: String = str(node.call("get_inspection_text"))
-	if _catalog_bar != null and not text.is_empty():
-		_catalog_bar.show_inspection(text)
+	if _catalog_bar != null and not text.is_empty(): _catalog_bar.show_inspection(text)
 	return text
 
-
 func dismiss_inspection() -> void:
-	if _catalog_bar != null:
-		_catalog_bar.hide_inspection()
+	if _catalog_bar != null: _catalog_bar.hide_inspection()
 
 
 func _bind_nodes() -> void:
@@ -190,6 +167,20 @@ func _bind_nodes() -> void:
 	_camera_rig = get_node_or_null("HD2DCameraRig") as Node3D
 	_hud_overlay = get_node_or_null("HUDOverlay") as CanvasLayer
 	_catalog_bar = get_node_or_null("HideoutCatalogBar") as HideoutCatalogBar
+	_hall_modal = get_node_or_null("HallOfFameModal") as HallOfFameModal
+	_visit_hud = get_node_or_null("HideoutVisitHud") as HideoutVisitHud
+	_visitor_ctrl = get_node_or_null("AsyncVisitorController") as AsyncVisitorController
+
+
+func _relocate_player(preferred: Vector2i, facing: Vector2i) -> void:
+	var cell: Vector2i = preferred if grid_manager.is_cell_walkable(preferred) else grid_manager.get_spawn_cell()
+	var gs: Node = HideoutPropBuilder.al(self, "GameState")
+	if gs != null: gs.set("player_cell", cell); gs.set("player_facing", facing)
+	if _player_actor != null: _player_actor.position = GridCoords.cell_to_world(cell, 0.0)
+	if _paper_doll_rig != null: _paper_doll_rig.apply_facing(facing)
+	var bus: Node = HideoutPropBuilder.al(self, "EventBus")
+	if bus != null: bus.emit_signal(&"actor_moved", PLAYER_ACTOR_ID, cell, cell, facing)
+	if _camera_rig != null: _camera_rig.call("snap_to_target")
 
 
 func _rebuild_props() -> void:

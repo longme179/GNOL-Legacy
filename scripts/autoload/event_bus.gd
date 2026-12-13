@@ -85,3 +85,9 @@ signal transmog_changed(showcase: Dictionary)
 
 ## Emitted by DailyRunSession when a Daily Seeded Run finishes (VICTORY / DEFEATED / RETIRED).
 signal daily_run_completed(summary: Dictionary)
+
+## Emitted by AsyncVisitorController when Hideout Visit Mode starts or ends.
+signal hideout_visit_changed(is_visiting: bool, share_code: String)
+
+## Emitted by AsyncVisitorController when a Cozy Commendation succeeds.
+signal hideout_commendation_sent(share_code: String, emote_tag: String, count: int)

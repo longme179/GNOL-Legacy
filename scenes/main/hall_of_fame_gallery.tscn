@@ -1,0 +1,197 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/hideout/hall_of_fame_gallery.gd" id="1_gallery"]
+[ext_resource type="Script" path="res://scripts/hd2d/paper_doll_rig.gd" id="2_rig"]
+[ext_resource type="Shader" path="res://assets/shaders/paper_doll_dye.gdshader" id="3_dye"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sheets/spr_cloak_traveler.png" id="4_cloak"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sheets/spr_body_base.png" id="5_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sheets/spr_armor_guild.png" id="6_armor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sheets/spr_hair_archivist.png" id="7_hair"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sheets/spr_hat_beret.png" id="8_hat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sheets/spr_weapon_relic_staff.png" id="9_weapon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sheets/spr_aura_fireflies.png" id="10_aura"]
+[ext_resource type="Script" path="res://scripts/hd2d/pet_follower_3d.gd" id="11_pet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pets/pet_lantern_wisp.png" id="12_pet_tex"]
+[ext_resource type="Script" path="res://scripts/hd2d/hd2d_camera_rig.gd" id="13_cam"]
+[ext_resource type="Script" path="res://scripts/ui/hud_overlay.gd" id="14_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hall_of_fame_modal.tscn" id="15_hof_modal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/wardrobe_modal.tscn" id="16_wardrobe"]
+[ext_resource type="PackedScene" path="res://scenes/ui/daily_run_terminal_modal.tscn" id="17_daily_modal"]
+[ext_resource type="Script" path="res://scripts/ui/pause_modal.gd" id="18_pause"]
+[ext_resource type="Script" path="res://scripts/ui/focus_guard.gd" id="19_focus"]
+
+[sub_resource type="Environment" id="Environment_guild_hall"]
+background_mode = 1
+background_color = Color(0.11, 0.09, 0.14, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.98, 0.89, 0.74, 1)
+ambient_light_energy = 0.62
+tonemap_mode = 2
+tonemap_white = 1.1
+glow_enabled = true
+glow_intensity = 0.55
+glow_strength = 0.85
+glow_bloom = 0.12
+glow_blend_mode = 1
+
+[node name="HallOfFameGallery" type="Node3D"]
+script = ExtResource("1_gallery")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_guild_hall")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, 0, -0.5, -0.353553, 0.707107, -0.612372, 0.353553, 0.707107, 0.612372, 0, 9, 0)
+light_color = Color(1, 0.92, 0.78, 1)
+light_energy = 1.1
+shadow_enabled = true
+directional_shadow_max_distance = 38.0
+
+[node name="HearthFillLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.8, 4.5)
+light_color = Color(1, 0.78, 0.5, 1)
+light_energy = 0.55
+omni_range = 15.0
+
+[node name="FloorRoot" type="Node3D" parent="."]
+
+[node name="StatuesRoot" type="Node3D" parent="."]
+
+[node name="PlayerActor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 7)
+
+[node name="PaperDollRig" type="Node3D" parent="PlayerActor"]
+script = ExtResource("2_rig")
+dye_shader = ExtResource("3_dye")
+
+[node name="Cloak" type="Sprite3D" parent="PlayerActor/PaperDollRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.006)
+cast_shadow = 1
+offset = Vector2(0, 32)
+pixel_size = 0.03125
+shaded = true
+alpha_cut = 2
+texture_filter = 0
+texture = ExtResource("4_cloak")
+hframes = 4
+vframes = 4
+
+[node name="Body" type="Sprite3D" parent="PlayerActor/PaperDollRig"]
+cast_shadow = 1
+offset = Vector2(0, 32)
+pixel_size = 0.03125
+shaded = true
+alpha_cut = 2
+texture_filter = 0
+texture = ExtResource("5_body")
+hframes = 4
+vframes = 4
+
+[node name="Armor" type="Sprite3D" parent="PlayerActor/PaperDollRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.002)
+cast_shadow = 1
+offset = Vector2(0, 32)
+pixel_size = 0.03125
+shaded = true
+alpha_cut = 2
+texture_filter = 0
+texture = ExtResource("6_armor")
+hframes = 4
+vframes = 4
+
+[node name="Hair" type="Sprite3D" parent="PlayerActor/PaperDollRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+cast_shadow = 1
+offset = Vector2(0, 32)
+pixel_size = 0.03125
+shaded = true
+alpha_cut = 2
+texture_filter = 0
+texture = ExtResource("7_hair")
+hframes = 4
+vframes = 4
+
+[node name="Hat" type="Sprite3D" parent="PlayerActor/PaperDollRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.006)
+cast_shadow = 1
+offset = Vector2(0, 32)
+pixel_size = 0.03125
+shaded = true
+alpha_cut = 2
+texture_filter = 0
+texture = ExtResource("8_hat")
+hframes = 4
+vframes = 4
+
+[node name="Weapon" type="Sprite3D" parent="PlayerActor/PaperDollRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.008)
+cast_shadow = 1
+offset = Vector2(0, 32)
+pixel_size = 0.03125
+shaded = true
+alpha_cut = 2
+texture_filter = 0
+texture = ExtResource("9_weapon")
+hframes = 4
+vframes = 4
+
+[node name="AuraVFX" type="Sprite3D" parent="PlayerActor/PaperDollRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+cast_shadow = 1
+offset = Vector2(0, 32)
+pixel_size = 0.03125
+shaded = true
+alpha_cut = 2
+texture_filter = 0
+texture = ExtResource("10_aura")
+hframes = 4
+vframes = 4
+
+[node name="PetFollower3D" type="Node3D" parent="PlayerActor"]
+top_level = true
+script = ExtResource("11_pet")
+dye_shader = ExtResource("3_dye")
+
+[node name="PetSprite" type="Sprite3D" parent="PlayerActor/PetFollower3D"]
+cast_shadow = 1
+offset = Vector2(0, 16)
+pixel_size = 0.03125
+shaded = true
+alpha_cut = 2
+texture_filter = 0
+texture = ExtResource("12_pet_tex")
+hframes = 4
+vframes = 4
+
+[node name="HD2DCameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 7)
+script = ExtResource("13_cam")
+target_path = NodePath("../PlayerActor")
+camera_offset = Vector3(0, 7.5, 9.5)
+pitch_degrees = -38.0
+camera_fov = 35.0
+
+[node name="Camera3D" type="Camera3D" parent="HD2DCameraRig"]
+transform = Transform3D(1, 0, 0, 0, 0.788011, -0.615661, 0, 0.615661, 0.788011, 0, 7.5, 9.5)
+current = true
+fov = 35.0
+
+[node name="HUDOverlay" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("14_hud")
+
+[node name="HallOfFameModal" parent="." instance=ExtResource("15_hof_modal")]
+
+[node name="WardrobeModal" parent="." instance=ExtResource("16_wardrobe")]
+
+[node name="DailyRunTerminalModal" parent="." instance=ExtResource("17_daily_modal")]
+
+[node name="PauseModal" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 30
+visible = false
+script = ExtResource("18_pause")
+
+[node name="FocusGuard" type="Node" parent="PauseModal"]
+process_mode = 3
+script = ExtResource("19_focus")

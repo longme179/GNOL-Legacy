@@ -7,8 +7,11 @@ const IDENTITY_PATH: String = "user://saves/player_identity.json"
 const IDENTITY_TMP_PATH: String = "user://saves/player_identity.tmp"
 const OFFLINE_QUEUE_PATH: String = "user://saves/async_queue.json"
 const OFFLINE_QUEUE_TMP_PATH: String = "user://saves/async_queue.tmp"
+const COMMEND_PATH: String = "user://saves/commendations.json"
+const COMMEND_TMP_PATH: String = "user://saves/commendations.tmp"
 const MAX_BLOB_BYTES: int = 4096
 const MAX_QUEUE_ENTRIES: int = 16
+const VALID_EMOTES: Array[String] = ["COZY_TEA", "MASTER_TACTICIAN", "FASHION_ICON", "RELIC_CURATOR"]
 
 
 static func ensure_save_dir() -> bool:
@@ -186,3 +189,53 @@ static func should_requeue_failure(result: int, response_code: int, method: HTTP
 	if method != HTTPClient.Method.METHOD_POST and method != HTTPClient.Method.METHOD_PUT: return false
 	if response_code >= 400 and response_code < 500 and response_code != 429: return false
 	return result != HTTPRequest.RESULT_SUCCESS or response_code == 0 or response_code == 429 or response_code >= 500
+
+
+static func normalize_emote_tag(emote_tag: String) -> String:
+	var clean: String = emote_tag.strip_edges().to_upper()
+	return clean if VALID_EMOTES.has(clean) else "COZY_TEA"
+
+
+static func infer_share_code_from_path(path: String) -> String:
+	var parts: PackedStringArray = path.split("/", false)
+	for i: int in range(parts.size()):
+		if parts[i] == "hideout" and i + 1 < parts.size():
+			var candidate: String = parts[i + 1].strip_edges().to_upper()
+			if candidate.begins_with("GNOL-"): return candidate
+	return ""
+
+
+static func load_commendation_history() -> Dictionary:
+	var data: Dictionary = parse_json_object(FileAccess.get_file_as_string(COMMEND_PATH)) if FileAccess.file_exists(COMMEND_PATH) else {}
+	if data.is_empty() and FileAccess.file_exists(COMMEND_TMP_PATH):
+		data = parse_json_object(FileAccess.get_file_as_string(COMMEND_TMP_PATH))
+	var out: Dictionary = {}
+	for k: Variant in data.keys():
+		var code: String = str(k).strip_edges().to_upper()
+		if not code.is_empty() and data[k] is Dictionary:
+			out[code] = (data[k] as Dictionary).duplicate(true)
+	return out
+
+
+static func has_commended_today(share_code_val: String, utc_date: String = "") -> bool:
+	var code: String = share_code_val.strip_edges().to_upper()
+	if code.is_empty(): return false
+	var today: String = utc_date.strip_edges() if not utc_date.strip_edges().is_empty() else Time.get_date_string_from_system(true)
+	var hist: Dictionary = load_commendation_history()
+	var rec: Variant = hist.get(code, null)
+	return rec is Dictionary and str((rec as Dictionary).get("date", "")) == today
+
+
+static func record_commendation_today(share_code_val: String, emote_tag: String, utc_date: String = "") -> void:
+	var code: String = share_code_val.strip_edges().to_upper()
+	if code.is_empty(): return
+	var today: String = utc_date.strip_edges() if not utc_date.strip_edges().is_empty() else Time.get_date_string_from_system(true)
+	var hist: Dictionary = load_commendation_history()
+	var now_unix: int = int(Time.get_unix_time_from_system())
+	var pruned: Dictionary = {}
+	for k: Variant in hist.keys():
+		var rec: Dictionary = hist[k] as Dictionary
+		var age_sec: int = now_unix - int(rec.get("ts", now_unix))
+		if age_sec <= 7 * 86400: pruned[str(k)] = rec
+	pruned[code] = {"date": today, "emote": normalize_emote_tag(emote_tag), "ts": now_unix}
+	atomic_write_json(COMMEND_PATH, COMMEND_TMP_PATH, pruned)

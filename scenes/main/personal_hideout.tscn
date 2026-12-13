@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scripts/hideout/personal_hideout.gd" id="1_hideout"]
 [ext_resource type="Script" path="res://scripts/hd2d/paper_doll_rig.gd" id="2_rig"]
@@ -20,6 +20,9 @@
 [ext_resource type="Script" path="res://scripts/ui/focus_guard.gd" id="18_focus"]
 [ext_resource type="Script" path="res://scripts/hideout/hideout_build_cursor.gd" id="19_cursor"]
 [ext_resource type="PackedScene" path="res://scenes/ui/daily_run_terminal_modal.tscn" id="20_daily_modal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hall_of_fame_modal.tscn" id="21_hof_modal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hideout_visit_hud.tscn" id="22_visit_hud"]
+[ext_resource type="Script" path="res://scripts/hideout/async_visitor_controller.gd" id="23_visitor_ctrl"]
 
 [sub_resource type="Environment" id="Environment_hideout_cozy"]
 background_mode = 1
@@ -189,6 +192,13 @@ script = ExtResource("15_bar")
 [node name="WardrobeModal" parent="." instance=ExtResource("16_wardrobe")]
 
 [node name="DailyRunTerminalModal" parent="." instance=ExtResource("20_daily_modal")]
+
+[node name="HallOfFameModal" parent="." instance=ExtResource("21_hof_modal")]
+
+[node name="HideoutVisitHud" parent="." instance=ExtResource("22_visit_hud")]
+
+[node name="AsyncVisitorController" type="Node" parent="."]
+script = ExtResource("23_visitor_ctrl")
 
 [node name="PauseModal" type="CanvasLayer" parent="."]
 process_mode = 3

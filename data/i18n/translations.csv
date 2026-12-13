@@ -922,3 +922,79 @@ MODIFIER_OIL_LANTERNS,Oil Lanterns
 MODIFIER_VANGUARD_ARMOR,Vanguard Armor
 MODIFIER_MOSS_OVERGROWTH,Moss Overgrowth
 MODIFIER_SWIFT_CURRENTS,Swift Currents
+PAUSE_BTN_HALL_OF_FAME,Hall of Fame Gallery (V)
+HUD_MODE_HIDEOUT_VISIT,Hideout Visit Mode (Read-Only)
+HOF_MODAL_TITLE,GUILD HALL OF FAME & LEADERBOARDS
+HOF_MODAL_CONTROLS_HINT,"[Q/E] Category | [W/S/J/K] Select | [R] Rotate 3D | [Enter] Visit Hideout | [F/C] Enter Code | [Esc/V] Close"
+HOF_TAB_DAILY_SEED,Daily Seed
+HOF_TAB_ENDLESS_RIFT,Endless Rift
+HOF_TAB_RELIC_MASTERY,Relic Mastery
+HOF_ROW_ENTRY,"#{rank}  {name}  |  Score {score}  |  F{floors}  |  {turns}T{badge}"
+HOF_ROW_SHARE_BADGE," [{code}]"
+HOF_DETAIL_HEADER,"#{rank} {name} — {outcome}"
+HOF_DETAIL_STATS,"Score: {score}  |  Floors: {floors}  |  Turns: {turns}  |  Env Kills: {kills}"
+HOF_DETAIL_HIDEOUT,"Published Hideout: {code} (Press Enter to Visit)"
+HOF_DETAIL_NO_HIDEOUT,Published Hideout: None yet
+HOF_PREVIEW_FACING,"3D Champion Preview: {dir} [R to Rotate]"
+HOF_BTN_VISIT,Visit Selected Hideout
+HOF_BTN_ENTER_CODE,Visit by Share Code (F/C)
+HOF_BTN_PUBLISH,Publish My Hideout (D1)
+HOF_BTN_GALLERY,Enter 3D Hall of Fame Gallery
+HOF_BTN_REFRESH,Refresh Leaderboard
+HOF_BTN_CLOSE,Close Hall of Fame
+HOF_CODE_INPUT_HINT,Enter Share Code (GNOL-XXXXXX or GNOL-ARCH-0001) | [Enter] Visit | [Esc] Cancel
+HOF_CODE_PLACEHOLDER,GNOL-XXXXXX
+HOF_EMPTY_LIST,No verified runs recorded for this category yet.
+HOF_NET_ONLINE,"Guild Archive Connected ({url})"
+HOF_NET_OFFLINE,Offline Archive Mode (showing local champion showcase)
+HOF_STATUS_LOADING,"Fetching {category} rankings from Guild Archive..."
+HOF_STATUS_LOADED,"Loaded {count} verified champion(s) for {category}."
+HOF_STATUS_EMPTY,"No verified runs recorded for {category} yet."
+HOF_STATUS_OFFLINE,"Offline mode: showing local/sample champion archive (connect Worker for live rankings)."
+HOF_STATUS_PUBLISHING,Publishing your Hideout snapshot to Guild Archive...
+HALL_GALLERY_TITLE,GUILD HALL OF FAME GALLERY
+HALL_GALLERY_HINT,"[WASD/HJKL] Walk | [1-3] Statue | [Enter] Inspect/Visit | [V] Leaderboard | [C] Share Code | [G/Bksp] Hideout"
+HALL_GALLERY_BANNER_ROW,"Plinths: {slots}  |  Doorway (6,9): Return to Personal Hideout"
+HALL_STATUE_PLINTH_LABEL,"#{slot} {name}"
+HALL_STATUE_EMPTY_TITLE,Unclaimed Champion Plinth #{slot}
+HALL_STATUE_EMPTY_DESC,"Complete today's Daily Seeded Run and sync to claim Hall of Fame Plinth #{slot}."
+HALL_STATUE_INSPECT,"Rank #{slot} Champion: {name}\nTitle: {title}\nScore: {score} | Floors: {floors} | Turns: {turns} | Env Kills: {kills}\nHideout: {hideout_hint}"
+HALL_STATUE_VISIT_HINT,Press Enter again or V to open Hall of Fame & visit {code}.
+HALL_STATUE_NO_HIDEOUT_HINT,This champion has not published a Hideout snapshot yet.
+HALL_PORTAL_SAMPLE_LABEL,Visit Founder's Corner (GNOL-ARCH-0001)
+VISIT_HUD_BANNER,"VISITING: {hideout} — Host: {host} [{code}] ({w}x{h})"
+VISIT_HUD_COMMEND_COUNT,"Cozy Commendations: {count} ({mode})"
+VISIT_MODE_LIVE,Live D1
+VISIT_MODE_OFFLINE,Offline Sample
+VISIT_HUD_CONTROLS_HINT,"[WASD/HJKL] Walk | [Enter] Inspect Pedestal/Mannequin | [1-4] Emote | [C] Commend Picker | [Bksp] Leave"
+VISIT_HUD_EMOTE_BAR,"Active Emote [{index}/4]: {emote}  |  [1-4] Switch  |  [C] Commend (1/day)"
+VISIT_PICKER_TITLE,COZY COMMENDATION (1/DAY PER HIDEOUT)
+VISIT_PICKER_HINT,"[W/S/J/K/1-4] Choose | [Enter/C] Send Salute | [Esc] Close"
+VISIT_BTN_LEAVE,Leave Hideout & Return
+VISIT_EMOTE_COZY_TEA,Cozy Tea
+VISIT_EMOTE_COZY_TEA_DESC,Share a warm cup of archive tea.
+VISIT_EMOTE_MASTER_TACTICIAN,Master Tactician
+VISIT_EMOTE_MASTER_TACTICIAN_DESC,Salute brilliant grid displacement mastery.
+VISIT_EMOTE_FASHION_ICON,Fashion Icon
+VISIT_EMOTE_FASHION_ICON_DESC,Praise an inspiring 9-slot Paper-Doll ensemble.
+VISIT_EMOTE_RELIC_CURATOR,Relic Curator
+VISIT_EMOTE_RELIC_CURATOR_DESC,Honor a legendary Relic Pedestal collection.
+VISIT_STATUS_LOADING,"Loading Hideout {code}..."
+VISIT_STATUS_LIVE_LOADED,"Arrived at {hideout} ({code})!"
+VISIT_STATUS_OFFLINE_SAMPLE,"Offline Archive Mode: visiting Founder's Corner ({code})."
+VISIT_STATUS_COMMEND_OK,"Sent '{emote}' to {code}! Total Commendations: {count}."
+VISIT_STATUS_COMMEND_QUEUED,"Offline: '{emote}' queued for {code} (1/day limit active)."
+VISIT_ERR_BUILD_BLOCKED,Read-only Visit Mode: Build Mode (B) is disabled in another Archivist's Hideout.
+VISIT_ERR_SAVE_BLOCKED,Read-only Visit Mode: Quick Save (F5) will not overwrite your own Hideout while visiting.
+VISIT_ERR_INVALID_CODE,"Invalid share code '{code}'. Expected format: GNOL-XXXXXX."
+VISIT_ERR_NOT_FOUND,"No published Hideout found for share code '{code}'."
+VISIT_ERR_OFFLINE,"Cannot reach Guild Archive while offline (using sample code GNOL-ARCH-0001)."
+VISIT_ERR_NO_PUBLISHED_HIDEOUT,Selected champion has not published a Hideout yet.
+VISIT_ERR_OWN_HIDEOUT,You cannot commend your own Hideout!
+VISIT_ERR_COMMEND_ALREADY_TODAY,Polite limit (1/day): you already commended this Hideout today.
+VISIT_ERR_RATE_LIMITED,Guild Archive is busy — please wait a moment before trying again.
+VISIT_ERR_NETWORK,Network error communicating with Guild Archive ({error}).
+HIDEOUT_PUBLISH_BTN,Publish Hideout Snapshot (D1)
+HIDEOUT_STATUS_PUBLISHED,"Published Hideout! Share Code: {code}"
+HIDEOUT_STATUS_PUBLISH_QUEUED,Offline: Hideout snapshot queued for upload.
+HIDEOUT_ERR_PUBLISH_FAILED,Failed to publish Hideout snapshot ({error}).

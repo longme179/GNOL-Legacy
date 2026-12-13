@@ -19,6 +19,22 @@ static func t(node: Node, key: StringName, params: Dictionary = {}) -> String:
 	return String(th.call("t", key, params)) if th != null else String(key)
 
 
+static func prepare_hideout_entry(ctx: Node) -> void:
+	var gs: Node = al(ctx, "GameState")
+	var tm: Node = al(ctx, "TurnManager")
+	var sm: Node = al(ctx, "SaveManager")
+	var was_run_ended: bool = tm != null and bool(tm.get("run_ended"))
+	var had_rift_state: bool = was_run_ended or (tm != null and tm.get("active_pipeline") != null) or (gs != null and (not (gs.get("combat_snapshot") as Dictionary).is_empty() or int(gs.get("rift_floor")) > 1 or not (gs.get("rift_pending_loot") as Array).is_empty() or not (gs.get("inventory_items") as Array).is_empty() or not (gs.get("equipped_gear") as Dictionary).is_empty())) or not DailyRunSession.export_snapshot_state().is_empty()
+	ArenaSessionBridge.reset_scene_input_state(ctx)
+	if tm != null and tm.has_method("end_tactical_combat"): tm.call("end_tactical_combat")
+	DailyRunSession.clear_active_run()
+	if sm != null: sm.set("restored_from_disk", false)
+	if had_rift_state and gs != null and gs.has_method("reset_run"): gs.call("reset_run")
+	if gs != null:
+		gs.set("current_mode", 0)
+		gs.set("mode_before_pause", 0)
+
+
 static func build_floor_and_walls(floor_root: Node3D, grid_mgr: HideoutGridManager) -> void:
 	if floor_root == null or grid_mgr == null:
 		return

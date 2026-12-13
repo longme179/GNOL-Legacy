@@ -158,7 +158,7 @@ CREATE INDEX IF NOT EXISTS idx_hideout_popular
     ON hideout_snapshots (commendations_count DESC, updated_at DESC);
 
 -- -----------------------------------------------------------------------------
--- 5. HIDEOUT COMMENDATIONS (One Cozy Salute per Visitor per Hideout)
+-- 5. HIDEOUT COMMENDATIONS (One Cozy Salute per Visitor per Hideout per UTC Day)
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS hideout_commendations (
     share_code TEXT NOT NULL
@@ -167,8 +167,10 @@ CREATE TABLE IF NOT EXISTS hideout_commendations (
         REFERENCES players(player_id) ON DELETE CASCADE,
     emote_tag TEXT NOT NULL DEFAULT 'COZY_TEA'
         CHECK (emote_tag IN ('COZY_TEA', 'MASTER_TACTICIAN', 'FASHION_ICON', 'RELIC_CURATOR')),
+    commended_utc_date TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d', 'now'))
+        CHECK (length(commended_utc_date) = 10),
     created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
-    PRIMARY KEY (share_code, voter_player_id)
+    PRIMARY KEY (share_code, voter_player_id, commended_utc_date)
 );
 
 CREATE INDEX IF NOT EXISTS idx_hideout_commendations_voter
