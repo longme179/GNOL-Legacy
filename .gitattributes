@@ -25,11 +25,16 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 
-# Lightweight Phase 0-2 procedural placeholder PNGs stay in standard Git
+# Sprite PNGs stay tracked as standard Git binary blobs (git-lfs not required locally)
+*.png binary
 assets/sprites/placeholders/*.png binary
+assets/sprites/sheets/*.png binary
+assets/sprites/pets/*.png binary
+assets/sprites/frames/*.png binary
+assets/sprites/props/*.png binary
 
 # =============================================================================
-# Git LFS Patterns (Ready to uncomment in Phase 2+ when hand-drawn art & audio land)
+# Git LFS Patterns (Optional: uncomment ONLY when `git-lfs` is installed)
 # Enable locally via: git lfs install
 # =============================================================================
 # assets/art_final/**/*.png filter=lfs diff=lfs merge=lfs -text
