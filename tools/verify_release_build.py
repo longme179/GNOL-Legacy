@@ -142,7 +142,7 @@ def check_3_export_presets_and_shell() -> List[str]:
         ),
         ("preset.1", "Linux/X11", "Linux", "builds/linux/gnol_legacy.x86_64", {"binary_format/architecture": "x86_64"}),
         ("preset.2", "Windows Desktop", "Windows Desktop", "builds/windows/gnol_legacy.exe", {"binary_format/architecture": "x86_64"}),
-        ("preset.3", "macOS", "macOS", "builds/macos/gnol_legacy.zip", {"binary_format/architecture": "x86_64", "texture_format/s3tc_bptc": "true"}),
+        ("preset.3", "macOS", "macOS", "builds/macos/gnol_legacy.zip", {"binary_format/architecture": "universal", "texture_format/s3tc_bptc": "true"}),
     ]
     for pkey, name, plat, exp_path, opts in expected_presets:
         p = sec.get(pkey, {})
