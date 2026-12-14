@@ -13,6 +13,7 @@ var items_by_id: Dictionary = {}
 var affixes: Array[Dictionary] = []
 var affixes_by_id: Dictionary = {}
 var incompatible_tag_pairs: Array[Array] = []
+var drop_tables_by_biome: Dictionary = {}
 var loaded: bool = false
 
 
@@ -27,6 +28,7 @@ func load_catalogs(items_path: String = ITEMS_CATALOG_PATH, affixes_path: String
 	affixes.clear()
 	affixes_by_id.clear()
 	incompatible_tag_pairs.clear()
+	drop_tables_by_biome.clear()
 	loaded = false
 
 	var item_doc: Dictionary = _read_json_doc(items_path)
@@ -56,6 +58,7 @@ func load_catalogs(items_path: String = ITEMS_CATALOG_PATH, affixes_path: String
 				affixes.append(af_d)
 				affixes_by_id[af_id] = af_d
 
+	drop_tables_by_biome = (LootDropTables.load_tables_dict().get("biome_pools", {}) as Dictionary).duplicate(true)
 	loaded = not base_items.is_empty() and not affixes.is_empty()
 	return loaded
 
@@ -66,14 +69,15 @@ func generate_item(
 	forced_rarity: StringName = &"",
 	forced_slot: StringName = &"",
 	forced_base_id: StringName = &"",
-	prestige_heat: int = 0
+	prestige_heat: int = 0,
+	biome_id: StringName = &""
 ) -> ItemInstance:
 	if not loaded:
 		load_catalogs()
 	var effective_rng: DeterministicRNG = rng if rng != null else DeterministicRNG.new()
 	var eff_tier: int = maxi(1, tier)
 	var stream_tag: int = DeterministicRNG.fnv1a_32("%s:%d:%s" % [effective_rng.master_seed_text, eff_tier, str(effective_rng.loot_stream.state)])
-	var base_def: Dictionary = _pick_base_item(effective_rng, eff_tier, forced_slot, forced_base_id)
+	var base_def: Dictionary = _pick_base_item(effective_rng, eff_tier, forced_slot, forced_base_id, biome_id)
 	var final_rarity: StringName = forced_rarity if ItemInstance.VALID_RARITIES.has(forced_rarity) else roll_rarity_for_tier(effective_rng, eff_tier, prestige_heat)
 
 	var inst: ItemInstance = ItemInstance.new()
@@ -171,26 +175,10 @@ static func _tags_conflict(tags_a: Array, tags_b: Array, tag_pairs: Array[Array]
 	return false
 
 
-func _pick_base_item(rng: DeterministicRNG, tier: int, forced_slot: StringName, forced_base_id: StringName) -> Dictionary:
+func _pick_base_item(rng: DeterministicRNG, tier: int, forced_slot: StringName, forced_base_id: StringName, biome_id: StringName = &"") -> Dictionary:
 	if forced_base_id != &"" and items_by_id.has(String(forced_base_id)):
 		return items_by_id[String(forced_base_id)] as Dictionary
-	var candidates: Array[Dictionary] = []
-	for item_d: Dictionary in base_items:
-		if forced_slot != &"" and StringName(str(item_d.get("equip_slot", ""))) != forced_slot:
-			continue
-		if int(item_d.get("min_tier", 1)) <= tier:
-			candidates.append(item_d)
-	if candidates.is_empty():
-		for item_d: Dictionary in base_items:
-			if forced_slot == &"" or StringName(str(item_d.get("equip_slot", ""))) == forced_slot:
-				candidates.append(item_d)
-	if candidates.is_empty():
-		candidates = base_items
-	var weights: Array[int] = []
-	for _c: Dictionary in candidates:
-		weights.append(10)
-	var picked_idx: int = DeterministicRNG.pick_weighted_index(rng.loot_stream, weights)
-	return candidates[clampi(picked_idx, 0, candidates.size() - 1)]
+	return LootDropTables.pick_weighted_item(base_items, drop_tables_by_biome, rng, tier, forced_slot, biome_id)
 
 
 func _roll_compatible_affixes(inst: ItemInstance, base_def: Dictionary, rng: DeterministicRNG, count: int) -> void:

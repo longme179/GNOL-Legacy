@@ -3,8 +3,8 @@ extends CanvasLayer
 ## ArchiveCodexModal — 100% keyboard-only Relic Archive & Mastery Codex modal (P2-T5).
 
 const MODAL_ID: StringName = &"archive_codex"
-const TABS: Array[StringName] = [&"RELICS", &"MASTERY"]
-const TAB_KEYS: Array[StringName] = [&"ARCHIVE_TAB_RELICS", &"ARCHIVE_TAB_MASTERY"]
+const TABS: Array[StringName] = [&"RELICS", &"MASTERY", &"LORE", &"DROPS"]
+const TAB_KEYS: Array[StringName] = [&"ARCHIVE_TAB_RELICS", &"ARCHIVE_TAB_MASTERY", &"ARCHIVE_TAB_LORE", &"ARCHIVE_TAB_DROPS"]
 
 var _ui: Dictionary = {}
 var _focus_guard: FocusGuard = null
@@ -142,13 +142,9 @@ func refresh_view() -> void:
 		lbl.text = "[%s]" % tab_txt if i == _active_tab_idx else tab_txt
 		InventoryModalView.style_tab_label(lbl, i == _active_tab_idx)
 
-	var rows: Array[String] = []
-	if TABS[_active_tab_idx] == &"RELICS":
-		_entries = _archive_mgr.get_all_relics()
-		rows = ArchiveCodexView.build_relic_rows(self, _archive_mgr, gs, _entries)
-	else:
-		_entries = _mastery_tracker.get_all_quests()
-		rows = ArchiveCodexView.build_mastery_rows(self, _mastery_tracker, _entries)
+	var tab_data: Dictionary = ArchiveCodexView.build_tab_data(self, TABS[_active_tab_idx], _archive_mgr, _mastery_tracker, gs)
+	_entries = tab_data["entries"] as Array[Dictionary]
+	var rows: Array[String] = tab_data["rows"] as Array[String]
 	_selected_idx = clampi(_selected_idx, 0, maxi(0, _entries.size() - 1))
 	_entry_buttons = ArchiveCodexView.rebuild_list(self, _ui["list_vbox"] as VBoxContainer, _empty_btn, rows, _on_entry_focused, _on_entry_pressed)
 	(_ui["lbl_status"] as Label).text = _status_msg
@@ -185,10 +181,7 @@ func _restore_focus() -> void:
 
 func _refresh_detail() -> void:
 	var selected: Dictionary = {} if _entries.is_empty() else _entries[clampi(_selected_idx, 0, _entries.size() - 1)]
-	if TABS[_active_tab_idx] == &"RELICS":
-		ArchiveCodexView.render_relic_detail(self, _ui, _archive_mgr, _al("GameState"), selected)
-	else:
-		ArchiveCodexView.render_mastery_detail(self, _ui, _mastery_tracker, selected)
+	ArchiveCodexView.render_tab_detail(self, _ui, TABS[_active_tab_idx], _archive_mgr, _mastery_tracker, _al("GameState"), selected)
 
 func _resolve_managers() -> void:
 	var sm: Node = _al("SaveManager")

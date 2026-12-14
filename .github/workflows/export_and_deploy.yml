@@ -1,4 +1,4 @@
-name: Verify, Export Godot 4.3 & Deploy (0 VND Pipeline)
+name: Verify, Export Desktop x86_64 & Release
 
 on:
   push:
@@ -12,25 +12,23 @@ on:
   workflow_dispatch:
     inputs:
       publish_channels:
-        description: "Publish exported builds to itch.io / Cloudflare Pages if secrets exist"
+        description: "Publish optional itch.io / Cloudflare Pages mirrors when secrets are configured"
         required: false
-        default: "true"
+        default: "false"
 
 permissions:
   contents: read
 
 env:
-  GODOT_VERSION: "4.3"
+  GODOT_VERSION: "4.7.2"
   PROJECT_SLUG: "gnol-legacy"
 
 jobs:
   # ---------------------------------------------------------------------------
-  # JOB 1: Fast Zero-Dependency Contract & Schema Verification (< 10 seconds)
-  # Runs on every push and PR to guarantee docs, scenes, i18n, PNG headers,
-  # JSON schemas, and Cloudflare D1 SQLite DDL never drift.
+  # JOB 1: Full Deterministic Regression, Sprite Audit, Balance Sim & D1 Gate
   # ---------------------------------------------------------------------------
   verify:
-    name: Phase 0 Contract & D1 SQLite Verification
+    name: Verify Phases 0-4, Sprite Audit, Combat Sim & Local D1
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -41,24 +39,42 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Generate Deterministic Placeholder Sprites & Run Verification Suite
+      - name: Set Up Node.js 22 (Local Worker & D1 Harness)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set Up Godot 4.7.2 (Headless + Export Templates)
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+          include-templates: true
+
+      - name: Run Full Verification & Release Gate Suite
+        env:
+          GODOT_BIN: godot
         run: |
-          python3 tools/generate_placeholders.py
           python3 tools/verify_phase0.py
+          python3 tools/verify_phase1.py
+          python3 tools/verify_phase2.py
+          python3 tools/verify_phase3.py
+          python3 tools/audit_sprite_contract.py
+          python3 tools/simulate_combat_balance.py
+          node --experimental-strip-types tools/local_worker_d1_harness.mjs --selftest
+          python3 tools/verify_release_build.py --skip-chain --require-export
 
   # ---------------------------------------------------------------------------
-  # JOB 2: Multi-Platform Godot 4.3 Headless Export & Zero-Cost Distribution
-  # Triggered on release tags (`v*`) or manual `workflow_dispatch`.
-  # Uses `abarichello/godot-ci` container (`barichello/godot-ci:4.3`) with
-  # pre-installed Godot 4.3 export templates and itch.io Butler CLI.
+  # JOB 2: Export Desktop x86_64 (Windows/Linux/macOS) + Web & GitHub Release
+  # Triggered on version tags (`v*`) or manual `workflow_dispatch`.
   # ---------------------------------------------------------------------------
-  export-and-publish:
-    name: Export HTML5 / Windows / Linux & Publish
+  export-and-release:
+    name: Export x86_64 Desktop & Publish GitHub Release
     needs: verify
     if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    container:
-      image: barichello/godot-ci:4.3
+    permissions:
+      contents: write
     env:
       BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
       ITCH_TARGET: ${{ secrets.ITCH_TARGET }}
@@ -70,54 +86,85 @@ jobs:
         with:
           lfs: true
 
-      - name: Prepare Placeholder Assets & Export Presets
+      - name: Set Up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set Up Godot 4.7.2 (with Export Templates)
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+          include-templates: true
+
+      - name: Prepare Export Presets & Import Project
         run: |
-          python3 tools/generate_placeholders.py
-          python3 tools/verify_phase0.py
           if [ ! -f export_presets.cfg ]; then
             cp export_presets.cfg.example export_presets.cfg
           fi
-          mkdir -p /root/.local/share/godot/export_templates
-          if [ -d /root/.local/share/godot/templates/4.3.stable ] && [ ! -e /root/.local/share/godot/export_templates/4.3.stable ]; then
-            ln -s /root/.local/share/godot/templates/4.3.stable /root/.local/share/godot/export_templates/4.3.stable
-          fi
-          mkdir -p builds/web builds/linux builds/windows
+          mkdir -p builds/windows builds/linux builds/macos builds/web dist
+          godot --headless --import --quit
 
-      - name: Export HTML5 Single-Threaded (gl_compatibility, SharedArrayBuffer-Free)
+      - name: Export Windows x86_64
         run: |
-          godot --headless --verbose --export-release "Web" builds/web/index.html
+          godot --headless --export-release "Windows Desktop" builds/windows/gnol_legacy.exe
+          test -f builds/windows/gnol_legacy.exe
+          (cd builds/windows && zip -r "../../dist/${PROJECT_SLUG}-windows-x86_64.zip" .)
+
+      - name: Export Linux x86_64
+        run: |
+          godot --headless --export-release "Linux/X11" builds/linux/gnol_legacy.x86_64
+          chmod +x builds/linux/gnol_legacy.x86_64
+          test -f builds/linux/gnol_legacy.x86_64
+          (cd builds/linux && zip -r "../../dist/${PROJECT_SLUG}-linux-x86_64.zip" .)
+
+      - name: Export macOS x86_64
+        run: |
+          godot --headless --export-release "macOS" builds/macos/gnol_legacy.zip
+          test -f builds/macos/gnol_legacy.zip
+          cp builds/macos/gnol_legacy.zip "dist/${PROJECT_SLUG}-macos-x86_64.zip"
+
+      - name: Export Web HTML5 Single-Threaded (Optional Artifact)
+        run: |
+          godot --headless --export-release "Web" builds/web/index.html
           test -f builds/web/index.html
+          (cd builds/web && zip -r "../../dist/${PROJECT_SLUG}-web-html5.zip" .)
 
-      - name: Export Linux x86_64 Desktop
-        run: |
-          godot --headless --verbose --export-release "Linux/X11" builds/linux/${PROJECT_SLUG}.x86_64
-          chmod +x builds/linux/${PROJECT_SLUG}.x86_64
-          test -f builds/linux/${PROJECT_SLUG}.x86_64
-
-      - name: Export Windows x86_64 Desktop
-        run: |
-          godot --headless --verbose --export-release "Windows Desktop" builds/windows/${PROJECT_SLUG}.exe
-          test -f builds/windows/${PROJECT_SLUG}.exe
-
-      - name: Upload Build Artifacts to GitHub Actions
+      - name: Upload Build Archives as Workflow Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: gnol-legacy-builds-${{ github.ref_name }}
-          path: |
-            builds/web/
-            builds/linux/
-            builds/windows/
+          name: gnol-legacy-x86_64-${{ github.ref_name }}
+          path: dist/*.zip
           retention-days: 14
 
-      - name: Push HTML5, Windows & Linux Channels to itch.io via Butler
+      - name: Publish GitHub Release (Tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          files: |
+            dist/gnol-legacy-windows-x86_64.zip
+            dist/gnol-legacy-linux-x86_64.zip
+            dist/gnol-legacy-macos-x86_64.zip
+            dist/gnol-legacy-web-html5.zip
+          body_path: CHANGELOG.md
+          generate_release_notes: true
+
+      - name: Optional Push to itch.io via Butler
         if: ${{ (startsWith(github.ref, 'refs/tags/v') || github.event.inputs.publish_channels == 'true') && env.BUTLER_API_KEY != '' && env.ITCH_TARGET != '' }}
         run: |
+          curl -fsSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -o butler.zip -d butler_bin
+          chmod +x butler_bin/butler
           VERSION_TAG="${GITHUB_REF_NAME:-dev-${GITHUB_SHA::7}}"
-          butler push builds/web "${ITCH_TARGET}:html5" --userversion "${VERSION_TAG}"
-          butler push builds/linux "${ITCH_TARGET}:linux-x64" --userversion "${VERSION_TAG}"
-          butler push builds/windows "${ITCH_TARGET}:windows-x64" --userversion "${VERSION_TAG}"
+          ./butler_bin/butler push builds/windows "${ITCH_TARGET}:windows-x64" --userversion "${VERSION_TAG}"
+          ./butler_bin/butler push builds/linux "${ITCH_TARGET}:linux-x64" --userversion "${VERSION_TAG}"
+          ./butler_bin/butler push builds/web "${ITCH_TARGET}:html5" --userversion "${VERSION_TAG}"
+          rm -rf butler.zip butler_bin
 
-      - name: Deploy Optional Web Mirror to Cloudflare Pages
+      - name: Optional Deploy Web Mirror to Cloudflare Pages
         if: ${{ (startsWith(github.ref, 'refs/tags/v') || github.event.inputs.publish_channels == 'true') && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}
         uses: cloudflare/wrangler-action@v3
         with:

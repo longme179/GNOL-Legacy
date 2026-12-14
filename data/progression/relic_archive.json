@@ -252,6 +252,90 @@
         "fame": 60,
         "hideout_expansions": ["hideout_tier_4_24x24"]
       }
+    },
+    {
+      "id": "relic_briar_thorn_rod",
+      "wing_id": "RELIC_WING",
+      "item_id": "item_briar_thorn_rod",
+      "base_id": "briar_rod",
+      "biome_id": "mossy_guildlands",
+      "min_tier": 1,
+      "i18n_name_key": "RELIC_BRIAR_THORN_ROD_NAME",
+      "i18n_desc_key": "RELIC_BRIAR_THORN_ROD_DESC",
+      "i18n_lore_key": "RELIC_BRIAR_THORN_ROD_LORE",
+      "fame_reward": 25,
+      "reward_cosmetic_id": "cosmetic_weapon_gust_wand",
+      "reward_dye_id": "dye_moss_linen",
+      "hideout_expansion_id": "",
+      "rewards": {
+        "cosmetics": ["cosmetic_weapon_gust_wand"],
+        "dye_palettes": ["dye_moss_linen"],
+        "fame": 25,
+        "hideout_expansions": []
+      }
+    },
+    {
+      "id": "relic_tidewall_lantern",
+      "wing_id": "MASONRY_LORE_WING",
+      "item_id": "item_tidewall_lantern",
+      "base_id": "tidewall_lantern",
+      "biome_id": "sunken_aqueducts",
+      "min_tier": 3,
+      "i18n_name_key": "RELIC_TIDEWALL_LANTERN_NAME",
+      "i18n_desc_key": "RELIC_TIDEWALL_LANTERN_DESC",
+      "i18n_lore_key": "RELIC_TIDEWALL_LANTERN_LORE",
+      "fame_reward": 35,
+      "reward_cosmetic_id": "cosmetic_armor_aqueduct_coat",
+      "reward_dye_id": "dye_copper_aqueduct",
+      "hideout_expansion_id": "",
+      "rewards": {
+        "cosmetics": ["cosmetic_armor_aqueduct_coat"],
+        "dye_palettes": ["dye_copper_aqueduct"],
+        "fame": 35,
+        "hideout_expansions": []
+      }
+    },
+    {
+      "id": "relic_basalt_cleaver_maul",
+      "wing_id": "BESTIARY_WING",
+      "item_id": "item_basalt_cleaver_maul",
+      "base_id": "basalt_maul",
+      "biome_id": "ember_basalt_ruins",
+      "min_tier": 5,
+      "i18n_name_key": "RELIC_BASALT_CLEAVER_MAUL_NAME",
+      "i18n_desc_key": "RELIC_BASALT_CLEAVER_MAUL_DESC",
+      "i18n_lore_key": "RELIC_BASALT_CLEAVER_MAUL_LORE",
+      "fame_reward": 45,
+      "reward_cosmetic_id": "cosmetic_weapon_quarry_maul",
+      "reward_dye_id": "dye_obsidian_gilt",
+      "hideout_expansion_id": "",
+      "rewards": {
+        "cosmetics": ["cosmetic_weapon_quarry_maul"],
+        "dye_palettes": ["dye_obsidian_gilt"],
+        "fame": 45,
+        "hideout_expansions": []
+      }
+    },
+    {
+      "id": "relic_frostglass_lance_hook",
+      "wing_id": "BESTIARY_WING",
+      "item_id": "item_frostglass_lance_hook",
+      "base_id": "frostglass_hook",
+      "biome_id": "frostglass_conservatory",
+      "min_tier": 7,
+      "i18n_name_key": "RELIC_FROSTGLASS_LANCE_HOOK_NAME",
+      "i18n_desc_key": "RELIC_FROSTGLASS_LANCE_HOOK_DESC",
+      "i18n_lore_key": "RELIC_FROSTGLASS_LANCE_HOOK_LORE",
+      "fame_reward": 55,
+      "reward_cosmetic_id": "cosmetic_weapon_chronicle_hook",
+      "reward_dye_id": "dye_frostglass_prism",
+      "hideout_expansion_id": "",
+      "rewards": {
+        "cosmetics": ["cosmetic_weapon_chronicle_hook"],
+        "dye_palettes": ["dye_frostglass_prism"],
+        "fame": 55,
+        "hideout_expansions": []
+      }
     }
   ]
 }

@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "lore_guildlands_charter",
+      "biome_id": "mossy_guildlands",
+      "chapter": 1,
+      "i18n_name_key": "LORE_GUILDLANDS_CHARTER_NAME",
+      "i18n_desc_key": "LORE_GUILDLANDS_CHARTER_DESC",
+      "i18n_lore_key": "LORE_GUILDLANDS_CHARTER_BODY",
+      "linked_item_id": "item_oak_push_staff",
+      "linked_enemy_id": ""
+    },
+    {
+      "id": "lore_guildlands_pillars",
+      "biome_id": "mossy_guildlands",
+      "chapter": 2,
+      "i18n_name_key": "LORE_GUILDLANDS_PILLARS_NAME",
+      "i18n_desc_key": "LORE_GUILDLANDS_PILLARS_DESC",
+      "i18n_lore_key": "LORE_GUILDLANDS_PILLARS_BODY",
+      "linked_item_id": "item_mossweave_pavise",
+      "linked_enemy_id": "enemy_archive_golem"
+    },
+    {
+      "id": "lore_guildlands_briars",
+      "biome_id": "mossy_guildlands",
+      "chapter": 3,
+      "i18n_name_key": "LORE_GUILDLANDS_BRIARS_NAME",
+      "i18n_desc_key": "LORE_GUILDLANDS_BRIARS_DESC",
+      "i18n_lore_key": "LORE_GUILDLANDS_BRIARS_BODY",
+      "linked_item_id": "item_briar_thorn_rod",
+      "linked_enemy_id": "enemy_briar_charger"
+    },
+    {
+      "id": "lore_aqueducts_sluice",
+      "biome_id": "sunken_aqueducts",
+      "chapter": 4,
+      "i18n_name_key": "LORE_AQUEDUCTS_SLUICE_NAME",
+      "i18n_desc_key": "LORE_AQUEDUCTS_SLUICE_DESC",
+      "i18n_lore_key": "LORE_AQUEDUCTS_SLUICE_BODY",
+      "linked_item_id": "item_tidewall_lantern",
+      "linked_enemy_id": "enemy_sluice_drifter"
+    },
+    {
+      "id": "lore_aqueducts_conduits",
+      "biome_id": "sunken_aqueducts",
+      "chapter": 5,
+      "i18n_name_key": "LORE_AQUEDUCTS_CONDUITS_NAME",
+      "i18n_desc_key": "LORE_AQUEDUCTS_CONDUITS_DESC",
+      "i18n_lore_key": "LORE_AQUEDUCTS_CONDUITS_BODY",
+      "linked_item_id": "item_storm_conduit_rod",
+      "linked_enemy_id": ""
+    },
+    {
+      "id": "lore_aqueducts_wisps",
+      "biome_id": "sunken_aqueducts",
+      "chapter": 6,
+      "i18n_name_key": "LORE_AQUEDUCTS_WISPS_NAME",
+      "i18n_desc_key": "LORE_AQUEDUCTS_WISPS_DESC",
+      "i18n_lore_key": "LORE_AQUEDUCTS_WISPS_BODY",
+      "linked_item_id": "item_aqueduct_mist_shroud",
+      "linked_enemy_id": "enemy_conduit_wisp"
+    },
+    {
+      "id": "lore_basalt_crucible",
+      "biome_id": "ember_basalt_ruins",
+      "chapter": 7,
+      "i18n_name_key": "LORE_BASALT_CRUCIBLE_NAME",
+      "i18n_desc_key": "LORE_BASALT_CRUCIBLE_DESC",
+      "i18n_lore_key": "LORE_BASALT_CRUCIBLE_BODY",
+      "linked_item_id": "item_basalt_cleaver_maul",
+      "linked_enemy_id": "enemy_cinder_ram"
+    },
+    {
+      "id": "lore_basalt_oil",
+      "biome_id": "ember_basalt_ruins",
+      "chapter": 8,
+      "i18n_name_key": "LORE_BASALT_OIL_NAME",
+      "i18n_desc_key": "LORE_BASALT_OIL_DESC",
+      "i18n_lore_key": "LORE_BASALT_OIL_BODY",
+      "linked_item_id": "item_cinderforge_mantle",
+      "linked_enemy_id": "enemy_tether_hooker"
+    },
+    {
+      "id": "lore_basalt_artillery",
+      "biome_id": "ember_basalt_ruins",
+      "chapter": 9,
+      "i18n_name_key": "LORE_BASALT_ARTILLERY_NAME",
+      "i18n_desc_key": "LORE_BASALT_ARTILLERY_DESC",
+      "i18n_lore_key": "LORE_BASALT_ARTILLERY_BODY",
+      "linked_item_id": "item_prism_refraction_charm",
+      "linked_enemy_id": "enemy_slag_artillerist"
+    },
+    {
+      "id": "lore_frostglass_dome",
+      "biome_id": "frostglass_conservatory",
+      "chapter": 10,
+      "i18n_name_key": "LORE_FROSTGLASS_DOME_NAME",
+      "i18n_desc_key": "LORE_FROSTGLASS_DOME_DESC",
+      "i18n_lore_key": "LORE_FROSTGLASS_DOME_BODY",
+      "linked_item_id": "item_cryo_aegis_plate",
+      "linked_enemy_id": ""
+    },
+    {
+      "id": "lore_frostglass_slides",
+      "biome_id": "frostglass_conservatory",
+      "chapter": 11,
+      "i18n_name_key": "LORE_FROSTGLASS_SLIDES_NAME",
+      "i18n_desc_key": "LORE_FROSTGLASS_SLIDES_DESC",
+      "i18n_lore_key": "LORE_FROSTGLASS_SLIDES_BODY",
+      "linked_item_id": "item_glacial_focus_seal",
+      "linked_enemy_id": "enemy_rune_cantor"
+    },
+    {
+      "id": "lore_frostglass_wardens",
+      "biome_id": "frostglass_conservatory",
+      "chapter": 12,
+      "i18n_name_key": "LORE_FROSTGLASS_WARDENS_NAME",
+      "i18n_desc_key": "LORE_FROSTGLASS_WARDENS_DESC",
+      "i18n_lore_key": "LORE_FROSTGLASS_WARDENS_BODY",
+      "linked_item_id": "item_frostglass_lance_hook",
+      "linked_enemy_id": "enemy_frostglass_warden"
+    }
+  ]
+}

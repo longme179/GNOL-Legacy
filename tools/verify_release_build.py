@@ -39,6 +39,7 @@ PHASE4_TESTS: List[str] = [
     "scripts/tests/test_p4_t3_audio_mute.gd",
     "scripts/tests/test_p4_t4_prestige_balance.gd",
     "scripts/tests/test_p4_t5_release_menu_photo.gd",
+    "scripts/tests/test_p4_t6_content_ci.gd",
 ]
 
 

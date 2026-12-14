@@ -76,6 +76,8 @@ func process_combat_report(report: Dictionary) -> Array[Dictionary]:
 	var unlocked: Array[Dictionary] = []
 	var events: Array = report.get("events", []) as Array
 	var flood_targets: Dictionary = {}
+	var saw_oil_ignite: bool = false
+	var saw_ice_slide: bool = false
 	var changed: bool = false
 
 	for ev_v: Variant in events:
@@ -85,6 +87,10 @@ func process_combat_report(report: Dictionary) -> Array[Dictionary]:
 		var kind_str: String = str(ev.get("kind", "")).to_upper()
 		var type_str: String = str(ev.get("type", "")).to_lower()
 		var aid: String = str(ev.get("actor_id", ""))
+		if type_str == "oil_ignited":
+			saw_oil_ignite = true
+		elif type_str == "ice_slide_step" or type_str == "ice_slide_blocked":
+			saw_ice_slide = true
 		if aid != "player":
 			if (kind_str == "PILLAR_SLAM" or type_str == "pillar_slam" or type_str == "displacement_pillar_slam") and bool(ev.get("killed_actor", false)):
 				MetaProgressionState.increment_counter(get_meta_dict(), "pillar_slam_kills", 1)
@@ -101,24 +107,39 @@ func process_combat_report(report: Dictionary) -> Array[Dictionary]:
 	if flood_targets.size() >= 3:
 		MetaProgressionState.increment_counter(get_meta_dict(), "wet_lightning_chain_3plus", 1)
 		changed = true
+	if saw_oil_ignite:
+		MetaProgressionState.increment_counter(get_meta_dict(), "oil_ignite_triggers", 1)
+		changed = true
+	if saw_ice_slide:
+		MetaProgressionState.increment_counter(get_meta_dict(), "ice_slide_triggers", 1)
+		changed = true
 
 	for kill_v: Variant in report.get("killed_enemies", []) as Array:
 		if kill_v is Dictionary:
+			MetaProgressionState.increment_counter(get_meta_dict(), "enemies_defeated_total", 1)
+			changed = true
 			var def_id: String = str((kill_v as Dictionary).get("def_id", "")).strip_edges()
 			if not def_id.is_empty():
 				MetaProgressionState.increment_counter(get_meta_dict(), "kills_" + def_id, 1)
-				changed = true
 
 	if changed:
 		unlocked = evaluate_all_quests()
 	return unlocked
 
 
-func record_biome_clear(biome_id: StringName, _floor_index: int = 1) -> Array[Dictionary]:
+func record_biome_clear(biome_id: StringName, floor_index: int = 1) -> Array[Dictionary]:
 	var clean_biome: String = String(biome_id).strip_edges()
 	if clean_biome.is_empty():
 		return []
-	MetaProgressionState.increment_counter(get_meta_dict(), "biome_clears_" + clean_biome, 1)
+	var meta: Dictionary = get_meta_dict()
+	MetaProgressionState.increment_counter(meta, "biome_clears_" + clean_biome, 1)
+	MetaProgressionState.increment_counter(meta, "rift_floors_cleared", 1)
+	var counters: Dictionary = meta["mastery_counters"] as Dictionary
+	var safe_floor: int = maxi(1, floor_index)
+	if safe_floor > int(counters.get("max_rift_floor_reached", 0)):
+		counters["max_rift_floor_reached"] = safe_floor
+	if ResonancePrestigeModifier.get_active_heat(meta) > 0:
+		MetaProgressionState.increment_counter(meta, "prestige_clears", 1)
 	return evaluate_all_quests()
 
 

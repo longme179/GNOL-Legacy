@@ -1086,3 +1086,175 @@ PHOTO_ANGLE_4,Portrait 3/4
 PHOTO_SAVED_TITLE,Photo Captured!
 PHOTO_SAVED_BODY,"Saved screenshot to {path}"
 PHOTO_SAVE_FAILED,Could not save screenshot PNG.
+ITEM_BRIAR_THORN_ROD_NAME,Briar Thorn Rod
+ITEM_BRIAR_THORN_ROD_DESC,"Living guildwood rod that hooks targets 1 tile closer with Wind currents."
+ITEM_BASALT_CLEAVER_MAUL_NAME,Basalt Cleaver Maul
+ITEM_BASALT_CLEAVER_MAUL_DESC,"Heavy volcanic maul that ignites the target tile and drives foes back 1 space."
+ITEM_FROSTGLASS_LANCE_HOOK_NAME,Frostglass Lance Hook
+ITEM_FROSTGLASS_LANCE_HOOK_DESC,"Crystalline hookblade that reels foes 2 tiles across fresh Sheet Ice."
+ITEM_MOSSWEAVE_PAVISE_NAME,Mossweave Pavise
+ITEM_MOSSWEAVE_PAVISE_DESC,"Woven timber shield that braces your front arc and shoves adjacent foes 1 tile."
+ITEM_TIDEWALL_LANTERN_NAME,Tidewall Lantern
+ITEM_TIDEWALL_LANTERN_DESC,"Pressurized copper lantern that knocks foes 1 tile and floods a Shallow Water pool."
+ITEM_CRYO_AEGIS_PLATE_NAME,Cryo Aegis Plate
+ITEM_CRYO_AEGIS_PLATE_DESC,"Frosted tower shield that chills attackers and freezes adjacent flagstones."
+ITEM_CANOPY_GLIDER_CAPE_NAME,Canopy Glider Cape
+ITEM_CANOPY_GLIDER_CAPE_DESC,"Feather-ribbed ranger mantle enabling brisk 2-tile vaults over guild debris."
+ITEM_AQUEDUCT_MIST_SHROUD_NAME,Aqueduct Mist Shroud
+ITEM_AQUEDUCT_MIST_SHROUD_DESC,"Hydro-weave cloak that steps 1 tile while seeding conductive Shallow Water."
+ITEM_CINDERFORGE_MANTLE_NAME,Cinderforge Mantle
+ITEM_CINDERFORGE_MANTLE_DESC,"Ashen smith cloak that dashes 1 tile and leaves Burning Embers in its wake."
+ITEM_MOSSBOUND_ASTROLABE_NAME,Mossbound Astrolabe
+ITEM_MOSSBOUND_ASTROLABE_DESC,"Pocket brass compass that shifts a ranged target 1 tile and clears lingering gas."
+ITEM_PRISM_REFRACTION_CHARM_NAME,Prism Refraction Charm
+ITEM_PRISM_REFRACTION_CHARM_DESC,"Faceted focus charm that channels an Arcane echo onto distant Resonance Runes."
+ITEM_GLACIAL_FOCUS_SEAL_NAME,Glacial Focus Seal
+ITEM_GLACIAL_FOCUS_SEAL_DESC,"Rime-etched archive seal that freezes distant tiles and chills lone defenders."
+ENEMY_BRIAR_CHARGER_NAME,Briar-Horn Charger
+ENEMY_BRIAR_CHARGER_DESC,"Territorial mossland beast that locks onto cardinal lanes for horn charges."
+ENEMY_GALE_HAWKER_NAME,Gale Hawker
+ENEMY_GALE_HAWKER_DESC,"Agile winged predator that snatches targets 2 tiles inward across chasms."
+ENEMY_SLUICE_DRIFTER_NAME,Sluice Drifter
+ENEMY_SLUICE_DRIFTER_DESC,"Conductive aqueduct elemental that seeds Shallow Water before arcing lightning."
+ENEMY_SLAG_ARTILLERIST_NAME,Slag Artillerist
+ENEMY_SLAG_ARTILLERIST_DESC,"Armored crucible mortar unit lobbing incendiary shells and coating floors in oil."
+ENEMY_CINDER_RAM_NAME,Cinder Ram
+ENEMY_CINDER_RAM_DESC,"Superheated bronze construct charging down basalt corridors with blazing impact."
+ENEMY_FROSTGLASS_WARDEN_NAME,Frostglass Warden
+ENEMY_FROSTGLASS_WARDEN_DESC,"Heavily armored conservatory sentinel able to topple pillars and hold directional wards."
+INTENT_BRIAR_THORN_RUSH_NAME,Thorn Rush
+INTENT_BRIAR_THORN_RUSH_DESC,"Charges down the locked lane, knocking targets 1 tile back on contact."
+INTENT_BRIAR_ANTLER_SHOVE_NAME,Antler Shove
+INTENT_BRIAR_ANTLER_SHOVE_DESC,"Strikes an adjacent tile for 1 Physical damage and 1 push."
+INTENT_HAWKER_GALE_SNATCH_NAME,Gale Snatch
+INTENT_HAWKER_GALE_SNATCH_DESC,"Pulls a cardinally aligned target 2 tiles inward with wind force."
+INTENT_HAWKER_WING_BUFFET_NAME,Wing Buffet
+INTENT_HAWKER_WING_BUFFET_DESC,"Lashes adjacent foes with a gust pushing them 1 tile away."
+INTENT_DRIFTER_TIDAL_ARC_NAME,Tidal Arc
+INTENT_DRIFTER_TIDAL_ARC_DESC,"Seeds Shallow Water and discharges 2 Lightning damage across connected pools."
+INTENT_DRIFTER_SURGE_SLAP_NAME,Surge Slap
+INTENT_DRIFTER_SURGE_SLAP_DESC,"Close-range strike dealing 1 Physical damage with 1 tile knockback."
+INTENT_SLAG_CINDER_LOB_NAME,Cinder Lob
+INTENT_SLAG_CINDER_LOB_DESC,"Lobs a locked mortar shell dealing 3 Fire damage and igniting oil."
+INTENT_SLAG_OIL_PITCH_NAME,Oil Pitch
+INTENT_SLAG_OIL_PITCH_DESC,"Flings alchemical oil onto a locked cell, priming it for ignition."
+INTENT_CINDER_BLAZING_RAM_NAME,Blazing Ram
+INTENT_CINDER_BLAZING_RAM_DESC,"Charges down the lane with Fire impact, pushing targets 1 tile."
+INTENT_CINDER_ANVIL_BUTT_NAME,Anvil Butt
+INTENT_CINDER_ANVIL_BUTT_DESC,"Delivers a heated close strike for 2 Fire damage and 1 push."
+INTENT_FROSTGLASS_GLACIAL_SLAM_NAME,Glacial Slam
+INTENT_FROSTGLASS_GLACIAL_SLAM_DESC,"Sweeps 3 frontal tiles with Frost force, toppling cracked pillars and pushing 2 tiles."
+INTENT_FROSTGLASS_PRISM_WARD_NAME,Prism Ward
+INTENT_FROSTGLASS_PRISM_WARD_DESC,"Raises a directional Frost ward that counters frontal blows with 2 push."
+SQUAD_GUILDLANDS_BRIAR_PACK_NAME,Guildlands Briar Pack
+SQUAD_GUILDLANDS_BRIAR_PACK_DESC,"Briar-Horn Chargers and Gale Hawkers coordinating pulls into lane charges."
+SQUAD_AQUEDUCT_SURGE_TEAM_NAME,Aqueduct Surge Team
+SQUAD_AQUEDUCT_SURGE_TEAM_DESC,"Sluice Drifters and Conduit Wisps saturating flagstones with conductive water."
+SQUAD_BASALT_CRUCIBLE_BATTERY_NAME,Crucible Slag Battery
+SQUAD_BASALT_CRUCIBLE_BATTERY_DESC,"Slag Artillerists priming oil zones while Cinder Rams drive units into flames."
+SQUAD_FROSTGLASS_BASTION_GUARD_NAME,Frostglass Bastion Guard
+SQUAD_FROSTGLASS_BASTION_GUARD_DESC,"Frostglass Wardens and Rune Cantors anchoring slippery ice choke points."
+QUEST_BRIAR_TAMER_NAME,Briar-Horn Stalker
+QUEST_BRIAR_TAMER_DESC,"Defeat Briar-Horn Chargers in the Mossy Guildlands to earn Moss Linen dye and the Briar Warden title."
+QUEST_SLAG_BREAKER_NAME,Crucible Battery Breaker
+QUEST_SLAG_BREAKER_DESC,"Defeat Slag Artillerists in the Ember Basalt Ruins to unlock Obsidian Gilt dye and the Lantern Hood."
+QUEST_FROST_SENTINEL_NAME,Glass Sentinel Challenger
+QUEST_FROST_SENTINEL_DESC,"Defeat Frostglass Wardens in the Conservatory to claim Frostglass Prism armor and title."
+QUEST_FLASHPOINT_ALCHEMIST_NAME,Flashpoint Alchemist
+QUEST_FLASHPOINT_ALCHEMIST_DESC,"Trigger Oil Ignition chains in tactical combat to unlock Resonance Ember dye and Ember Shawl."
+QUEST_GLACIAL_SKATER_NAME,Glacial Momentum Tactician
+QUEST_GLACIAL_SKATER_DESC,"Trigger Sheet Ice slides in combat to unlock Celestial Mint dye and the Frost Halo aura."
+QUEST_STORY_GUILD_CHARTER_NAME,Chronicle I: Guild Charter
+QUEST_STORY_GUILD_CHARTER_DESC,"Clear Archive Rift floors to expand your Hideout and earn the Charter Scribe title."
+QUEST_STORY_AQUEDUCT_CHRONICLE_NAME,Chronicle II: Aqueduct Survey
+QUEST_STORY_AQUEDUCT_CHRONICLE_DESC,"Defeat enemies across all Rift strata to unlock Copper Aqueduct dye and Storm Rod cosmetic."
+QUEST_STORY_DESCENT_DEEP_NAME,Chronicle III: Deep Archive Descent
+QUEST_STORY_DESCENT_DEEP_DESC,"Reach deeper Endless Rift floors to unlock the 20x20 Hideout tier and Deep Wayfarer title."
+QUEST_STORY_RESONANCE_TRIAL_NAME,Chronicle IV: Resonance Trial
+QUEST_STORY_RESONANCE_TRIAL_DESC,"Clear Rift floors with Prestige Heat 1 or higher active to earn Starlight Sovereign rewards."
+QUEST_TITLE_BRIAR_WARDEN,Briar-Horn Warden
+QUEST_TITLE_CRUCIBLE_BREAKER,Crucible Siege-Breaker
+QUEST_TITLE_GLASS_SENTINEL,Frostglass Sentinel
+QUEST_TITLE_EMBER_ALCHEMIST,Flashpoint Alchemist
+QUEST_TITLE_GLACIAL_TACTICIAN,Glacial Tactician
+QUEST_TITLE_CHARTER_SCRIBE,Guild Charter Scribe
+QUEST_TITLE_AQUEDUCT_CHRONICLER,Aqueduct Chronicler
+QUEST_TITLE_DEEP_WAYFARER,Deep Rift Wayfarer
+QUEST_TITLE_RESONANCE_KEEPER,Keeper of Resonance
+RELIC_BRIAR_THORN_ROD_NAME,Living Briar Rod
+RELIC_BRIAR_THORN_ROD_DESC,"Root-bound wind rod carried by early Guildland pathfinders."
+RELIC_BRIAR_THORN_ROD_LORE,"Its knotted briar spiral still hums whenever crosswinds sweep through cracked colonnades."
+RELIC_TIDEWALL_LANTERN_NAME,Tidewall Sluice Lantern
+RELIC_TIDEWALL_LANTERN_DESC,"Sealed brass sluice lantern used to regulate aqueduct reservoirs."
+RELIC_TIDEWALL_LANTERN_LORE,"Aqueduct engineers signaled floodgate releases by flashing its blue-green storm lens."
+RELIC_BASALT_CLEAVER_MAUL_NAME,Crucible Cleaver Maul
+RELIC_BASALT_CLEAVER_MAUL_DESC,"Basalt-forged hammer tempered in volcanic foundry vents."
+RELIC_BASALT_CLEAVER_MAUL_LORE,"A single strike sends sparks across spilled oil, turning foundry lanes into tactical infernos."
+RELIC_FROSTGLASS_LANCE_HOOK_NAME,Conservatory Lance Hook
+RELIC_FROSTGLASS_LANCE_HOOK_DESC,"Precision crystal grapple forged for icy conservatory catwalks."
+RELIC_FROSTGLASS_LANCE_HOOK_LORE,"Archivists anchored themselves to frostglass pillars while reeling runaway constructs across ice."
+LORE_GUILDLANDS_CHARTER_NAME,Charter of the Mossy Guildlands
+LORE_GUILDLANDS_CHARTER_DESC,"Founding accord of the first surface expeditions."
+LORE_GUILDLANDS_CHARTER_BODY,"Before the Endless Rift opened beneath the capital, junior archivists mapped the overgrown Guildlands with oak push staves and brass lanterns, valuing clever positioning over brute force."
+LORE_GUILDLANDS_PILLARS_NAME,Masonry of Toppling Pillars
+LORE_GUILDLANDS_PILLARS_DESC,"Structural field notes on weathered Guildland colonnades."
+LORE_GUILDLANDS_PILLARS_BODY,"Every mossy pillar hides hairline fractures along its base. A well-placed shove or shield brace turns ancient masonry into a domino sweep across an entire enemy squad."
+LORE_GUILDLANDS_BRIARS_NAME,Ecology of Briar Beasts & Hawkers
+LORE_GUILDLANDS_BRIARS_DESC,"Field observations of surface Rift fauna."
+LORE_GUILDLANDS_BRIARS_BODY,"Gale Hawkers drag lone travelers into open sightlines so Briar-Horn Chargers can lock a clean cardinal lane. Sidestepping the lane often forces the charger into its own allies."
+LORE_AQUEDUCTS_SLUICE_NAME,Copper-Veined Sluiceways
+LORE_AQUEDUCTS_SLUICE_DESC,"Engineering records from the Sunken Aqueducts."
+LORE_AQUEDUCTS_SLUICE_BODY,"Beneath the mosslands lie flooded cisterns inlaid with copper seams. Stepping into Shallow Water links friend and foe alike to a shared conductive grid."
+LORE_AQUEDUCTS_CONDUITS_NAME,Doctrine of Friendly-Fire Arcs
+LORE_AQUEDUCTS_CONDUITS_DESC,"Tactical treatise on Wet-Lightning chains."
+LORE_AQUEDUCTS_CONDUITS_BODY,"Lightning cares nothing for banners. Skilled archivists step onto dry stone bridges before unleashing a Storm Conduit Rod, chaining voltage through every soaked enemy below."
+LORE_AQUEDUCTS_WISPS_NAME,Drifters & Storm Wisps
+LORE_AQUEDUCTS_WISPS_DESC,"Bestiary survey of aqueduct elementals."
+LORE_AQUEDUCTS_WISPS_BODY,"Sluice Drifters flood dry flagstones right before discharging their arc. Pushing a Drifter onto dry stone breaks its chain before the spark resolves."
+LORE_BASALT_CRUCIBLE_NAME,Foundries of the Basalt Ruins
+LORE_BASALT_CRUCIBLE_DESC,"Historical survey of the third Rift stratum."
+LORE_BASALT_CRUCIBLE_BODY,"Ancient runesmiths powered their hammers beside basalt vents. Cinder Rams still patrol these chambers, charging straight through ember pools."
+LORE_BASALT_OIL_NAME,Alchemical Oil & Flashpoints
+LORE_BASALT_OIL_DESC,"Hazard manual for Ember Basalt expeditions."
+LORE_BASALT_OIL_BODY,"Spilled Oil Slicks look harmless until a single Fire pulse or Burning Ember touches the pool, detonating the entire connected slick in a 2-damage flashpoint."
+LORE_BASALT_ARTILLERY_NAME,Counter-Battery Tactics
+LORE_BASALT_ARTILLERY_DESC,"Notes on Slag Artillerists and locked mortars."
+LORE_BASALT_ARTILLERY_BODY,"Artillery constructs lock world coordinates rather than tracking your boots. Pulling an enemy onto a Slag Artillerist's locked cell turns its mortar into free damage."
+LORE_FROSTGLASS_DOME_NAME,The Frostglass Conservatory
+LORE_FROSTGLASS_DOME_DESC,"Architectural log of the deepest crystal vault."
+LORE_FROSTGLASS_DOME_BODY,"Grown from living ice-quartz over centuries, the Conservatory reflects arcane pulses across mirror tiles while preserving ancient relics untouched by rust."
+LORE_FROSTGLASS_SLIDES_NAME,Laws of Glacial Momentum
+LORE_FROSTGLASS_SLIDES_DESC,"Kinetic treatise on Sheet Ice corridors."
+LORE_FROSTGLASS_SLIDES_BODY,"Any grounded unit shoved onto Sheet Ice glides effortlessly until striking a wall, pillar, or another combatant, turning a 1-tile nudge into a full-room collision."
+LORE_FROSTGLASS_WARDENS_NAME,The Silent Wardens
+LORE_FROSTGLASS_WARDENS_DESC,"Bestiary dossier on Frostglass Wardens."
+LORE_FROSTGLASS_WARDENS_BODY,"Heavy wardens raise frontal Prism Wards that punish careless head-on strikes. Flank their exposed sides or break their stance with stagger before engaging."
+DROP_POOL_MOSSY_GUILDLANDS_NAME,Mossy Guildlands Drop Pool
+DROP_POOL_MOSSY_GUILDLANDS_DESC,"Early-tier staves, pavises, wind cloaks, and pathfinder charms favored in Floors 1-5."
+DROP_POOL_SUNKEN_AQUEDUCTS_NAME,Sunken Aqueducts Drop Pool
+DROP_POOL_SUNKEN_AQUEDUCTS_DESC,"Conductive rods, Tidewall lanterns, mist shrouds, and storm trinkets favored in Floors 6-15."
+DROP_POOL_EMBER_BASALT_RUINS_NAME,Ember Basalt Ruins Drop Pool
+DROP_POOL_EMBER_BASALT_RUINS_DESC,"Heavy mauls, incendiary censers, cinder cloaks, and rune prisms favored in Floors 16-30."
+DROP_POOL_FROSTGLASS_CONSERVATORY_NAME,Frostglass Conservatory Drop Pool
+DROP_POOL_FROSTGLASS_CONSERVATORY_DESC,"Crystal hookblades, cryo shields, phase capes, and arcane seals favored in Floors 31+."
+DROP_BAND_T1_T2_NAME,Threshold Strata (Tier 1-2)
+DROP_BAND_T1_T2_DESC,"Entry Rift floors yielding foundational tactical gear with clean displacement verbs."
+DROP_BAND_T3_T4_NAME,Aqueduct Strata (Tier 3-4)
+DROP_BAND_T3_T4_DESC,"Unlocks 1 Rune Socket per item and boosts Uncommon/Rare affix drops."
+DROP_BAND_T5_T6_NAME,Crucible Strata (Tier 5-6)
+DROP_BAND_T5_T6_DESC,"High-synergy Rare drops with early Relic and Mythic chances."
+DROP_BAND_T7_T8_NAME,Conservatory Strata (Tier 7-8)
+DROP_BAND_T7_T8_DESC,"Unlocks 2 Rune Sockets per item with strong Relic and Mythic weighting."
+DROP_BAND_T9_T10_NAME,Apex Archive Strata (Tier 9-10)
+DROP_BAND_T9_T10_DESC,"Peak horizontal mastery with Mythic Keystones and Prestige Heat bonus weights."
+ARCHIVE_TAB_LORE,Lore Chronicles
+ARCHIVE_TAB_DROPS,Drop Tables
+ARCHIVE_LORE_ROW,"[Ch.{chapter}] {name} ({biome})"
+ARCHIVE_LORE_DETAIL,"{desc}\n\n{lore}\n\nBiome: {biome} | Linked Item: {item} | Linked Foe: {enemy}"
+ARCHIVE_LORE_STATUS,"Archive Chronicle Chapter {chapter} — Permanent Lore Record"
+ARCHIVE_DROP_ROW,"{name} (T{min_t}-T{max_t})"
+ARCHIVE_DROP_BAND_ROW,"[F{fmin}-F{fmax}] {name} (T{tmin}-T{tmax})"
+ARCHIVE_DROP_POOL_DETAIL,"{desc}\nTier Band: T{min_t}-T{max_t} | Tags: {tags}\nFeatured Relics: {relics}\nWeighted Drops:\n{items}"
+ARCHIVE_DROP_BAND_DETAIL,"{desc}\nFloors: {fmin}-{fmax} | Loot Tier: T{tmin}-T{tmax} | Min Rarity: {rarity}\nBiomes: {biomes}"
+ARCHIVE_DROP_STATUS_POOL,"Biome Drop Pool — Weighted by Rift Tier & Equip Slot"
+ARCHIVE_DROP_STATUS_BAND,"Rift Tier Band — Deterministic Loot Scaling"

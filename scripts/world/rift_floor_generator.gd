@@ -18,6 +18,7 @@ const INTERACTIVE_SURFACES: Array[StringName] = [
 var rift_modifiers: Dictionary = {}
 var biomes_by_id: Dictionary = {}
 var enemies_by_id: Dictionary = {}
+var _registry: ResourceRegistry = null
 var loaded: bool = false
 
 
@@ -32,6 +33,7 @@ func load_catalogs(registry: ResourceRegistry = null) -> bool:
 		reg.load_all()
 	elif reg.rift_modifiers.is_empty() or reg.enemies_by_id.is_empty():
 		reg.load_all()
+	_registry = reg
 	rift_modifiers = reg.rift_modifiers.duplicate(true)
 	biomes_by_id = reg.biomes_by_id.duplicate(true)
 	enemies_by_id = reg.enemies_by_id.duplicate(true)
@@ -93,6 +95,7 @@ func generate_floor(run_seed: String, floor_index: int, prestige_heat: int = 0) 
 	var interactive_count: int = _count_interactive_tiles(grid)
 	var interactive_density: float = float(interactive_count) / float(ARENA_SIZE * ARENA_SIZE)
 	var preview_rarity: StringName = LootGenerator.roll_rarity_for_tier(floor_rng, loot_tier, safe_heat)
+	preview_rarity = LootDropTables.enforce_rarity_floor(_registry, safe_floor, preview_rarity)
 	var checksum: String = _compute_floor_checksum(safe_floor, loot_tier, biome_id, grid, enemy_list)
 
 	return {
@@ -130,7 +133,7 @@ func generate_floor_reward(floor_data: Dictionary, loot_gen: LootGenerator = nul
 	var tier: int = clampi(int(floor_data.get("loot_tier", 1)), 1, 10)
 	var rarity: StringName = floor_data.get("reward_rarity", &"") as StringName
 	var loot_rng: DeterministicRNG = DeterministicRNG.new("%s::RIFT_REWARD_F%d" % [seed_str, f_idx])
-	var item: ItemInstance = gen.generate_item(loot_rng, tier, rarity, &"", &"", int(floor_data.get("prestige_heat", 0)))
+	var item: ItemInstance = gen.generate_item(loot_rng, tier, rarity, &"", &"", int(floor_data.get("prestige_heat", 0)), floor_data.get("biome_id", &"") as StringName)
 	item.instance_id = "rift_f%d_t%d_%s" % [f_idx, tier, item.instance_id]
 	return item
 

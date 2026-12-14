@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "biome_pools": [
+    {
+      "id": "drop_pool_mossy_guildlands",
+      "biome_id": "mossy_guildlands",
+      "i18n_name_key": "DROP_POOL_MOSSY_GUILDLANDS_NAME",
+      "i18n_desc_key": "DROP_POOL_MOSSY_GUILDLANDS_DESC",
+      "tier_range": [1, 3],
+      "preferred_affix_tags": ["displacement_push", "displacement_pull", "element_wind", "mobility_dash"],
+      "featured_relic_ids": ["relic_oak_push_staff", "relic_brass_archive_lantern", "relic_kinetic_pendulum", "relic_briar_thorn_rod"],
+      "weighted_items": [
+        {"item_id": "item_oak_push_staff", "weight": 20},
+        {"item_id": "item_ashwood_gale_staff", "weight": 18},
+        {"item_id": "item_briar_thorn_rod", "weight": 22},
+        {"item_id": "item_iron_tether_hook", "weight": 14},
+        {"item_id": "item_copper_arc_rod", "weight": 12},
+        {"item_id": "item_guild_buckler", "weight": 18},
+        {"item_id": "item_mossweave_pavise", "weight": 22},
+        {"item_id": "item_brass_archive_lantern", "weight": 16},
+        {"item_id": "item_traveler_mantle", "weight": 18},
+        {"item_id": "item_canopy_glider_cape", "weight": 22},
+        {"item_id": "item_surveyor_compass", "weight": 16},
+        {"item_id": "item_kinetic_pendulum", "weight": 14},
+        {"item_id": "item_mossbound_astrolabe", "weight": 22}
+      ]
+    },
+    {
+      "id": "drop_pool_sunken_aqueducts",
+      "biome_id": "sunken_aqueducts",
+      "i18n_name_key": "DROP_POOL_SUNKEN_AQUEDUCTS_NAME",
+      "i18n_desc_key": "DROP_POOL_SUNKEN_AQUEDUCTS_DESC",
+      "tier_range": [3, 5],
+      "preferred_affix_tags": ["element_lightning", "conduit", "surface_wet", "displacement_pull"],
+      "featured_relic_ids": ["relic_storm_conduit", "relic_voltaic_beacon", "relic_archivist_signet", "relic_tidewall_lantern"],
+      "weighted_items": [
+        {"item_id": "item_storm_conduit_rod", "weight": 22},
+        {"item_id": "item_copper_arc_rod", "weight": 16},
+        {"item_id": "item_chronicle_hookblade", "weight": 16},
+        {"item_id": "item_iron_tether_hook", "weight": 12},
+        {"item_id": "item_tidewall_lantern", "weight": 24},
+        {"item_id": "item_voltaic_beacon", "weight": 20},
+        {"item_id": "item_guild_buckler", "weight": 10},
+        {"item_id": "item_aqueduct_mist_shroud", "weight": 24},
+        {"item_id": "item_zephyr_wing_cloak", "weight": 16},
+        {"item_id": "item_copper_ground_charm", "weight": 20},
+        {"item_id": "item_kinetic_pendulum", "weight": 14},
+        {"item_id": "item_archivist_signet", "weight": 12}
+      ]
+    },
+    {
+      "id": "drop_pool_ember_basalt_ruins",
+      "biome_id": "ember_basalt_ruins",
+      "i18n_name_key": "DROP_POOL_EMBER_BASALT_RUINS_NAME",
+      "i18n_desc_key": "DROP_POOL_EMBER_BASALT_RUINS_DESC",
+      "tier_range": [5, 8],
+      "preferred_affix_tags": ["element_fire", "slam_synergy", "surface_oil", "displacement_push"],
+      "featured_relic_ids": ["relic_pillar_breaker_hammer", "relic_ember_pyre_staff", "relic_bulwark_aegis", "relic_basalt_cleaver_maul"],
+      "weighted_items": [
+        {"item_id": "item_ember_pyre_staff", "weight": 18},
+        {"item_id": "item_quarry_maul", "weight": 18},
+        {"item_id": "item_pillar_breaker_hammer", "weight": 18},
+        {"item_id": "item_basalt_cleaver_maul", "weight": 24},
+        {"item_id": "item_bulwark_aegis", "weight": 20},
+        {"item_id": "item_hearthfire_censer", "weight": 18},
+        {"item_id": "item_brass_archive_lantern", "weight": 12},
+        {"item_id": "item_oilskin_drape", "weight": 18},
+        {"item_id": "item_cinderforge_mantle", "weight": 24},
+        {"item_id": "item_obsidian_spark_seal", "weight": 20},
+        {"item_id": "item_prism_refraction_charm", "weight": 22}
+      ]
+    },
+    {
+      "id": "drop_pool_frostglass_conservatory",
+      "biome_id": "frostglass_conservatory",
+      "i18n_name_key": "DROP_POOL_FROSTGLASS_CONSERVATORY_NAME",
+      "i18n_desc_key": "DROP_POOL_FROSTGLASS_CONSERVATORY_DESC",
+      "tier_range": [7, 10],
+      "preferred_affix_tags": ["element_frost", "element_arcane", "surface_ice", "mobility_phase"],
+      "featured_relic_ids": ["relic_chronicle_hookblade", "relic_glacier_ward_staff", "relic_phase_veil_cape", "relic_frostglass_lance_hook"],
+      "weighted_items": [
+        {"item_id": "item_glacier_ward_staff", "weight": 18},
+        {"item_id": "item_astral_prism_rod", "weight": 18},
+        {"item_id": "item_phase_reaver_hook", "weight": 16},
+        {"item_id": "item_chronicle_hookblade", "weight": 14},
+        {"item_id": "item_frostglass_lance_hook", "weight": 24},
+        {"item_id": "item_mirror_slate_shield", "weight": 18},
+        {"item_id": "item_cryo_aegis_plate", "weight": 24},
+        {"item_id": "item_rime_spun_shawl", "weight": 18},
+        {"item_id": "item_phase_veil_cape", "weight": 20},
+        {"item_id": "item_archivist_signet", "weight": 18},
+        {"item_id": "item_glacial_focus_seal", "weight": 24}
+      ]
+    }
+  ],
+  "rift_tier_bands": [
+    {
+      "id": "band_t1_t2",
+      "i18n_name_key": "DROP_BAND_T1_T2_NAME",
+      "i18n_desc_key": "DROP_BAND_T1_T2_DESC",
+      "floor_min": 1,
+      "floor_max": 5,
+      "tier_min": 1,
+      "tier_max": 2,
+      "guaranteed_rarity_floor": "COMMON",
+      "unlock_source_tag": "RIFT_THRESHOLD_F1_F5",
+      "featured_biomes": ["mossy_guildlands"]
+    },
+    {
+      "id": "band_t3_t4",
+      "i18n_name_key": "DROP_BAND_T3_T4_NAME",
+      "i18n_desc_key": "DROP_BAND_T3_T4_DESC",
+      "floor_min": 6,
+      "floor_max": 15,
+      "tier_min": 3,
+      "tier_max": 4,
+      "guaranteed_rarity_floor": "UNCOMMON",
+      "unlock_source_tag": "RIFT_AQUEDUCT_F6_F15",
+      "featured_biomes": ["mossy_guildlands", "sunken_aqueducts"]
+    },
+    {
+      "id": "band_t5_t6",
+      "i18n_name_key": "DROP_BAND_T5_T6_NAME",
+      "i18n_desc_key": "DROP_BAND_T5_T6_DESC",
+      "floor_min": 16,
+      "floor_max": 30,
+      "tier_min": 5,
+      "tier_max": 6,
+      "guaranteed_rarity_floor": "RARE",
+      "unlock_source_tag": "RIFT_CRUCIBLE_F16_F30",
+      "featured_biomes": ["sunken_aqueducts", "ember_basalt_ruins"]
+    },
+    {
+      "id": "band_t7_t8",
+      "i18n_name_key": "DROP_BAND_T7_T8_NAME",
+      "i18n_desc_key": "DROP_BAND_T7_T8_DESC",
+      "floor_min": 31,
+      "floor_max": 50,
+      "tier_min": 7,
+      "tier_max": 8,
+      "guaranteed_rarity_floor": "RARE",
+      "unlock_source_tag": "RIFT_FROSTGLASS_F31_F50",
+      "featured_biomes": ["ember_basalt_ruins", "frostglass_conservatory"]
+    },
+    {
+      "id": "band_t9_t10",
+      "i18n_name_key": "DROP_BAND_T9_T10_NAME",
+      "i18n_desc_key": "DROP_BAND_T9_T10_DESC",
+      "floor_min": 51,
+      "floor_max": 999,
+      "tier_min": 9,
+      "tier_max": 10,
+      "guaranteed_rarity_floor": "RELIC",
+      "unlock_source_tag": "RIFT_APEX_F51_PLUS",
+      "featured_biomes": ["mossy_guildlands", "sunken_aqueducts", "ember_basalt_ruins", "frostglass_conservatory"]
+    }
+  ]
+}

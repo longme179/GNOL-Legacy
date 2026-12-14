@@ -227,9 +227,20 @@ static func render_mastery_detail(modal: Node, ui: Dictionary, tracker: MasteryT
 	(ui["lbl_detail_state"] as Label).text = ""
 
 
+static func build_tab_data(modal: Node, tab_id: StringName, archive_mgr: RelicArchiveManager, tracker: MasteryTracker, gs: Node) -> Dictionary:
+	if tab_id == &"RELICS":
+		var entries: Array[Dictionary] = archive_mgr.get_all_relics()
+		return {"entries": entries, "rows": build_relic_rows(modal, archive_mgr, gs, entries)}
+	if tab_id == &"MASTERY":
+		var q_entries: Array[Dictionary] = tracker.get_all_quests()
+		return {"entries": q_entries, "rows": build_mastery_rows(modal, tracker, q_entries)}
+	return ArchiveCodexLoreView.build_tab_data(modal, archive_mgr.registry, tab_id)
+
+static func render_tab_detail(modal: Node, ui: Dictionary, tab_id: StringName, archive_mgr: RelicArchiveManager, tracker: MasteryTracker, gs: Node, entry: Dictionary) -> void:
+	if tab_id == &"RELICS": render_relic_detail(modal, ui, archive_mgr, gs, entry)
+	elif tab_id == &"MASTERY": render_mastery_detail(modal, ui, tracker, entry)
+	else: ArchiveCodexLoreView.render_detail(modal, ui, archive_mgr.registry, tab_id, entry)
+
 static func _biome_label(modal: Node, reg: ResourceRegistry, biome_id: String) -> String:
-	if reg == null or biome_id.is_empty():
-		return biome_id
-	var bdef: Dictionary = reg.get_biome(biome_id)
-	var bkey: StringName = StringName(str(bdef.get("i18n_name_key", biome_id)))
-	return t(modal, bkey)
+	if reg == null or biome_id.is_empty(): return biome_id
+	return t(modal, StringName(str(reg.get_biome(biome_id).get("i18n_name_key", biome_id))))

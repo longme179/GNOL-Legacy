@@ -52,7 +52,7 @@ func _get_pattern(enemy_defs: Dictionary, enemy_id: String, pattern_id: String) 
 
 
 func _test_catalog_coverage(enemy_defs: Dictionary) -> void:
-	_assert(enemy_defs.size() == 6, "sample_enemies.json contains 6 representative enemies")
+	_assert(enemy_defs.size() >= 6, "sample_enemies.json contains >= 6 representative enemies")
 	var seen_families: Dictionary = {}
 	var seen_locks: Dictionary = {}
 	for key: Variant in enemy_defs.keys():

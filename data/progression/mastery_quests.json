@@ -281,6 +281,279 @@
           "fame": 100
         }
       ]
+    },
+    {
+      "id": "quest_briar_tamer",
+      "category": "MONSTER_MASTERY",
+      "target_enemy_id": "enemy_briar_charger",
+      "i18n_name_key": "QUEST_BRIAR_TAMER_NAME",
+      "i18n_desc_key": "QUEST_BRIAR_TAMER_DESC",
+      "stat_counter_key": "kills_enemy_briar_charger",
+      "milestones": [
+        {
+          "tier_index": 1,
+          "target_count": 5,
+          "reward_type": "DYE_PALETTE",
+          "reward_id": "dye_moss_linen",
+          "fame": 20
+        },
+        {
+          "tier_index": 2,
+          "target_count": 15,
+          "reward_type": "COSMETIC",
+          "reward_id": "cosmetic_cloak_traveler",
+          "fame": 45
+        },
+        {
+          "tier_index": 3,
+          "target_count": 35,
+          "reward_type": "TITLE_KEY",
+          "reward_id": "QUEST_TITLE_BRIAR_WARDEN",
+          "fame": 80
+        }
+      ]
+    },
+    {
+      "id": "quest_slag_breaker",
+      "category": "MONSTER_MASTERY",
+      "target_enemy_id": "enemy_slag_artillerist",
+      "i18n_name_key": "QUEST_SLAG_BREAKER_NAME",
+      "i18n_desc_key": "QUEST_SLAG_BREAKER_DESC",
+      "stat_counter_key": "kills_enemy_slag_artillerist",
+      "milestones": [
+        {
+          "tier_index": 1,
+          "target_count": 5,
+          "reward_type": "DYE_PALETTE",
+          "reward_id": "dye_obsidian_gilt",
+          "fame": 25
+        },
+        {
+          "tier_index": 2,
+          "target_count": 15,
+          "reward_type": "COSMETIC",
+          "reward_id": "cosmetic_hat_lantern_hood",
+          "fame": 50
+        },
+        {
+          "tier_index": 3,
+          "target_count": 35,
+          "reward_type": "TITLE_KEY",
+          "reward_id": "QUEST_TITLE_CRUCIBLE_BREAKER",
+          "fame": 90
+        }
+      ]
+    },
+    {
+      "id": "quest_frost_sentinel",
+      "category": "MONSTER_MASTERY",
+      "target_enemy_id": "enemy_frostglass_warden",
+      "i18n_name_key": "QUEST_FROST_SENTINEL_NAME",
+      "i18n_desc_key": "QUEST_FROST_SENTINEL_DESC",
+      "stat_counter_key": "kills_enemy_frostglass_warden",
+      "milestones": [
+        {
+          "tier_index": 1,
+          "target_count": 3,
+          "reward_type": "DYE_PALETTE",
+          "reward_id": "dye_frostglass_prism",
+          "fame": 30
+        },
+        {
+          "tier_index": 2,
+          "target_count": 10,
+          "reward_type": "COSMETIC",
+          "reward_id": "cosmetic_armor_frostglass_mail",
+          "fame": 60
+        },
+        {
+          "tier_index": 3,
+          "target_count": 25,
+          "reward_type": "TITLE_KEY",
+          "reward_id": "QUEST_TITLE_GLASS_SENTINEL",
+          "fame": 100
+        }
+      ]
+    },
+    {
+      "id": "quest_flashpoint_alchemist",
+      "category": "TACTICAL_MASTERY",
+      "i18n_name_key": "QUEST_FLASHPOINT_ALCHEMIST_NAME",
+      "i18n_desc_key": "QUEST_FLASHPOINT_ALCHEMIST_DESC",
+      "stat_counter_key": "oil_ignite_triggers",
+      "milestones": [
+        {
+          "tier_index": 1,
+          "target_count": 3,
+          "reward_type": "DYE_PALETTE",
+          "reward_id": "dye_resonance_ember",
+          "fame": 25
+        },
+        {
+          "tier_index": 2,
+          "target_count": 10,
+          "reward_type": "COSMETIC",
+          "reward_id": "cosmetic_cloak_ember_shawl",
+          "fame": 50
+        },
+        {
+          "tier_index": 3,
+          "target_count": 25,
+          "reward_type": "TITLE_KEY",
+          "reward_id": "QUEST_TITLE_EMBER_ALCHEMIST",
+          "fame": 85
+        }
+      ]
+    },
+    {
+      "id": "quest_glacial_skater",
+      "category": "TACTICAL_MASTERY",
+      "i18n_name_key": "QUEST_GLACIAL_SKATER_NAME",
+      "i18n_desc_key": "QUEST_GLACIAL_SKATER_DESC",
+      "stat_counter_key": "ice_slide_triggers",
+      "milestones": [
+        {
+          "tier_index": 1,
+          "target_count": 3,
+          "reward_type": "DYE_PALETTE",
+          "reward_id": "dye_celestial_mint",
+          "fame": 25
+        },
+        {
+          "tier_index": 2,
+          "target_count": 10,
+          "reward_type": "COSMETIC",
+          "reward_id": "cosmetic_aura_frost_halo",
+          "fame": 55
+        },
+        {
+          "tier_index": 3,
+          "target_count": 25,
+          "reward_type": "TITLE_KEY",
+          "reward_id": "QUEST_TITLE_GLACIAL_TACTICIAN",
+          "fame": 90
+        }
+      ]
+    },
+    {
+      "id": "quest_story_guild_charter",
+      "category": "STORY_EXPEDITION",
+      "i18n_name_key": "QUEST_STORY_GUILD_CHARTER_NAME",
+      "i18n_desc_key": "QUEST_STORY_GUILD_CHARTER_DESC",
+      "stat_counter_key": "rift_floors_cleared",
+      "milestones": [
+        {
+          "tier_index": 1,
+          "target_count": 1,
+          "reward_type": "DYE_PALETTE",
+          "reward_id": "dye_guild_classic",
+          "fame": 20
+        },
+        {
+          "tier_index": 2,
+          "target_count": 5,
+          "reward_type": "HIDEOUT_EXPANSION",
+          "reward_id": "hideout_tier_2_16x16",
+          "fame": 45
+        },
+        {
+          "tier_index": 3,
+          "target_count": 15,
+          "reward_type": "TITLE_KEY",
+          "reward_id": "QUEST_TITLE_CHARTER_SCRIBE",
+          "fame": 75
+        }
+      ]
+    },
+    {
+      "id": "quest_story_aqueduct_chronicle",
+      "category": "STORY_EXPEDITION",
+      "i18n_name_key": "QUEST_STORY_AQUEDUCT_CHRONICLE_NAME",
+      "i18n_desc_key": "QUEST_STORY_AQUEDUCT_CHRONICLE_DESC",
+      "stat_counter_key": "enemies_defeated_total",
+      "milestones": [
+        {
+          "tier_index": 1,
+          "target_count": 10,
+          "reward_type": "DYE_PALETTE",
+          "reward_id": "dye_copper_aqueduct",
+          "fame": 25
+        },
+        {
+          "tier_index": 2,
+          "target_count": 40,
+          "reward_type": "COSMETIC",
+          "reward_id": "cosmetic_weapon_storm_rod",
+          "fame": 55
+        },
+        {
+          "tier_index": 3,
+          "target_count": 100,
+          "reward_type": "TITLE_KEY",
+          "reward_id": "QUEST_TITLE_AQUEDUCT_CHRONICLER",
+          "fame": 95
+        }
+      ]
+    },
+    {
+      "id": "quest_story_descent_deep",
+      "category": "STORY_EXPEDITION",
+      "i18n_name_key": "QUEST_STORY_DESCENT_DEEP_NAME",
+      "i18n_desc_key": "QUEST_STORY_DESCENT_DEEP_DESC",
+      "stat_counter_key": "max_rift_floor_reached",
+      "milestones": [
+        {
+          "tier_index": 1,
+          "target_count": 10,
+          "reward_type": "DYE_PALETTE",
+          "reward_id": "dye_astral_indigo",
+          "fame": 35
+        },
+        {
+          "tier_index": 2,
+          "target_count": 25,
+          "reward_type": "HIDEOUT_EXPANSION",
+          "reward_id": "hideout_tier_3_20x20",
+          "fame": 70
+        },
+        {
+          "tier_index": 3,
+          "target_count": 40,
+          "reward_type": "TITLE_KEY",
+          "reward_id": "QUEST_TITLE_DEEP_WAYFARER",
+          "fame": 110
+        }
+      ]
+    },
+    {
+      "id": "quest_story_resonance_trial",
+      "category": "STORY_EXPEDITION",
+      "i18n_name_key": "QUEST_STORY_RESONANCE_TRIAL_NAME",
+      "i18n_desc_key": "QUEST_STORY_RESONANCE_TRIAL_DESC",
+      "stat_counter_key": "prestige_clears",
+      "milestones": [
+        {
+          "tier_index": 1,
+          "target_count": 1,
+          "reward_type": "DYE_PALETTE",
+          "reward_id": "dye_starlight_sovereign",
+          "fame": 40
+        },
+        {
+          "tier_index": 2,
+          "target_count": 5,
+          "reward_type": "COSMETIC",
+          "reward_id": "cosmetic_aura_astral_sigil",
+          "fame": 80
+        },
+        {
+          "tier_index": 3,
+          "target_count": 15,
+          "reward_type": "TITLE_KEY",
+          "reward_id": "QUEST_TITLE_RESONANCE_KEEPER",
+          "fame": 125
+        }
+      ]
     }
   ]
 }

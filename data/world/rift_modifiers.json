@@ -241,6 +241,50 @@
       "roles": ["WATER_ZAPPER", "ANCHOR", "ARTILLERY", "PILLAR_SLAMMER"],
       "enemy_ids": ["enemy_conduit_wisp", "enemy_rune_cantor", "enemy_mortar_sentinel", "enemy_archive_golem"],
       "preferred_hazards": ["combo_rune_overcharge", "combo_crucible_abyss", "combo_steam_ambush"]
+    },
+    {
+      "id": "squad_guildlands_briar_pack",
+      "i18n_name_key": "SQUAD_GUILDLANDS_BRIAR_PACK_NAME",
+      "i18n_desc_key": "SQUAD_GUILDLANDS_BRIAR_PACK_DESC",
+      "min_floor": 1,
+      "threat_cost": 3,
+      "is_elite": false,
+      "roles": ["CHARGER", "GRAPPLER"],
+      "enemy_ids": ["enemy_briar_charger", "enemy_gale_hawker"],
+      "preferred_hazards": ["combo_domino_colonnade", "combo_chasm_crosswind"]
+    },
+    {
+      "id": "squad_aqueduct_surge_team",
+      "i18n_name_key": "SQUAD_AQUEDUCT_SURGE_TEAM_NAME",
+      "i18n_desc_key": "SQUAD_AQUEDUCT_SURGE_TEAM_DESC",
+      "min_floor": 5,
+      "threat_cost": 5,
+      "is_elite": false,
+      "roles": ["WATER_ZAPPER", "GRAPPLER"],
+      "enemy_ids": ["enemy_sluice_drifter", "enemy_conduit_wisp"],
+      "preferred_hazards": ["combo_conductive_aqueduct", "combo_steam_ambush"]
+    },
+    {
+      "id": "squad_basalt_crucible_battery",
+      "i18n_name_key": "SQUAD_BASALT_CRUCIBLE_BATTERY_NAME",
+      "i18n_desc_key": "SQUAD_BASALT_CRUCIBLE_BATTERY_DESC",
+      "min_floor": 10,
+      "threat_cost": 6,
+      "is_elite": true,
+      "roles": ["ARTILLERY", "CHARGER"],
+      "enemy_ids": ["enemy_slag_artillerist", "enemy_cinder_ram"],
+      "preferred_hazards": ["combo_flashpoint_oil", "combo_crucible_abyss"]
+    },
+    {
+      "id": "squad_frostglass_bastion_guard",
+      "i18n_name_key": "SQUAD_FROSTGLASS_BASTION_GUARD_NAME",
+      "i18n_desc_key": "SQUAD_FROSTGLASS_BASTION_GUARD_DESC",
+      "min_floor": 18,
+      "threat_cost": 8,
+      "is_elite": true,
+      "roles": ["PILLAR_SLAMMER", "ANCHOR"],
+      "enemy_ids": ["enemy_frostglass_warden", "enemy_rune_cantor"],
+      "preferred_hazards": ["combo_glacial_slalom", "combo_rune_overcharge"]
     }
   ]
 }
