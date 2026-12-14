@@ -2,6 +2,14 @@
 
 All notable changes to **GNOL Legacy** are documented in this file.
 
+## [2.0.0] - 2026-12-14
+
+### Complete 4-Wave HD-2D Visual & Gameplay Loop Revamp
+- **Wave 1 — Map & Environment Visual Overhaul**: Revamped all 9 seamless `32x32` HD-2D terrain/hazard tiles, added 4 new `64x64` 2.5D environment props (`env_lantern_post`, `env_mossy_obelisk`, `env_ancient_tree`, `env_ruin_portal`) with deterministic scattering & warm point lighting (`ChunkEnvPropBuilder`, `ChunkStreamer3D`, `ArenaGridBatcher`).
+- **Wave 2 — Interactive Overworld & Branching Rifts**: Added `OverworldPoiInteractor` (Relic Chests, Relic Shrines, Wandering Guardians, Archive Rift Portals in every chunk), `LootCelebrationBanner` (rarity/pity/rare-drop banners), and branching Rift floor choices (`[1]` Standard, `[2]` Treasure Vault, `[3]` Elite Bounty).
+- **Wave 3 — Guild Hideout Central Hub & Bestiary UI**: Added 100% keyboard-only `BestiaryModal` (`[B]` to browse all 16 enemies/bosses, drop rates, conditional hints, and live pity counters) + Hideout Hub quick-launch (`[G]` Overworld Expedition, `[R]` Archive Rift, physical Archive Portal).
+- **Wave 4 — Full Texture Overhaul**: Revamped all 5 animated `128x128` 4x4 companion pet sheets, 5 ornate `32x32` title frames, and all 32 `64x64` Hideout furniture props (**108/108 PNGs PASS** `tools/audit_sprite_contract.py`).
+
 ## [1.1.0] - 2026-12-14
 
 ### Biome Bosses, HD-2D Enemy Art & Conditional/Pity Drops Expansion

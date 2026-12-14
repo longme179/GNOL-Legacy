@@ -364,6 +364,10 @@ def run_audit() -> Tuple[List[str], Dict[str, int]]:
             counts_by_group["enemies"] += 1
             if (w, h) != (64, 64):
                 errors.append(f"[Check 2] {rel}: expected (64, 64), got {(w, h)}")
+        elif parent_name == "environment":
+            if (w, h) != (64, 64):
+                errors.append(f"[Check 2] {rel}: expected (64, 64), got {(w, h)}")
+            counts_by_group["environment"] = counts_by_group.get("environment", 0) + 1
         elif parent_name == "bosses":
             counts_by_group["bosses"] += 1
             if (w, h) != (128, 128):

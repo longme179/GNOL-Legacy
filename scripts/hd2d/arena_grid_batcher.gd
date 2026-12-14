@@ -55,6 +55,7 @@ static func sync_grid_visuals(
 		_spawn_multimesh(arena_tiles_root, "Obstacles_ruin_pillar", pillar_box, get_tile_material(&"ruin_pillar", tile_texture_paths, tex_cache, mat_cache, false), pillar_positions, true)
 	if not rubble_positions.is_empty():
 		_spawn_multimesh(arena_tiles_root, "Obstacles_rubble_low_cover", rubble_box, get_tile_material(&"rubble_low_cover", tile_texture_paths, tex_cache, mat_cache, false), rubble_positions, true)
+	_spawn_arena_border_props(arena_tiles_root, grid, tex_cache)
 
 
 static func _emit_buckets(
@@ -131,3 +132,47 @@ static func get_tile_material(
 		mat.albedo_color = Color(1.0, 1.0, 1.0, 0.86)
 	mat_cache[cache_key] = mat
 	return mat
+
+
+static func _spawn_arena_border_props(tiles_root: Node3D, grid: TacticalGrid, tex_cache: Dictionary) -> void:
+	var host: Node = tiles_root.get_parent() if tiles_root.get_parent() != null else tiles_root
+	var old_deco: Node = host.get_node_or_null("ArenaBorderProps")
+	if old_deco != null:
+		host.remove_child(old_deco)
+		old_deco.queue_free()
+	var corners: Array[Dictionary] = [
+		{"cell": Vector2i(-1, -1), "tex": "res://assets/sprites/environment/env_lantern_post.png", "light": true},
+		{"cell": Vector2i(grid.width, -1), "tex": "res://assets/sprites/environment/env_lantern_post.png", "light": true},
+		{"cell": Vector2i(-1, grid.height), "tex": "res://assets/sprites/environment/env_mossy_obelisk.png", "light": false},
+		{"cell": Vector2i(grid.width, grid.height), "tex": "res://assets/sprites/environment/env_mossy_obelisk.png", "light": false},
+	]
+	var deco_root: Node3D = Node3D.new()
+	deco_root.name = "ArenaBorderProps"
+	host.add_child(deco_root)
+	for idx: int in range(corners.size()):
+		var cfg: Dictionary = corners[idx]
+		var tpath: String = str(cfg["tex"])
+		if not tex_cache.has(tpath):
+			tex_cache[tpath] = load(tpath) as Texture2D
+		var tex: Texture2D = tex_cache[tpath] as Texture2D
+		if tex == null:
+			continue
+		var spr: Sprite3D = Sprite3D.new()
+		spr.name = "BorderProp_%d" % idx
+		spr.texture = tex
+		spr.pixel_size = 0.03125
+		spr.centered = false
+		spr.offset = Vector2(-32.0, 0.0)
+		spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		spr.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+		spr.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+		spr.shaded = true
+		spr.position = GridCoords.cell_to_world(cfg["cell"] as Vector2i, 0.0)
+		deco_root.add_child(spr)
+		if bool(cfg["light"]):
+			var lamp: OmniLight3D = OmniLight3D.new()
+			lamp.light_color = Color(1.0, 0.82, 0.50)
+			lamp.light_energy = 1.25
+			lamp.omni_range = 5.5
+			lamp.position = Vector3(0.0, 1.4, 0.2)
+			spr.add_child(lamp)

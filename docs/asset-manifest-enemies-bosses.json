@@ -431,6 +431,38 @@
           }
         ]
       }
+    },
+    {
+      "id": "env_lantern_post",
+      "group": "environment",
+      "path": "assets/sprites/environment/env_lantern_post.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "env_mossy_obelisk",
+      "group": "environment",
+      "path": "assets/sprites/environment/env_mossy_obelisk.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "env_ancient_tree",
+      "group": "environment",
+      "path": "assets/sprites/environment/env_ancient_tree.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "env_ruin_portal",
+      "group": "environment",
+      "path": "assets/sprites/environment/env_ruin_portal.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
     }
   ]
 }

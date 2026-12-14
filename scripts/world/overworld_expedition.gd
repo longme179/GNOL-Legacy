@@ -23,6 +23,8 @@ var _player_world_cell: Vector2i = OverworldGenerator.START_LOCAL_CELL
 var _player_facing: Vector2i = GridCoords.DIR_SOUTH
 var _move_tween: Tween = null
 var _registry: ResourceRegistry = null
+var _poi_interactor: OverworldPoiInteractor = null
+var _loot_banner: LootCelebrationBanner = null
 
 
 func _ready() -> void:
@@ -35,6 +37,10 @@ func _ready() -> void:
 	_fill_light = get_node_or_null("HearthFillLight") as OmniLight3D
 	_dust_motes = BiomeLightingDirector.ensure_dust_motes(self, Vector3(16.0, 1.5, 16.0))
 	_build_expedition_banner()
+	_poi_interactor = OverworldPoiInteractor.new()
+	_poi_interactor.name = "OverworldPoiInteractor"
+	add_child(_poi_interactor)
+	_loot_banner = LootCelebrationBanner.ensure_in_scene(self)
 
 	if not InputMap.has_action(&"move_north"):
 		ArenaSessionBridge.register_fallback_input_map(&"STANDARD_WASD")
@@ -76,6 +82,8 @@ func reset_expedition(seed_text: String = "", preserve_state: bool = false) -> v
 		_streamer.configure(use_seed, _registry)
 		var chunk_data: Dictionary = _streamer.stream_around_world_cell(_player_world_cell)
 		BiomeLightingDirector.apply_biome_palette(_world_env, _dir_light, _fill_light, chunk_data.get("biome_def", {}) as Dictionary, _dust_motes)
+		if _poi_interactor != null:
+			_poi_interactor.sync_for_chunk(use_seed, chunk_data, gs)
 
 	if _player_actor != null:
 		_player_actor.position = GridCoords.cell_to_world(_player_world_cell, 0.0)
@@ -143,6 +151,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		_refresh_banner("")
 		ArenaSessionBridge.mark_handled(self)
 		return
+	if ArenaSessionBridge.matches_action(event, &"action_confirm") and _poi_interactor != null:
+		var res: Dictionary = _poi_interactor.interact_nearby(self, _player_world_cell, gs, _registry, _loot_banner)
+		if bool(res.get("handled", false)):
+			_refresh_banner(str(res.get("message", "")))
+			ArenaSessionBridge.mark_handled(self)
+			return
+	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and (event as InputEventKey).keycode == KEY_H:
+		ArenaSessionBridge.mark_handled(self)
+		if is_inside_tree() and DisplayServer.get_name() != "headless":
+			get_tree().change_scene_to_file("res://scenes/main/personal_hideout.tscn")
+		return
 	var step: Vector2i = ArenaSessionBridge.read_cardinal_step(self, event)
 	if step != Vector2i.ZERO:
 		ArenaSessionBridge.mark_handled(self)
@@ -183,44 +202,27 @@ func _on_chunk_loaded(_chunk_coord: Vector2i, _biome_id: StringName) -> void:
 	if _streamer != null:
 		var chunk_data: Dictionary = _streamer.get_active_chunk_data()
 		BiomeLightingDirector.apply_biome_palette(_world_env, _dir_light, _fill_light, chunk_data.get("biome_def", {}) as Dictionary, _dust_motes)
+		if _poi_interactor != null:
+			_poi_interactor.sync_for_chunk(_streamer.run_seed, chunk_data, ArenaSessionBridge.al(self, "GameState"))
 
 
 func _build_expedition_banner() -> void:
-	var layer: CanvasLayer = CanvasLayer.new()
-	layer.name = "ExpeditionBanner"
-	layer.layer = 12
-	add_child(layer)
-
-	var panel: PanelContainer = PanelContainer.new()
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	panel.position = Vector2(0.0, 14.0)
-	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = Color(0.09, 0.08, 0.13, 0.85)
-	style.border_color = Color(0.76, 0.62, 0.38, 0.78)
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(6)
-	style.set_content_margin_all(10.0)
-	panel.add_theme_stylebox_override("panel", style)
-	layer.add_child(panel)
-	var vbox: VBoxContainer = VBoxContainer.new()
-	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vbox.add_theme_constant_override("separation", 3)
-	panel.add_child(vbox)
+	var layer: CanvasLayer = CanvasLayer.new(); layer.name = "ExpeditionBanner"; layer.layer = 12; add_child(layer)
+	var panel: PanelContainer = PanelContainer.new(); panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.set_anchors_preset(Control.PRESET_CENTER_TOP); panel.grow_horizontal = Control.GROW_DIRECTION_BOTH; panel.position = Vector2(0.0, 14.0)
+	var style: StyleBoxFlat = StyleBoxFlat.new(); style.bg_color = Color(0.09, 0.08, 0.13, 0.85)
+	style.border_color = Color(0.76, 0.62, 0.38, 0.78); style.set_border_width_all(1); style.set_corner_radius_all(6); style.set_content_margin_all(10.0)
+	panel.add_theme_stylebox_override("panel", style); layer.add_child(panel)
+	var vbox: VBoxContainer = VBoxContainer.new(); vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vbox.add_theme_constant_override("separation", 3); panel.add_child(vbox)
 	_lbl_biome = _make_banner_label(vbox, 14, Color(0.98, 0.89, 0.66))
 	_lbl_chunk = _make_banner_label(vbox, 13, Color(0.86, 0.92, 0.94))
 	_lbl_poi = _make_banner_label(vbox, 13, Color(0.76, 0.90, 0.78))
 	_lbl_status = _make_banner_label(vbox, 12, Color(0.95, 0.76, 0.62))
 
 func _make_banner_label(parent: Container, font_size: int, col: Color) -> Label:
-	var lbl: Label = Label.new()
-	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", font_size)
-	lbl.add_theme_color_override("font_color", col)
-	parent.add_child(lbl)
-	return lbl
+	var lbl: Label = Label.new(); lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE; lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.add_theme_font_size_override("font_size", font_size); lbl.add_theme_color_override("font_color", col); parent.add_child(lbl); return lbl
 
 func _refresh_banner(status_msg: String) -> void:
 	if _lbl_biome == null or _streamer == null: return
@@ -236,10 +238,11 @@ func _refresh_banner(status_msg: String) -> void:
 	if not pois.is_empty():
 		var chosen_poi: Dictionary = pois[0] as Dictionary
 		for poi_var: Variant in pois:
-			var p: Dictionary = poi_var as Dictionary
-			if (p.get("bounds", Rect2i()) as Rect2i).has_point(local_cell):
-				chosen_poi = p
-				break
+			if ((poi_var as Dictionary).get("bounds", Rect2i()) as Rect2i).has_point(local_cell):
+				chosen_poi = poi_var as Dictionary; break
 		poi_label = ArenaSessionBridge.t(self, StringName(str(chosen_poi.get("i18n_name_key", "WORLD_POI_NONE"))))
 	_lbl_poi.text = ArenaSessionBridge.t(self, &"WORLD_POI_LABEL", {"poi": poi_label})
-	_lbl_status.text = status_msg if not status_msg.is_empty() else ArenaSessionBridge.t(self, &"WORLD_CONTROLS_HINT")
+	var near_hint: String = _poi_interactor.get_nearby_prompt(_player_world_cell) if _poi_interactor != null else ""
+	if not status_msg.is_empty(): _lbl_status.text = status_msg
+	elif not near_hint.is_empty(): _lbl_status.text = near_hint + "  |  [H] Return to Hideout"
+	else: _lbl_status.text = ArenaSessionBridge.t(self, &"WORLD_CONTROLS_HINT") + "  |  [Enter] Interact  |  [H] Hideout"

@@ -20,6 +20,15 @@ const TILE_TEXTURE_PATHS: Dictionary = {
 	&"solid_wall": "res://assets/sprites/placeholders/tile_ruin_pillar.png",
 }
 
+
+const ENV_PROP_TEXTURE_PATHS: Dictionary = {
+	&"lantern_post": "res://assets/sprites/environment/env_lantern_post.png",
+	&"mossy_obelisk": "res://assets/sprites/environment/env_mossy_obelisk.png",
+	&"ancient_tree": "res://assets/sprites/environment/env_ancient_tree.png",
+	&"ruin_portal": "res://assets/sprites/environment/env_ruin_portal.png",
+}
+const ENV_PROP_PIXEL_SIZE: float = 0.03125
+
 var run_seed: String = OverworldGenerator.DEFAULT_RUN_SEED
 var generator: OverworldGenerator = null
 var active_chunk_coord: Vector2i = Vector2i(999999, 999999)
@@ -180,6 +189,7 @@ func _rebuild_multimeshes(chunk_data: Dictionary) -> void:
 		_spawn_multimesh("Obstacles_RuinPillar", _pillar_mesh, _get_material(&"ruin_pillar"), pillar_positions, true)
 	if not wall_positions.is_empty():
 		_spawn_multimesh("Obstacles_SolidWall", _wall_mesh, _get_material(&"solid_wall"), wall_positions, true)
+	_spawn_environment_props(chunk_data, grid, base_wx, base_wz)
 
 
 func _spawn_multimesh(node_name: String, mesh: Mesh, mat: Material, positions: Array, cast_shadow: bool) -> void:
@@ -231,3 +241,7 @@ func _get_material(key: StringName) -> Material:
 		mat.albedo_color = Color(0.72, 0.72, 0.78, 1.0)
 	_mat_cache[key] = mat
 	return mat
+
+
+func _spawn_environment_props(chunk_data: Dictionary, grid: TacticalGrid, base_wx: int, base_wz: int) -> void:
+	ChunkEnvPropBuilder.spawn_environment_props(_render_root, run_seed, chunk_data, grid, base_wx, base_wz, ENV_PROP_TEXTURE_PATHS, ENV_PROP_PIXEL_SIZE)

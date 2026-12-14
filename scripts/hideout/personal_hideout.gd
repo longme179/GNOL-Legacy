@@ -26,6 +26,8 @@ var _hall_modal: HallOfFameModal = null
 var _visit_hud: HideoutVisitHud = null
 var _visitor_ctrl: AsyncVisitorController = null
 var _move_tween: Tween = null
+var _bestiary_modal: BestiaryModal = null
+var _hub_bar: CanvasLayer = null
 
 
 func _ready() -> void:
@@ -52,6 +54,7 @@ func _ready() -> void:
 	if _visitor_ctrl != null: _visitor_ctrl.try_boot_pending_visit()
 	if _camera_rig != null: _camera_rig.call("snap_to_target")
 	if _hud_overlay != null: _hud_overlay.call("refresh_all")
+	_setup_v2_hub_systems()
 
 func _input(event: InputEvent) -> void:
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
@@ -65,6 +68,14 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
 	if gs == null or bool(gs.call("is_paused")) or bool(gs.call("has_open_modals")) or int(gs.get("current_mode")) == MODE_HIDEOUT_BUILD: return
+	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and not is_visiting():
+		var kc: int = (event as InputEventKey).keycode
+		if kc == KEY_N:
+			open_bestiary(); get_viewport().set_input_as_handled(); return
+		if kc == KEY_G:
+			launch_overworld_expedition(); get_viewport().set_input_as_handled(); return
+		if kc == KEY_R:
+			launch_archive_rift(); get_viewport().set_input_as_handled(); return
 	if event.is_action_pressed(&"action_hideout_build", false):
 		if is_visiting(): _visitor_ctrl.notify_readonly_blocked(&"VISIT_ERR_BUILD_BLOCKED"); get_viewport().set_input_as_handled(); return
 		enter_build_mode(); get_viewport().set_input_as_handled(); return
@@ -162,19 +173,12 @@ func dismiss_inspection() -> void:
 
 
 func _bind_nodes() -> void:
-	_floor_root = get_node_or_null("FloorRoot") as Node3D
-	_props_root = get_node_or_null("PropsRoot") as Node3D
-	_player_actor = get_node_or_null("PlayerActor") as Node3D
-	_paper_doll_rig = get_node_or_null("PlayerActor/PaperDollRig") as PaperDollRig
-	_pet_follower = get_node_or_null("PlayerActor/PetFollower3D") as PetFollower3D
-	_build_cursor = get_node_or_null("HideoutBuildCursor") as HideoutBuildCursor
-	_camera_rig = get_node_or_null("HD2DCameraRig") as Node3D
-	_hud_overlay = get_node_or_null("HUDOverlay") as CanvasLayer
-	_catalog_bar = get_node_or_null("HideoutCatalogBar") as HideoutCatalogBar
-	_hall_modal = get_node_or_null("HallOfFameModal") as HallOfFameModal
-	_visit_hud = get_node_or_null("HideoutVisitHud") as HideoutVisitHud
-	_visitor_ctrl = get_node_or_null("AsyncVisitorController") as AsyncVisitorController
-
+	_floor_root = get_node_or_null("FloorRoot") as Node3D; _props_root = get_node_or_null("PropsRoot") as Node3D
+	_player_actor = get_node_or_null("PlayerActor") as Node3D; _paper_doll_rig = get_node_or_null("PlayerActor/PaperDollRig") as PaperDollRig
+	_pet_follower = get_node_or_null("PlayerActor/PetFollower3D") as PetFollower3D; _build_cursor = get_node_or_null("HideoutBuildCursor") as HideoutBuildCursor
+	_camera_rig = get_node_or_null("HD2DCameraRig") as Node3D; _hud_overlay = get_node_or_null("HUDOverlay") as CanvasLayer
+	_catalog_bar = get_node_or_null("HideoutCatalogBar") as HideoutCatalogBar; _hall_modal = get_node_or_null("HallOfFameModal") as HallOfFameModal
+	_visit_hud = get_node_or_null("HideoutVisitHud") as HideoutVisitHud; _visitor_ctrl = get_node_or_null("AsyncVisitorController") as AsyncVisitorController
 
 func _relocate_player(preferred: Vector2i, facing: Vector2i) -> void:
 	var cell: Vector2i = preferred if grid_manager.is_cell_walkable(preferred) else grid_manager.get_spawn_cell()
@@ -186,45 +190,53 @@ func _relocate_player(preferred: Vector2i, facing: Vector2i) -> void:
 	if bus != null: bus.emit_signal(&"actor_moved", PLAYER_ACTOR_ID, cell, cell, facing)
 	if _camera_rig != null: _camera_rig.call("snap_to_target")
 
-
-func _rebuild_props() -> void:
-	HideoutPropBuilder.rebuild_props(_props_root, grid_manager, _registry, spawned_lights)
-
-
-func _on_layout_changed() -> void:
-	_rebuild_props()
-
-
+func _rebuild_props() -> void: HideoutPropBuilder.rebuild_props(_props_root, grid_manager, _registry, spawned_lights)
+func _on_layout_changed() -> void: _rebuild_props()
 func _on_cursor_updated() -> void:
-	if _catalog_bar != null:
-		_catalog_bar.refresh_from_cursor(_build_cursor)
-
+	if _catalog_bar != null: _catalog_bar.refresh_from_cursor(_build_cursor)
 
 func _on_actor_moved(actor_id: StringName, _from: Vector2i, to_cell: Vector2i, _facing: Vector2i) -> void:
-	if actor_id != PLAYER_ACTOR_ID or _player_actor == null:
-		return
+	if actor_id != PLAYER_ACTOR_ID or _player_actor == null: return
 	var dest: Vector3 = GridCoords.cell_to_world(to_cell, 0.0)
-	if not is_inside_tree() or DisplayServer.get_name() == "headless":
-		_player_actor.position = dest
-		return
-	if _move_tween != null and _move_tween.is_running():
-		_move_tween.kill()
+	if not is_inside_tree() or DisplayServer.get_name() == "headless": _player_actor.position = dest; return
+	if _move_tween != null and _move_tween.is_running(): _move_tween.kill()
 	var mid: Vector3 = (_player_actor.position + dest) * 0.5 + Vector3(0.0, HOP_HEIGHT, 0.0)
 	_move_tween = create_tween()
 	_move_tween.tween_property(_player_actor, "position", mid, HOP_DURATION * 0.5)
 	_move_tween.tween_property(_player_actor, "position", dest, HOP_DURATION * 0.5)
 
-
 func _play_blocked_bump(step: Vector2i) -> void:
-	if _paper_doll_rig != null:
-		_paper_doll_rig.apply_facing(step)
+	if _paper_doll_rig != null: _paper_doll_rig.apply_facing(step)
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
-	if _player_actor == null or gs == null or DisplayServer.get_name() == "headless":
-		return
+	if _player_actor == null or gs == null or DisplayServer.get_name() == "headless": return
 	var origin: Vector3 = GridCoords.cell_to_world(gs.get("player_cell") as Vector2i, 0.0)
 	var nudge: Vector3 = origin + Vector3(float(step.x), 0.0, float(step.y)) * BUMP_DISTANCE
-	if _move_tween != null and _move_tween.is_running():
-		_move_tween.kill()
+	if _move_tween != null and _move_tween.is_running(): _move_tween.kill()
 	_move_tween = create_tween()
 	_move_tween.tween_property(_player_actor, "position", nudge, 0.045)
 	_move_tween.tween_property(_player_actor, "position", origin, 0.055)
+
+
+func get_bestiary_modal() -> BestiaryModal: return _bestiary_modal
+
+func open_bestiary() -> void:
+	if _bestiary_modal == null: _setup_v2_hub_systems()
+	if _bestiary_modal != null: _bestiary_modal.open_modal()
+
+func launch_overworld_expedition() -> void:
+	if is_inside_tree() and DisplayServer.get_name() != "headless":
+		get_tree().change_scene_to_file("res://scenes/main/overworld_expedition.tscn")
+
+func launch_archive_rift() -> void:
+	if is_inside_tree() and DisplayServer.get_name() != "headless":
+		get_tree().change_scene_to_file("res://scenes/main/archive_rift_run.tscn")
+
+func _setup_v2_hub_systems() -> void:
+	if _bestiary_modal == null:
+		_bestiary_modal = BestiaryModal.new()
+		_bestiary_modal.name = "BestiaryModal"
+		add_child(_bestiary_modal)
+		_bestiary_modal.setup(_registry)
+	HideoutHubBuilder.ensure_archive_portal(_props_root, grid_manager.grid_size.x)
+	if _hub_bar == null:
+		_hub_bar = HideoutHubBuilder.build_hub_quickbar(self)
