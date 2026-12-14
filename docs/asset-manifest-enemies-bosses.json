@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "target_repo": "https://github.com/longme179/GNOL-Legacy",
+  "contract": "docs/04_SPRITE_SHADER_CONTRACT.md",
+  "assets": [
+    {
+      "id": "spr_enemy_ruin_beetle",
+      "group": "enemy",
+      "path": "assets/sprites/enemies/spr_enemy_ruin_beetle.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true,
+      "qa_report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/working_dir/c_e6bde2eff8861db7/artifacts/file_generation/ttl=63d/intermediate/gnol_legacy_merge_ready/assets/sprites/enemies/spr_enemy_ruin_beetle.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 64,
+            "height": 64,
+            "bytes": 3078,
+            "color_count": 45,
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 3171,
+            "content_bounds": [
+              6,
+              17,
+              58,
+              53
+            ],
+            "problems": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "spr_enemy_conduit_wisp",
+      "group": "enemy",
+      "path": "assets/sprites/enemies/spr_enemy_conduit_wisp.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true,
+      "qa_report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/working_dir/c_e6bde2eff8861db7/artifacts/file_generation/ttl=63d/intermediate/gnol_legacy_merge_ready/assets/sprites/enemies/spr_enemy_conduit_wisp.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 64,
+            "height": 64,
+            "bytes": 3475,
+            "color_count": 45,
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 3001,
+            "content_bounds": [
+              12,
+              8,
+              53,
+              55
+            ],
+            "problems": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "spr_enemy_archive_golem",
+      "group": "enemy",
+      "path": "assets/sprites/enemies/spr_enemy_archive_golem.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true,
+      "qa_report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/working_dir/c_e6bde2eff8861db7/artifacts/file_generation/ttl=63d/intermediate/gnol_legacy_merge_ready/assets/sprites/enemies/spr_enemy_archive_golem.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 64,
+            "height": 64,
+            "bytes": 4314,
+            "color_count": 45,
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 2684,
+            "content_bounds": [
+              9,
+              9,
+              56,
+              58
+            ],
+            "problems": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "spr_enemy_mortar_sentinel",
+      "group": "enemy",
+      "path": "assets/sprites/enemies/spr_enemy_mortar_sentinel.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true,
+      "qa_report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/working_dir/c_e6bde2eff8861db7/artifacts/file_generation/ttl=63d/intermediate/gnol_legacy_merge_ready/assets/sprites/enemies/spr_enemy_mortar_sentinel.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 64,
+            "height": 64,
+            "bytes": 4369,
+            "color_count": 45,
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 2692,
+            "content_bounds": [
+              7,
+              7,
+              56,
+              59
+            ],
+            "problems": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "spr_enemy_tether_hooker",
+      "group": "enemy",
+      "path": "assets/sprites/enemies/spr_enemy_tether_hooker.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true,
+      "qa_report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/working_dir/c_e6bde2eff8861db7/artifacts/file_generation/ttl=63d/intermediate/gnol_legacy_merge_ready/assets/sprites/enemies/spr_enemy_tether_hooker.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 64,
+            "height": 64,
+            "bytes": 2994,
+            "color_count": 45,
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 3176,
+            "content_bounds": [
+              9,
+              8,
+              48,
+              58
+            ],
+            "problems": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "spr_enemy_rune_cantor",
+      "group": "enemy",
+      "path": "assets/sprites/enemies/spr_enemy_rune_cantor.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true,
+      "qa_report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/working_dir/c_e6bde2eff8861db7/artifacts/file_generation/ttl=63d/intermediate/gnol_legacy_merge_ready/assets/sprites/enemies/spr_enemy_rune_cantor.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 64,
+            "height": 64,
+            "bytes": 3043,
+            "color_count": 44,
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 3116,
+            "content_bounds": [
+              13,
+              8,
+              52,
+              58
+            ],
+            "problems": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "spr_boss_briar_stag",
+      "group": "boss",
+      "path": "assets/sprites/bosses/spr_boss_briar_stag.png",
+      "dimensions": "128x128",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true,
+      "qa_report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/working_dir/c_e6bde2eff8861db7/artifacts/file_generation/ttl=63d/intermediate/gnol_legacy_merge_ready/assets/sprites/bosses/spr_boss_briar_stag.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 128,
+            "height": 128,
+            "bytes": 13713,
+            "color_count": 45,
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 11676,
+            "content_bounds": [
+              13,
+              10,
+              115,
+              120
+            ],
+            "problems": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "spr_boss_tide_automaton",
+      "group": "boss",
+      "path": "assets/sprites/bosses/spr_boss_tide_automaton.png",
+      "dimensions": "128x128",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true,
+      "qa_report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/working_dir/c_e6bde2eff8861db7/artifacts/file_generation/ttl=63d/intermediate/gnol_legacy_merge_ready/assets/sprites/bosses/spr_boss_tide_automaton.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 128,
+            "height": 128,
+            "bytes": 16750,
+            "color_count": 45,
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 10493,
+            "content_bounds": [
+              11,
+              9,
+              111,
+              120
+            ],
+            "problems": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "spr_boss_cinder_colossus",
+      "group": "boss",
+      "path": "assets/sprites/bosses/spr_boss_cinder_colossus.png",
+      "dimensions": "128x128",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true,
+      "qa_report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/working_dir/c_e6bde2eff8861db7/artifacts/file_generation/ttl=63d/intermediate/gnol_legacy_merge_ready/assets/sprites/bosses/spr_boss_cinder_colossus.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 128,
+            "height": 128,
+            "bytes": 17278,
+            "color_count": 45,
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 9821,
+            "content_bounds": [
+              9,
+              8,
+              117,
+              120
+            ],
+            "problems": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "spr_boss_clockwork_warden",
+      "group": "boss",
+      "path": "assets/sprites/bosses/spr_boss_clockwork_warden.png",
+      "dimensions": "128x128",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true,
+      "qa_report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/working_dir/c_e6bde2eff8861db7/artifacts/file_generation/ttl=63d/intermediate/gnol_legacy_merge_ready/assets/sprites/bosses/spr_boss_clockwork_warden.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 128,
+            "height": 128,
+            "bytes": 12752,
+            "color_count": 45,
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 11314,
+            "content_bounds": [
+              19,
+              8,
+              107,
+              121
+            ],
+            "problems": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop_relic_chest",
+      "group": "bonus",
+      "path": "assets/sprites/props/prop_relic_chest.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true,
+      "qa_report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/working_dir/c_e6bde2eff8861db7/artifacts/file_generation/ttl=63d/intermediate/gnol_legacy_merge_ready/assets/sprites/props/prop_relic_chest.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 64,
+            "height": 64,
+            "bytes": 3262,
+            "color_count": 44,
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 2926,
+            "content_bounds": [
+              11,
+              15,
+              53,
+              51
+            ],
+            "problems": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "icon_chrono_brass_key",
+      "group": "bonus",
+      "path": "assets/icons/artifacts/icon_chrono_brass_key.png",
+      "dimensions": "64x64",
+      "anchor": "center",
+      "technical_checks_passed": true,
+      "qa_report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/working_dir/c_e6bde2eff8861db7/artifacts/file_generation/ttl=63d/intermediate/gnol_legacy_merge_ready/assets/icons/artifacts/icon_chrono_brass_key.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 64,
+            "height": 64,
+            "bytes": 2370,
+            "color_count": 43,
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 3542,
+            "content_bounds": [
+              10,
+              10,
+              54,
+              54
+            ],
+            "problems": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "icon_relic_compass",
+      "group": "bonus",
+      "path": "assets/icons/artifacts/icon_relic_compass.png",
+      "dimensions": "64x64",
+      "anchor": "center",
+      "technical_checks_passed": true,
+      "qa_report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/working_dir/c_e6bde2eff8861db7/artifacts/file_generation/ttl=63d/intermediate/gnol_legacy_merge_ready/assets/icons/artifacts/icon_relic_compass.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 64,
+            "height": 64,
+            "bytes": 2366,
+            "color_count": 43,
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 3401,
+            "content_bounds": [
+              18,
+              13,
+              49,
+              51
+            ],
+            "problems": []
+          }
+        ]
+      }
+    }
+  ]
+}

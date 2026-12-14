@@ -115,3 +115,80 @@ static func enforce_rarity_floor(registry: ResourceRegistry, floor_number: int, 
 	if rolled_idx < 0:
 		return ItemInstance.VALID_RARITIES[floor_idx]
 	return ItemInstance.VALID_RARITIES[maxi(rolled_idx, floor_idx)]
+
+
+static func load_special_drops_dict(path: String = DROP_TABLES_PATH) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {"enemy_specific_drops": {}, "conditional_drops": []}
+	var raw: String = FileAccess.get_file_as_string(path)
+	var parsed: Variant = JSON.parse_string(raw)
+	if not (parsed is Dictionary):
+		return {"enemy_specific_drops": {}, "conditional_drops": []}
+	var doc: Dictionary = parsed as Dictionary
+	return {
+		"enemy_specific_drops": (doc.get("enemy_specific_drops", {}) as Dictionary).duplicate(true),
+		"conditional_drops": (doc.get("conditional_drops", []) as Array).duplicate(true),
+	}
+
+
+## Evaluates Terraria / Soul Knight-style enemy-specific % drops, conditional drops,
+## first-clear guarantees, and bad-luck pity thresholds.
+static func roll_enemy_and_conditional_drops(
+	enemy_id: String,
+	context_tags: Array,
+	meta_state: Dictionary,
+	rng: RandomNumberGenerator,
+	path: String = DROP_TABLES_PATH
+) -> Array[Dictionary]:
+	var special: Dictionary = load_special_drops_dict(path)
+	var enemy_map: Dictionary = special.get("enemy_specific_drops", {}) as Dictionary
+	var cond_list: Array = special.get("conditional_drops", []) as Array
+	var candidates: Array = []
+	if enemy_map.has(enemy_id) and enemy_map[enemy_id] is Array:
+		candidates.append_array(enemy_map[enemy_id] as Array)
+	candidates.append_array(cond_list)
+
+	var clear_counts: Dictionary = meta_state.get("boss_clear_counts", {}) as Dictionary
+	var prior_clears: int = int(clear_counts.get(enemy_id, 0))
+	var pity_map: Dictionary = meta_state.get("drop_pity_counters", {}) as Dictionary
+	var drops: Array[Dictionary] = []
+
+	for entry_v: Variant in candidates:
+		if not (entry_v is Dictionary):
+			continue
+		var entry: Dictionary = entry_v as Dictionary
+		var req_conds: Array = entry.get("required_conditions", []) as Array
+		var met: bool = true
+		for c_tag: Variant in req_conds:
+			if not context_tags.has(str(c_tag)):
+				met = false
+				break
+		if not met:
+			continue
+
+		var drop_id: String = str(entry.get("drop_id", ""))
+		var chance: float = clampf(float(entry.get("drop_chance", 0.0)), 0.0, 1.0)
+		var pity_threshold: int = maxi(0, int(entry.get("pity_threshold", 0)))
+		var misses: int = maxi(0, int(pity_map.get(drop_id, 0)))
+		var guaranteed: bool = (bool(entry.get("guaranteed_first_clear", false)) and prior_clears == 0)
+		if pity_threshold > 0 and misses >= pity_threshold:
+			guaranteed = true
+
+		var won: bool = guaranteed or (rng.randf() <= chance)
+		if won:
+			var min_amt: int = maxi(1, int(entry.get("min_amount", 1)))
+			var max_amt: int = maxi(min_amt, int(entry.get("max_amount", min_amt)))
+			var qty: int = rng.randi_range(min_amt, max_amt)
+			drops.append({
+				"drop_id": drop_id,
+				"reward_type": str(entry.get("reward_type", "ITEM")),
+				"item_id": str(entry.get("item_id", "")),
+				"amount": qty,
+				"triggered_by_pity": pity_threshold > 0 and misses >= pity_threshold,
+			})
+			if pity_threshold > 0 and meta_state.has("drop_pity_counters"):
+				(meta_state["drop_pity_counters"] as Dictionary)[drop_id] = 0
+		elif pity_threshold > 0 and meta_state.has("drop_pity_counters"):
+			(meta_state["drop_pity_counters"] as Dictionary)[drop_id] = misses + 1
+
+	return drops

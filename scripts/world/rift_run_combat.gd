@@ -78,6 +78,7 @@ static func on_floor_cleared(ctx: Node, pipe: CombatTurnPipeline, floor_data: Di
 	if bus != null:
 		bus.emit_signal("biome_floor_cleared", StringName(str(floor_data.get("biome_id", "mossy_guildlands"))), floor_index)
 	ResonancePrestigeModifier.on_rift_floor_cleared(gs, ArenaSessionBridge.al(ctx, "SaveManager"), bus, ArenaSessionBridge.al(ctx, "TranslationHelper"), int(floor_data.get("prestige_heat", 0)), floor_index)
+	BossEncounterRules.resolve_floor_special_drops(gs, pipe, floor_data, floor_index)
 	if not DailyRunSession.is_active_for_run(gs):
 		return {}
 	DailyRunSession.record_floor_cleared(gs, pipe, floor_index)

@@ -94,7 +94,10 @@ func _test_floor_1_to_60_benchmark_and_scaling(gen: RiftFloorGenerator, loot_gen
 
 		for e_dict: Dictionary in fd["enemies"] as Array[Dictionary]:
 			var hp: int = int(e_dict.get("max_hp", 0))
-			if hp < 2 or hp > 10:
+			if BossEncounterRules.is_boss_dict(e_dict):
+				if hp < 12 or hp > 40:
+					hp_bounds_ok = false
+			elif hp < 2 or hp > 10:
 				hp_bounds_ok = false
 
 		var dens: float = float(fd["interactive_density"])
@@ -126,7 +129,10 @@ func _test_deep_floors_100_plus_and_determinism(gen: RiftFloorGenerator) -> void
 		_assert(bool((fd["connectivity"] as Dictionary).get("connected", false)), "Floor %d is connected" % deep_f)
 		for e_dict: Dictionary in fd["enemies"] as Array[Dictionary]:
 			var hp: int = int(e_dict.get("max_hp", 0))
-			_assert(hp >= 2 and hp <= 10, "Floor %d enemy HP %d in 2..10" % [deep_f, hp])
+			if BossEncounterRules.is_boss_dict(e_dict):
+				_assert(hp >= 12 and hp <= 40, "Floor %d BOSS HP %d in 12..40" % [deep_f, hp])
+			else:
+				_assert(hp >= 2 and hp <= 10, "Floor %d enemy HP %d in 2..10" % [deep_f, hp])
 
 	var a1: Dictionary = gen.generate_floor("GNOL-DET-SEED", 18)
 	var _skip: Dictionary = gen.generate_floor("GNOL-DET-SEED", 42)

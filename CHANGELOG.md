@@ -2,6 +2,14 @@
 
 All notable changes to **GNOL Legacy** are documented in this file.
 
+## [1.1.0] - 2026-12-14
+
+### Biome Bosses, HD-2D Enemy Art & Conditional/Pity Drops Expansion
+- **4 Biome Bosses (`128x128` HD-2D Pixel Art)**: Added `boss_briar_stag`, `boss_tide_automaton`, `boss_cinder_colossus`, and `boss_clockwork_warden` (`data/enemies/sample_enemies.json`, `assets/sprites/bosses/`) wired deterministically into Milestone Rift Floors (3, 6, 9, 12...) via `BossEncounterRules`.
+- **10 New HD-2D Enemy/Boss Sprites + 3 Reward Props/Icons**: Replaced enemy placeholder dyes with full-color `64x64` sprites (`assets/sprites/enemies/`) and `128x128` boss sprites (`scripts/hd2d/enemy_actor.gd`), plus `prop_relic_chest.png`, `icon_chrono_brass_key.png`, and `icon_relic_compass.png`.
+- **Terraria / Soul Knight-Style Drop Tables**: Added `enemy_specific_drops` (`drop_chance`, `pity_threshold`, `guaranteed_first_clear`) and `conditional_drops` (`no_damage_clear`, `wall_slam_kill`, `pit_drop_kill`, `chain_reaction_kill`) in `data/items/drop_tables.json` and `scripts/items/loot_drop_tables.gd`, wired into Rift floor clears (`scripts/world/rift_run_combat.gd`) and `MetaProgressionState`.
+- **CI & Verification**: Added `scripts/tests/test_bosses_and_conditional_drops.gd`, updated `tools/audit_sprite_contract.py` for `enemies/` + `bosses/` + reward props, and updated `tools/simulate_combat_balance.py` with explicit `BOSS` HP bounds (`12..40`) while keeping regular enemies strictly `2..10`.
+
 ## [1.0.0] - 2026-12-13
 
 ### Phase 0 — Core Engine, Keyboard-Only UX & Contracts

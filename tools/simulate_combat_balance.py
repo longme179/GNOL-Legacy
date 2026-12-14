@@ -146,7 +146,11 @@ def pass_1_static_schema_and_laws(
         hp = int(en.get("max_hp", 0))
         arm = int(en.get("armor", -1))
         mv = int(en.get("move_range", -1))
-        if not (RIFT_MIN_ENEMY_HP <= hp <= RIFT_MAX_ENEMY_HP):
+        is_boss = "BOSS" in [str(t) for t in en.get("tags", [])]
+        if is_boss:
+            if not (12 <= hp <= 40):
+                errors.append(f"[Law 1] BOSS {eid}: max_hp={hp} outside 12..40")
+        elif not (RIFT_MIN_ENEMY_HP <= hp <= RIFT_MAX_ENEMY_HP):
             errors.append(f"[Law 1] {eid}: max_hp={hp} outside 2..10")
         if not (0 <= arm <= 2) or not (0 <= mv <= 4):
             errors.append(f"[Law 1] {eid}: armor={arm}, move_range={mv} invalid")

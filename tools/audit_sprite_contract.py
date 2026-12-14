@@ -281,6 +281,22 @@ def run_audit() -> Tuple[List[str], Dict[str, int]]:
             if not p.is_file():
                 errors.append(f"[Check 1] {gd_rel} missing tile on disk: {sp}")
 
+    manifest_path = REPO_ROOT / "docs" / "asset-manifest-enemies-bosses.json"
+    manifest_prop_paths: Set[Path] = set()
+    if manifest_path.is_file():
+        manifest_doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for entry in manifest_doc.get("assets", []):
+            rel_sp = str(entry.get("path", entry.get("file", "")))
+            if not rel_sp.endswith(".png"):
+                continue
+            p = REPO_ROOT / rel_sp
+            if SPRITES_ROOT in p.parents:
+                referenced_paths.add(p)
+                if p.parent.name == "props":
+                    manifest_prop_paths.add(p)
+            if not p.is_file():
+                errors.append(f"[Check 1] asset-manifest-enemies-bosses missing on disk: {rel_sp}")
+
     disk_pngs: List[Path] = sorted(SPRITES_ROOT.rglob("*.png"))
     stats["pngs"] = len(disk_pngs)
     disk_set: Set[Path] = set(disk_pngs)
@@ -306,6 +322,8 @@ def run_audit() -> Tuple[List[str], Dict[str, int]]:
         "pets": 0,
         "frames": 0,
         "props": 0,
+        "enemies": 0,
+        "bosses": 0,
     }
 
     for p in disk_pngs:
@@ -342,6 +360,14 @@ def run_audit() -> Tuple[List[str], Dict[str, int]]:
             counts_by_group["props"] += 1
             if (w, h) != (64, 64):
                 errors.append(f"[Check 2] {rel}: expected (64, 64), got {(w, h)}")
+        elif parent_name == "enemies":
+            counts_by_group["enemies"] += 1
+            if (w, h) != (64, 64):
+                errors.append(f"[Check 2] {rel}: expected (64, 64), got {(w, h)}")
+        elif parent_name == "bosses":
+            counts_by_group["bosses"] += 1
+            if (w, h) != (128, 128):
+                errors.append(f"[Check 2] {rel}: expected (128, 128), got {(w, h)}")
         else:
             errors.append(f"[Check 2] Unexpected sprite path location: {rel}")
 
@@ -412,6 +438,8 @@ def run_audit() -> Tuple[List[str], Dict[str, int]]:
         elif parent_name == "props":
             meta = furn_by_path.get(p)
             if not meta:
+                if p in manifest_prop_paths:
+                    continue
                 errors.append(f"[Check 4] {rel}: missing metadata in furniture_catalog.json")
                 continue
             layer = str(meta.get("layer", ""))

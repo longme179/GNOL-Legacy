@@ -85,6 +85,7 @@ func generate_floor(run_seed: String, floor_index: int, prestige_heat: int = 0) 
 	)
 
 	var enemy_list: Array[Dictionary] = squad_plan.get("enemies", []) as Array[Dictionary]
+	BossEncounterRules.inject_biome_boss(enemy_list, biome_id, safe_floor, enemies_by_id)
 	var required_cells: Array[Vector2i] = []
 	if waypoint_floor:
 		required_cells.append(wp_cell)
@@ -155,7 +156,7 @@ func build_combat_pipeline(floor_data: Dictionary) -> CombatTurnPipeline:
 		var ed: Dictionary = raw_enemies[idx] as Dictionary
 		var aid: StringName = StringName(str(ed.get("actor_id", "rift_enemy_%d" % idx)))
 		var e_cell: Vector2i = ed.get("cell", Vector2i(8, 5)) as Vector2i
-		var hp: int = clampi(int(ed.get("max_hp", 4)), RiftSquadPlanner.MIN_ENEMY_HP, RiftSquadPlanner.MAX_ENEMY_HP)
+		var hp: int = BossEncounterRules.clamp_enemy_hp(ed)
 		var weight: StringName = StringName(str(ed.get("weight_class", "normal")).to_lower())
 		var tags_arr: PackedStringArray = PackedStringArray()
 		for tv: Variant in ed.get("tags", []) as Array:

@@ -181,6 +181,9 @@ static func plan_enemy_squad(
 static func _sorted_enemy_ids(enemies_by_id: Dictionary) -> Array[String]:
 	var ids: Array[String] = []
 	for k: Variant in enemies_by_id.keys():
+		var ed: Variant = enemies_by_id[k]
+		if ed is Dictionary and BossEncounterRules.is_boss_dict(ed as Dictionary):
+			continue
 		ids.append(str(k))
 	ids.sort()
 	return ids if not ids.is_empty() else FALLBACK_ENEMY_IDS.duplicate()

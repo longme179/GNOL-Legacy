@@ -36,7 +36,10 @@
           "cooldown_turns": 1,
           "displacement": {
             "mode": "CHARGE_TO_CONTACT_AND_PUSH",
-            "vector_relative": [0, 1],
+            "vector_relative": [
+              0,
+              1
+            ],
             "self_advance_max": 4,
             "target_push_distance": 1
           },
@@ -51,7 +54,12 @@
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
             "bonus_if_obstacle_behind_target": 35,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         },
         {
@@ -72,7 +80,10 @@
           "cooldown_turns": 0,
           "displacement": {
             "mode": "PUSH",
-            "vector_relative": [0, 1],
+            "vector_relative": [
+              0,
+              1
+            ],
             "self_advance_max": 0,
             "target_push_distance": 1
           },
@@ -87,7 +98,12 @@
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
             "bonus_if_obstacle_behind_target": 20,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         }
       ]
@@ -128,7 +144,10 @@
           "cooldown_turns": 1,
           "displacement": {
             "mode": "NONE",
-            "vector_relative": [0, 0],
+            "vector_relative": [
+              0,
+              0
+            ],
             "self_advance_max": 0,
             "target_push_distance": 0
           },
@@ -145,7 +164,12 @@
             "requires_cardinal_alignment": false,
             "requires_clear_line_of_sight": false,
             "bonus_if_target_on_conductive_water": 60,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         },
         {
@@ -166,7 +190,10 @@
           "cooldown_turns": 0,
           "displacement": {
             "mode": "PUSH",
-            "vector_relative": [0, 0],
+            "vector_relative": [
+              0,
+              0
+            ],
             "self_advance_max": 0,
             "target_push_distance": 2
           },
@@ -181,7 +208,12 @@
             "requires_cardinal_alignment": false,
             "requires_clear_line_of_sight": false,
             "bonus_if_adjacent_to_water": 25,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         }
       ]
@@ -221,7 +253,10 @@
           "cooldown_turns": 2,
           "displacement": {
             "mode": "PUSH",
-            "vector_relative": [0, 1],
+            "vector_relative": [
+              0,
+              1
+            ],
             "self_advance_max": 0,
             "target_push_distance": 2
           },
@@ -238,7 +273,12 @@
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
             "bonus_if_adjacent_cracked_pillar": 50,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         },
         {
@@ -259,7 +299,10 @@
           "cooldown_turns": 1,
           "displacement": {
             "mode": "PUSH",
-            "vector_relative": [0, 1],
+            "vector_relative": [
+              0,
+              1
+            ],
             "self_advance_max": 0,
             "target_push_distance": 2
           },
@@ -273,7 +316,12 @@
             "base_weight": 70,
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": false,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         }
       ]
@@ -313,7 +361,10 @@
           "cooldown_turns": 1,
           "displacement": {
             "mode": "NONE",
-            "vector_relative": [0, 0],
+            "vector_relative": [
+              0,
+              0
+            ],
             "self_advance_max": 0,
             "target_push_distance": 0
           },
@@ -327,7 +378,12 @@
             "base_weight": 110,
             "requires_cardinal_alignment": false,
             "requires_clear_line_of_sight": false,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         },
         {
@@ -348,7 +404,10 @@
           "cooldown_turns": 0,
           "displacement": {
             "mode": "PUSH",
-            "vector_relative": [0, 1],
+            "vector_relative": [
+              0,
+              1
+            ],
             "self_advance_max": 0,
             "target_push_distance": 1
           },
@@ -362,7 +421,12 @@
             "base_weight": 60,
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         }
       ]
@@ -401,7 +465,10 @@
           "cooldown_turns": 1,
           "displacement": {
             "mode": "PULL",
-            "vector_relative": [0, -1],
+            "vector_relative": [
+              0,
+              -1
+            ],
             "self_advance_max": 0,
             "target_push_distance": 2
           },
@@ -415,7 +482,12 @@
             "base_weight": 100,
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         },
         {
@@ -437,7 +509,10 @@
           "cooldown_turns": 1,
           "displacement": {
             "mode": "NONE",
-            "vector_relative": [0, 0],
+            "vector_relative": [
+              0,
+              0
+            ],
             "self_advance_max": 0,
             "target_push_distance": 0
           },
@@ -451,7 +526,12 @@
             "base_weight": 75,
             "requires_cardinal_alignment": false,
             "requires_clear_line_of_sight": false,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         }
       ]
@@ -492,7 +572,10 @@
           "cooldown_turns": 2,
           "displacement": {
             "mode": "NONE",
-            "vector_relative": [0, 0],
+            "vector_relative": [
+              0,
+              0
+            ],
             "self_advance_max": 0,
             "target_push_distance": 0
           },
@@ -507,7 +590,12 @@
             "base_weight": 115,
             "requires_cardinal_alignment": false,
             "requires_clear_line_of_sight": false,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         },
         {
@@ -529,7 +617,10 @@
           "cooldown_turns": 1,
           "displacement": {
             "mode": "NONE",
-            "vector_relative": [0, 0],
+            "vector_relative": [
+              0,
+              0
+            ],
             "self_advance_max": 0,
             "target_push_distance": 0
           },
@@ -543,7 +634,12 @@
             "base_weight": 80,
             "requires_cardinal_alignment": false,
             "requires_clear_line_of_sight": false,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         }
       ]
@@ -558,7 +654,11 @@
       "move_range": 2,
       "armor": 0,
       "weight_class": "NORMAL",
-      "tags": ["BEAST", "GROUND", "GUILDLANDS"],
+      "tags": [
+        "BEAST",
+        "GROUND",
+        "GUILDLANDS"
+      ],
       "sprite_id": "spr_enemy_ruin_beetle",
       "intent_patterns": [
         {
@@ -580,7 +680,10 @@
           "cooldown_turns": 1,
           "displacement": {
             "mode": "CHARGE_TO_CONTACT_AND_PUSH",
-            "vector_relative": [0, 1],
+            "vector_relative": [
+              0,
+              1
+            ],
             "self_advance_max": 4,
             "target_push_distance": 1
           },
@@ -595,7 +698,12 @@
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
             "bonus_if_obstacle_behind_target": 30,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         },
         {
@@ -616,7 +724,10 @@
           "cooldown_turns": 0,
           "displacement": {
             "mode": "PUSH",
-            "vector_relative": [0, 1],
+            "vector_relative": [
+              0,
+              1
+            ],
             "self_advance_max": 0,
             "target_push_distance": 1
           },
@@ -630,7 +741,12 @@
             "base_weight": 55,
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         }
       ]
@@ -645,7 +761,11 @@
       "move_range": 3,
       "armor": 0,
       "weight_class": "FLYING",
-      "tags": ["BEAST", "FLYING", "GUILDLANDS"],
+      "tags": [
+        "BEAST",
+        "FLYING",
+        "GUILDLANDS"
+      ],
       "sprite_id": "spr_enemy_conduit_wisp",
       "intent_patterns": [
         {
@@ -666,7 +786,10 @@
           "cooldown_turns": 1,
           "displacement": {
             "mode": "PULL",
-            "vector_relative": [0, -1],
+            "vector_relative": [
+              0,
+              -1
+            ],
             "self_advance_max": 0,
             "target_push_distance": 2
           },
@@ -680,7 +803,12 @@
             "base_weight": 95,
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         },
         {
@@ -701,7 +829,10 @@
           "cooldown_turns": 0,
           "displacement": {
             "mode": "PUSH",
-            "vector_relative": [0, 1],
+            "vector_relative": [
+              0,
+              1
+            ],
             "self_advance_max": 0,
             "target_push_distance": 1
           },
@@ -715,7 +846,12 @@
             "base_weight": 55,
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         }
       ]
@@ -730,7 +866,11 @@
       "move_range": 3,
       "armor": 0,
       "weight_class": "NORMAL",
-      "tags": ["ELEMENTAL", "CONDUCTOR", "AQUEDUCTS"],
+      "tags": [
+        "ELEMENTAL",
+        "CONDUCTOR",
+        "AQUEDUCTS"
+      ],
       "sprite_id": "spr_enemy_conduit_wisp",
       "intent_patterns": [
         {
@@ -752,7 +892,10 @@
           "cooldown_turns": 1,
           "displacement": {
             "mode": "NONE",
-            "vector_relative": [0, 0],
+            "vector_relative": [
+              0,
+              0
+            ],
             "self_advance_max": 0,
             "target_push_distance": 0
           },
@@ -769,7 +912,12 @@
             "requires_cardinal_alignment": false,
             "requires_clear_line_of_sight": false,
             "bonus_if_target_on_conductive_water": 55,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         },
         {
@@ -790,7 +938,10 @@
           "cooldown_turns": 0,
           "displacement": {
             "mode": "PUSH",
-            "vector_relative": [0, 1],
+            "vector_relative": [
+              0,
+              1
+            ],
             "self_advance_max": 0,
             "target_push_distance": 1
           },
@@ -804,7 +955,12 @@
             "base_weight": 55,
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         }
       ]
@@ -819,7 +975,12 @@
       "move_range": 1,
       "armor": 1,
       "weight_class": "HEAVY",
-      "tags": ["CONSTRUCT", "HEAVY", "ARTILLERY", "BASALT"],
+      "tags": [
+        "CONSTRUCT",
+        "HEAVY",
+        "ARTILLERY",
+        "BASALT"
+      ],
       "sprite_id": "spr_enemy_mortar_sentinel",
       "intent_patterns": [
         {
@@ -840,7 +1001,10 @@
           "cooldown_turns": 1,
           "displacement": {
             "mode": "NONE",
-            "vector_relative": [0, 0],
+            "vector_relative": [
+              0,
+              0
+            ],
             "self_advance_max": 0,
             "target_push_distance": 0
           },
@@ -854,7 +1018,12 @@
             "base_weight": 115,
             "requires_cardinal_alignment": false,
             "requires_clear_line_of_sight": false,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         },
         {
@@ -876,7 +1045,10 @@
           "cooldown_turns": 1,
           "displacement": {
             "mode": "NONE",
-            "vector_relative": [0, 0],
+            "vector_relative": [
+              0,
+              0
+            ],
             "self_advance_max": 0,
             "target_push_distance": 0
           },
@@ -890,7 +1062,12 @@
             "base_weight": 75,
             "requires_cardinal_alignment": false,
             "requires_clear_line_of_sight": false,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         }
       ]
@@ -905,7 +1082,11 @@
       "move_range": 2,
       "armor": 1,
       "weight_class": "NORMAL",
-      "tags": ["CONSTRUCT", "GROUND", "BASALT"],
+      "tags": [
+        "CONSTRUCT",
+        "GROUND",
+        "BASALT"
+      ],
       "sprite_id": "spr_enemy_ruin_beetle",
       "intent_patterns": [
         {
@@ -927,7 +1108,10 @@
           "cooldown_turns": 1,
           "displacement": {
             "mode": "CHARGE_TO_CONTACT_AND_PUSH",
-            "vector_relative": [0, 1],
+            "vector_relative": [
+              0,
+              1
+            ],
             "self_advance_max": 4,
             "target_push_distance": 1
           },
@@ -942,7 +1126,12 @@
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
             "bonus_if_obstacle_behind_target": 35,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         },
         {
@@ -963,7 +1152,10 @@
           "cooldown_turns": 0,
           "displacement": {
             "mode": "PUSH",
-            "vector_relative": [0, 1],
+            "vector_relative": [
+              0,
+              1
+            ],
             "self_advance_max": 0,
             "target_push_distance": 1
           },
@@ -977,7 +1169,12 @@
             "base_weight": 60,
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         }
       ]
@@ -992,7 +1189,12 @@
       "move_range": 1,
       "armor": 2,
       "weight_class": "HEAVY",
-      "tags": ["CONSTRUCT", "HEAVY", "KNOCKBACK_RESIST_1", "FROSTGLASS"],
+      "tags": [
+        "CONSTRUCT",
+        "HEAVY",
+        "KNOCKBACK_RESIST_1",
+        "FROSTGLASS"
+      ],
       "sprite_id": "spr_enemy_archive_golem",
       "intent_patterns": [
         {
@@ -1013,7 +1215,10 @@
           "cooldown_turns": 2,
           "displacement": {
             "mode": "PUSH",
-            "vector_relative": [0, 1],
+            "vector_relative": [
+              0,
+              1
+            ],
             "self_advance_max": 0,
             "target_push_distance": 2
           },
@@ -1030,7 +1235,12 @@
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": true,
             "bonus_if_adjacent_cracked_pillar": 50,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         },
         {
@@ -1051,7 +1261,10 @@
           "cooldown_turns": 1,
           "displacement": {
             "mode": "PUSH",
-            "vector_relative": [0, 1],
+            "vector_relative": [
+              0,
+              1
+            ],
             "self_advance_max": 0,
             "target_push_distance": 2
           },
@@ -1065,7 +1278,403 @@
             "base_weight": 70,
             "requires_cardinal_alignment": true,
             "requires_clear_line_of_sight": false,
-            "tie_breaker_order": ["NORTH", "EAST", "SOUTH", "WEST"]
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "boss_briar_stag",
+      "name_key": "BOSS_BRIAR_STAG_NAME",
+      "desc_key": "BOSS_BRIAR_STAG_DESC",
+      "archetype": "CHARGER",
+      "biome_id": "mossy_guildlands",
+      "max_hp": 22,
+      "move_range": 2,
+      "armor": 1,
+      "weight_class": "BOSS",
+      "is_boss": true,
+      "phase_2_hp_ratio": 0.5,
+      "tags": [
+        "BEAST",
+        "GROUND",
+        "GUILDLANDS",
+        "BOSS",
+        "KNOCKBACK_RESIST_1"
+      ],
+      "sprite_id": "spr_boss_briar_stag",
+      "intent_patterns": [
+        {
+          "id": "intent_stag_antler_stampede",
+          "name_key": "INTENT_STAG_ANTLER_STAMPEDE_NAME",
+          "desc_key": "INTENT_STAG_ANTLER_STAMPEDE_DESC",
+          "intent_family": "LINEAR_CHARGE",
+          "lock_mode": "ACTOR_FACING_RAY",
+          "telegraph_shape": "DIRECTIONAL_LINE",
+          "telegraph_color_hex": "#FF9F1C",
+          "range_min": 1,
+          "range_max": 5,
+          "aoe_radius": 0,
+          "damage": 3,
+          "base_damage": 3,
+          "element": "WIND",
+          "push_distance": 2,
+          "charge_range": 5,
+          "cooldown_turns": 1,
+          "displacement": {
+            "mode": "CHARGE_TO_CONTACT_AND_PUSH",
+            "vector_relative": [
+              0,
+              1
+            ],
+            "self_advance_max": 5,
+            "target_push_distance": 2
+          },
+          "collision_interaction": {
+            "wall_slam_bonus_damage": 2,
+            "self_stagger_if_hits_pillar": true,
+            "topples_cracked_pillar": true,
+            "unit_collision_damage": 1
+          },
+          "ai_priority_rules": {
+            "base_weight": 120,
+            "requires_cardinal_alignment": true,
+            "requires_clear_line_of_sight": true,
+            "bonus_if_obstacle_behind_target": 40,
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
+          }
+        },
+        {
+          "id": "intent_stag_lantern_cleave",
+          "name_key": "INTENT_STAG_LANTERN_CLEAVE_NAME",
+          "desc_key": "INTENT_STAG_LANTERN_CLEAVE_DESC",
+          "intent_family": "MELEE_CLEAVE",
+          "lock_mode": "ACTOR_RELATIVE",
+          "telegraph_shape": "CARDINAL_CROSS",
+          "telegraph_color_hex": "#FF5A5F",
+          "range_min": 1,
+          "range_max": 1,
+          "aoe_radius": 1,
+          "damage": 2,
+          "base_damage": 2,
+          "element": "PHYSICAL",
+          "push_distance": 1,
+          "cooldown_turns": 0,
+          "displacement": {
+            "mode": "PUSH_AWAY",
+            "vector_relative": [
+              0,
+              1
+            ],
+            "target_push_distance": 1
+          },
+          "ai_priority_rules": {
+            "base_weight": 95,
+            "requires_cardinal_alignment": false,
+            "requires_clear_line_of_sight": false,
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "boss_tide_automaton",
+      "name_key": "BOSS_TIDE_AUTOMATON_NAME",
+      "desc_key": "BOSS_TIDE_AUTOMATON_DESC",
+      "archetype": "WATER_ZAPPER",
+      "biome_id": "sunken_aqueducts",
+      "max_hp": 26,
+      "move_range": 2,
+      "armor": 1,
+      "weight_class": "BOSS",
+      "is_boss": true,
+      "phase_2_hp_ratio": 0.5,
+      "tags": [
+        "CONSTRUCT",
+        "CONDUCTOR",
+        "AQUEDUCTS",
+        "BOSS",
+        "KNOCKBACK_RESIST_1"
+      ],
+      "sprite_id": "spr_boss_tide_automaton",
+      "intent_patterns": [
+        {
+          "id": "intent_tide_arc_surge",
+          "name_key": "INTENT_TIDE_ARC_SURGE_NAME",
+          "desc_key": "INTENT_TIDE_ARC_SURGE_DESC",
+          "intent_family": "ELEMENTAL_SEED",
+          "lock_mode": "WORLD_CELL_LOCKED",
+          "telegraph_shape": "CARDINAL_CROSS",
+          "telegraph_color_hex": "#2EC4B6",
+          "range_min": 1,
+          "range_max": 4,
+          "aoe_radius": 1,
+          "damage": 3,
+          "base_damage": 3,
+          "element": "LIGHTNING",
+          "push_distance": 1,
+          "cooldown_turns": 1,
+          "displacement": {
+            "mode": "PUSH_AWAY",
+            "vector_relative": [
+              0,
+              1
+            ],
+            "target_push_distance": 1
+          },
+          "ai_priority_rules": {
+            "base_weight": 125,
+            "requires_cardinal_alignment": false,
+            "requires_clear_line_of_sight": true,
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
+          }
+        },
+        {
+          "id": "intent_tide_trident_thrust",
+          "name_key": "INTENT_TIDE_TRIDENT_THRUST_NAME",
+          "desc_key": "INTENT_TIDE_TRIDENT_THRUST_DESC",
+          "intent_family": "MELEE_CLEAVE",
+          "lock_mode": "ACTOR_FACING_RAY",
+          "telegraph_shape": "DIRECTIONAL_LINE",
+          "telegraph_color_hex": "#4EA8DE",
+          "range_min": 1,
+          "range_max": 2,
+          "aoe_radius": 0,
+          "damage": 2,
+          "base_damage": 2,
+          "element": "WATER",
+          "push_distance": 2,
+          "cooldown_turns": 0,
+          "displacement": {
+            "mode": "PUSH_AWAY",
+            "vector_relative": [
+              0,
+              1
+            ],
+            "target_push_distance": 2
+          },
+          "ai_priority_rules": {
+            "base_weight": 90,
+            "requires_cardinal_alignment": true,
+            "requires_clear_line_of_sight": true,
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "boss_cinder_colossus",
+      "name_key": "BOSS_CINDER_COLOSSUS_NAME",
+      "desc_key": "BOSS_CINDER_COLOSSUS_DESC",
+      "archetype": "ARTILLERY",
+      "biome_id": "ember_basalt_ruins",
+      "max_hp": 30,
+      "move_range": 1,
+      "armor": 2,
+      "weight_class": "BOSS",
+      "is_boss": true,
+      "phase_2_hp_ratio": 0.5,
+      "tags": [
+        "CONSTRUCT",
+        "HEAVY",
+        "BASALT",
+        "BOSS",
+        "KNOCKBACK_RESIST_1"
+      ],
+      "sprite_id": "spr_boss_cinder_colossus",
+      "intent_patterns": [
+        {
+          "id": "intent_cinder_slag_barrage",
+          "name_key": "INTENT_CINDER_SLAG_BARRAGE_NAME",
+          "desc_key": "INTENT_CINDER_SLAG_BARRAGE_DESC",
+          "intent_family": "LOBBED_MORTAR",
+          "lock_mode": "WORLD_CELL_LOCKED",
+          "telegraph_shape": "PLUS_AOE",
+          "telegraph_color_hex": "#E85D04",
+          "range_min": 2,
+          "range_max": 5,
+          "aoe_radius": 1,
+          "damage": 3,
+          "base_damage": 3,
+          "element": "FIRE",
+          "push_distance": 1,
+          "cooldown_turns": 1,
+          "displacement": {
+            "mode": "PUSH_AWAY",
+            "vector_relative": [
+              0,
+              1
+            ],
+            "target_push_distance": 1
+          },
+          "ai_priority_rules": {
+            "base_weight": 130,
+            "requires_cardinal_alignment": false,
+            "requires_clear_line_of_sight": false,
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
+          }
+        },
+        {
+          "id": "intent_cinder_forge_slam",
+          "name_key": "INTENT_CINDER_FORGE_SLAM_NAME",
+          "desc_key": "INTENT_CINDER_FORGE_SLAM_DESC",
+          "intent_family": "MELEE_CLEAVE",
+          "lock_mode": "ACTOR_RELATIVE",
+          "telegraph_shape": "SINGLE_CARDINAL",
+          "telegraph_color_hex": "#D00000",
+          "range_min": 1,
+          "range_max": 1,
+          "aoe_radius": 0,
+          "damage": 4,
+          "base_damage": 4,
+          "element": "FIRE",
+          "push_distance": 2,
+          "cooldown_turns": 0,
+          "displacement": {
+            "mode": "PUSH_AWAY",
+            "vector_relative": [
+              0,
+              1
+            ],
+            "target_push_distance": 2
+          },
+          "ai_priority_rules": {
+            "base_weight": 100,
+            "requires_cardinal_alignment": true,
+            "requires_clear_line_of_sight": true,
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "boss_clockwork_warden",
+      "name_key": "BOSS_CLOCKWORK_WARDEN_NAME",
+      "desc_key": "BOSS_CLOCKWORK_WARDEN_DESC",
+      "archetype": "PILLAR_SLAMMER",
+      "biome_id": "frostglass_conservatory",
+      "max_hp": 36,
+      "move_range": 2,
+      "armor": 2,
+      "weight_class": "BOSS",
+      "is_boss": true,
+      "phase_2_hp_ratio": 0.5,
+      "tags": [
+        "CONSTRUCT",
+        "HEAVY",
+        "FROSTGLASS",
+        "BOSS",
+        "KNOCKBACK_RESIST_1"
+      ],
+      "sprite_id": "spr_boss_clockwork_warden",
+      "intent_patterns": [
+        {
+          "id": "intent_warden_astrolabe_sweep",
+          "name_key": "INTENT_WARDEN_ASTROLABE_SWEEP_NAME",
+          "desc_key": "INTENT_WARDEN_ASTROLABE_SWEEP_DESC",
+          "intent_family": "MELEE_CLEAVE",
+          "lock_mode": "ACTOR_RELATIVE",
+          "telegraph_shape": "CARDINAL_CROSS",
+          "telegraph_color_hex": "#8ECAE6",
+          "range_min": 1,
+          "range_max": 2,
+          "aoe_radius": 1,
+          "damage": 3,
+          "base_damage": 3,
+          "element": "ICE",
+          "push_distance": 2,
+          "cooldown_turns": 1,
+          "displacement": {
+            "mode": "PUSH_AWAY",
+            "vector_relative": [
+              0,
+              1
+            ],
+            "target_push_distance": 2
+          },
+          "ai_priority_rules": {
+            "base_weight": 130,
+            "requires_cardinal_alignment": false,
+            "requires_clear_line_of_sight": true,
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
+          }
+        },
+        {
+          "id": "intent_warden_halberd_lunge",
+          "name_key": "INTENT_WARDEN_HALBERD_LUNGE_NAME",
+          "desc_key": "INTENT_WARDEN_HALBERD_LUNGE_DESC",
+          "intent_family": "LINEAR_CHARGE",
+          "lock_mode": "ACTOR_FACING_RAY",
+          "telegraph_shape": "DIRECTIONAL_LINE",
+          "telegraph_color_hex": "#F5B841",
+          "range_min": 1,
+          "range_max": 4,
+          "aoe_radius": 0,
+          "damage": 3,
+          "base_damage": 3,
+          "element": "PHYSICAL",
+          "push_distance": 2,
+          "charge_range": 4,
+          "cooldown_turns": 0,
+          "displacement": {
+            "mode": "CHARGE_TO_CONTACT_AND_PUSH",
+            "vector_relative": [
+              0,
+              1
+            ],
+            "self_advance_max": 4,
+            "target_push_distance": 2
+          },
+          "ai_priority_rules": {
+            "base_weight": 110,
+            "requires_cardinal_alignment": true,
+            "requires_clear_line_of_sight": true,
+            "tie_breaker_order": [
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST"
+            ]
           }
         }
       ]

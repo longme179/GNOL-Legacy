@@ -31,6 +31,12 @@ static func ensure_defaults(meta: Dictionary) -> Dictionary:
 	var upgrades: Dictionary = meta["guild_upgrades"] as Dictionary
 	for sid: String in GUILD_STATION_IDS:
 		upgrades[sid] = clampi(int(upgrades.get(sid, 0)), 0, 3)
+	if not (meta.get("boss_clear_counts", null) is Dictionary):
+		meta["boss_clear_counts"] = {}
+	if not (meta.get("drop_pity_counters", null) is Dictionary):
+		meta["drop_pity_counters"] = {}
+	if not (meta.get("bestiary_seen_ids", null) is Array):
+		meta["bestiary_seen_ids"] = []
 	if not (meta.get("banked_stash", null) is Array):
 		meta["banked_stash"] = []
 	meta["archive_shards"] = maxi(0, int(meta.get("archive_shards", 0)))
@@ -208,40 +214,36 @@ static func sync_stash_to_meta(meta: Dictionary, stash: Array[ItemInstance]) -> 
 	ensure_defaults(meta)
 	var out: Array[Dictionary] = []
 	for item: ItemInstance in stash:
-		if item != null:
-			out.append(item.to_dict())
+		if item != null: out.append(item.to_dict())
 	meta["banked_stash"] = out
-
 
 static func extract_stash_from_meta(meta: Dictionary) -> Array[ItemInstance]:
 	var out: Array[ItemInstance] = []
 	var raw_stash: Variant = meta.get("banked_stash", [])
 	if raw_stash is Array:
 		for entry: Variant in raw_stash as Array:
-			if entry is Dictionary:
-				out.append(ItemInstance.from_dict(entry as Dictionary))
+			if entry is Dictionary: out.append(ItemInstance.from_dict(entry as Dictionary))
 	return out
 
-
 static func translate_key(th: Node, key: StringName, params: Dictionary = {}) -> String:
-	if th != null and th.has_method("t"):
-		return str(th.call("t", key, params))
+	if th != null and th.has_method("t"): return str(th.call("t", key, params))
 	var raw: String = TranslationServer.translate(key)
 	return raw if params.is_empty() else raw.format(params)
 
-
 static func format_reward_label(registry: ResourceRegistry, th: Node, reward_type: String, reward_id: String, fame: int) -> String:
-	if reward_id.is_empty():
-		return translate_key(th, &"TOAST_FAME_ONLY", {"fame": fame})
+	if reward_id.is_empty(): return translate_key(th, &"TOAST_FAME_ONLY", {"fame": fame})
 	if reward_type == "COSMETIC" and registry != null:
-		var cdef: Dictionary = registry.get_cosmetic(reward_id)
-		var ck: StringName = StringName(str(cdef.get("name_key", reward_id)))
-		return translate_key(th, ck)
+		return translate_key(th, StringName(str(registry.get_cosmetic(reward_id).get("name_key", reward_id))))
 	if reward_type == "DYE_PALETTE" and registry != null:
-		var ddef: Dictionary = registry.get_dye_palette(reward_id)
-		var dk: StringName = StringName(str(ddef.get("name_key", reward_id)))
-		return translate_key(th, dk)
+		return translate_key(th, StringName(str(registry.get_dye_palette(reward_id).get("name_key", reward_id))))
 	if reward_type == "HIDEOUT_EXPANSION" or reward_type == "FURNITURE":
-		var hk: StringName = StringName("HIDEOUT_EXP_" + reward_id.to_upper())
-		return translate_key(th, hk)
+		return translate_key(th, StringName("HIDEOUT_EXP_" + reward_id.to_upper()))
 	return translate_key(th, StringName(reward_id))
+
+static func record_boss_clear(meta: Dictionary, boss_id: String) -> int:
+	ensure_defaults(meta)
+	var clears: Dictionary = meta["boss_clear_counts"] as Dictionary
+	var next_count: int = maxi(0, int(clears.get(boss_id, 0))) + 1
+	clears[boss_id] = next_count
+	append_unique(meta["bestiary_seen_ids"] as Array, boss_id)
+	return next_count

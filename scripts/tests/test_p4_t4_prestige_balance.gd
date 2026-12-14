@@ -107,8 +107,12 @@ func _test_floor_mutations_and_turn_hazards(reg: ResourceRegistry) -> void:
 		var enemies: Array = fa["enemies"] as Array
 		_assert(enemies.size() >= 2 and enemies.size() <= 6, "Heat %d enemy count %d in 2..6" % [heat, enemies.size()])
 		for e_v: Variant in enemies:
-			var hp: int = int((e_v as Dictionary).get("max_hp", 0))
-			_assert(hp >= 2 and hp <= 10, "Heat %d enemy HP %d strictly <= 10 (no sponges)" % [heat, hp])
+			var ed: Dictionary = e_v as Dictionary
+			var hp: int = int(ed.get("max_hp", 0))
+			if BossEncounterRules.is_boss_dict(ed):
+				_assert(hp >= 12 and hp <= 40, "Heat %d BOSS HP %d in 12..40" % [heat, hp])
+			else:
+				_assert(hp >= 2 and hp <= 10, "Heat %d enemy HP %d strictly <= 10 (no sponges)" % [heat, hp])
 
 	var f10: Dictionary = gen.generate_floor("GNOL-HAZARD-PIPE", 8, 10)
 	var p1: CombatTurnPipeline = gen.build_combat_pipeline(f10)
