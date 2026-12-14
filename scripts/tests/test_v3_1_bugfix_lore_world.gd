@@ -36,7 +36,7 @@ func _initialize() -> void:
 	var bp: PanelContainer = rh.get_banner_panel()
 	_assert(bp != null, "RiftRunHud banner panel created")
 	_assert(bp.custom_minimum_size.x >= 480.0, "RiftRunHud banner width >= 480px (no 1-char vertical collapse)")
-	_assert(bp.offset_top >= 120.0, "RiftRunHud docked cleanly below ArenaCombatHUD (offset_top >= 120)")
+	_assert(bp.offset_top <= 24.0, "RiftRunHud docked cleanly at top-center (offset_top <= 24)")
 	rh.queue_free()
 
 	# 3. Verify Guild Lore Codex (12 chronicles, 2 default unlocked, Lore Stone discovery & epilogue)

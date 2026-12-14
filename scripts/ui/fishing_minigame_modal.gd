@@ -2,9 +2,13 @@ class_name FishingMinigameModal
 extends CanvasLayer
 ## FishingMinigameModal — 1-button [Space] cozy rhythm fishing minigame (Stardew-inspired, v3.0).
 
+var _backdrop: ColorRect = null
 var _panel: PanelContainer = null
 var _lbl_head: Label = null
 var _lbl_bar: Label = null
+var _track_bg: Control = null
+var _sweet_zone: ColorRect = null
+var _bobber: ColorRect = null
 var _lbl_result: Label = null
 var _cursor: float = 0.0
 var _dir: float = 1.0
@@ -26,18 +30,20 @@ func open_fishing(biome_id: String = "mossy_guildlands") -> void:
 	_cursor = 0.1
 	_dir = 1.0
 	is_open = true
+	if _backdrop != null: _backdrop.visible = true
 	_panel.visible = true
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
 	if gs != null and gs.has_method("push_modal"):
 		gs.call("push_modal", &"fishing")
 	_lbl_head.text = "COZY GUILD ANGLING — %s" % biome_id.replace("_", " ").capitalize()
-	_lbl_result.text = "Press [Space] or [Enter] when the bobber (|) enters the [===] sweet spot!  ([Esc] Cancel)"
+	_lbl_result.text = "Press [Space] or [Enter] when the gold bobber hits the green zone!  ([Esc] Cancel)"
 	_redraw_bar()
 
 
 func close_fishing() -> void:
 	if not is_open: return
 	is_open = false
+	if _backdrop != null: _backdrop.visible = false
 	if _panel != null: _panel.visible = false
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
 	if gs != null and gs.has_method("pop_modal"):
@@ -96,28 +102,29 @@ static func _pick_biome_fish(biome_id: String, seed_val: int = 0) -> Dictionary:
 
 func _build_ui() -> void:
 	if _panel != null: return
+	_backdrop = UiTextFormatter.make_modal_backdrop(self, "FishingBackdrop")
 	_panel = PanelContainer.new(); _panel.set_anchors_preset(Control.PRESET_CENTER)
 	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH; _panel.grow_vertical = Control.GROW_DIRECTION_BOTH
-	_panel.custom_minimum_size = Vector2(560.0, 170.0); _panel.visible = false
+	_panel.custom_minimum_size = Vector2(540.0, 178.0); _panel.visible = false
 	var st: StyleBoxFlat = StyleBoxFlat.new()
 	st.bg_color = Color(0.06, 0.10, 0.14, 0.96); st.border_color = Color(0.42, 0.80, 0.92, 0.92)
 	st.set_border_width_all(2); st.set_corner_radius_all(8); st.set_content_margin_all(16.0)
 	_panel.add_theme_stylebox_override("panel", st); add_child(_panel)
-	var v: VBoxContainer = VBoxContainer.new(); v.add_theme_constant_override("separation", 10); _panel.add_child(v)
+	var v: VBoxContainer = VBoxContainer.new(); v.add_theme_constant_override("separation", 12); _panel.add_child(v)
 	_lbl_head = Label.new(); _lbl_head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _lbl_head.add_theme_font_size_override("font_size", 16); _lbl_head.add_theme_color_override("font_color", Color(0.74, 0.95, 1.0)); v.add_child(_lbl_head)
-	_lbl_bar = Label.new(); _lbl_bar.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _lbl_bar.add_theme_font_size_override("font_size", 20); _lbl_bar.add_theme_color_override("font_color", Color(1.0, 0.92, 0.50)); v.add_child(_lbl_bar)
-	_lbl_result = Label.new(); _lbl_result.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _lbl_result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _lbl_result.add_theme_font_size_override("font_size", 12); v.add_child(_lbl_result)
+	_track_bg = Control.new(); _track_bg.custom_minimum_size = Vector2(480.0, 28.0); v.add_child(_track_bg)
+	var water_rect: ColorRect = ColorRect.new(); water_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); water_rect.color = Color(0.08, 0.22, 0.34, 1.0); _track_bg.add_child(water_rect)
+	_sweet_zone = ColorRect.new(); _sweet_zone.color = Color(0.24, 0.82, 0.56, 0.85); _track_bg.add_child(_sweet_zone)
+	_bobber = ColorRect.new(); _bobber.color = Color(1.0, 0.88, 0.32, 1.0); _track_bg.add_child(_bobber)
+	_lbl_bar = Label.new(); _lbl_bar.visible = false; v.add_child(_lbl_bar)
+	_lbl_result = Label.new(); _lbl_result.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _lbl_result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _lbl_result.add_theme_font_size_override("font_size", 12); _lbl_result.add_theme_color_override("font_color", Color(0.88, 0.94, 0.98)); v.add_child(_lbl_result)
 
 
 func _redraw_bar() -> void:
-	if _lbl_bar == null: return
-	var width: int = 32
-	var c_idx: int = clampi(int(round(_cursor * float(width - 1))), 0, width - 1)
-	var z1: int = int(round(_zone_min * float(width - 1)))
-	var z2: int = int(round(_zone_max * float(width - 1)))
-	var s: String = ""
-	for i: int in range(width):
-		if i == c_idx: s += "|"
-		elif i >= z1 and i <= z2: s += "="
-		else: s += "-"
-	_lbl_bar.text = "[%s]" % s
+	if _track_bg == null or _sweet_zone == null or _bobber == null: return
+	var w: float = maxf(480.0, _track_bg.size.x)
+	var h: float = maxf(28.0, _track_bg.size.y)
+	_sweet_zone.position = Vector2(_zone_min * w, 3.0)
+	_sweet_zone.size = Vector2((_zone_max - _zone_min) * w, h - 6.0)
+	_bobber.position = Vector2(clampf(_cursor * w - 4.0, 0.0, w - 8.0), 0.0)
+	_bobber.size = Vector2(8.0, h)

@@ -114,6 +114,7 @@ func enter_build_mode() -> void:
 	var bus: Node = HideoutPropBuilder.al(self, "EventBus")
 	if bus != null: bus.emit_signal(&"game_mode_changed", MODE_HIDEOUT_BUILD)
 	if _build_cursor != null: _build_cursor.activate(gs.get("player_cell") as Vector2i)
+	if _hub_bar != null: _hub_bar.visible = false
 	if _camera_rig != null and _build_cursor != null:
 		_camera_rig.set("target_path", _camera_rig.get_path_to(_build_cursor)); _camera_rig.call("_resolve_target")
 	_on_cursor_updated()
@@ -129,6 +130,7 @@ func exit_build_mode() -> void:
 	if _camera_rig != null and _player_actor != null:
 		_camera_rig.set("target_path", _camera_rig.get_path_to(_player_actor)); _camera_rig.call("_resolve_target")
 	if _catalog_bar != null: _catalog_bar.visible = false
+	if _hub_bar != null: _hub_bar.visible = true
 	if _hud_overlay != null: _hud_overlay.call("refresh_all")
 
 
@@ -222,21 +224,16 @@ func _play_blocked_bump(step: Vector2i) -> void:
 
 
 func get_bestiary_modal() -> BestiaryModal: return _bestiary_modal
-
 func open_bestiary() -> void:
 	if _bestiary_modal == null: _setup_v2_hub_systems()
 	if _bestiary_modal != null: _bestiary_modal.open_modal()
-
 func launch_overworld_expedition() -> void:
-	if is_inside_tree() and DisplayServer.get_name() != "headless":
-		get_tree().change_scene_to_file("res://scenes/main/overworld_expedition.tscn")
-
+	if is_inside_tree() and DisplayServer.get_name() != "headless": get_tree().change_scene_to_file("res://scenes/main/overworld_expedition.tscn")
 func launch_archive_rift() -> void:
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
 	ArenaSessionBridge.reset_combat_session(gs, HideoutPropBuilder.al(self, "TurnManager"), HideoutPropBuilder.al(self, "SaveManager"))
 	if gs != null: gs.set("current_turn", 0); gs.set("rift_floor", 1); gs.set("move_used_this_turn", false)
-	if is_inside_tree() and DisplayServer.get_name() != "headless":
-		get_tree().change_scene_to_file("res://scenes/main/archive_rift_run.tscn")
+	if is_inside_tree() and DisplayServer.get_name() != "headless": get_tree().change_scene_to_file("res://scenes/main/archive_rift_run.tscn")
 
 func _setup_v2_hub_systems() -> void:
 	if _bestiary_modal == null:

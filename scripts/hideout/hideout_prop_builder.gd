@@ -97,7 +97,9 @@ static func _spawn_furniture_node(props_root: Node3D, inst: Dictionary, registry
 		plane.size = Vector2(float(eff.x) * 0.94, float(eff.y) * 0.94)
 		rug_mesh.mesh = plane
 		rug_mesh.position = Vector3(0.0, 0.015, 0.0)
-		rug_mesh.material_override = make_mat(tex, Color.WHITE, 0.95)
+		var rug_mat: StandardMaterial3D = make_mat(tex, Color.WHITE, 0.95)
+		rug_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		rug_mesh.material_override = rug_mat
 		root_node.add_child(rug_mesh)
 	else:
 		var spr: Sprite3D = Sprite3D.new()

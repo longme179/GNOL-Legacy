@@ -57,7 +57,7 @@ func _input(event: InputEvent) -> void:
 	if not kev.pressed or kev.echo:
 		return
 	match kev.keycode:
-		KEY_ESCAPE, KEY_L:
+		KEY_ESCAPE, KEY_Q, KEY_L:
 			close_modal()
 			get_viewport().set_input_as_handled()
 		KEY_UP, KEY_W, KEY_K:
@@ -162,7 +162,7 @@ func _build_ui() -> void:
 	_lbl_hint = _mk_lbl(right_v, 12, Color(0.74, 0.88, 0.76))
 
 	var footer: Label = Label.new()
-	footer.text = "[W/S or Up/Down] Browse Chronicles   |   [L / Esc] Close Codex"
+	footer.text = "[W/S or Up/Down] Browse Chronicles   |   [Q / Esc] Close Codex"
 	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	footer.add_theme_font_size_override("font_size", 12)
 	footer.add_theme_color_override("font_color", Color(0.72, 0.74, 0.82))

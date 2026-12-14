@@ -46,21 +46,12 @@ func refresh_banner(floor_data: Dictionary, pending_count: int, banked_count: in
 
 	var biome_def: Dictionary = floor_data.get("biome_def", {}) as Dictionary
 	var biome_name: String = ArenaSessionBridge.t(self, StringName(str(biome_def.get("i18n_name_key", "BIOME_MOSSY_GUILDLANDS_NAME"))))
-	var combo: Dictionary = floor_data.get("hazard_combo", {}) as Dictionary
-	var combo_name: String = ArenaSessionBridge.t(self, StringName(str(combo.get("i18n_name_key", "COMBO_DOMINO_COLONNADE_NAME"))))
-	var squad: Dictionary = floor_data.get("squad_synergy", {}) as Dictionary
-	var squad_name: String = ArenaSessionBridge.t(self, StringName(str(squad.get("i18n_name_key", "SQUAD_SKIRMISH_PAIR_NAME"))))
-	_lbl_mods.text = ArenaSessionBridge.t(self, &"RIFT_MODIFIERS_BANNER", {
-		"biome": biome_name,
-		"hazard": combo_name,
-		"squad": squad_name,
-	})
-
+	var wp_tag: String = "  ·  Boss Waypoint" if bool(floor_data.get("is_waypoint_floor", false)) else ""
+	_lbl_floor.text = "Floor %d  ·  %s  ·  Tier %d  ·  Loot %d%s%s" % [floor_idx, biome_name, loot_tier, pending_count, wp_tag, heat_badge]
+	_lbl_mods.text = ""
+	_lbl_mods.visible = false
 	if not status_text.is_empty():
 		_lbl_status.text = status_text
-		_lbl_status.visible = true
-	elif bool(floor_data.get("is_waypoint_floor", false)):
-		_lbl_status.text = ArenaSessionBridge.t(self, &"WAYPOINT_FLOOR_HINT", {"floor": floor_idx})
 		_lbl_status.visible = true
 	else:
 		_lbl_status.text = ""
@@ -128,12 +119,13 @@ func _build_banner() -> void:
 	_banner_panel = PanelContainer.new()
 	_banner_panel.name = "RiftFloorBannerPanel"
 	_banner_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_banner_panel.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_banner_panel.offset_left = 320.0
-	_banner_panel.offset_right = -320.0
-	_banner_panel.offset_top = 132.0
+	_banner_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_banner_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_banner_panel.offset_left = -240.0
+	_banner_panel.offset_right = 240.0
+	_banner_panel.offset_top = 12.0
 	_banner_panel.custom_minimum_size = Vector2(480.0, 0.0)
-	_banner_panel.add_theme_stylebox_override("panel", _make_style(Color(0.09, 0.08, 0.14, 0.88), Color(0.76, 0.62, 0.38, 0.80), 1, 8.0))
+	_banner_panel.add_theme_stylebox_override("panel", _make_style(Color(0.08, 0.07, 0.13, 0.80), Color(0.76, 0.62, 0.38, 0.70), 1, 6.0))
 	add_child(_banner_panel)
 
 	var vbox: VBoxContainer = VBoxContainer.new()

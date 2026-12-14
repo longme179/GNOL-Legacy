@@ -151,8 +151,10 @@ func _collect_actor_telegraph(
 	badge.font_size = 28
 	badge.outline_size = 6
 	badge.modulate = base_color.lightened(0.35)
-	badge.text = _format_order_badge(order_idx, actor.has_status("staggered"))
-	badge.position = GridCoords.cell_to_world(actor.cell, LABEL_Y_OFFSET)
+	var is_stag: bool = actor.has_status("staggered")
+	badge.text = _format_order_badge(order_idx, is_stag)
+	badge.position = GridCoords.cell_to_world(actor.cell, LABEL_Y_OFFSET + 0.42)
+	badge.visible = is_stag
 	add_child(badge)
 
 	_actor_groups[actor.actor_id] = {

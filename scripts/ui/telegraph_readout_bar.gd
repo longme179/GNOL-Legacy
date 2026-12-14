@@ -27,6 +27,7 @@ func clear_readout() -> void:
 	_lbl_detail.text = ""
 	_lbl_prediction.text = ""
 	_lbl_hint.text = _t(&"READOUT_TAB_HINT")
+	visible = false
 
 
 func update_readout(data: Dictionary) -> void:
@@ -34,6 +35,7 @@ func update_readout(data: Dictionary) -> void:
 	if data.is_empty() or str(data.get("actor_id", "")).is_empty():
 		clear_readout()
 		return
+	visible = true
 	last_readout = data.duplicate(true)
 
 	var enemy_key: StringName = StringName(str(data.get("enemy_name_key", "ENEMY_RUIN_BEETLE_NAME")))

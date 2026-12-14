@@ -46,7 +46,7 @@ func _build_ui() -> void:
 	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_panel.offset_left = -220.0
 	_panel.offset_right = 220.0
-	_panel.offset_top = 198.0
+	_panel.offset_top = 60.0
 	_panel.custom_minimum_size = Vector2(440.0, 0.0)
 	_panel.visible = false
 
@@ -116,7 +116,7 @@ func show_special_drops(drops: Array[Dictionary], floor_index: int) -> void:
 	for d: Dictionary in drops:
 		var iid: String = str(d.get("item_id", d.get("reward_type", "Relic")))
 		var amt: int = maxi(1, int(d.get("amount", 1)))
-		names.append("%s x%d" % [iid.replace("_", " ").capitalize(), amt])
+		names.append("%s x%d" % [UiTextFormatter.humanize_id(iid), amt])
 		if bool(d.get("triggered_by_pity", false)) and not badges.has("[PITY GUARANTEED]"):
 			badges.append("[PITY GUARANTEED]")
 	var title: String = " + ".join(names.slice(0, 2))

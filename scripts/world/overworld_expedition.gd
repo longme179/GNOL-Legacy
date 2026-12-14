@@ -143,7 +143,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var kc: int = (event as InputEventKey).keycode
 		if kc == KEY_F and _fishing != null:
 			_fishing.open_fishing(String(get_active_biome_id())); ArenaSessionBridge.mark_handled(self); return
-		if kc == KEY_L and _lore_modal != null:
+		if (kc == KEY_Q or kc == KEY_L) and _lore_modal != null:
 			_lore_modal.open_modal(); ArenaSessionBridge.mark_handled(self); return
 		if kc == KEY_H:
 			ArenaSessionBridge.mark_handled(self)
@@ -180,19 +180,20 @@ func _on_chunk_loaded(_chunk_coord: Vector2i, _biome_id: StringName) -> void:
 
 func _build_expedition_banner() -> void:
 	var layer: CanvasLayer = CanvasLayer.new(); layer.name = "ExpeditionBanner"; layer.layer = 12; add_child(layer)
+	var style: StyleBoxFlat = StyleBoxFlat.new(); style.bg_color = Color(0.08, 0.07, 0.12, 0.80)
+	style.border_color = Color(0.76, 0.62, 0.38, 0.70); style.set_border_width_all(1); style.set_corner_radius_all(6)
+	style.content_margin_left = 14.0; style.content_margin_right = 14.0; style.content_margin_top = 6.0; style.content_margin_bottom = 6.0
 	var panel: PanelContainer = PanelContainer.new(); panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	panel.offset_left = 300.0; panel.offset_right = -300.0; panel.offset_top = 12.0
-	panel.custom_minimum_size = Vector2(480.0, 0.0)
-	var style: StyleBoxFlat = StyleBoxFlat.new(); style.bg_color = Color(0.09, 0.08, 0.13, 0.86)
-	style.border_color = Color(0.76, 0.62, 0.38, 0.80); style.set_border_width_all(1); style.set_corner_radius_all(6); style.set_content_margin_all(10.0)
+	panel.set_anchors_preset(Control.PRESET_CENTER_TOP); panel.grow_horizontal = Control.GROW_DIRECTION_BOTH; panel.offset_top = 12.0
 	panel.add_theme_stylebox_override("panel", style); layer.add_child(panel)
-	var vbox: VBoxContainer = VBoxContainer.new(); vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vbox.add_theme_constant_override("separation", 3); panel.add_child(vbox)
-	_lbl_biome = _make_banner_label(vbox, 14, Color(0.98, 0.89, 0.66))
-	_lbl_chunk = _make_banner_label(vbox, 13, Color(0.86, 0.92, 0.94))
-	_lbl_poi = _make_banner_label(vbox, 13, Color(0.76, 0.90, 0.78))
-	_lbl_status = _make_banner_label(vbox, 12, Color(0.95, 0.76, 0.62))
+	var vbox: VBoxContainer = VBoxContainer.new(); vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE; vbox.add_theme_constant_override("separation", 2); panel.add_child(vbox)
+	_lbl_biome = _make_banner_label(vbox, 13, Color(0.98, 0.89, 0.66))
+	_lbl_chunk = _make_banner_label(vbox, 11, Color(0.86, 0.92, 0.94)); _lbl_chunk.visible = false
+	_lbl_poi = _make_banner_label(vbox, 11, Color(0.76, 0.90, 0.78)); _lbl_poi.visible = false
+	var bot: PanelContainer = PanelContainer.new(); bot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bot.set_anchors_preset(Control.PRESET_CENTER_BOTTOM); bot.grow_horizontal = Control.GROW_DIRECTION_BOTH; bot.grow_vertical = Control.GROW_DIRECTION_BEGIN; bot.offset_bottom = -12.0
+	bot.add_theme_stylebox_override("panel", style); layer.add_child(bot)
+	_lbl_status = _make_banner_label(bot, 11, Color(0.95, 0.88, 0.68))
 
 
 func _make_banner_label(parent: Container, font_size: int, col: Color) -> Label:
@@ -205,21 +206,10 @@ func _refresh_banner(status_msg: String) -> void:
 	var chunk_data: Dictionary = _streamer.get_active_chunk_data()
 	var biome_def: Dictionary = chunk_data.get("biome_def", {}) as Dictionary
 	var biome_name: String = ArenaSessionBridge.t(self, StringName(str(biome_def.get("i18n_name_key", "BIOME_MOSSY_GUILDLANDS_NAME"))))
-	_lbl_biome.text = ArenaSessionBridge.t(self, &"WORLD_BIOME_LABEL", {"biome": biome_name, "tier": int(biome_def.get("threat_tier", 1))})
 	var cc: Vector2i = get_active_chunk_coord()
-	_lbl_chunk.text = ArenaSessionBridge.t(self, &"WORLD_CHUNK_POS", {"cx": cc.x, "cz": cc.y, "wx": _player_world_cell.x, "wz": _player_world_cell.y})
-	var poi_label: String = ArenaSessionBridge.t(self, &"WORLD_POI_NONE")
-	var local_cell: Vector2i = ChunkStreamer3D.world_to_local(_player_world_cell)
-	var pois: Array = chunk_data.get("pois", []) as Array
-	if not pois.is_empty():
-		var chosen_poi: Dictionary = pois[0] as Dictionary
-		for poi_var: Variant in pois:
-			if ((poi_var as Dictionary).get("bounds", Rect2i()) as Rect2i).has_point(local_cell):
-				chosen_poi = poi_var as Dictionary; break
-		poi_label = ArenaSessionBridge.t(self, StringName(str(chosen_poi.get("i18n_name_key", "WORLD_POI_NONE"))))
-	_lbl_poi.text = ArenaSessionBridge.t(self, &"WORLD_POI_LABEL", {"poi": poi_label})
+	_lbl_biome.text = "%s  ·  Tier %d  ·  Chunk (%d, %d)" % [biome_name, int(biome_def.get("threat_tier", 1)), cc.x, cc.y]
 	var near_hint: String = _poi_interactor.get_nearby_prompt(_player_world_cell) if _poi_interactor != null else ""
 	if near_hint.is_empty() and _res_nodes != null: near_hint = _res_nodes.get_nearby_hint(_player_world_cell)
 	if not status_msg.is_empty(): _lbl_status.text = status_msg
-	elif not near_hint.is_empty(): _lbl_status.text = near_hint + "  |  [L] Lore  |  [H] Hideout"
-	else: _lbl_status.text = "[WASD] Move  |  [Enter] Interact  |  [F] Fish  |  [L] Lore  |  [H] Hideout"
+	elif not near_hint.is_empty(): _lbl_status.text = near_hint + "  ·  [F] Fish · [Q] Lore · [H] Hideout"
+	else: _lbl_status.text = "[Enter] Interact · [F] Fish · [Q] Lore Codex · [H] Hideout · [Esc] Menu"

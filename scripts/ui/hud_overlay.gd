@@ -16,6 +16,8 @@ var _lbl_dye: Label = null
 var _lbl_autosave: Label = null
 var _lbl_mute: Label = null
 var _lbl_hint: Label = null
+var _bottom_card: PanelContainer = null
+var _autosave_fade_timer: float = 0.0
 var _toast_panel: PanelContainer = null
 var _lbl_toast_title: Label = null
 var _lbl_toast_body: Label = null
@@ -43,6 +45,10 @@ func _process(delta: float) -> void:
 		_toast_timer -= delta
 		if _toast_timer <= 0.0 and _toast_panel != null:
 			_toast_panel.visible = false
+	if _autosave_fade_timer > 0.0:
+		_autosave_fade_timer -= delta
+		if _autosave_fade_timer <= 0.0 and _lbl_autosave != null:
+			_lbl_autosave.visible = false
 
 
 func refresh_all() -> void:
@@ -51,37 +57,39 @@ func refresh_all() -> void:
 	_refresh_turn_and_cell()
 	_refresh_preset()
 	_refresh_dye()
-	if SaveManager.last_saved_turn >= 0 and not SaveManager.last_save_iso.is_empty():
-		_lbl_autosave.text = TranslationHelper.t(
-			&"HUD_AUTOSAVE_SAVED",
-			{"turn": SaveManager.last_saved_turn, "time": SaveManager.last_save_iso}
-		)
+	if SaveManager.last_saved_turn > 0:
+		_lbl_autosave.text = UiTextFormatter.format_save_label(SaveManager.last_saved_turn, SaveManager.last_save_iso)
+		_lbl_autosave.visible = false
 	else:
 		_lbl_autosave.text = TranslationHelper.t(&"HUD_AUTOSAVE_READY")
+		_lbl_autosave.visible = false
 	_refresh_mute()
 
 
 func _refresh_mode_and_hint() -> void:
+	var pname: String = get_parent().name if get_parent() != null else ""
+	var dedicated_bar: bool = GameState.current_mode == GameState.Mode.TACTICAL_COMBAT or GameState.current_mode == GameState.Mode.HIDEOUT_BUILD or pname in ["PersonalHideout", "OverworldExpedition", "ArchiveRiftRun", "Phase1CombatArena"]
 	if GameState.current_mode == GameState.Mode.TACTICAL_COMBAT:
-		_lbl_mode.text = TranslationHelper.t(&"HUD_MODE_TACTICAL_COMBAT")
+		_lbl_mode.text = "Tactical Combat"
 		_lbl_hint.text = TranslationHelper.t(&"ARENA_CONTROLS_HINT")
 	elif GameState.current_mode == GameState.Mode.HIDEOUT_BUILD:
-		_lbl_mode.text = TranslationHelper.t(&"HUD_MODE_HIDEOUT_BUILD")
+		_lbl_mode.text = "Build Mode"
 		_lbl_hint.text = TranslationHelper.t(&"HIDEOUT_BUILD_HINT")
 	else:
-		_lbl_mode.text = TranslationHelper.t(&"HUD_MODE_EXPLORATION")
+		_lbl_mode.text = "Guild Hideout" if pname == "PersonalHideout" else ("Overworld" if pname == "OverworldExpedition" else TranslationHelper.t(&"HUD_MODE_EXPLORATION"))
 		_lbl_hint.text = TranslationHelper.t(&"HUD_CONTROLS_HINT")
+	if _bottom_card != null:
+		_bottom_card.visible = not dedicated_bar
 
 
 func _refresh_turn_and_cell() -> void:
 	_refresh_mode_and_hint()
-	_lbl_turn.text = TranslationHelper.t(&"HUD_TURN_COUNTER", {"turn": GameState.current_turn})
+	var gold: int = int((GameState.meta_progression as Dictionary).get("guild_gold", 0)) if GameState.meta_progression is Dictionary else 0
+	var turn_str: String = TranslationHelper.t(&"HUD_TURN_COUNTER", {"turn": GameState.current_turn})
+	_lbl_turn.text = "%s  ·  %dg" % [turn_str, gold] if GameState.current_mode != GameState.Mode.TACTICAL_COMBAT else turn_str
 	var cell: Vector2i = GameState.player_cell
 	var dir_label: String = GridCoords.facing_to_label(GameState.player_facing)
-	_lbl_grid_pos.text = TranslationHelper.t(
-		&"HUD_GRID_POS",
-		{"x": cell.x, "z": cell.y, "dir": dir_label}
-	)
+	_lbl_grid_pos.text = TranslationHelper.t(&"HUD_GRID_POS", {"x": cell.x, "z": cell.y, "dir": dir_label})
 	var tile_key: StringName = _resolve_standing_tile_key(cell)
 	_lbl_tile.text = TranslationHelper.t(tile_key)
 
@@ -114,31 +122,30 @@ func _build_hud_tree() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 
-	var left_card: PanelContainer = _make_card(root, Vector2(18.0, 16.0), Control.PRESET_TOP_LEFT)
+	var left_card: PanelContainer = _make_card(root, Vector2(14.0, 12.0), Control.PRESET_TOP_LEFT)
 	var left_vbox: VBoxContainer = _make_vbox(left_card)
-	_lbl_title = _make_label(left_vbox, 20, Color(0.98, 0.90, 0.68))
-	_lbl_mode = _make_label(left_vbox, 13, Color(0.78, 0.82, 0.88))
-	_lbl_turn = _make_label(left_vbox, 16, Color(0.96, 0.96, 0.94))
-	_lbl_grid_pos = _make_label(left_vbox, 14, Color(0.86, 0.92, 0.86))
-	_lbl_tile = _make_label(left_vbox, 13, Color(0.76, 0.86, 0.78))
+	_lbl_title = _make_label(left_vbox, 14, Color(0.98, 0.90, 0.68)); _lbl_title.visible = false
+	_lbl_mode = _make_label(left_vbox, 13, Color(0.98, 0.90, 0.68))
+	_lbl_grid_pos = _make_label(left_vbox, 12, Color(0.86, 0.92, 0.86)); _lbl_grid_pos.visible = false
+	_lbl_tile = _make_label(left_vbox, 12, Color(0.76, 0.86, 0.78)); _lbl_tile.visible = false
 
-	var right_card: PanelContainer = _make_card(root, Vector2(-18.0, 16.0), Control.PRESET_TOP_RIGHT)
+	var right_card: PanelContainer = _make_card(root, Vector2(-14.0, 12.0), Control.PRESET_TOP_RIGHT)
 	right_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	var right_vbox: VBoxContainer = _make_vbox(right_card)
-	_lbl_dye = _make_label(right_vbox, 15, Color(0.98, 0.88, 0.66))
-	_lbl_preset = _make_label(right_vbox, 14, Color(0.88, 0.92, 0.98))
-	_lbl_autosave = _make_label(right_vbox, 13, Color(0.68, 0.90, 0.76))
-	_lbl_mute = _make_label(right_vbox, 14, Color(0.99, 0.74, 0.44))
-	_lbl_mute.visible = false
+	_lbl_turn = _make_label(right_vbox, 13, Color(0.96, 0.94, 0.86))
+	_lbl_dye = _make_label(right_vbox, 12, Color(0.98, 0.88, 0.66)); _lbl_dye.visible = false
+	_lbl_preset = _make_label(right_vbox, 12, Color(0.88, 0.92, 0.98)); _lbl_preset.visible = false
+	_lbl_autosave = _make_label(right_vbox, 11, Color(0.68, 0.90, 0.76)); _lbl_autosave.visible = false
+	_lbl_mute = _make_label(right_vbox, 12, Color(0.99, 0.74, 0.44)); _lbl_mute.visible = false
 
-	var bottom_card: PanelContainer = _make_card(root, Vector2(0.0, -16.0), Control.PRESET_CENTER_BOTTOM)
-	bottom_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	bottom_card.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	var bottom_vbox: VBoxContainer = _make_vbox(bottom_card)
-	_lbl_hint = _make_label(bottom_vbox, 14, Color(0.92, 0.90, 0.84))
+	_bottom_card = _make_card(root, Vector2(0.0, -14.0), Control.PRESET_CENTER_BOTTOM)
+	_bottom_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_bottom_card.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var bottom_vbox: VBoxContainer = _make_vbox(_bottom_card)
+	_lbl_hint = _make_label(bottom_vbox, 12, Color(0.92, 0.90, 0.84))
 	_lbl_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
-	_toast_panel = _make_card(root, Vector2(0.0, 16.0), Control.PRESET_CENTER_TOP)
+	_toast_panel = _make_card(root, Vector2(0.0, 58.0), Control.PRESET_CENTER_TOP)
 	_toast_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_toast_panel.visible = false
 	var toast_vbox: VBoxContainer = _make_vbox(_toast_panel)
@@ -152,14 +159,14 @@ func _make_card(parent: Control, pos_offset: Vector2, anchor_preset: Control.Lay
 	var panel: PanelContainer = PanelContainer.new()
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = Color(0.10, 0.09, 0.14, 0.84)
-	style.border_color = Color(0.76, 0.62, 0.38, 0.75)
+	style.bg_color = Color(0.08, 0.07, 0.12, 0.78)
+	style.border_color = Color(0.76, 0.62, 0.38, 0.65)
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(6)
-	style.content_margin_left = 14.0
-	style.content_margin_right = 14.0
-	style.content_margin_top = 10.0
-	style.content_margin_bottom = 10.0
+	style.content_margin_left = 10.0
+	style.content_margin_right = 10.0
+	style.content_margin_top = 6.0
+	style.content_margin_bottom = 6.0
 	panel.add_theme_stylebox_override("panel", style)
 	parent.add_child(panel)
 	panel.set_anchors_and_offsets_preset(anchor_preset)
@@ -205,10 +212,9 @@ func _on_dye_palette_changed(_palette_index: int, _palette_id: StringName) -> vo
 
 
 func _on_autosave_completed(turn_index: int, iso_time: String) -> void:
-	_lbl_autosave.text = TranslationHelper.t(
-		&"HUD_AUTOSAVE_SAVED",
-		{"turn": turn_index, "time": iso_time}
-	)
+	_lbl_autosave.text = UiTextFormatter.format_save_label(turn_index, iso_time)
+	_lbl_autosave.visible = true
+	_autosave_fade_timer = 2.0
 
 
 func show_unlock_toast(title_text: String, body_text: String, duration: float = 4.0) -> void:

@@ -80,7 +80,10 @@ func bind_state(state: CombatActorState, p_enemy_id: StringName = &"", order_ind
 		elif state.facing.x > 0:
 			_sprite.flip_h = false
 	if _order_label != null and order_index > 0:
-		_order_label.text = "[%d] %d/%d" % [order_index, state.hp, state.max_hp]
+		var is_boss: bool = String(enemy_id).begins_with("boss_")
+		_order_label.text = "[BOSS %d] %d/%d" % [order_index, state.hp, state.max_hp] if is_boss else "[%d] %d/%d" % [order_index, state.hp, state.max_hp]
+		_order_label.modulate = Color(1.0, 0.86, 0.36) if is_boss else Color(0.96, 0.96, 0.98)
+		_order_label.position.y = 2.45 if is_boss else 1.55
 
 
 func apply_enemy_palette(p_enemy_id: StringName) -> void:

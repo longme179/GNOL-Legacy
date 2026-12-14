@@ -7,9 +7,20 @@ static func build_ui(menu: Control, focus_guard: FocusGuard) -> Dictionary:
 	var bg: ColorRect = ColorRect.new()
 	bg.name = "Backdrop"
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0.08, 0.07, 0.12, 1.0)
+	bg.color = Color(0.06, 0.05, 0.10, 1.0)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	menu.add_child(bg)
+
+	if ResourceLoader.exists("res://assets/backgrounds/bg_guild_hideout_dusk.png"):
+		var bg_art: TextureRect = TextureRect.new()
+		bg_art.name = "MenuBackdropArt"
+		bg_art.set_anchors_preset(Control.PRESET_FULL_RECT)
+		bg_art.texture = load("res://assets/backgrounds/bg_guild_hideout_dusk.png") as Texture2D
+		bg_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bg_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		bg_art.modulate = Color(0.56, 0.52, 0.62, 1.0)
+		bg_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		menu.add_child(bg_art)
 
 	var center: CenterContainer = CenterContainer.new()
 	center.name = "CenterWrap"
@@ -19,7 +30,7 @@ static func build_ui(menu: Control, focus_guard: FocusGuard) -> Dictionary:
 
 	var card: PanelContainer = PanelContainer.new()
 	card.name = "MainCard"
-	card.custom_minimum_size = Vector2(880.0, 0.0)
+	card.custom_minimum_size = Vector2(820.0, 0.0)
 	card.add_theme_stylebox_override("panel", _make_card_style())
 	center.add_child(card)
 
@@ -107,7 +118,7 @@ static func refresh_texts(menu: Control, ui: Dictionary, btns: Dictionary) -> vo
 	if has_save:
 		var turn_num: int = int(snap.get("current_turn", 0))
 		btn_cont.text = ArenaSessionBridge.t(menu, &"MENU_BTN_CONTINUE_INFO", {"info": "Turn %d | %s" % [turn_num, str(snap.get("run_seed", ""))]})
-		(ui["lbl_save"] as Label).text = ArenaSessionBridge.t(menu, &"HUD_AUTOSAVE_SAVED", {"turn": turn_num, "time": str(snap.get("saved_at_unix", ""))})
+		(ui["lbl_save"] as Label).text = UiTextFormatter.format_save_label(turn_num, str(snap.get("saved_at_iso", "")))
 	else:
 		btn_cont.text = ArenaSessionBridge.t(menu, &"MENU_BTN_CONTINUE")
 		(ui["lbl_save"] as Label).text = ArenaSessionBridge.t(menu, &"MENU_STATUS_NO_SAVE")

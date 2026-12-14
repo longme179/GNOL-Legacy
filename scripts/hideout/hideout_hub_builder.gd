@@ -33,19 +33,22 @@ static func build_hub_quickbar(parent: Node) -> CanvasLayer:
 	parent.add_child(bar)
 	var panel: PanelContainer = PanelContainer.new()
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	panel.position = Vector2(14.0, -46.0)
+	panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	panel.offset_bottom = -12.0
 	var st: StyleBoxFlat = StyleBoxFlat.new()
-	st.bg_color = Color(0.09, 0.08, 0.13, 0.86)
-	st.border_color = Color(0.80, 0.64, 0.36, 0.78)
+	st.bg_color = Color(0.08, 0.07, 0.12, 0.80)
+	st.border_color = Color(0.76, 0.62, 0.38, 0.68)
 	st.set_border_width_all(1)
-	st.set_corner_radius_all(5)
-	st.set_content_margin_all(7.0)
+	st.set_corner_radius_all(6)
+	st.content_margin_left = 12.0; st.content_margin_right = 12.0; st.content_margin_top = 6.0; st.content_margin_bottom = 6.0
 	panel.add_theme_stylebox_override("panel", st)
 	bar.add_child(panel)
 	var lbl: Label = Label.new()
-	lbl.text = "HUB: [C] Craft  [U] Bundles  [M] Farm  [F] Fish  [T] NPCs  [L] Lore  [N] Bestiary  [B] Build  [G] World  [R] Rift"
-	lbl.add_theme_font_size_override("font_size", 12)
-	lbl.add_theme_color_override("font_color", Color(0.96, 0.88, 0.66))
+	lbl.text = "[Z] Craft · [E] Farm · [F] Fish · [O] Bundles · [Y] NPCs · [N] Bestiary · [Q] Lore · [U] Wardrobe · [B] Build · [G] World · [R] Rift"
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.add_theme_font_size_override("font_size", 11)
+	lbl.add_theme_color_override("font_color", Color(0.95, 0.88, 0.68))
 	panel.add_child(lbl)
 	return bar

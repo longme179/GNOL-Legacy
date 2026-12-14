@@ -2,6 +2,19 @@
 
 All notable changes to **GNOL Legacy** are documented in this file.
 
+## [3.2.0] - 2026-12-15
+
+### Indie-Grade Minimal UI/UX Overhaul & P0/P1 Playtest Bugfix Pass
+- **Minimalist Corner HUD & Progressive Disclosure (Stardew Valley / Core Keeper / Into the Breach)**:
+  - Stripped debug telemetry (`Cell`, `Facing`, `Dye Palette`, `Keys`, raw ISO/Unix timestamps, `Checksum`) from the active gameplay viewport so **>85% of the HD-2D world stays unobstructed**.
+  - Overhauled `ArenaCombatHud` into a compact **Core Keeper-style Top-Left HP Bar + Move Pip** paired with a **Stardew-style Bottom-Center 6-Slot Skill + `[Q]` Potion Hotbar**.
+  - Added **Into the Breach Tactical Aim Predictions** (`ArenaCombatHudView.predict_aim_outcome` + 3D glowing destination/wall-slam preview tile) when aiming skills.
+  - Hid `TelegraphReadoutBar` when idle (appears on-demand when pressing `[Tab]` cleanly above the hotbar) and slimmed `RiftRunHud` & `OverworldExpedition` banners to single-line top-center pills.
+- **Zero-Collision Keyboard Map**: Rebound Living Guild Hub & Lore shortcuts (`[Z]` Craft, `[E]` Farm, `[F]` Fish, `[O]` Bundles, `[Y]` NPCs, `[Q]` Lore Codex, `[N]` Bestiary) so they never collide with `[M]` Mute, `[U]` Wardrobe, `[T]` Daily Terminal, `[C]` Codex, `[B]` Build Mode, or `VIM_HJKL`.
+- **Boss Art, Labels & Visual Polish**:
+  - Fixed `ArenaWaveBuilder.sync_enemy_nodes` so all 5 Biome & Secret Bosses (`boss_*`) render their full `128x128` HD-2D sprites (instead of falling back to the chibi placeholder) with clean `[BOSS X] HP/Max` gold badges and no colliding duplicate `[1]` labels.
+  - Fixed `WardrobeModal` tab bar wrapping (`HFlowContainer`) on narrow/tiled windows, added consistent dim backdrops across all modals, added recipe effect descriptions & real material names in `CraftingModal`, upgraded `FishingMinigameModal` to a visual water gauge bar, fixed `FLOOR_RUG` alpha borders & flat floor Build Mode preview, added HD-2D panoramic backdrop to `MainMenu`, and humanized all raw internal IDs (`UiTextFormatter`).
+
 ## [3.1.0] - 2026-12-14
 
 ### Panoramic HD-2D Sky Backdrops, Continuous Tactical Movement, Bigger Overworld & Guild Lore Codex

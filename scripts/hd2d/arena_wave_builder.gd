@@ -161,8 +161,15 @@ static func sync_enemy_nodes(
 			actors_root.add_child(node)
 			enemy_nodes[actor.actor_id] = node
 		var def_id: StringName = actor.actor_id
-		if not actor.tags.is_empty() and String(actor.tags[0]).begins_with("enemy_"):
-			def_id = StringName(actor.tags[0])
+		for t: String in actor.tags:
+			if t.begins_with("enemy_") or t.begins_with("boss_"):
+				def_id = StringName(t)
+				break
+		if def_id == actor.actor_id:
+			var aid_str: String = String(actor.actor_id)
+			var b_pos: int = aid_str.rfind("boss_")
+			if b_pos >= 0:
+				def_id = StringName(aid_str.substr(b_pos))
 		node.bind_state(actor, def_id, int(order_by_id.get(actor.actor_id, actor.spawn_index)))
 
 

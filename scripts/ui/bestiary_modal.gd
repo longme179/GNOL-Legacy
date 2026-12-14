@@ -3,6 +3,7 @@ extends CanvasLayer
 ## BestiaryModal — 100% keyboard-only Guild Bestiary, % Drop Table, Conditional Hint & Pity Tracker (v2.0).
 
 var _registry: ResourceRegistry = null
+var _backdrop: ColorRect = null
 var _panel: PanelContainer = null
 var _list_box: VBoxContainer = null
 var _portrait: TextureRect = null
@@ -39,6 +40,7 @@ func open_modal() -> void:
 	_special_drops = LootDropTables.load_special_drops_dict()
 	_rebuild_catalog()
 	is_open = true
+	if _backdrop != null: _backdrop.visible = true
 	_panel.visible = true
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
 	if gs != null and gs.has_method("push_modal"):
@@ -50,6 +52,7 @@ func close_modal() -> void:
 	if not is_open:
 		return
 	is_open = false
+	if _backdrop != null: _backdrop.visible = false
 	if _panel != null:
 		_panel.visible = false
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
@@ -129,6 +132,7 @@ func _apply_filter() -> void:
 func _build_ui() -> void:
 	if _panel != null:
 		return
+	_backdrop = UiTextFormatter.make_modal_backdrop(self, "BestiaryBackdrop")
 	_panel = PanelContainer.new()
 	_panel.set_anchors_preset(Control.PRESET_CENTER)
 	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH

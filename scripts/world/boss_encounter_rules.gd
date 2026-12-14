@@ -45,7 +45,13 @@ static func inject_biome_boss(
 	if not enemies_by_id.has(boss_id):
 		return
 	var bdef: Dictionary = enemies_by_id[boss_id] as Dictionary
-	var slot_idx: int = enemy_list.size() - 1
+	var slot_idx: int = 0
+	var best_x: int = 999
+	for i: int in range(enemy_list.size()):
+		var c: Vector2i = enemy_list[i].get("cell", Vector2i(6, 5)) as Vector2i
+		if c.x < best_x:
+			best_x = c.x
+			slot_idx = i
 	var anchor: Dictionary = enemy_list[slot_idx]
 	var tags: Array = (bdef.get("tags", ["BOSS"]) as Array).duplicate(true)
 	if not tags.has("BOSS"):

@@ -4,6 +4,7 @@ extends CanvasLayer
 
 const TABS: Array[String] = ["ANVIL", "CAULDRON", "WORKBENCH", "LOADOUT"]
 
+var _backdrop: ColorRect = null
 var _panel: PanelContainer = null
 var _lbl_head: Label = null
 var _list_box: VBoxContainer = null
@@ -28,6 +29,7 @@ func open_modal(start_tab: int = 0) -> void:
 	_tab_idx = clampi(start_tab, 0, TABS.size() - 1)
 	_sel_idx = 0
 	is_open = true
+	if _backdrop != null: _backdrop.visible = true
 	_panel.visible = true
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
 	if gs != null and gs.has_method("push_modal"):
@@ -39,6 +41,7 @@ func close_modal() -> void:
 	if not is_open:
 		return
 	is_open = false
+	if _backdrop != null: _backdrop.visible = false
 	if _panel != null:
 		_panel.visible = false
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
@@ -52,7 +55,7 @@ func _input(event: InputEvent) -> void:
 	var kev: InputEventKey = event as InputEventKey
 	if not kev.pressed or kev.echo:
 		return
-	if kev.keycode == KEY_ESCAPE or kev.keycode == KEY_C:
+	if kev.keycode == KEY_ESCAPE or kev.keycode == KEY_Z:
 		close_modal(); get_viewport().set_input_as_handled(); return
 	if kev.keycode == KEY_TAB:
 		_tab_idx = (_tab_idx + 1) % TABS.size(); _sel_idx = 0; _refresh(""); get_viewport().set_input_as_handled(); return
@@ -92,6 +95,7 @@ func _activate_selected() -> void:
 func _build_ui() -> void:
 	if _panel != null:
 		return
+	_backdrop = UiTextFormatter.make_modal_backdrop(self, "CraftingBackdrop")
 	_panel = PanelContainer.new()
 	_panel.set_anchors_preset(Control.PRESET_CENTER)
 	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -161,11 +165,33 @@ func _refresh(status_msg: String) -> void:
 			else:
 				lines.append("\nPress [Enter] to toggle equip (max 2 active Accessories).")
 		else:
-			lines.append("Station: %s   |   Category: %s" % [str(cur.get("station", "")), str(cur.get("category", ""))])
+			lines.append("Station: %s  ·  Category: %s" % [str(cur.get("station", "")).capitalize(), str(cur.get("category", "")).capitalize()])
+			var eff: String = _describe_recipe(cur)
+			if not eff.is_empty():
+				lines.append("\nEFFECT:\n  " + eff)
 			lines.append("\nINGREDIENTS:")
 			var ing: Dictionary = cur.get("ingredients", {}) as Dictionary
 			for k: Variant in ing.keys():
 				var have: int = GuildBagState.get_material_count(meta, str(k))
-				lines.append("  • %s: %d / %d" % [str(k).replace("_", " ").capitalize(), have, int(ing[k])])
+				lines.append("  • %s: %d / %d" % [_material_name(str(k)), have, int(ing[k])])
 		_lbl_detail.text = "\n".join(lines)
-	_lbl_status.text = status_msg if not status_msg.is_empty() else "[W/S] Select   |   [Tab] Station/Loadout   |   [Enter] Craft/Equip   |   [C / Esc] Close"
+	_lbl_status.text = status_msg if not status_msg.is_empty() else "[W/S] Select   |   [Tab] Station/Loadout   |   [Enter] Craft/Equip   |   [Z / Esc] Close"
+
+
+func _material_name(mat_id: String) -> String:
+	for m_v: Variant in _catalog.get("materials", []) as Array:
+		if m_v is Dictionary and str((m_v as Dictionary).get("id", "")) == mat_id:
+			return str((m_v as Dictionary).get("name", mat_id))
+	return UiTextFormatter.humanize_id(mat_id)
+
+
+func _describe_recipe(rec: Dictionary) -> String:
+	var oid: String = str(rec.get("output_id", ""))
+	if oid.begins_with("tool_tier_"):
+		return "Upgrades your Overworld Harvesting Tool to Tier %s to mine rarer biome ores and crystals." % oid.right(1)
+	for sec: String in ["potions", "accessories", "boss_summoners"]:
+		for item_v: Variant in _catalog.get(sec, []) as Array:
+			if item_v is Dictionary and str((item_v as Dictionary).get("id", "")) == oid:
+				var d: String = str((item_v as Dictionary).get("desc", ""))
+				if not d.is_empty(): return d
+	return str(rec.get("desc", "Crafted Guild supply usable on Expeditions and Archive Rifts."))

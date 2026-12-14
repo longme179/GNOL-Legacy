@@ -27,19 +27,22 @@ static func build_ui(modal: CanvasLayer, tab_count: int) -> Dictionary:
 	center.set_anchors_preset(Control.PRESET_FULL_RECT); center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	backdrop.add_child(center)
 	var panel_card: PanelContainer = PanelContainer.new()
-	panel_card.custom_minimum_size = Vector2(980.0, 580.0)
-	panel_card.add_theme_stylebox_override("panel", InventoryModalView.make_panel_style(Color(0.09, 0.08, 0.14, 0.97), Color(0.84, 0.69, 0.40, 0.92), 2, 16.0))
+	panel_card.custom_minimum_size = Vector2(840.0, 540.0)
+	panel_card.add_theme_stylebox_override("panel", InventoryModalView.make_panel_style(Color(0.09, 0.08, 0.14, 0.97), Color(0.84, 0.69, 0.40, 0.92), 2, 14.0))
 	center.add_child(panel_card)
 	var main_vbox: VBoxContainer = VBoxContainer.new()
 	main_vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE; main_vbox.add_theme_constant_override("separation", 6)
 	panel_card.add_child(main_vbox)
 	var lbl_title: Label = InventoryModalView.make_label(main_vbox, 20, Color(0.99, 0.90, 0.62), HORIZONTAL_ALIGNMENT_CENTER)
 	var lbl_preset: Label = InventoryModalView.make_label(main_vbox, 13, Color(0.84, 0.92, 0.98), HORIZONTAL_ALIGNMENT_CENTER)
-	var tab_bar: HBoxContainer = HBoxContainer.new()
-	tab_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE; tab_bar.add_theme_constant_override("separation", 10)
+	var tab_bar: HFlowContainer = HFlowContainer.new()
+	tab_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE; tab_bar.add_theme_constant_override("h_separation", 12); tab_bar.add_theme_constant_override("v_separation", 4)
 	main_vbox.add_child(tab_bar)
 	var tab_labels: Array[Label] = []
-	for _i: int in range(tab_count): tab_labels.append(InventoryModalView.make_label(tab_bar, 12, Color(0.75, 0.78, 0.86)))
+	for _i: int in range(tab_count):
+		var tl: Label = Label.new(); tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tl.add_theme_font_size_override("font_size", 12); tl.add_theme_color_override("font_color", Color(0.75, 0.78, 0.86))
+		tab_bar.add_child(tl); tab_labels.append(tl)
 	var lbl_filter: Label = InventoryModalView.make_label(main_vbox, 13, Color(0.68, 0.92, 0.82))
 	var split: HBoxContainer = HBoxContainer.new()
 	split.mouse_filter = Control.MOUSE_FILTER_IGNORE; split.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -50,15 +53,16 @@ static func build_ui(modal: CanvasLayer, tab_count: int) -> Dictionary:
 	split.add_child(left_col)
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.mouse_filter = Control.MOUSE_FILTER_IGNORE; scroll.follow_focus = true
-	scroll.custom_minimum_size = Vector2(640.0, 290.0); scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(520.0, 260.0); scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	left_col.add_child(scroll)
 	var list_vbox: VBoxContainer = VBoxContainer.new()
 	list_vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE; list_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list_vbox.add_theme_constant_override("separation", 4); scroll.add_child(list_vbox)
 	var empty_btn: Button = InventoryModalView.create_slot_button("", true)
-	empty_btn.custom_minimum_size = Vector2(610.0, 40.0); empty_btn.visible = false
+	empty_btn.custom_minimum_size = Vector2(490.0, 40.0); empty_btn.visible = false
 	var lbl_detail: Label = InventoryModalView.make_label(left_col, 12, Color(0.88, 0.88, 0.94))
-	lbl_detail.custom_minimum_size = Vector2(620.0, 66.0)
+	lbl_detail.custom_minimum_size = Vector2(500.0, 62.0)
 	var preview_col: VBoxContainer = _build_preview_column(split)
 	var lbl_status: Label = InventoryModalView.make_label(main_vbox, 13, Color(0.98, 0.82, 0.48))
 	var lbl_hints: Label = InventoryModalView.make_label(main_vbox, 11, Color(0.76, 0.80, 0.88), HORIZONTAL_ALIGNMENT_CENTER)
@@ -134,12 +138,12 @@ static func format_detail(modal: Node, tab: StringName, rec: Dictionary) -> Stri
 			"name": InventoryModalView.t(modal, StringName(str(rec.get("name_key", rid)))),
 			"finish": str(rec.get("material_finish", "matte")), "metallic": str(rec.get("metallic", 0.0)),
 			"roughness": str(rec.get("roughness", 0.8)), "glow": str(rec.get("glow_strength", 0.0)),
-			"source": str(rec.get("unlock_source", "DEFAULT_STARTER")), "desc": InventoryModalView.t(modal, StringName(str(rec.get("desc_key", "")))),
+			"source": UiTextFormatter.humanize_id(str(rec.get("unlock_source", "DEFAULT_STARTER"))), "desc": InventoryModalView.t(modal, StringName(str(rec.get("desc_key", "")))),
 		})
 	return InventoryModalView.t(modal, &"WARDROBE_DETAIL_COSMETIC", {
 		"name": InventoryModalView.t(modal, StringName(str(rec.get("name_key", rid)))),
-		"slot": String(tab), "rarity": str(rec.get("rarity", "COMMON")),
-		"source": str(rec.get("unlock_source", "DEFAULT_STARTER")), "desc": InventoryModalView.t(modal, StringName(str(rec.get("desc_key", "")))),
+		"slot": String(tab).replace("_", " ").capitalize(), "rarity": str(rec.get("rarity", "COMMON")),
+		"source": UiTextFormatter.humanize_id(str(rec.get("unlock_source", "DEFAULT_STARTER"))), "desc": InventoryModalView.t(modal, StringName(str(rec.get("desc_key", "")))),
 	})
 
 
@@ -186,7 +190,7 @@ static func rebuild_list(modal: Node, list_vbox: VBoxContainer, empty_btn: Butto
 	empty_btn.visible = false
 	for idx: int in range(rows.size()):
 		var btn: Button = InventoryModalView.create_slot_button(rows[idx], false)
-		btn.custom_minimum_size = Vector2(610.0, 36.0); btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		btn.custom_minimum_size = Vector2(0.0, 34.0); btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL; btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		btn.focus_entered.connect(on_focus.bind(idx)); btn.pressed.connect(on_press.bind(idx))
 		list_vbox.add_child(btn); buttons.append(btn)
 	FocusGuard.wire_vertical_focus_loop(buttons)

@@ -2,6 +2,7 @@ class_name ArchiveBundlesModal
 extends CanvasLayer
 ## ArchiveBundlesModal — 100% keyboard-only Stardew-style Guild Archive Bundles Board (v3.0).
 
+var _backdrop: ColorRect = null
 var _panel: PanelContainer = null
 var _lbl_head: Label = null
 var _list_box: VBoxContainer = null
@@ -24,6 +25,7 @@ func open_modal() -> void:
 	_bundles = ArchiveBundleSystem.get_bundles()
 	_slot_idx = 0
 	is_open = true
+	if _backdrop != null: _backdrop.visible = true
 	_panel.visible = true
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
 	if gs != null and gs.has_method("push_modal"):
@@ -35,6 +37,7 @@ func close_modal() -> void:
 	if not is_open:
 		return
 	is_open = false
+	if _backdrop != null: _backdrop.visible = false
 	if _panel != null:
 		_panel.visible = false
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
@@ -48,7 +51,7 @@ func _input(event: InputEvent) -> void:
 	var kev: InputEventKey = event as InputEventKey
 	if not kev.pressed or kev.echo:
 		return
-	if kev.keycode == KEY_ESCAPE or kev.keycode == KEY_U:
+	if kev.keycode == KEY_ESCAPE or kev.keycode == KEY_O:
 		close_modal(); get_viewport().set_input_as_handled(); return
 	if kev.keycode == KEY_TAB or kev.keycode == KEY_LEFT or kev.keycode == KEY_RIGHT or kev.keycode == KEY_A or kev.keycode == KEY_D:
 		var step: int = -1 if (kev.keycode == KEY_LEFT or kev.keycode == KEY_A) else 1
@@ -83,19 +86,22 @@ func _donate_selected() -> void:
 
 func _build_ui() -> void:
 	if _panel != null: return
+	_backdrop = UiTextFormatter.make_modal_backdrop(self, "BundlesBackdrop")
+	var center: CenterContainer = CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_backdrop.add_child(center)
 	_panel = PanelContainer.new()
-	_panel.set_anchors_preset(Control.PRESET_CENTER)
-	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH; _panel.grow_vertical = Control.GROW_DIRECTION_BOTH
-	_panel.custom_minimum_size = Vector2(720.0, 420.0); _panel.visible = false
+	_panel.custom_minimum_size = Vector2(720.0, 0.0); _panel.visible = false
 	var st: StyleBoxFlat = StyleBoxFlat.new()
 	st.bg_color = Color(0.09, 0.07, 0.10, 0.96); st.border_color = Color(0.72, 0.88, 0.56, 0.92)
-	st.set_border_width_all(2); st.set_corner_radius_all(8); st.set_content_margin_all(16.0)
-	_panel.add_theme_stylebox_override("panel", st); add_child(_panel)
-	var v: VBoxContainer = VBoxContainer.new(); v.add_theme_constant_override("separation", 10); _panel.add_child(v)
+	st.set_border_width_all(2); st.set_corner_radius_all(8); st.set_content_margin_all(20.0)
+	_panel.add_theme_stylebox_override("panel", st); center.add_child(_panel)
+	var v: VBoxContainer = VBoxContainer.new(); v.add_theme_constant_override("separation", 12); _panel.add_child(v)
 	_lbl_head = Label.new(); _lbl_head.add_theme_font_size_override("font_size", 17); _lbl_head.add_theme_color_override("font_color", Color(0.96, 0.88, 0.58)); v.add_child(_lbl_head)
 	_lbl_info = Label.new(); _lbl_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _lbl_info.add_theme_font_size_override("font_size", 13); v.add_child(_lbl_info)
-	_list_box = VBoxContainer.new(); _list_box.size_flags_vertical = Control.SIZE_EXPAND_FILL; _list_box.add_theme_constant_override("separation", 6); v.add_child(_list_box)
-	_lbl_status = Label.new(); _lbl_status.add_theme_font_size_override("font_size", 12); _lbl_status.add_theme_color_override("font_color", Color(0.78, 0.92, 0.74)); v.add_child(_lbl_status)
+	_list_box = VBoxContainer.new(); _list_box.custom_minimum_size = Vector2(0.0, 180.0); _list_box.size_flags_vertical = Control.SIZE_EXPAND_FILL; _list_box.add_theme_constant_override("separation", 6); v.add_child(_list_box)
+	_lbl_status = Label.new(); _lbl_status.custom_minimum_size = Vector2(0.0, 26.0); _lbl_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _lbl_status.add_theme_font_size_override("font_size", 12); _lbl_status.add_theme_color_override("font_color", Color(0.78, 0.92, 0.74)); v.add_child(_lbl_status)
 
 
 func _refresh(msg: String) -> void:
@@ -115,8 +121,8 @@ func _refresh(msg: String) -> void:
 		var is_done: bool = donated.has(iid)
 		var have: int = GuildBagState.get_material_count(meta, iid) + GuildBagState.get_potion_count(meta, iid)
 		var lbl: Label = Label.new()
-		lbl.text = "%s[%s] %s   (In Satchel: %d)" % ["> " if i == _slot_idx else "  ", "DONE" if is_done else "NEED", iid.replace("_", " ").capitalize(), have]
+		lbl.text = "%s[%s] %s   (In Satchel: %d)" % ["> " if i == _slot_idx else "  ", "DONE" if is_done else "NEED", UiTextFormatter.humanize_id(iid), have]
 		lbl.add_theme_font_size_override("font_size", 14)
 		lbl.add_theme_color_override("font_color", Color(0.56, 0.95, 0.62) if is_done else (Color(1.0, 0.86, 0.42) if i == _slot_idx else Color(0.86, 0.88, 0.92)))
 		_list_box.add_child(lbl)
-	_lbl_status.text = msg if not msg.is_empty() else "[A/D or Tab] Switch Bundle   |   [W/S] Select Slot   |   [Enter] Donate   |   [U / Esc] Close"
+	_lbl_status.text = msg if not msg.is_empty() else "[A/D or Tab] Switch Bundle   |   [W/S] Select Slot   |   [Enter] Donate   |   [O / Esc] Close"

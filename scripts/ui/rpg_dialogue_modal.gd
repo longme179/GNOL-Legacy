@@ -2,6 +2,7 @@ class_name RpgDialogueModal
 extends CanvasLayer
 ## RpgDialogueModal — Classic RPG Maker-style bottom dialogue box with portrait & choices (v3.0).
 
+var _backdrop: ColorRect = null
 var _panel: PanelContainer = null
 var _portrait: TextureRect = null
 var _lbl_speaker: Label = null
@@ -26,6 +27,7 @@ func open_dialogue(graph: Dictionary, portrait_path: String = "", npc_id: String
 	_runner.start_graph(graph, portrait_path, npc_id)
 	_sel_idx = 0
 	is_open = true
+	if _backdrop != null: _backdrop.visible = true
 	_panel.visible = true
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
 	if gs != null and gs.has_method("push_modal"):
@@ -36,6 +38,7 @@ func open_dialogue(graph: Dictionary, portrait_path: String = "", npc_id: String
 func close_dialogue() -> void:
 	if not is_open: return
 	is_open = false
+	if _backdrop != null: _backdrop.visible = false
 	if _panel != null: _panel.visible = false
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
 	if gs != null and gs.has_method("pop_modal"):
@@ -97,8 +100,10 @@ func _refresh_node() -> void:
 
 func _build_ui() -> void:
 	if _panel != null: return
+	_backdrop = UiTextFormatter.make_modal_backdrop(self, "DialogueBackdrop")
+	_backdrop.color = Color(0.03, 0.03, 0.06, 0.48)
 	_panel = PanelContainer.new(); _panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_panel.offset_left = 48.0; _panel.offset_right = -48.0; _panel.offset_top = -230.0; _panel.offset_bottom = -20.0
+	_panel.offset_left = 40.0; _panel.offset_right = -40.0; _panel.offset_top = -224.0; _panel.offset_bottom = -10.0
 	_panel.visible = false
 	var st: StyleBoxFlat = StyleBoxFlat.new()
 	st.bg_color = Color(0.07, 0.06, 0.11, 0.96); st.border_color = Color(0.88, 0.72, 0.42, 0.95)

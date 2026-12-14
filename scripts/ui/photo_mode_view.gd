@@ -69,7 +69,7 @@ static func hide_scene_huds(overlay: CanvasLayer) -> Array[Dictionary]:
 	for child: Node in parent_node.get_children():
 		if child != overlay and child is CanvasLayer:
 			var cl: CanvasLayer = child as CanvasLayer
-			if cl.layer < 25:
+			if cl.layer < 32:
 				hidden.append({"node": cl, "was_visible": cl.visible})
 				cl.visible = false
 	return hidden

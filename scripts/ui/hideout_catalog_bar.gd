@@ -122,10 +122,11 @@ func _build_ui() -> void:
 	style.content_margin_bottom = 10.0
 	_panel.add_theme_stylebox_override("panel", style)
 	root.add_child(_panel)
-	_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_panel.position += Vector2(0.0, -76.0)
+	_panel.offset_top = -14.0
+	_panel.offset_bottom = -14.0
 
 	var vbox: VBoxContainer = VBoxContainer.new()
 	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -155,10 +156,11 @@ func _build_ui() -> void:
 	_inspect_panel.add_theme_stylebox_override("panel", style.duplicate())
 	_inspect_panel.visible = false
 	root.add_child(_inspect_panel)
-	_inspect_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_inspect_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	_inspect_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_inspect_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_inspect_panel.position += Vector2(0.0, -76.0)
+	_inspect_panel.offset_top = -14.0
+	_inspect_panel.offset_bottom = -14.0
 	var ivbox: VBoxContainer = VBoxContainer.new()
 	ivbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ivbox.add_theme_constant_override("separation", 6)

@@ -32,17 +32,17 @@ func handle_shortcut(event: InputEvent, hideout: Node3D) -> bool:
 	var gs: Node = HideoutPropBuilder.al(hideout, "GameState")
 	var meta: Dictionary = gs.get("meta_progression") as Dictionary if gs != null else {}
 	match kev.keycode:
-		KEY_C:
+		KEY_Z:
 			crafting_modal.open_modal(0); return true
-		KEY_U:
+		KEY_O:
 			bundles_modal.open_modal(); return true
 		KEY_F:
 			fishing_modal.open_fishing("mossy_guildlands"); return true
-		KEY_M:
+		KEY_E:
 			_tend_herb_farm(meta); return true
-		KEY_T:
+		KEY_Y:
 			_talk_nearest_or_first_npc(gs); return true
-		KEY_L:
+		KEY_Q:
 			lore_modal.open_modal(); return true
 	return false
 

@@ -77,7 +77,7 @@
         "nodes": {
           "greet": {
             "speaker": "Bram Ironhearth",
-            "line": "Har! Bring me Heartwood, Silt-Iron, or Ember Ore from the Overworld and I'll hammer ye Boss Totems and Gadgets at the Anvil [C]!",
+            "line": "Har! Bring me Heartwood, Silt-Iron, or Ember Ore from the Overworld and I'll hammer ye Boss Totems and Gadgets at the Anvil [Z]!",
             "choices": [
               {
                 "text": "Gift Ancient Heartwood (+15 Shards & +1 Affinity)",
@@ -165,7 +165,7 @@
           },
           "seeds": {
             "speaker": "Lyra Meadowbrook",
-            "line": "Here you go! Press [M] in the Hideout to plant or harvest your herb plots, and [F] to cast your fishing line!",
+            "line": "Here you go! Press [E] in the Hideout to plant or harvest your herb plots, and [F] to cast your fishing line!",
             "next": "end"
           },
           "fish_gift": {

@@ -65,7 +65,7 @@ static func format_drops(sel_id: String, special_drops: Dictionary, pity_map: Di
 			var pct: int = int(round(float(d.get("drop_chance", 0.0)) * 100.0))
 			var pity_max: int = int(d.get("pity_threshold", 0))
 			var pity_cur: int = int(pity_map.get(did, 0))
-			var item_lbl: String = str(d.get("item_id", d.get("reward_type", "Reward"))).replace("_", " ").capitalize()
+			var item_lbl: String = UiTextFormatter.humanize_id(str(d.get("item_id", d.get("reward_type", "Reward"))))
 			var extra: Array[String] = []
 			if bool(d.get("guaranteed_first_clear", false)):
 				extra.append("1st Clear 100%")
@@ -73,7 +73,9 @@ static func format_drops(sel_id: String, special_drops: Dictionary, pity_map: Di
 				extra.append("Pity %d/%d" % [pity_cur, pity_max])
 			var reqs: Array = d.get("required_conditions", []) as Array
 			if not reqs.is_empty():
-				extra.append("Cond: %s" % ", ".join(reqs))
+				var h_reqs: Array[String] = []
+				for r_v: Variant in reqs: h_reqs.append(UiTextFormatter.humanize_id(str(r_v)))
+				extra.append("Requires: %s" % ", ".join(h_reqs))
 			var suffix: String = "  [%s]" % " | ".join(extra) if not extra.is_empty() else ""
 			lines.append("  • %s — %d%%%s" % [item_lbl, pct, suffix])
 	lines.append("")
@@ -84,6 +86,8 @@ static func format_drops(sel_id: String, special_drops: Dictionary, pity_map: Di
 		var cd: Dictionary = cd_v as Dictionary
 		var pct_c: int = int(round(float(cd.get("drop_chance", 0.0)) * 100.0))
 		var conds: Array = cd.get("required_conditions", []) as Array
-		var item_c: String = str(cd.get("item_id", cd.get("reward_type", "Shards"))).replace("_", " ").capitalize()
-		lines.append("  • %s (%d%%) — Requires: %s" % [item_c, pct_c, ", ".join(conds)])
+		var h_conds: Array[String] = []
+		for c_v: Variant in conds: h_conds.append(UiTextFormatter.humanize_id(str(c_v)))
+		var item_c: String = UiTextFormatter.humanize_id(str(cd.get("item_id", cd.get("reward_type", "Archive Shards"))))
+		lines.append("  • %s (%d%%) — %s" % [item_c, pct_c, ", ".join(h_conds)])
 	return "\n".join(lines)

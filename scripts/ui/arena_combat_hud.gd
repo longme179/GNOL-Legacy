@@ -1,14 +1,11 @@
 class_name ArenaCombatHud
 extends CanvasLayer
-## ArenaCombatHud — Day-1 localized wave, HP, 6-skill bar, aim cursor & checksum panel (P1-T6).
+## ArenaCombatHud — Minimal Core Keeper HP bar, Stardew 6-slot Skill Hotbar & Into the Breach aim preview (P1-T6 / v3.2).
 
-var _lbl_wave: Label = null
-var _lbl_hp: Label = null
-var _lbl_skills: Label = null
-var _lbl_status: Label = null
-var _lbl_checksum: Label = null
+var _ui: Dictionary = {}
 var _ui_built: bool = false
 var _aim_cursor: MeshInstance3D = null
+var _push_cursor: MeshInstance3D = null
 
 
 func _ready() -> void:
@@ -20,55 +17,106 @@ func refresh(pipe: CombatTurnPipeline, aim_skill: StringName, aim_cell: Vector2i
 	if pipe == null:
 		return
 	var player: CombatActorState = pipe.get_player()
-	_lbl_wave.text = _t(&"WAVE_COUNTER", {"wave": pipe.wave_index, "total": ArenaWaveBuilder.MAX_WAVES})
+	(_ui["lbl_wave"] as Label).text = _t(&"WAVE_COUNTER", {"wave": pipe.wave_index, "total": ArenaWaveBuilder.MAX_WAVES})
 	var tm: Node = get_node_or_null("/root/TurnManager")
 	var is_move_used: bool = bool(tm.get("move_used_this_turn")) if tm != null else move_used
-	var move_key: StringName = &"ARENA_MOVE_USED" if is_move_used else &"ARENA_MOVE_READY"
-	if player != null:
-		_lbl_hp.text = _t(&"ARENA_HP_LABEL", {"hp": player.hp, "max_hp": player.max_hp, "move_status": _t(move_key)})
+	var lbl_move: Label = _ui["lbl_move"] as Label
+	lbl_move.text = "○ Move Used" if is_move_used else "● Move Ready"
+	lbl_move.add_theme_color_override("font_color", Color(0.62, 0.65, 0.72) if is_move_used else Color(0.54, 0.94, 0.70))
 
+	if player != null:
+		var hp_bar: ProgressBar = _ui["hp_bar"] as ProgressBar
+		hp_bar.max_value = maxf(1.0, float(player.max_hp))
+		hp_bar.value = clampf(float(player.hp), 0.0, float(player.max_hp))
+		(_ui["lbl_hp"] as Label).text = "%d/%d HP" % [player.hp, player.max_hp]
+
+	var slot_panels: Array = _ui["slot_panels"] as Array
+	var slot_labels: Array = _ui["slot_labels"] as Array
 	var sk_parts: PackedStringArray = PackedStringArray()
 	for idx: int in range(PlayerSkillKit.SKILL_ORDER.size()):
 		var sid: StringName = PlayerSkillKit.SKILL_ORDER[idx]
 		var def: Dictionary = PlayerSkillKit.get_skill_def(sid)
 		var sk_name: String = _t(def["name_key"] as StringName)
+		var short_nm: String = str(ArenaCombatHudView.SHORT_NAMES.get(sid, sk_name.left(6)))
 		var cd: int = PlayerSkillKit.get_cooldown_remaining(player, sid)
+		var is_aim: bool = aim_skill == sid
+		var sp: PanelContainer = slot_panels[idx] as PanelContainer
+		var sl: Label = slot_labels[idx] as Label
 		if cd > 0:
 			sk_parts.append(_t(&"SKILL_SLOT_CD", {"slot": idx + 1, "name": sk_name, "cd": cd}))
+			sl.text = "[%d] %s\nCD %d" % [idx + 1, short_nm, cd]
+			sl.add_theme_color_override("font_color", Color(0.52, 0.54, 0.60))
+			sp.add_theme_stylebox_override("panel", ArenaCombatHudView.make_box(Color(0.09, 0.08, 0.12, 0.85), Color(0.30, 0.28, 0.36, 0.65), 1, 4.0))
 		else:
 			sk_parts.append(_t(&"SKILL_SLOT_LABEL", {"slot": idx + 1, "name": sk_name}))
-	_lbl_skills.text = " | ".join(sk_parts)
+			sl.text = "[%d]\n%s" % [idx + 1, short_nm]
+			sl.add_theme_color_override("font_color", Color(1.0, 0.94, 0.62) if is_aim else Color(0.92, 0.93, 0.96))
+			var bg_c: Color = Color(0.28, 0.22, 0.12, 0.96) if is_aim else Color(0.13, 0.11, 0.18, 0.90)
+			var bd_c: Color = Color(1.0, 0.84, 0.34, 1.0) if is_aim else Color(0.54, 0.46, 0.34, 0.78)
+			sp.add_theme_stylebox_override("panel", ArenaCombatHudView.make_box(bg_c, bd_c, 2 if is_aim else 1, 4.0))
+	(_ui["lbl_skills"] as Label).text = " | ".join(sk_parts)
 
+	# Slot 7: Quick Tactical Potion [Q]
+	var gs: Node = get_node_or_null("/root/GameState")
+	var pot_cnt: int = _count_potions(gs)
+	var pot_lbl: Label = slot_labels[PlayerSkillKit.SKILL_ORDER.size()] as Label
+	var pot_pan: PanelContainer = slot_panels[PlayerSkillKit.SKILL_ORDER.size()] as PanelContainer
+	pot_lbl.text = "[Q] Pot\nx%d" % pot_cnt if pot_cnt > 0 else "[Q]\nPot (0)"
+	pot_lbl.add_theme_color_override("font_color", Color(0.58, 0.92, 0.96) if pot_cnt > 0 else Color(0.48, 0.50, 0.56))
+	pot_pan.add_theme_stylebox_override("panel", ArenaCombatHudView.make_box(Color(0.09, 0.12, 0.16, 0.88), Color(0.36, 0.66, 0.74, 0.72) if pot_cnt > 0 else Color(0.28, 0.28, 0.34, 0.55), 1, 4.0))
+
+	var lbl_status: Label = _ui["lbl_status"] as Label
+	var status_panel: PanelContainer = _ui["status_panel"] as PanelContainer
 	if aim_skill != &"":
 		var aim_def: Dictionary = PlayerSkillKit.get_skill_def(aim_skill)
-		_lbl_status.text = _t(&"SKILL_AIM_PROMPT", {"skill": _t(aim_def["name_key"] as StringName), "x": aim_cell.x, "z": aim_cell.y})
+		var pred: Dictionary = ArenaCombatHudView.predict_aim_outcome(pipe, aim_skill, aim_cell)
+		var extra: String = "  ·  " + str(pred["summary"]) if not str(pred["summary"]).is_empty() else ""
+		lbl_status.text = "%s → (%d,%d)%s   [Enter] Cast  [Esc] Cancel" % [_t(aim_def["name_key"] as StringName), aim_cell.x, aim_cell.y, extra]
+		status_panel.visible = true
 	else:
-		_lbl_status.text = status_message
-	_lbl_checksum.text = _t(&"ARENA_CHECKSUM_LABEL", {"checksum": pipe.checksum_logger.get_checksum_hex().left(16)})
+		lbl_status.text = status_message
+		status_panel.visible = not status_message.strip_edges().is_empty()
+	(_ui["lbl_checksum"] as Label).text = _t(&"ARENA_CHECKSUM_LABEL", {"checksum": pipe.checksum_logger.get_checksum_hex().left(16)})
 
 
 func update_aim_cursor(world_parent: Node3D, pipe: CombatTurnPipeline, aim_skill: StringName, aim_cell: Vector2i) -> void:
 	if _aim_cursor == null and world_parent != null:
-		var plane: PlaneMesh = PlaneMesh.new()
-		plane.size = Vector2(0.90, 0.90)
-		var mat: StandardMaterial3D = StandardMaterial3D.new()
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		_aim_cursor = MeshInstance3D.new()
-		_aim_cursor.name = "AimCursorMesh"
-		_aim_cursor.mesh = plane
-		_aim_cursor.material_override = mat
-		_aim_cursor.visible = false
-		world_parent.add_child(_aim_cursor)
+		_aim_cursor = _make_tile_cursor(world_parent, "AimCursorMesh", 0.90)
+		_push_cursor = _make_tile_cursor(world_parent, "PushPreviewMesh", 0.72)
 	if _aim_cursor == null:
 		return
 	if aim_skill == &"":
 		_aim_cursor.visible = false
+		if _push_cursor != null: _push_cursor.visible = false
 		return
 	var valid: bool = pipe != null and PlayerSkillKit.can_cast(pipe.grid, pipe.actors, pipe.get_player(), aim_skill, aim_cell)
-	(_aim_cursor.material_override as StandardMaterial3D).albedo_color = Color(0.24, 0.94, 0.68, 0.55) if valid else Color(0.95, 0.30, 0.30, 0.55)
-	_aim_cursor.position = GridCoords.cell_to_world(aim_cell, 0.045)
+	(_aim_cursor.material_override as StandardMaterial3D).albedo_color = Color(0.24, 0.94, 0.68, 0.58) if valid else Color(0.95, 0.30, 0.30, 0.55)
+	_aim_cursor.position = GridCoords.cell_to_world(aim_cell, 0.048)
 	_aim_cursor.visible = true
+	if _push_cursor != null:
+		var pred: Dictionary = ArenaCombatHudView.predict_aim_outcome(pipe, aim_skill, aim_cell)
+		if valid and bool(pred.get("has_dest", false)):
+			var is_slam: bool = bool(pred.get("is_slam", false))
+			(_push_cursor.material_override as StandardMaterial3D).albedo_color = Color(1.0, 0.28, 0.20, 0.68) if is_slam else Color(1.0, 0.78, 0.22, 0.60)
+			_push_cursor.position = GridCoords.cell_to_world(pred["dest_cell"] as Vector2i, 0.052)
+			_push_cursor.visible = true
+		else:
+			_push_cursor.visible = false
+
+
+static func _make_tile_cursor(world_parent: Node3D, node_name: String, sz: float) -> MeshInstance3D:
+	var plane: PlaneMesh = PlaneMesh.new()
+	plane.size = Vector2(sz, sz)
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.name = node_name
+	mi.mesh = plane
+	mi.material_override = mat
+	mi.visible = false
+	world_parent.add_child(mi)
+	return mi
 
 
 static func pick_initial_aim_cell(pipe: CombatTurnPipeline, player: CombatActorState, skill_id: StringName, focused_id: StringName) -> Vector2i:
@@ -87,51 +135,26 @@ static func pick_initial_aim_cell(pipe: CombatTurnPipeline, player: CombatActorS
 
 func get_status_text() -> String:
 	_ensure_ui()
-	return _lbl_status.text
+	return (_ui["lbl_status"] as Label).text
 
 
 func _ensure_ui() -> void:
 	if _ui_built:
 		return
 	_ui_built = true
-	var panel: PanelContainer = PanelContainer.new()
-	panel.name = "ArenaStatusPanel"
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	panel.offset_left = 320.0
-	panel.offset_right = -320.0
-	panel.offset_top = 14.0
-	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = Color(0.09, 0.08, 0.13, 0.88)
-	style.border_color = Color(0.78, 0.64, 0.36, 0.85)
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(6)
-	style.content_margin_left = 12.0
-	style.content_margin_right = 12.0
-	style.content_margin_top = 8.0
-	style.content_margin_bottom = 8.0
-	panel.add_theme_stylebox_override("panel", style)
-	add_child(panel)
-
-	var vbox: VBoxContainer = VBoxContainer.new()
-	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(vbox)
-	_lbl_wave = _make_label(vbox, 16, Color(0.99, 0.89, 0.62))
-	_lbl_hp = _make_label(vbox, 14, Color(0.72, 0.94, 0.78))
-	_lbl_skills = _make_label(vbox, 12, Color(0.88, 0.92, 0.98))
-	_lbl_status = _make_label(vbox, 13, Color(0.98, 0.74, 0.44))
-	_lbl_checksum = _make_label(vbox, 11, Color(0.70, 0.76, 0.84))
+	_ui = ArenaCombatHudView.build_ui(self)
 
 
-func _make_label(parent: Container, font_size: int, color: Color) -> Label:
-	var lbl: Label = Label.new()
-	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	lbl.add_theme_font_size_override("font_size", font_size)
-	lbl.add_theme_color_override("font_color", color)
-	parent.add_child(lbl)
-	return lbl
+func _count_potions(gs: Node) -> int:
+	if gs == null or not (gs.get("meta_progression") is Dictionary):
+		return 0
+	var pots: Variant = (gs.get("meta_progression") as Dictionary).get("v3_potions", {})
+	if not (pots is Dictionary):
+		return 0
+	var total: int = 0
+	for v: Variant in (pots as Dictionary).values():
+		total += maxi(0, int(v))
+	return total
 
 
 func _t(key: StringName, params: Dictionary = {}) -> String:

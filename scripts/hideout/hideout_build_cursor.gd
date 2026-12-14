@@ -185,16 +185,9 @@ func handle_build_input(event: InputEvent) -> bool:
 
 
 func _fixture_op(op: String) -> void:
-	HideoutFixtureCursorHelper.run_fixture_op(self, op)
-	_revalidate(false)
-
-
-func get_cursor_color() -> Color:
-	return TEAL_VALID if is_valid else AMBER_INVALID
-
-
-func _set_status(key: StringName, params: Dictionary = {}) -> void:
-	status_key = key; status_params = params
+	HideoutFixtureCursorHelper.run_fixture_op(self, op); _revalidate(false)
+func get_cursor_color() -> Color: return TEAL_VALID if is_valid else AMBER_INVALID
+func _set_status(key: StringName, params: Dictionary = {}) -> void: status_key = key; status_params = params
 
 
 func _revalidate(reset_status: bool) -> void:
@@ -217,9 +210,12 @@ func _update_visual_transform(sel: Dictionary) -> void:
 	_highlight_mesh.material_override = _mat_valid if is_valid else _mat_invalid
 	var sprite_path: String = str(sel.get("sprite_path", ""))
 	if not sprite_path.is_empty() and ResourceLoader.exists(sprite_path):
+		var is_rug: bool = get_active_layer() == "FLOOR_RUG"
+		_preview_sprite.axis = Vector3.AXIS_Y if is_rug else Vector3.AXIS_Z
+		_preview_sprite.offset = Vector2.ZERO if is_rug else Vector2(0.0, 32.0)
+		_preview_sprite.position = Vector3(0.0, 0.04 if is_rug else 0.08, 0.0)
 		_preview_sprite.texture = load(sprite_path) as Texture2D; _preview_sprite.visible = true
-	else:
-		_preview_sprite.visible = false
+	else: _preview_sprite.visible = false
 
 
 func _make_highlight_mat(col: Color) -> StandardMaterial3D:
@@ -244,6 +240,5 @@ func _ensure_visuals() -> void:
 		_preview_sprite.offset = Vector2(0.0, 32.0); _preview_sprite.position = Vector3(0.0, 0.08, 0.0)
 		_preview_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 		_preview_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
-		_preview_sprite.modulate = Color(1.0, 1.0, 1.0, 0.78)
-		_preview_sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_preview_sprite.modulate = Color(1.0, 1.0, 1.0, 0.78); _preview_sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(_preview_sprite)

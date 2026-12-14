@@ -76,12 +76,12 @@ script = ExtResource("6_tween")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 5)
 script = ExtResource("7_cam")
 target_path = NodePath("../PlayerActor")
-camera_offset = Vector3(0, 7.5, 9.5)
+camera_offset = Vector3(2.2, 8.6, 11.2)
 pitch_degrees = -38.0
 camera_fov = 35.0
 
 [node name="Camera3D" type="Camera3D" parent="HD2DCameraRig"]
-transform = Transform3D(1, 0, 0, 0, 0.788011, -0.615661, 0, 0.615661, 0.788011, 0, 7.5, 9.5)
+transform = Transform3D(1, 0, 0, 0, 0.788011, -0.615661, 0, 0.615661, 0.788011, 2.2, 8.6, 11.2)
 current = true
 fov = 35.0
 
@@ -94,17 +94,14 @@ layer = 15
 script = ExtResource("12_arenahud")
 
 [node name="TelegraphReadoutBar" type="PanelContainer" parent="ArenaCombatHUD"]
-anchors_preset = 3
+anchors_preset = 1
 anchor_left = 1.0
-anchor_top = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -520.0
-offset_top = -140.0
-offset_right = -18.0
-offset_bottom = -52.0
+offset_left = -430.0
+offset_top = 74.0
+offset_right = -14.0
+offset_bottom = 172.0
 grow_horizontal = 0
-grow_vertical = 0
 script = ExtResource("9_readout")
 
 [node name="RiftRunHud" type="CanvasLayer" parent="."]
