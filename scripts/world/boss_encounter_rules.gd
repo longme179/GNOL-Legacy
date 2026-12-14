@@ -36,11 +36,12 @@ static func inject_biome_boss(
 	enemy_list: Array[Dictionary],
 	biome_id: StringName,
 	floor_index: int,
-	enemies_by_id: Dictionary
+	enemies_by_id: Dictionary,
+	force_boss_id: String = ""
 ) -> void:
-	if not is_boss_floor(floor_index) or enemy_list.is_empty():
+	if (force_boss_id.is_empty() and not is_boss_floor(floor_index)) or enemy_list.is_empty():
 		return
-	var boss_id: String = get_boss_id_for_biome(biome_id)
+	var boss_id: String = force_boss_id if not force_boss_id.is_empty() else get_boss_id_for_biome(biome_id)
 	if not enemies_by_id.has(boss_id):
 		return
 	var bdef: Dictionary = enemies_by_id[boss_id] as Dictionary

@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "crops": [
+    {
+      "id": "herb_sunblossom",
+      "seed_id": "seed_sunblossom",
+      "name": "Sunblossom Herb",
+      "stages": 2,
+      "yield": 2,
+      "desc": "Grows in 2 expeditions. Brews Hearth Blossom Tea."
+    },
+    {
+      "id": "herb_moonleaf",
+      "seed_id": "seed_moonleaf",
+      "name": "Moonleaf Fern",
+      "stages": 2,
+      "yield": 2,
+      "desc": "Grows in 2 expeditions. Brews Blink Tonic."
+    },
+    {
+      "id": "herb_cinderpepper",
+      "seed_id": "seed_cinderpepper",
+      "name": "Cinderpepper",
+      "stages": 3,
+      "yield": 2,
+      "desc": "Grows in 3 expeditions. Brews Oil Flasks."
+    },
+    {
+      "id": "herb_frostmint",
+      "seed_id": "seed_frostmint",
+      "name": "Frostmint Sprig",
+      "stages": 3,
+      "yield": 2,
+      "desc": "Grows in 3 expeditions. Brews Frost Vials."
+    },
+    {
+      "id": "crystal_moss_spore",
+      "seed_id": "seed_crystal_spore",
+      "name": "Crystal Moss Spore",
+      "stages": 3,
+      "yield": 2,
+      "desc": "Grows in 3 expeditions. Refines Archive Shards."
+    },
+    {
+      "id": "golden_guild_clover",
+      "seed_id": "seed_guild_clover",
+      "name": "Golden Guild Clover",
+      "stages": 4,
+      "yield": 1,
+      "desc": "Rare cozy clover loved by all Guild NPCs."
+    }
+  ],
+  "fish": [
+    {
+      "id": "fish_moss_carp",
+      "name": "Moss River Carp",
+      "biome": "mossy_guildlands",
+      "difficulty": 1,
+      "gold": 15,
+      "icon": "res://assets/sprites/icons/ico_fish_moss_carp.png"
+    },
+    {
+      "id": "fish_aqueduct_eel",
+      "name": "Sunken Aqueduct Eel",
+      "biome": "sunken_aqueducts",
+      "difficulty": 2,
+      "gold": 25,
+      "icon": "res://assets/sprites/icons/ico_fish_aqueduct_eel.png"
+    },
+    {
+      "id": "fish_ember_koi",
+      "name": "Ember Basalt Koi",
+      "biome": "ember_basalt_ruins",
+      "difficulty": 2,
+      "gold": 35,
+      "icon": "res://assets/sprites/icons/ico_fish_ember_koi.png"
+    },
+    {
+      "id": "fish_frost_trout",
+      "name": "Frostglass Star-Trout",
+      "biome": "frostglass_conservatory",
+      "difficulty": 3,
+      "gold": 45,
+      "icon": "res://assets/sprites/icons/ico_fish_frost_trout.png"
+    },
+    {
+      "id": "fish_lantern_eel",
+      "name": "Lantern Wisp Loach",
+      "biome": "any",
+      "difficulty": 3,
+      "gold": 60,
+      "icon": "res://assets/sprites/icons/ico_fish_aqueduct_eel.png"
+    },
+    {
+      "id": "relic_sunken_chest",
+      "name": "Sunken Archive Lockbox",
+      "biome": "any",
+      "difficulty": 2,
+      "gold": 50,
+      "icon": "res://assets/sprites/props/prop_archive_supply_chest.png"
+    }
+  ],
+  "bundles": [
+    {
+      "id": "bundle_botanist",
+      "name": "Botanist's Herbarium",
+      "desc": "Donate home-grown Guild herbs to enrich the conservatory.",
+      "required_items": [
+        "herb_sunblossom",
+        "herb_moonleaf",
+        "herb_cinderpepper",
+        "herb_frostmint"
+      ],
+      "reward_shards": 25,
+      "reward_fame": 60,
+      "reward_label": "+25 Shards, +60 Fame & Seed Surplus"
+    },
+    {
+      "id": "bundle_angler",
+      "name": "Angler's Chronicle",
+      "desc": "Donate signature fish from across the 4 Biomes.",
+      "required_items": [
+        "fish_moss_carp",
+        "fish_aqueduct_eel",
+        "fish_ember_koi",
+        "fish_frost_trout"
+      ],
+      "reward_shards": 30,
+      "reward_fame": 75,
+      "reward_label": "+30 Shards, +75 Fame & Angler Title"
+    },
+    {
+      "id": "bundle_miner",
+      "name": "Miner's Treasury",
+      "desc": "Donate rare minerals gathered from Overworld veins.",
+      "required_items": [
+        "mat_heartwood",
+        "mat_silt_iron",
+        "mat_ember_ore",
+        "mat_frostglass"
+      ],
+      "reward_shards": 30,
+      "reward_fame": 70,
+      "reward_label": "+30 Shards, +70 Fame & Forge Blessing"
+    },
+    {
+      "id": "bundle_hunter",
+      "name": "Monster Hunter's Ledger",
+      "desc": "Donate forged Boss Summoner tokens or deep relics.",
+      "required_items": [
+        "mat_moss_stone",
+        "mat_aqua_pearl",
+        "mat_obsidian_shard",
+        "mat_starlight_dust"
+      ],
+      "reward_shards": 40,
+      "reward_fame": 90,
+      "reward_label": "+40 Shards, +90 Fame & Rift Checkpoint"
+    },
+    {
+      "id": "bundle_curator",
+      "name": "Curator's Oddities",
+      "desc": "Donate rare curiosities to unseal The Hollow Archivist.",
+      "required_items": [
+        "crystal_moss_spore",
+        "golden_guild_clover",
+        "relic_sunken_chest",
+        "pot_lantern_flare"
+      ],
+      "reward_shards": 60,
+      "reward_fame": 150,
+      "reward_label": "+60 Shards, +150 Fame & Secret Boss Seal"
+    }
+  ]
+}

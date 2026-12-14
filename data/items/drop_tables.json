@@ -595,6 +595,30 @@
           "no_damage_clear"
         ]
       }
+    ],
+    "boss_hollow_archivist": [
+      {
+        "drop_id": "hollow_archivist_crown",
+        "reward_type": "COSMETIC",
+        "item_id": "frame_twilight_crown",
+        "drop_chance": 0.15,
+        "pity_threshold": 5,
+        "guaranteed_first_clear": true,
+        "min_amount": 1,
+        "max_amount": 1,
+        "required_conditions": []
+      },
+      {
+        "drop_id": "hollow_archivist_shards",
+        "reward_type": "ARCHIVE_SHARDS",
+        "item_id": "archive_shards",
+        "drop_chance": 1.0,
+        "pity_threshold": 0,
+        "guaranteed_first_clear": true,
+        "min_amount": 40,
+        "max_amount": 60,
+        "required_conditions": []
+      }
     ]
   },
   "conditional_drops": [

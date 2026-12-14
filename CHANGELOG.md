@@ -2,12 +2,21 @@
 
 All notable changes to **GNOL Legacy** are documented in this file.
 
+## [3.0.0] - 2026-12-14
+
+### "The Living Guild & Sandbox Frontier" (4-Pillar Expansion)
+- **Pillar A — Gathering & Crafting (`[C]` / `[Q]`)**: Added 4 biome Overworld resource nodes (`64x64`), 3 Hideout crafting stations (Anvil, Cauldron, Workbench), atomic `CraftingSystem` (22 recipes: Tool Tiers, 6 Tactical Potions `[Q]` in Rift, 6 Mechanical Accessories, 5 Boss Summoners, Utilities), and 100% keyboard `CraftingModal`.
+- **Pillar B — Cozy Herb Farming, Fishing & Archive Bundles (`[M]` / `[F]` / `[U]`)**: Added 6 expedition-synced Herb Planter plots, 1-button `[Space]` cozy rhythm fishing minigame (`FishingMinigameModal`), and 5 Guild Archive Bundles (`ArchiveBundlesModal`) with permanent upgrades.
+- **Pillar C — Mechanical Accessories, Boss Summoners & Secret Boss**: Added 6 rule-bending accessories (2 active slots, zero stat bloat), 5 craftable Boss Summoners, and Secret Endgame Boss **The Hollow Archivist** (`128x128`, `boss_hollow_archivist.png`).
+- **Pillar D — Living Guild NPCs & Mystery Events (`[T]`)**: Added 4 physical Guild NPCs (`Master Orin`, `Bram`, `Lyra`, `Vex`), classic portrait `RpgDialogueModal` backed by validated JSON dialogue graphs, and 4 interactive Overworld Mystery Events.
+- **Assets & Verification**: Added 26 new lossless HD-2D sprites (**134/134 PNGs PASS** `tools/audit_sprite_contract.py`), `+7` i18n keys (`1,300` total), and `scripts/tests/test_v3_living_guild.gd`.
+
 ## [2.0.0] - 2026-12-14
 
 ### Complete 4-Wave HD-2D Visual & Gameplay Loop Revamp
 - **Wave 1 — Map & Environment Visual Overhaul**: Revamped all 9 seamless `32x32` HD-2D terrain/hazard tiles, added 4 new `64x64` 2.5D environment props (`env_lantern_post`, `env_mossy_obelisk`, `env_ancient_tree`, `env_ruin_portal`) with deterministic scattering & warm point lighting (`ChunkEnvPropBuilder`, `ChunkStreamer3D`, `ArenaGridBatcher`).
 - **Wave 2 — Interactive Overworld & Branching Rifts**: Added `OverworldPoiInteractor` (Relic Chests, Relic Shrines, Wandering Guardians, Archive Rift Portals in every chunk), `LootCelebrationBanner` (rarity/pity/rare-drop banners), and branching Rift floor choices (`[1]` Standard, `[2]` Treasure Vault, `[3]` Elite Bounty).
-- **Wave 3 — Guild Hideout Central Hub & Bestiary UI**: Added 100% keyboard-only `BestiaryModal` (`[B]` to browse all 16 enemies/bosses, drop rates, conditional hints, and live pity counters) + Hideout Hub quick-launch (`[G]` Overworld Expedition, `[R]` Archive Rift, physical Archive Portal).
+- **Wave 3 — Guild Hideout Central Hub & Bestiary UI**: Added 100% keyboard-only `BestiaryModal` (`[N]` to browse all 16 enemies/bosses, drop rates, conditional hints, and live pity counters) + Hideout Hub quick-launch (`[G]` Overworld Expedition, `[R]` Archive Rift, physical Archive Portal).
 - **Wave 4 — Full Texture Overhaul**: Revamped all 5 animated `128x128` 4x4 companion pet sheets, 5 ornate `32x32` title frames, and all 32 `64x64` Hideout furniture props (**108/108 PNGs PASS** `tools/audit_sprite_contract.py`).
 
 ## [1.1.0] - 2026-12-14

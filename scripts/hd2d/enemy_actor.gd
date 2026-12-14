@@ -22,6 +22,7 @@ const ENEMY_SPRITE_PATHS: Dictionary = {
 	&"boss_tide_automaton": "res://assets/sprites/bosses/spr_boss_tide_automaton.png",
 	&"boss_cinder_colossus": "res://assets/sprites/bosses/spr_boss_cinder_colossus.png",
 	&"boss_clockwork_warden": "res://assets/sprites/bosses/spr_boss_clockwork_warden.png",
+	&"boss_hollow_archivist": "res://assets/sprites/bosses/boss_hollow_archivist.png",
 }
 
 const ENEMY_PALETTES: Dictionary = {
@@ -41,6 +42,7 @@ const ENEMY_PALETTES: Dictionary = {
 	&"boss_tide_automaton": {"primary": Color("#2A7F78"), "secondary": Color("#C8923B"), "accent": Color("#72EFDD"), "metallic": 0.70, "roughness": 0.35, "glow": 0.45},
 	&"boss_cinder_colossus": {"primary": Color("#4A3B36"), "secondary": Color("#C8923B"), "accent": Color("#FF7B00"), "metallic": 0.75, "roughness": 0.40, "glow": 0.55},
 	&"boss_clockwork_warden": {"primary": Color("#3D5E3A"), "secondary": Color("#C8923B"), "accent": Color("#F5B841"), "metallic": 0.65, "roughness": 0.30, "glow": 0.45},
+	&"boss_hollow_archivist": {"primary": Color("#2E1F47"), "secondary": Color("#8B5CF6"), "accent": Color("#FDE047"), "metallic": 0.55, "roughness": 0.30, "glow": 0.75},
 }
 
 @export var enemy_id: StringName = &"enemy_ruin_beetle"

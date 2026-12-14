@@ -44,7 +44,7 @@ static func build_hub_quickbar(parent: Node) -> CanvasLayer:
 	panel.add_theme_stylebox_override("panel", st)
 	bar.add_child(panel)
 	var lbl: Label = Label.new()
-	lbl.text = "GUILD HUB:  [N] Bestiary & Drops   |   [B] Build Mode   |   [G] Overworld   |   [R] Archive Rift"
+	lbl.text = "HUB: [C] Craft  [U] Bundles  [M] Farm  [F] Fish  [T] NPCs  [N] Bestiary  [B] Build  [G] World  [R] Rift"
 	lbl.add_theme_font_size_override("font_size", 12)
 	lbl.add_theme_color_override("font_color", Color(0.96, 0.88, 0.66))
 	panel.add_child(lbl)

@@ -78,6 +78,9 @@ static func on_floor_cleared(ctx: Node, pipe: CombatTurnPipeline, floor_data: Di
 	if bus != null:
 		bus.emit_signal("biome_floor_cleared", StringName(str(floor_data.get("biome_id", "mossy_guildlands"))), floor_index)
 	ResonancePrestigeModifier.on_rift_floor_cleared(gs, ArenaSessionBridge.al(ctx, "SaveManager"), bus, ArenaSessionBridge.al(ctx, "TranslationHelper"), int(floor_data.get("prestige_heat", 0)), floor_index)
+	if gs != null and gs.get("meta_progression") is Dictionary:
+		HideoutFarmSystem.advance_all_plots(gs.get("meta_progression") as Dictionary, 1)
+		AccessoryRules.apply_floor_clear_accessory_bonuses(gs.get("meta_progression") as Dictionary)
 	var special_drops: Array[Dictionary] = BossEncounterRules.resolve_floor_special_drops(gs, pipe, floor_data, floor_index)
 	if not special_drops.is_empty():
 		var banner: LootCelebrationBanner = LootCelebrationBanner.ensure_in_scene(ctx)

@@ -79,7 +79,11 @@ func load_floor(floor_index: int) -> void:
 	_aim_skill = &""
 	_local_turn = 0
 	_local_move_used = false
-	_floor_data = _rift_gen.generate_floor(_run_seed, _current_floor, ResonancePrestigeModifier.get_active_heat(ArenaSessionBridge.al(self, "GameState")))
+	var gs_f: Node = ArenaSessionBridge.al(self, "GameState")
+	_floor_data = _rift_gen.generate_floor(_run_seed, _current_floor, ResonancePrestigeModifier.get_active_heat(gs_f))
+	if gs_f != null and gs_f.get("meta_progression") is Dictionary:
+		var forced_boss: String = AccessoryRules.consume_pending_boss_summon(gs_f.get("meta_progression") as Dictionary)
+		if not forced_boss.is_empty(): BossEncounterRules.inject_biome_boss(_floor_data.get("enemies", []), _floor_data.get("biome_id", &"mossy_guildlands"), _current_floor, _registry.enemies_by_id, forced_boss)
 	_local_pipe = _rift_gen.build_combat_pipeline(_floor_data)
 	RiftRunCombat.clear_enemy_nodes(_enemy_nodes)
 	RiftRunCombat.setup_loaded_floor(self, _local_pipe, _floor_data, _current_floor, _nodes)
@@ -141,8 +145,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if gs != null and bool(gs.call("is_paused")): return
 	var rift_hud: RiftRunHud = _nodes.get("rift_hud", null) as RiftRunHud
 	if rift_hud != null and rift_hud.is_waypoint_open():
-		RiftRunCombat.handle_waypoint_input(self, rift_hud, event)
-		return
+		RiftRunCombat.handle_waypoint_input(self, rift_hud, event); return
 	if gs != null and bool(gs.call("has_open_modals")): return
 	var tween_dir: CombatTweenDirector = _nodes.get("tween", null) as CombatTweenDirector
 	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and tween_dir != null and tween_dir.is_animating():
@@ -164,13 +167,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	var pipe: CombatTurnPipeline = get_pipeline()
 	var player: CombatActorState = pipe.get_player() if pipe != null else null
 	if _floor_cleared or _run_extracted or player == null or not player.alive: return
+	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and (event as InputEventKey).keycode == KEY_Q:
+		var pres: Dictionary = AccessoryRules.use_first_tactical_potion(gs.get("meta_progression") as Dictionary if gs != null else {}, pipe)
+		_status_message = str(pres.get("message", "")); _refresh_ui(); ArenaSessionBridge.mark_handled(self); return
 	for sid: StringName in PlayerSkillKit.SKILL_ORDER:
 		if ArenaSessionBridge.matches_action(event, sid): _handle_skill_key(sid); ArenaSessionBridge.mark_handled(self); return
 	if _aim_skill != &"" and ArenaSessionBridge.matches_action(event, &"action_confirm"):
 		_execute_skill_at(_aim_skill, _aim_cell); ArenaSessionBridge.mark_handled(self)
 	elif _aim_skill == &"" and ArenaSessionBridge.matches_action(event, &"action_wait"):
-		_commit_turn(&"wait", {"facing": player.facing})
-		ArenaSessionBridge.mark_handled(self)
+		_commit_turn(&"wait", {"facing": player.facing}); ArenaSessionBridge.mark_handled(self)
 	else:
 		var step: Vector2i = ArenaSessionBridge.read_cardinal_step(self, event)
 		if step != Vector2i.ZERO:

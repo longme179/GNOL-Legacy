@@ -463,6 +463,214 @@
       "dimensions": "64x64",
       "anchor": "bottom-center",
       "technical_checks_passed": true
+    },
+    {
+      "id": "node_heartwood_tree",
+      "group": "environment",
+      "path": "assets/sprites/environment/node_heartwood_tree.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "node_silt_iron",
+      "group": "environment",
+      "path": "assets/sprites/environment/node_silt_iron.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "node_ember_ore",
+      "group": "environment",
+      "path": "assets/sprites/environment/node_ember_ore.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "node_frost_crystal",
+      "group": "environment",
+      "path": "assets/sprites/environment/node_frost_crystal.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "station_runesmith_anvil",
+      "group": "environment",
+      "path": "assets/sprites/environment/station_runesmith_anvil.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "station_alchemist_cauldron",
+      "group": "environment",
+      "path": "assets/sprites/environment/station_alchemist_cauldron.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "station_carpenter_bench",
+      "group": "environment",
+      "path": "assets/sprites/environment/station_carpenter_bench.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "station_bundle_board",
+      "group": "environment",
+      "path": "assets/sprites/environment/station_bundle_board.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "station_herb_planter",
+      "group": "environment",
+      "path": "assets/sprites/environment/station_herb_planter.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "npc_orin_librarian",
+      "group": "npcs",
+      "path": "assets/sprites/npcs/npc_orin_librarian.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "npc_bram_smith",
+      "group": "npcs",
+      "path": "assets/sprites/npcs/npc_bram_smith.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "npc_lyra_herbalist",
+      "group": "npcs",
+      "path": "assets/sprites/npcs/npc_lyra_herbalist.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "npc_vex_collector",
+      "group": "npcs",
+      "path": "assets/sprites/npcs/npc_vex_collector.png",
+      "dimensions": "64x64",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "boss_hollow_archivist",
+      "group": "bosses",
+      "path": "assets/sprites/bosses/boss_hollow_archivist.png",
+      "dimensions": "128x128",
+      "anchor": "bottom-center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "ico_pot_hearth_tea",
+      "group": "icons",
+      "path": "assets/sprites/icons/ico_pot_hearth_tea.png",
+      "dimensions": "32x32",
+      "anchor": "center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "ico_pot_blink_tonic",
+      "group": "icons",
+      "path": "assets/sprites/icons/ico_pot_blink_tonic.png",
+      "dimensions": "32x32",
+      "anchor": "center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "ico_pot_oil_flask",
+      "group": "icons",
+      "path": "assets/sprites/icons/ico_pot_oil_flask.png",
+      "dimensions": "32x32",
+      "anchor": "center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "ico_pot_frost_vial",
+      "group": "icons",
+      "path": "assets/sprites/icons/ico_pot_frost_vial.png",
+      "dimensions": "32x32",
+      "anchor": "center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "ico_pot_ironbark_brew",
+      "group": "icons",
+      "path": "assets/sprites/icons/ico_pot_ironbark_brew.png",
+      "dimensions": "32x32",
+      "anchor": "center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "ico_pot_lantern_flare",
+      "group": "icons",
+      "path": "assets/sprites/icons/ico_pot_lantern_flare.png",
+      "dimensions": "32x32",
+      "anchor": "center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "ico_fish_moss_carp",
+      "group": "icons",
+      "path": "assets/sprites/icons/ico_fish_moss_carp.png",
+      "dimensions": "32x32",
+      "anchor": "center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "ico_fish_aqueduct_eel",
+      "group": "icons",
+      "path": "assets/sprites/icons/ico_fish_aqueduct_eel.png",
+      "dimensions": "32x32",
+      "anchor": "center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "ico_fish_ember_koi",
+      "group": "icons",
+      "path": "assets/sprites/icons/ico_fish_ember_koi.png",
+      "dimensions": "32x32",
+      "anchor": "center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "ico_fish_frost_trout",
+      "group": "icons",
+      "path": "assets/sprites/icons/ico_fish_frost_trout.png",
+      "dimensions": "32x32",
+      "anchor": "center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "ico_herb_sunblossom",
+      "group": "icons",
+      "path": "assets/sprites/icons/ico_herb_sunblossom.png",
+      "dimensions": "32x32",
+      "anchor": "center",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "ico_boss_summoner",
+      "group": "icons",
+      "path": "assets/sprites/icons/ico_boss_summoner.png",
+      "dimensions": "32x32",
+      "anchor": "center",
+      "technical_checks_passed": true
     }
   ]
 }

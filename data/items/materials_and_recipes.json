@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "materials": [
+    {
+      "id": "mat_heartwood",
+      "name": "Ancient Heartwood",
+      "biome": "mossy_guildlands",
+      "tier": 1,
+      "icon": "res://assets/sprites/environment/node_heartwood_tree.png"
+    },
+    {
+      "id": "mat_moss_stone",
+      "name": "Mossy Guildstone",
+      "biome": "mossy_guildlands",
+      "tier": 1,
+      "icon": "res://assets/sprites/environment/node_heartwood_tree.png"
+    },
+    {
+      "id": "mat_silt_iron",
+      "name": "Aqueduct Silt-Iron",
+      "biome": "sunken_aqueducts",
+      "tier": 1,
+      "icon": "res://assets/sprites/environment/node_silt_iron.png"
+    },
+    {
+      "id": "mat_aqua_pearl",
+      "name": "Aqua Resonance Pearl",
+      "biome": "sunken_aqueducts",
+      "tier": 2,
+      "icon": "res://assets/sprites/environment/node_silt_iron.png"
+    },
+    {
+      "id": "mat_ember_ore",
+      "name": "Molten Ember Ore",
+      "biome": "ember_basalt_ruins",
+      "tier": 2,
+      "icon": "res://assets/sprites/environment/node_ember_ore.png"
+    },
+    {
+      "id": "mat_obsidian_shard",
+      "name": "Basalt Obsidian Shard",
+      "biome": "ember_basalt_ruins",
+      "tier": 2,
+      "icon": "res://assets/sprites/environment/node_ember_ore.png"
+    },
+    {
+      "id": "mat_frostglass",
+      "name": "Frostglass Prism",
+      "biome": "frostglass_conservatory",
+      "tier": 3,
+      "icon": "res://assets/sprites/environment/node_frost_crystal.png"
+    },
+    {
+      "id": "mat_starlight_dust",
+      "name": "Starlight Archive Dust",
+      "biome": "frostglass_conservatory",
+      "tier": 3,
+      "icon": "res://assets/sprites/environment/node_frost_crystal.png"
+    }
+  ],
+  "potions": [
+    {
+      "id": "pot_hearth_tea",
+      "name": "Hearth Blossom Tea",
+      "effect": "HEAL_CLEANSE",
+      "power": 4,
+      "desc": "Restore 4 HP and cleanse Burn/Chill.",
+      "icon": "res://assets/sprites/icons/ico_pot_hearth_tea.png"
+    },
+    {
+      "id": "pot_blink_tonic",
+      "name": "Moonleaf Blink Tonic",
+      "effect": "BLINK_2",
+      "power": 2,
+      "desc": "Phase-step 2 tiles through obstacles.",
+      "icon": "res://assets/sprites/icons/ico_pot_blink_tonic.png"
+    },
+    {
+      "id": "pot_oil_flask",
+      "name": "Alchemist Oil Flask",
+      "effect": "OIL_CROSS",
+      "power": 1,
+      "desc": "Coat adjacent tiles in flammable Oil Slick.",
+      "icon": "res://assets/sprites/icons/ico_pot_oil_flask.png"
+    },
+    {
+      "id": "pot_frost_vial",
+      "name": "Frostmint Knock Vial",
+      "effect": "FROST_PUSH",
+      "power": 2,
+      "desc": "Chill & push adjacent foes 2 tiles back.",
+      "icon": "res://assets/sprites/icons/ico_pot_frost_vial.png"
+    },
+    {
+      "id": "pot_ironbark_brew",
+      "name": "Ironbark Guard Brew",
+      "effect": "TEMP_ARMOR",
+      "power": 2,
+      "desc": "Gain +2 Armor for 2 turns.",
+      "icon": "res://assets/sprites/icons/ico_pot_ironbark_brew.png"
+    },
+    {
+      "id": "pot_lantern_flare",
+      "name": "Archive Lantern Flare",
+      "effect": "CD_RESET",
+      "power": 1,
+      "desc": "Reduce all skill cooldowns by 1 turn.",
+      "icon": "res://assets/sprites/icons/ico_pot_lantern_flare.png"
+    }
+  ],
+  "accessories": [
+    {
+      "id": "acc_explorers_compass",
+      "name": "Explorer's Brass Compass",
+      "desc": "Reveals nearest Overworld Chest, Node & Portal direction.",
+      "icon": "res://assets/sprites/props/prop_surveyor_compass_mat.png"
+    },
+    {
+      "id": "acc_frost_skates",
+      "name": "Frostglass Skates",
+      "desc": "Immune to Sheet Ice slip; stepping on Shallow Water chills foes.",
+      "icon": "res://assets/sprites/icons/ico_pot_frost_vial.png"
+    },
+    {
+      "id": "acc_ember_lantern",
+      "name": "Ember Hearth Lantern",
+      "desc": "Immune to Burning Ember floor damage; auto-ignites Oil Slicks.",
+      "icon": "res://assets/sprites/environment/env_lantern_post.png"
+    },
+    {
+      "id": "acc_grappling_hook",
+      "name": "Runesmith Grapple Hook",
+      "desc": "+1 cast range on Pull & Swap spatial skills.",
+      "icon": "res://assets/sprites/environment/station_runesmith_anvil.png"
+    },
+    {
+      "id": "acc_magnet_charm",
+      "name": "Archive Magnet Charm",
+      "desc": "+25% Guild Gold & +2 bonus Archive Shards on floor clear.",
+      "icon": "res://assets/sprites/icons/ico_boss_summoner.png"
+    },
+    {
+      "id": "acc_mirror_brooch",
+      "name": "Aegis Mirror Brooch",
+      "desc": "Blocks the first knockback or hazard collision each Rift floor.",
+      "icon": "res://assets/sprites/props/prop_frostglass_mirror.png"
+    }
+  ],
+  "boss_summoners": [
+    {
+      "id": "sum_briar_stag",
+      "name": "Briar Antler Totem",
+      "boss_id": "boss_briar_stag",
+      "biome": "mossy_guildlands",
+      "desc": "Forces Briar Stag Sovereign on your next Rift floor."
+    },
+    {
+      "id": "sum_tide_automaton",
+      "name": "Barnacle Gear Core",
+      "boss_id": "boss_tide_automaton",
+      "biome": "sunken_aqueducts",
+      "desc": "Forces Tide-Lock Automaton on your next Rift floor."
+    },
+    {
+      "id": "sum_cinder_colossus",
+      "name": "Molten Slag Bell",
+      "boss_id": "boss_cinder_colossus",
+      "biome": "ember_basalt_ruins",
+      "desc": "Forces Cinder Foundry Colossus on your next Rift floor."
+    },
+    {
+      "id": "sum_clockwork_warden",
+      "name": "Cracked Astrolabe",
+      "boss_id": "boss_clockwork_warden",
+      "biome": "frostglass_conservatory",
+      "desc": "Forces Clockwork Archive Warden on your next Rift floor."
+    },
+    {
+      "id": "sum_hollow_archivist",
+      "name": "Hollow Archive Seal",
+      "boss_id": "boss_hollow_archivist",
+      "biome": "frostglass_conservatory",
+      "desc": "Summons the Secret Endgame Boss: The Hollow Archivist!"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "rec_tool_tier_2",
+      "station": "ANVIL",
+      "category": "TOOL",
+      "name": "Silt-Iron Gatherer Pick",
+      "output_id": "tool_tier_2",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_heartwood": 2,
+        "mat_silt_iron": 2
+      }
+    },
+    {
+      "id": "rec_tool_tier_3",
+      "station": "ANVIL",
+      "category": "TOOL",
+      "name": "Frostglass Relic Pick",
+      "output_id": "tool_tier_3",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_ember_ore": 2,
+        "mat_frostglass": 2
+      }
+    },
+    {
+      "id": "rec_acc_compass",
+      "station": "ANVIL",
+      "category": "ACCESSORY",
+      "name": "Explorer's Brass Compass",
+      "output_id": "acc_explorers_compass",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_heartwood": 2,
+        "mat_moss_stone": 2
+      }
+    },
+    {
+      "id": "rec_acc_frost_skates",
+      "station": "ANVIL",
+      "category": "ACCESSORY",
+      "name": "Frostglass Skates",
+      "output_id": "acc_frost_skates",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_silt_iron": 2,
+        "mat_frostglass": 2
+      }
+    },
+    {
+      "id": "rec_acc_ember_lantern",
+      "station": "ANVIL",
+      "category": "ACCESSORY",
+      "name": "Ember Hearth Lantern",
+      "output_id": "acc_ember_lantern",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_ember_ore": 2,
+        "mat_obsidian_shard": 1
+      }
+    },
+    {
+      "id": "rec_acc_grapple",
+      "station": "ANVIL",
+      "category": "ACCESSORY",
+      "name": "Runesmith Grapple Hook",
+      "output_id": "acc_grappling_hook",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_silt_iron": 3,
+        "mat_heartwood": 1
+      }
+    },
+    {
+      "id": "rec_acc_magnet",
+      "station": "ANVIL",
+      "category": "ACCESSORY",
+      "name": "Archive Magnet Charm",
+      "output_id": "acc_magnet_charm",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_aqua_pearl": 2,
+        "mat_starlight_dust": 1
+      }
+    },
+    {
+      "id": "rec_acc_mirror",
+      "station": "ANVIL",
+      "category": "ACCESSORY",
+      "name": "Aegis Mirror Brooch",
+      "output_id": "acc_mirror_brooch",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_frostglass": 2,
+        "mat_aqua_pearl": 1
+      }
+    },
+    {
+      "id": "rec_sum_briar",
+      "station": "ANVIL",
+      "category": "SUMMONER",
+      "name": "Briar Antler Totem",
+      "output_id": "sum_briar_stag",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_heartwood": 3,
+        "mat_moss_stone": 2
+      }
+    },
+    {
+      "id": "rec_sum_tide",
+      "station": "ANVIL",
+      "category": "SUMMONER",
+      "name": "Barnacle Gear Core",
+      "output_id": "sum_tide_automaton",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_silt_iron": 3,
+        "mat_aqua_pearl": 1
+      }
+    },
+    {
+      "id": "rec_sum_cinder",
+      "station": "ANVIL",
+      "category": "SUMMONER",
+      "name": "Molten Slag Bell",
+      "output_id": "sum_cinder_colossus",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_ember_ore": 3,
+        "mat_obsidian_shard": 1
+      }
+    },
+    {
+      "id": "rec_sum_warden",
+      "station": "ANVIL",
+      "category": "SUMMONER",
+      "name": "Cracked Astrolabe",
+      "output_id": "sum_clockwork_warden",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_frostglass": 2,
+        "mat_starlight_dust": 2
+      }
+    },
+    {
+      "id": "rec_sum_hollow",
+      "station": "ANVIL",
+      "category": "SUMMONER",
+      "name": "Hollow Archive Seal",
+      "output_id": "sum_hollow_archivist",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_heartwood": 2,
+        "mat_aqua_pearl": 2,
+        "mat_obsidian_shard": 2,
+        "mat_starlight_dust": 2
+      }
+    },
+    {
+      "id": "rec_pot_hearth",
+      "station": "CAULDRON",
+      "category": "POTION",
+      "name": "Hearth Blossom Tea",
+      "output_id": "pot_hearth_tea",
+      "output_amount": 1,
+      "ingredients": {
+        "herb_sunblossom": 2
+      }
+    },
+    {
+      "id": "rec_pot_blink",
+      "station": "CAULDRON",
+      "category": "POTION",
+      "name": "Moonleaf Blink Tonic",
+      "output_id": "pot_blink_tonic",
+      "output_amount": 1,
+      "ingredients": {
+        "herb_moonleaf": 1,
+        "mat_aqua_pearl": 1
+      }
+    },
+    {
+      "id": "rec_pot_oil",
+      "station": "CAULDRON",
+      "category": "POTION",
+      "name": "Alchemist Oil Flask",
+      "output_id": "pot_oil_flask",
+      "output_amount": 1,
+      "ingredients": {
+        "herb_cinderpepper": 1,
+        "mat_moss_stone": 1
+      }
+    },
+    {
+      "id": "rec_pot_frost",
+      "station": "CAULDRON",
+      "category": "POTION",
+      "name": "Frostmint Knock Vial",
+      "output_id": "pot_frost_vial",
+      "output_amount": 1,
+      "ingredients": {
+        "herb_frostmint": 1,
+        "mat_silt_iron": 1
+      }
+    },
+    {
+      "id": "rec_pot_ironbark",
+      "station": "CAULDRON",
+      "category": "POTION",
+      "name": "Ironbark Guard Brew",
+      "output_id": "pot_ironbark_brew",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_heartwood": 1,
+        "herb_sunblossom": 1
+      }
+    },
+    {
+      "id": "rec_pot_flare",
+      "station": "CAULDRON",
+      "category": "POTION",
+      "name": "Archive Lantern Flare",
+      "output_id": "pot_lantern_flare",
+      "output_amount": 1,
+      "ingredients": {
+        "crystal_moss_spore": 1,
+        "mat_starlight_dust": 1
+      }
+    },
+    {
+      "id": "rec_seed_pouch",
+      "station": "WORKBENCH",
+      "category": "MATERIAL",
+      "name": "Sunblossom Seed Pouch (x3)",
+      "output_id": "seed_sunblossom",
+      "output_amount": 3,
+      "ingredients": {
+        "mat_heartwood": 1
+      }
+    },
+    {
+      "id": "rec_shard_cache",
+      "station": "WORKBENCH",
+      "category": "SHARDS",
+      "name": "Refine Archive Shards (+10)",
+      "output_id": "archive_shards",
+      "output_amount": 10,
+      "ingredients": {
+        "mat_moss_stone": 2,
+        "mat_silt_iron": 1
+      }
+    },
+    {
+      "id": "rec_fame_trophy",
+      "station": "WORKBENCH",
+      "category": "FAME",
+      "name": "Guild Timber Trophy (+40 Fame)",
+      "output_id": "hideout_fame",
+      "output_amount": 40,
+      "ingredients": {
+        "mat_heartwood": 3,
+        "mat_ember_ore": 1
+      }
+    }
+  ]
+}

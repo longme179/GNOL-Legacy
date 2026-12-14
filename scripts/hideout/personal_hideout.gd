@@ -28,6 +28,7 @@ var _visitor_ctrl: AsyncVisitorController = null
 var _move_tween: Tween = null
 var _bestiary_modal: BestiaryModal = null
 var _hub_bar: CanvasLayer = null
+var _living_hub: HideoutLivingGuildHub = null
 
 
 func _ready() -> void:
@@ -55,6 +56,7 @@ func _ready() -> void:
 	if _camera_rig != null: _camera_rig.call("snap_to_target")
 	if _hud_overlay != null: _hud_overlay.call("refresh_all")
 	_setup_v2_hub_systems()
+	_living_hub = HideoutLivingGuildHub.new(); _living_hub.name = "HideoutLivingGuildHub"; add_child(_living_hub); _living_hub.setup(self, _props_root)
 
 func _input(event: InputEvent) -> void:
 	var gs: Node = HideoutPropBuilder.al(self, "GameState")
@@ -70,6 +72,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if gs == null or bool(gs.call("is_paused")) or bool(gs.call("has_open_modals")) or int(gs.get("current_mode")) == MODE_HIDEOUT_BUILD: return
 	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and not is_visiting():
 		var kc: int = (event as InputEventKey).keycode
+		if _living_hub != null and _living_hub.handle_shortcut(event, self):
+			get_viewport().set_input_as_handled(); return
 		if kc == KEY_N:
 			open_bestiary(); get_viewport().set_input_as_handled(); return
 		if kc == KEY_G:

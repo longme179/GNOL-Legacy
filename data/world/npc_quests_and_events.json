@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "npcs": [
+    {
+      "id": "npc_orin",
+      "name": "Master Orin",
+      "title": "Chief Archivist",
+      "sprite": "res://assets/sprites/npcs/npc_orin_librarian.png",
+      "cell": [
+        2,
+        2
+      ],
+      "favorite_item": "mat_starlight_dust",
+      "quest_id": "quest_orin_bundles",
+      "quest_item": "mat_moss_stone",
+      "quest_reward_shards": 20,
+      "dialogue": {
+        "start": "greet",
+        "nodes": {
+          "greet": {
+            "speaker": "Master Orin",
+            "line": "Welcome back to the Guild Hall! Every herb, ore, and boss chronicle you archive restores our lantern's reach.",
+            "choices": [
+              {
+                "text": "Deliver Mossy Guildstone for Archive Study (+20 Shards)",
+                "to": "quest_done",
+                "if": "has:mat_moss_stone:1",
+                "cost": {
+                  "mat_moss_stone": 1
+                },
+                "grant": {
+                  "archive_shards": 20,
+                  "affinity": 1
+                }
+              },
+              {
+                "text": "Ask about The Hollow Archivist",
+                "to": "lore"
+              },
+              {
+                "text": "Farewell for now",
+                "to": "end"
+              }
+            ]
+          },
+          "quest_done": {
+            "speaker": "Master Orin",
+            "line": "Splendid specimen! I have logged it into the Archive and credited 20 Archive Shards to your ledger.",
+            "next": "end"
+          },
+          "lore": {
+            "speaker": "Master Orin",
+            "line": "Complete Archive Bundles at the Notice Board or forge a Hollow Archive Seal at Bram's Anvil to challenge our ancient predecessor.",
+            "next": "end"
+          },
+          "end": {
+            "end": true
+          }
+        }
+      }
+    },
+    {
+      "id": "npc_bram",
+      "name": "Bram Ironhearth",
+      "title": "Dwarven Runesmith",
+      "sprite": "res://assets/sprites/npcs/npc_bram_smith.png",
+      "cell": [
+        3,
+        2
+      ],
+      "favorite_item": "mat_ember_ore",
+      "quest_id": "quest_bram_ore",
+      "quest_item": "mat_heartwood",
+      "quest_reward_shards": 15,
+      "dialogue": {
+        "start": "greet",
+        "nodes": {
+          "greet": {
+            "speaker": "Bram Ironhearth",
+            "line": "Har! Bring me Heartwood, Silt-Iron, or Ember Ore from the Overworld and I'll hammer ye Boss Totems and Gadgets at the Anvil [C]!",
+            "choices": [
+              {
+                "text": "Gift Ancient Heartwood (+15 Shards & +1 Affinity)",
+                "to": "gifted",
+                "if": "has:mat_heartwood:1",
+                "cost": {
+                  "mat_heartwood": 1
+                },
+                "grant": {
+                  "archive_shards": 15,
+                  "affinity": 1
+                }
+              },
+              {
+                "text": "Ask about Accessories",
+                "to": "tip"
+              },
+              {
+                "text": "Back to work, Bram!",
+                "to": "end"
+              }
+            ]
+          },
+          "gifted": {
+            "speaker": "Bram Ironhearth",
+            "line": "Fine timber! Burns hot and true in the rune-forge. Here's 15 Shards for yer trouble!",
+            "next": "end"
+          },
+          "tip": {
+            "speaker": "Bram Ironhearth",
+            "line": "Accessories don't bloat yer stats—they bend the rules! Frost Skates tame ice, and the Ember Lantern turns oil slicks into traps.",
+            "next": "end"
+          },
+          "end": {
+            "end": true
+          }
+        }
+      }
+    },
+    {
+      "id": "npc_lyra",
+      "name": "Lyra Meadowbrook",
+      "title": "Herbalist & Angler",
+      "sprite": "res://assets/sprites/npcs/npc_lyra_herbalist.png",
+      "cell": [
+        2,
+        8
+      ],
+      "favorite_item": "fish_moss_carp",
+      "quest_id": "quest_lyra_seeds",
+      "quest_item": "fish_moss_carp",
+      "quest_reward_shards": 15,
+      "dialogue": {
+        "start": "greet",
+        "nodes": {
+          "greet": {
+            "speaker": "Lyra Meadowbrook",
+            "line": "Your planter boxes bloom every time you clear a Rift floor or chart a new Overworld chunk! Need free starter seeds?",
+            "choices": [
+              {
+                "text": "Claim Free Starter Herb Seeds (+2 Sunblossom, +1 Moonleaf)",
+                "to": "seeds",
+                "grant": {
+                  "mat:seed_sunblossom": 2,
+                  "mat:seed_moonleaf": 1
+                }
+              },
+              {
+                "text": "Gift Moss River Carp (+25 Gold & +1 Affinity)",
+                "to": "fish_gift",
+                "if": "has:fish_moss_carp:1",
+                "cost": {
+                  "fish_moss_carp": 1
+                },
+                "grant": {
+                  "guild_gold": 25,
+                  "affinity": 1
+                }
+              },
+              {
+                "text": "See you by the pond!",
+                "to": "end"
+              }
+            ]
+          },
+          "seeds": {
+            "speaker": "Lyra Meadowbrook",
+            "line": "Here you go! Press [M] in the Hideout to plant or harvest your herb plots, and [F] to cast your fishing line!",
+            "next": "end"
+          },
+          "fish_gift": {
+            "speaker": "Lyra Meadowbrook",
+            "line": "Ooh, a fresh Moss Carp! I'll brew a cozy stew for the Guild. Take 25 Gold!",
+            "next": "end"
+          },
+          "end": {
+            "end": true
+          }
+        }
+      }
+    },
+    {
+      "id": "npc_vex",
+      "name": "Vex the Reliquary",
+      "title": "Curio Broker",
+      "sprite": "res://assets/sprites/npcs/npc_vex_collector.png",
+      "cell": [
+        9,
+        8
+      ],
+      "favorite_item": "relic_sunken_chest",
+      "quest_id": "quest_vex_curio",
+      "quest_item": "relic_sunken_chest",
+      "quest_reward_shards": 35,
+      "dialogue": {
+        "start": "greet",
+        "nodes": {
+          "greet": {
+            "speaker": "Vex the Reliquary",
+            "line": "Psst... seeking rare ingredients from deeper biomes? I trade Guild Gold for exotic curios—no questions asked.",
+            "choices": [
+              {
+                "text": "Buy 1 Starlight Dust + 1 Frostglass (40 Gold)",
+                "to": "bought",
+                "if": "gold>=40",
+                "cost": {
+                  "guild_gold": 40
+                },
+                "grant": {
+                  "mat:mat_starlight_dust": 1,
+                  "mat:mat_frostglass": 1,
+                  "affinity": 1
+                }
+              },
+              {
+                "text": "Sell Sunken Archive Lockbox (+35 Shards & +50 Gold)",
+                "to": "sold",
+                "if": "has:relic_sunken_chest:1",
+                "cost": {
+                  "relic_sunken_chest": 1
+                },
+                "grant": {
+                  "archive_shards": 35,
+                  "guild_gold": 50,
+                  "affinity": 2
+                }
+              },
+              {
+                "text": "Maybe later, Vex.",
+                "to": "end"
+              }
+            ]
+          },
+          "bought": {
+            "speaker": "Vex the Reliquary",
+            "line": "Pleasure doing business. Handle that Frostglass gently!",
+            "next": "end"
+          },
+          "sold": {
+            "speaker": "Vex the Reliquary",
+            "line": "Magnificent lockbox! Worth every shard and coin.",
+            "next": "end"
+          },
+          "end": {
+            "end": true
+          }
+        }
+      }
+    }
+  ],
+  "mystery_events": [
+    {
+      "id": "ev_scales_statue",
+      "title": "Statue of Balanced Scales",
+      "speaker": "Ancient Stone Statue",
+      "portrait": "res://assets/sprites/environment/env_mossy_obelisk.png",
+      "start": "intro",
+      "nodes": {
+        "intro": {
+          "speaker": "Statue of Balanced Scales",
+          "line": "A mossy statue holds two brass scales. An inscription reads: 'Give coin for warmth, or take crystal for courage.'",
+          "choices": [
+            {
+              "text": "Place 20 Gold on the scale (Gain Hearth Tea + 1 Moonleaf Seed)",
+              "to": "offer",
+              "if": "gold>=20",
+              "cost": {
+                "guild_gold": 20
+              },
+              "grant": {
+                "potion:pot_hearth_tea": 1,
+                "mat:seed_moonleaf": 1
+              }
+            },
+            {
+              "text": "Pry loose the glowing crystal eye (+12 Archive Shards, +1 Frostglass)",
+              "to": "pry",
+              "grant": {
+                "archive_shards": 12,
+                "mat:mat_frostglass": 1
+              }
+            },
+            {
+              "text": "Bow respectfully and leave (+5 Hideout Fame)",
+              "to": "bow",
+              "grant": {
+                "hideout_fame": 5
+              }
+            }
+          ]
+        },
+        "offer": {
+          "speaker": "Statue of Balanced Scales",
+          "line": "Warm lantern light washes over you. A tea flask and rare seed rest in the dish.",
+          "next": "end"
+        },
+        "pry": {
+          "speaker": "Statue of Balanced Scales",
+          "line": "The prism snaps free with a resonant chime! You pocket the crystal before the ruins stir.",
+          "next": "end"
+        },
+        "bow": {
+          "speaker": "Statue of Balanced Scales",
+          "line": "A gentle breeze carries golden pollen across your cloak.",
+          "next": "end"
+        },
+        "end": {
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "ev_abandoned_camp",
+      "title": "Abandoned Surveyor Camp",
+      "speaker": "Guild Campfire",
+      "portrait": "res://assets/sprites/environment/env_lantern_post.png",
+      "start": "intro",
+      "nodes": {
+        "intro": {
+          "speaker": "Abandoned Surveyor Camp",
+          "line": "A still-warm campfire beside an overturned supply crate and a half-drawn map.",
+          "choices": [
+            {
+              "text": "Salvage Timber & Iron (+2 Heartwood, +2 Silt-Iron)",
+              "to": "salvage",
+              "grant": {
+                "mat:mat_heartwood": 2,
+                "mat:mat_silt_iron": 2
+              }
+            },
+            {
+              "text": "Study the Surveyor's Notes (+15 Archive Shards)",
+              "to": "study",
+              "grant": {
+                "archive_shards": 15
+              }
+            },
+            {
+              "text": "Leave the camp untouched",
+              "to": "end"
+            }
+          ]
+        },
+        "salvage": {
+          "speaker": "Abandoned Surveyor Camp",
+          "line": "You neatly pack usable timber and iron bands into your Guild satchel.",
+          "next": "end"
+        },
+        "study": {
+          "speaker": "Abandoned Surveyor Camp",
+          "line": "The margins reveal Rift shortcuts! You record 15 Shards worth of findings.",
+          "next": "end"
+        },
+        "end": {
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "ev_whispering_well",
+      "title": "Whispering Aqueduct Well",
+      "speaker": "Echoing Well",
+      "portrait": "res://assets/sprites/environment/node_silt_iron.png",
+      "start": "intro",
+      "nodes": {
+        "intro": {
+          "speaker": "Whispering Aqueduct Well",
+          "line": "Rippling blue water hums from an ancient stone well. Something metallic glints below.",
+          "choices": [
+            {
+              "text": "Fish out the glint (+1 Aqua Pearl, +1 Sunken Lockbox)",
+              "to": "fish",
+              "grant": {
+                "mat:mat_aqua_pearl": 1,
+                "mat:relic_sunken_chest": 1
+              }
+            },
+            {
+              "text": "Toss 10 Gold and make a wish (+20 Fame, +1 Golden Clover Seed)",
+              "to": "wish",
+              "if": "gold>=10",
+              "cost": {
+                "guild_gold": 10
+              },
+              "grant": {
+                "hideout_fame": 20,
+                "mat:seed_guild_clover": 1
+              }
+            },
+            {
+              "text": "Step back quietly",
+              "to": "end"
+            }
+          ]
+        },
+        "fish": {
+          "speaker": "Whispering Aqueduct Well",
+          "line": "Your hook catches a barnacle-crusted lockbox and a luminous pearl!",
+          "next": "end"
+        },
+        "wish": {
+          "speaker": "Whispering Aqueduct Well",
+          "line": "A golden clover seed floats up on a shimmering bubble.",
+          "next": "end"
+        },
+        "end": {
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "ev_cracked_vault",
+      "title": "Cracked Core-Vault Wall",
+      "speaker": "Hidden Vault",
+      "portrait": "res://assets/sprites/environment/node_ember_ore.png",
+      "start": "intro",
+      "nodes": {
+        "intro": {
+          "speaker": "Cracked Core-Vault Wall",
+          "line": "Warm golden light leaks through hairline cracks in the ruin wall—just like a buried treasure vault!",
+          "choices": [
+            {
+              "text": "Break through the wall (+2 Ember Ore, +1 Obsidian Shard, +25 Gold)",
+              "to": "crack",
+              "grant": {
+                "mat:mat_ember_ore": 2,
+                "mat:mat_obsidian_shard": 1,
+                "guild_gold": 25
+              }
+            },
+            {
+              "text": "Mark its coordinates for the Guild (+20 Archive Shards)",
+              "to": "mark",
+              "grant": {
+                "archive_shards": 20
+              }
+            }
+          ]
+        },
+        "crack": {
+          "speaker": "Cracked Core-Vault Wall",
+          "line": "The masonry crumbles to reveal a pristine ore cache and ancient coins!",
+          "next": "end"
+        },
+        "mark": {
+          "speaker": "Cracked Core-Vault Wall",
+          "line": "Master Orin will reward this discovery handsomely.",
+          "next": "end"
+        },
+        "end": {
+          "end": true
+        }
+      }
+    }
+  ]
+}

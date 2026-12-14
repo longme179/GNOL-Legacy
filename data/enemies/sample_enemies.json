@@ -1678,6 +1678,66 @@
           }
         }
       ]
+    },
+    {
+      "id": "boss_hollow_archivist",
+      "name_key": "BOSS_HOLLOW_ARCHIVIST_NAME",
+      "desc_key": "BOSS_HOLLOW_ARCHIVIST_DESC",
+      "i18n_name_key": "BOSS_HOLLOW_ARCHIVIST_NAME",
+      "i18n_desc_key": "BOSS_HOLLOW_ARCHIVIST_DESC",
+      "archetype": "BOSS",
+      "biome_id": "frostglass_conservatory",
+      "max_hp": 32,
+      "armor": 2,
+      "move_range": 2,
+      "attack_range": 4,
+      "weight_class": "HEAVY",
+      "tags": [
+        "BOSS",
+        "ARCANE",
+        "SECRET"
+      ],
+      "sprite_id": "boss_hollow_archivist",
+      "sprite_path": "res://assets/sprites/bosses/boss_hollow_archivist.png",
+      "intent_patterns": [
+        {
+          "id": "hollow_astrolabe_ring",
+          "name_key": "INTENT_HOLLOW_ASTROLABE_NAME",
+          "desc_key": "INTENT_HOLLOW_ASTROLABE_DESC",
+          "intent_family": "MELEE_CLEAVE",
+          "lock_mode": "ACTOR_RELATIVE",
+          "telegraph_shape": "CARDINAL_CROSS",
+          "telegraph_color_hex": "#A78BFA",
+          "range_min": 1,
+          "range_max": 3,
+          "aoe_radius": 1,
+          "damage": 3,
+          "base_damage": 3,
+          "element": "LIGHTNING",
+          "push_distance": 2,
+          "cooldown_turns": 1,
+          "weight": 50
+        },
+        {
+          "id": "hollow_tome_beam",
+          "name_key": "INTENT_HOLLOW_TOME_BEAM_NAME",
+          "desc_key": "INTENT_HOLLOW_TOME_BEAM_DESC",
+          "intent_family": "LINEAR_CHARGE",
+          "lock_mode": "ACTOR_FACING_RAY",
+          "telegraph_shape": "DIRECTIONAL_LINE",
+          "telegraph_color_hex": "#FDE047",
+          "range_min": 1,
+          "range_max": 4,
+          "aoe_radius": 0,
+          "damage": 3,
+          "base_damage": 3,
+          "element": "LIGHTNING",
+          "push_distance": 1,
+          "charge_range": 4,
+          "cooldown_turns": 0,
+          "weight": 50
+        }
+      ]
     }
   ]
 }

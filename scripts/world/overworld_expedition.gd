@@ -25,6 +25,9 @@ var _move_tween: Tween = null
 var _registry: ResourceRegistry = null
 var _poi_interactor: OverworldPoiInteractor = null
 var _loot_banner: LootCelebrationBanner = null
+var _res_nodes: OverworldResourceNodes = null
+var _fishing: FishingMinigameModal = null
+var _dialogue: RpgDialogueModal = null
 
 
 func _ready() -> void:
@@ -41,6 +44,8 @@ func _ready() -> void:
 	_poi_interactor.name = "OverworldPoiInteractor"
 	add_child(_poi_interactor)
 	_loot_banner = LootCelebrationBanner.ensure_in_scene(self)
+	_res_nodes = OverworldResourceNodes.new(); _res_nodes.name = "OverworldResourceNodes"; add_child(_res_nodes)
+	_fishing = FishingMinigameModal.new(); add_child(_fishing); _dialogue = RpgDialogueModal.new(); add_child(_dialogue)
 
 	if not InputMap.has_action(&"move_north"):
 		ArenaSessionBridge.register_fallback_input_map(&"STANDARD_WASD")
@@ -84,6 +89,7 @@ func reset_expedition(seed_text: String = "", preserve_state: bool = false) -> v
 		BiomeLightingDirector.apply_biome_palette(_world_env, _dir_light, _fill_light, chunk_data.get("biome_def", {}) as Dictionary, _dust_motes)
 		if _poi_interactor != null:
 			_poi_interactor.sync_for_chunk(use_seed, chunk_data, gs)
+		if _res_nodes != null: _res_nodes.sync_for_chunk(use_seed, chunk_data, gs)
 
 	if _player_actor != null:
 		_player_actor.position = GridCoords.cell_to_world(_player_world_cell, 0.0)
@@ -140,42 +146,31 @@ func step_direction(step: Vector2i) -> bool:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var gs: Node = ArenaSessionBridge.al(self, "GameState")
-	if gs != null and (bool(gs.call("is_paused")) or bool(gs.call("has_open_modals"))):
-		return
+	if gs != null and (bool(gs.call("is_paused")) or bool(gs.call("has_open_modals"))): return
 	var g_res: Dictionary = ArenaSessionBridge.handle_global_actions(self, event, &"")
-	if bool(g_res.get("handled", false)):
-		ArenaSessionBridge.mark_handled(self)
-		return
+	if bool(g_res.get("handled", false)): ArenaSessionBridge.mark_handled(self); return
 	if ArenaSessionBridge.matches_action(event, &"action_wait"):
-		_commit_world_turn(&"wait", _player_world_cell, _player_facing)
-		_refresh_banner("")
-		ArenaSessionBridge.mark_handled(self)
-		return
+		_commit_world_turn(&"wait", _player_world_cell, _player_facing); _refresh_banner(""); ArenaSessionBridge.mark_handled(self); return
 	if ArenaSessionBridge.matches_action(event, &"action_confirm") and _poi_interactor != null:
 		var res: Dictionary = _poi_interactor.interact_nearby(self, _player_world_cell, gs, _registry, _loot_banner)
 		if bool(res.get("handled", false)):
-			_refresh_banner(str(res.get("message", "")))
+			_refresh_banner(str(res.get("message", ""))); ArenaSessionBridge.mark_handled(self); return
+		var nres: Dictionary = _res_nodes.try_interact(_player_world_cell, gs, _loot_banner, _dialogue) if _res_nodes != null else {}
+		if bool(nres.get("handled", false)):
+			_refresh_banner(str(nres.get("message", ""))); ArenaSessionBridge.mark_handled(self); return
+	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and ((event as InputEventKey).keycode == KEY_H or (event as InputEventKey).keycode == KEY_F):
+		if (event as InputEventKey).keycode == KEY_F and _fishing != null:
+			_fishing.open_fishing(String(get_active_biome_id())); ArenaSessionBridge.mark_handled(self); return
+		if (event as InputEventKey).keycode == KEY_H:
 			ArenaSessionBridge.mark_handled(self)
+			if is_inside_tree() and DisplayServer.get_name() != "headless": get_tree().change_scene_to_file("res://scenes/main/personal_hideout.tscn")
 			return
-	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and (event as InputEventKey).keycode == KEY_H:
-		ArenaSessionBridge.mark_handled(self)
-		if is_inside_tree() and DisplayServer.get_name() != "headless":
-			get_tree().change_scene_to_file("res://scenes/main/personal_hideout.tscn")
-		return
 	var step: Vector2i = ArenaSessionBridge.read_cardinal_step(self, event)
-	if step != Vector2i.ZERO:
-		ArenaSessionBridge.mark_handled(self)
-		step_direction(step)
-
+	if step != Vector2i.ZERO: ArenaSessionBridge.mark_handled(self); step_direction(step)
 
 func _commit_world_turn(action_type: StringName, to_cell: Vector2i, facing: Vector2i) -> void:
 	var tm: Node = ArenaSessionBridge.al(self, "TurnManager")
-	if tm != null:
-		tm.call("commit_player_turn", action_type, {
-			"actor_id": PLAYER_ACTOR_ID,
-			"to_cell": to_cell,
-			"facing": facing,
-		})
+	if tm != null: tm.call("commit_player_turn", action_type, {"actor_id": PLAYER_ACTOR_ID, "to_cell": to_cell, "facing": facing})
 
 
 func _animate_player_step(from_cell: Vector2i, to_cell: Vector2i) -> void:
@@ -204,6 +199,7 @@ func _on_chunk_loaded(_chunk_coord: Vector2i, _biome_id: StringName) -> void:
 		BiomeLightingDirector.apply_biome_palette(_world_env, _dir_light, _fill_light, chunk_data.get("biome_def", {}) as Dictionary, _dust_motes)
 		if _poi_interactor != null:
 			_poi_interactor.sync_for_chunk(_streamer.run_seed, chunk_data, ArenaSessionBridge.al(self, "GameState"))
+		if _res_nodes != null: _res_nodes.sync_for_chunk(_streamer.run_seed, chunk_data, ArenaSessionBridge.al(self, "GameState"))
 
 
 func _build_expedition_banner() -> void:
