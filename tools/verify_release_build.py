@@ -298,8 +298,12 @@ def check_6_release_export_and_budget(godot_bin: str | None, xdg_root: Path, req
                 if total_sz >= MAX_BUNDLE_BYTES:
                     errors.append(f"[Check 6] Web export size {total_sz} B >= 256 MB")
                 for f in out_dir.iterdir():
-                    if f.suffix in (".html", ".js") and "SharedArrayBuffer" in f.read_text(encoding="utf-8", errors="ignore"):
-                        errors.append(f"[Check 6] Exported {f.name} references SharedArrayBuffer")
+                    if f.name.endswith(".worker.js"):
+                        errors.append(f"[Check 6] Multi-threaded worker emitted: {f.name}")
+                    if f.suffix == ".html":
+                        html_txt = f.read_text(encoding="utf-8", errors="ignore")
+                        if "SharedArrayBuffer" in html_txt or '"threads":true' in html_txt or '"threads": true' in html_txt:
+                            errors.append(f"[Check 6] Exported {f.name} enables multi-threaded Web/SharedArrayBuffer")
         finally:
             if not existed and presets_file.exists():
                 presets_file.unlink()
