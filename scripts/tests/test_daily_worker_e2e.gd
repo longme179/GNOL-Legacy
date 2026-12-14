@@ -110,6 +110,7 @@ func _test_cross_floor_and_submission(ac: Node, gs: Node, sm: Node, tm: Node) ->
 	_assert(r_auth.size() >= 2 and not bool(r_auth[0]) and int((r_auth[1] as Dictionary).get("http_status", 0)) == 403, "Bad device_token rejected with 403")
 	ac.set("device_token", old_tok)
 	_assert((ac.get("offline_queue") as Array).is_empty(), "Permanent 4xx rejections never enter offline_queue")
+	DailyWorkerTestHelper.run_env_kill_regression_tests(self)
 
 	DailyRunSession.start_daily_run(gs, daily_info, sm)
 	var short_pipe: CombatTurnPipeline = gen.build_combat_pipeline(gen.generate_floor(str(daily_info["seed_string"]), 1))
@@ -117,7 +118,6 @@ func _test_cross_floor_and_submission(ac: Node, gs: Node, sm: Node, tm: Node) ->
 	DailyRunSession.record_turn(gs, short_pipe, short_pipe.execute_turn(1, {"type": &"wait"}), 10)
 	var def_sum: Dictionary = DailyRunSession.finish_and_submit(gs, "DEFEATED", reg)
 	_assert(not bool(def_sum.get("submitted_to_worker", true)) and (ac.get("offline_queue") as Array).is_empty(), "Early DEFEATED (<18 turns) recorded locally without poisoning offline_queue")
-
 func _test_queue_and_recovery(ac: Node, gs: Node) -> void:
 	var reg: ResourceRegistry = ResourceRegistry.new(); reg.load_all()
 	var saved_url: String = str(ac.get("base_url")); var old_tok: String = str(ac.get("device_token")); var rec_code: String = str(ac.get("recovery_code"))

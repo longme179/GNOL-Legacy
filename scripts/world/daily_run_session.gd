@@ -196,7 +196,10 @@ static func _count_env_kills(report: Dictionary) -> int:
 	var killed_set: Dictionary = {}
 	var killed_raw: Variant = report.get("killed_enemies", [])
 	if killed_raw is Array:
-		for kid: Variant in killed_raw as Array: killed_set[str(kid)] = true
+		for kid: Variant in killed_raw as Array:
+			var kid_id: String = str((kid as Dictionary).get("actor_id", "")) if kid is Dictionary else str(kid)
+			if not kid_id.is_empty():
+				killed_set[kid_id] = true
 	var env_killed: Dictionary = {}
 	var events: Variant = report.get("events", [])
 	if not (events is Array): return 0

@@ -27,20 +27,16 @@ static func run_modal_push_input_tests(suite: SceneTree, ac: Node, gs: Node, sm:
 		if FileAccess.file_exists(p): DirAccess.remove_absolute(p)
 	ac.call("_reload_identity_from_disk")
 	suite.call("_assert", str(ac.get("recovery_code")).is_empty() and str(ac.get("player_id")) != pc1_pid, "Fresh PC #2 starts unregistered with new player_id")
-
 	var modal: DailyRunTerminalModal = (load("res://scenes/ui/daily_run_terminal_modal.tscn") as PackedScene).instantiate() as DailyRunTerminalModal
 	modal.launch_on_start = false; tree_root.add_child(modal); await suite.process_frame
-
 	gs.set("current_mode", 2)
 	push_key(tree_root, KEY_T); await suite.process_frame
 	suite.call("_assert", not modal.is_modal_open(), "T key blocked in HIDEOUT_BUILD mode")
 	gs.set("current_mode", 0)
-
 	push_key(tree_root, KEY_T)
 	var auto_reg: Array = await suite.call("_await_signal", ac, &"player_registered", 2) as Array
 	suite.call("_assert", modal.is_modal_open() and gs.call("get_top_modal") == DailyRunTerminalModal.MODAL_ID, "T key opens DailyRunTerminalModal via push_input")
 	suite.call("_assert", auto_reg.size() >= 2 and bool(auto_reg[0]) and not str(ac.get("recovery_code")).is_empty(), "open_modal auto-registers unregistered player")
-
 	modal.begin_recovery_edit(); await suite.process_frame
 	suite.call("_assert", modal.is_editing_recovery() and tree_root.gui_get_focus_owner() == modal.get_recovery_input(), "Recovery edit mode focuses LineEdit")
 	push_key(tree_root, KEY_TAB); await suite.process_frame
@@ -64,7 +60,6 @@ static func run_modal_push_input_tests(suite: SceneTree, ac: Node, gs: Node, sm:
 	push_key(tree_root, KEY_ESCAPE); await suite.process_frame
 	modal.queue_free(); await suite.process_frame
 	sm.call("clear_active_run_autosave")
-
 static func run_archive_rift_daily_tests(suite: SceneTree, ac: Node, gs: Node, sm: Node, tm: Node, daily_info: Dictionary) -> void:
 	var tree_root: Window = suite.root
 	sm.call("clear_active_run_autosave"); tm.call("end_tactical_combat"); sm.set("restored_from_disk", false)
@@ -137,7 +132,6 @@ static func run_archive_rift_daily_tests(suite: SceneTree, ac: Node, gs: Node, s
 	tm.call("set_paused", false)
 	rift4.queue_free(); await suite.process_frame
 	DailyRunSession.clear_active_run(); tm.call("end_tactical_combat"); ac.get("offline_queue").clear()
-
 static func run_post_end_transition_tests(suite: SceneTree, gs: Node, sm: Node, tm: Node, daily_info: Dictionary) -> void:
 	var tree_root: Window = suite.root
 	sm.call("clear_active_run_autosave"); tm.call("end_tactical_combat"); sm.set("restored_from_disk", false)
@@ -247,3 +241,8 @@ static func run_bidirectional_combat_isolation_tests(suite: SceneTree, gs: Node,
 	suite.call("_assert", rift != null and int(gs.get("current_turn")) == 0 and rift.get_current_floor() == 1 and rift.get_pipeline() != null and rift.get_pipeline().origin_scene == &"archive_rift_run", "Live Phase1CombatArena -> ArchiveRiftRun boots fresh Floor 1 at turn 0")
 	if suite.current_scene != null: suite.current_scene.queue_free(); suite.current_scene = null; await suite.process_frame
 	sm.call("clear_active_run_autosave"); tm.call("end_tactical_combat"); DailyRunSession.clear_active_run()
+static func run_env_kill_regression_tests(suite: SceneTree) -> void:
+	var rep_dict: Dictionary = {"killed_enemies": [{"actor_id": "enemy_1", "def_id": "enemy_briar_charger"}, {"actor_id": "enemy_2", "def_id": "enemy_peat_sludge"}, {"actor_id": "enemy_3", "def_id": "enemy_ash_wisp"}], "events": [{"type": "lightning_hit", "actor_id": "enemy_1", "damage": 1}, {"type": "oil_ignited", "actor_id": "enemy_2", "damage": 2}, {"type": "env_fire_damage", "actor_id": "enemy_3", "amount": 1}, {"type": "lightning_hit", "actor_id": "enemy_alive", "damage": 1}, {"type": "lightning_hit", "actor_id": "player", "damage": 1}]}
+	suite.call("_assert", DailyRunSession._count_env_kills(rep_dict) == 3, "_count_env_kills counts Dictionary actor_id across lightning_hit, oil_ignited, env_fire_damage")
+	var rep_str: Dictionary = {"killed_enemies": ["enemy_s1", &"enemy_s2"], "events": [{"type": "actor_element_hit", "actor_id": "enemy_s1"}, {"type": "oil_ignited", "actor_id": "enemy_s2"}]}
+	suite.call("_assert", DailyRunSession._count_env_kills(rep_str) == 2, "_count_env_kills tolerates String/StringName entries in killed_enemies")
