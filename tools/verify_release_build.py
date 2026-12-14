@@ -272,6 +272,12 @@ def check_6_release_export_and_budget(godot_bin: str | None, xdg_root: Path, req
         print(f"[SKIP/LOCAL] [Check 6/6] Export templates absent; verified project asset/data footprint = {footprint / (1024 * 1024):.2f} MB (< 256 MB)")
         return [], True
 
+    xdg_tpl_parent = xdg_root / "data" / "godot" / "export_templates"
+    xdg_tpl_link = xdg_tpl_parent / tpl_dir.name
+    if not xdg_tpl_link.exists():
+        xdg_tpl_parent.mkdir(parents=True, exist_ok=True)
+        xdg_tpl_link.symlink_to(tpl_dir, target_is_directory=True)
+
     errors: List[str] = []
     presets_file = REPO_ROOT / "export_presets.cfg"
     existed = presets_file.exists()
