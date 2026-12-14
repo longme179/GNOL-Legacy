@@ -178,6 +178,8 @@ func _test_overworld_expedition_scene_and_navigation() -> void:
 
 
 func _walk_to_north_gate_and_cross(exp_scene: OverworldExpedition, streamer: ChunkStreamer3D) -> bool:
+	if exp_scene.get_active_chunk_coord() == Vector2i(0, -1):
+		return true
 	var chunk_data: Dictionary = streamer.get_or_generate_chunk(Vector2i.ZERO)
 	var grid: TacticalGrid = chunk_data["grid"] as TacticalGrid
 	var start: Vector2i = ChunkStreamer3D.world_to_local(exp_scene.get_player_world_cell())

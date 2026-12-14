@@ -1,11 +1,12 @@
 class_name HideoutLivingGuildHub
 extends Node
-## HideoutLivingGuildHub — Manages v3.0 Guild NPCs, Stations, Farm Planters, Crafting, Bundles & Fishing in Hideout.
+## HideoutLivingGuildHub — Manages v3.0/v3.1 Guild NPCs, Stations, Farm Planters, Crafting, Bundles, Fishing & Lore Codex in Hideout.
 
 var crafting_modal: CraftingModal = null
 var bundles_modal: ArchiveBundlesModal = null
 var fishing_modal: FishingMinigameModal = null
 var dialogue_modal: RpgDialogueModal = null
+var lore_modal: LoreCodexModal = null
 var loot_banner: LootCelebrationBanner = null
 var _npcs_data: Array = []
 
@@ -15,6 +16,7 @@ func setup(hideout: Node3D, props_root: Node3D) -> void:
 	bundles_modal = ArchiveBundlesModal.new(); bundles_modal.name = "ArchiveBundlesModal"; hideout.add_child(bundles_modal)
 	fishing_modal = FishingMinigameModal.new(); fishing_modal.name = "FishingMinigameModal"; hideout.add_child(fishing_modal)
 	dialogue_modal = RpgDialogueModal.new(); dialogue_modal.name = "RpgDialogueModal"; hideout.add_child(dialogue_modal)
+	lore_modal = LoreCodexModal.new(); lore_modal.name = "LoreCodexModal"; hideout.add_child(lore_modal)
 	loot_banner = LootCelebrationBanner.ensure_in_scene(hideout)
 
 	var npc_doc: Dictionary = DialogueGraphRunner.load_all_data()
@@ -40,6 +42,8 @@ func handle_shortcut(event: InputEvent, hideout: Node3D) -> bool:
 			_tend_herb_farm(meta); return true
 		KEY_T:
 			_talk_nearest_or_first_npc(gs); return true
+		KEY_L:
+			lore_modal.open_modal(); return true
 	return false
 
 

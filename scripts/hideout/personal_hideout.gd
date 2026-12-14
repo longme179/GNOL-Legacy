@@ -232,6 +232,9 @@ func launch_overworld_expedition() -> void:
 		get_tree().change_scene_to_file("res://scenes/main/overworld_expedition.tscn")
 
 func launch_archive_rift() -> void:
+	var gs: Node = HideoutPropBuilder.al(self, "GameState")
+	ArenaSessionBridge.reset_combat_session(gs, HideoutPropBuilder.al(self, "TurnManager"), HideoutPropBuilder.al(self, "SaveManager"))
+	if gs != null: gs.set("current_turn", 0); gs.set("rift_floor", 1); gs.set("move_used_this_turn", false)
 	if is_inside_tree() and DisplayServer.get_name() != "headless":
 		get_tree().change_scene_to_file("res://scenes/main/archive_rift_run.tscn")
 

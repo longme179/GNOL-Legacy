@@ -1,6 +1,6 @@
 class_name OverworldPoiInteractor
 extends Node3D
-## OverworldPoiInteractor — Spawns & resolves interactive Relic Chests, Shrines, Guardians & Rift Portals per chunk (v2.0).
+## OverworldPoiInteractor — Spawns & resolves interactive Relic Chests, Shrines, Guardians & Rift Portals per chunk (v2.0 / v3.1).
 
 const PIXEL_SIZE: float = 0.03125
 const RIFT_SCENE_PATH: String = "res://scenes/main/archive_rift_run.tscn"
@@ -90,7 +90,7 @@ func get_nearby_prompt(player_cell: Vector2i) -> String:
 	return ""
 
 
-func interact_nearby(ctx: Node, player_cell: Vector2i, gs: Node, registry: ResourceRegistry, banner: LootCelebrationBanner) -> Dictionary:
+func interact_nearby(ctx: Node, player_cell: Vector2i, gs: Node, _registry: ResourceRegistry, banner: LootCelebrationBanner) -> Dictionary:
 	var poi: Dictionary = find_nearby_poi(player_cell)
 	if poi.is_empty():
 		return {"handled": false}
@@ -105,6 +105,15 @@ func interact_nearby(ctx: Node, player_cell: Vector2i, gs: Node, registry: Resou
 		MetaProgressionState.ensure_defaults(meta)
 
 	if kind == &"RIFT_PORTAL":
+		var tm: Node = ArenaSessionBridge.al(ctx, "TurnManager")
+		var sm: Node = ArenaSessionBridge.al(ctx, "SaveManager")
+		ArenaSessionBridge.reset_combat_session(gs, tm, sm)
+		if gs != null:
+			gs.set("current_turn", 0)
+			gs.set("rift_floor", 1)
+			gs.set("move_used_this_turn", false)
+			var modals: Variant = gs.get("open_modals")
+			if modals is Array: (modals as Array).clear()
 		if banner != null:
 			banner.show_loot_drop("Archive Rift Portal", "Descending into Tactical Rift Floor 1...", &"EPIC", ["[PORTAL]"])
 		if ctx != null and ctx.is_inside_tree() and DisplayServer.get_name() != "headless":

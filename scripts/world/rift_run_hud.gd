@@ -1,11 +1,12 @@
 class_name RiftRunHud
 extends CanvasLayer
-## RiftRunHud — localized Rift floor banner & keyboard-only Archive Waypoint choice modal (P2-T4).
+## RiftRunHud — localized Rift floor banner & keyboard-only Archive Waypoint choice modal (P2-T4 / v3.1).
 
 signal waypoint_choice_confirmed(option_index: int)
 
 const WAYPOINT_MODAL_ID: StringName = &"waypoint_choice"
 
+var _banner_panel: PanelContainer = null
 var _lbl_floor: Label = null
 var _lbl_mods: Label = null
 var _lbl_status: Label = null
@@ -20,11 +21,13 @@ var _wp_open: bool = false
 var _selected_option: int = 0
 var _ui_built: bool = false
 
-
 func _ready() -> void:
 	layer = 18
 	_ensure_ui()
 
+func get_banner_panel() -> PanelContainer:
+	_ensure_ui()
+	return _banner_panel
 
 func refresh_banner(floor_data: Dictionary, pending_count: int, banked_count: int, status_text: String = "") -> void:
 	_ensure_ui()
@@ -55,11 +58,13 @@ func refresh_banner(floor_data: Dictionary, pending_count: int, banked_count: in
 
 	if not status_text.is_empty():
 		_lbl_status.text = status_text
+		_lbl_status.visible = true
 	elif bool(floor_data.get("is_waypoint_floor", false)):
 		_lbl_status.text = ArenaSessionBridge.t(self, &"WAYPOINT_FLOOR_HINT", {"floor": floor_idx})
+		_lbl_status.visible = true
 	else:
-		_lbl_status.text = ArenaSessionBridge.t(self, &"RIFT_CONTROLS_HINT")
-
+		_lbl_status.text = ""
+		_lbl_status.visible = false
 
 func open_waypoint_modal(floor_idx: int, pending_count: int, next_tier: int) -> void:
 	_ensure_ui()
@@ -81,7 +86,6 @@ func open_waypoint_modal(floor_idx: int, pending_count: int, next_tier: int) -> 
 	_focus_guard.set_active_focus_root(_wp_card, _btn_extract)
 	_refresh_waypoint_button_visuals()
 
-
 func close_waypoint_modal() -> void:
 	_wp_open = false
 	if _wp_backdrop != null:
@@ -92,14 +96,11 @@ func close_waypoint_modal() -> void:
 	if gs != null:
 		gs.call("pop_modal", WAYPOINT_MODAL_ID)
 
-
 func is_waypoint_open() -> bool:
 	return _wp_open
 
-
 func get_selected_option() -> int:
 	return _selected_option
-
 
 func step_selection(delta: int) -> void:
 	if not _wp_open:
@@ -109,14 +110,12 @@ func step_selection(delta: int) -> void:
 	_focus_guard.set_active_focus_root(_wp_card, target)
 	_refresh_waypoint_button_visuals()
 
-
 func confirm_selection() -> void:
 	if not _wp_open:
 		return
 	var chosen: int = _selected_option
 	close_waypoint_modal()
 	waypoint_choice_confirmed.emit(chosen)
-
 
 func _ensure_ui() -> void:
 	if _ui_built:
@@ -125,24 +124,26 @@ func _ensure_ui() -> void:
 	_build_banner()
 	_build_waypoint_modal()
 
-
 func _build_banner() -> void:
-	var panel: PanelContainer = PanelContainer.new()
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	panel.position = Vector2(0.0, 12.0)
-	panel.add_theme_stylebox_override("panel", _make_style(Color(0.09, 0.08, 0.14, 0.88), Color(0.76, 0.62, 0.38, 0.80), 1))
-	add_child(panel)
+	_banner_panel = PanelContainer.new()
+	_banner_panel.name = "RiftFloorBannerPanel"
+	_banner_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_banner_panel.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	_banner_panel.offset_left = 320.0
+	_banner_panel.offset_right = -320.0
+	_banner_panel.offset_top = 132.0
+	_banner_panel.custom_minimum_size = Vector2(480.0, 0.0)
+	_banner_panel.add_theme_stylebox_override("panel", _make_style(Color(0.09, 0.08, 0.14, 0.88), Color(0.76, 0.62, 0.38, 0.80), 1, 8.0))
+	add_child(_banner_panel)
 
 	var vbox: VBoxContainer = VBoxContainer.new()
 	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vbox.add_theme_constant_override("separation", 3)
-	panel.add_child(vbox)
-	_lbl_floor = _make_label(vbox, 14, Color(0.98, 0.90, 0.66))
-	_lbl_mods = _make_label(vbox, 12, Color(0.82, 0.90, 0.94))
+	vbox.add_theme_constant_override("separation", 2)
+	_banner_panel.add_child(vbox)
+	_lbl_floor = _make_label(vbox, 13, Color(0.98, 0.90, 0.66))
+	_lbl_mods = _make_label(vbox, 11, Color(0.82, 0.90, 0.94))
 	_lbl_status = _make_label(vbox, 12, Color(0.76, 0.92, 0.78))
-
+	_lbl_status.visible = false
 
 func _build_waypoint_modal() -> void:
 	add_to_group(&"gnol_modals")
@@ -164,8 +165,8 @@ func _build_waypoint_modal() -> void:
 	_wp_backdrop.add_child(center)
 
 	_wp_card = PanelContainer.new()
-	_wp_card.custom_minimum_size = Vector2(500.0, 0.0)
-	_wp_card.add_theme_stylebox_override("panel", _make_style(Color(0.11, 0.10, 0.16, 0.96), Color(0.86, 0.70, 0.42, 0.95), 2))
+	_wp_card.custom_minimum_size = Vector2(520.0, 0.0)
+	_wp_card.add_theme_stylebox_override("panel", _make_style(Color(0.11, 0.10, 0.16, 0.96), Color(0.86, 0.70, 0.42, 0.95), 2, 12.0))
 	center.add_child(_wp_card)
 
 	var vbox: VBoxContainer = VBoxContainer.new()
@@ -180,20 +181,17 @@ func _build_waypoint_modal() -> void:
 	_btn_descend.focus_entered.connect(_on_waypoint_button_focused.bind(1))
 	FocusGuard.wire_vertical_focus_loop([_btn_extract, _btn_descend])
 
-
 func _on_waypoint_button_focused(option_idx: int) -> void:
 	if not _wp_open:
 		return
 	_selected_option = clampi(option_idx, 0, 1)
 	_refresh_waypoint_button_visuals()
 
-
 func _on_waypoint_button_pressed(option_idx: int) -> void:
 	if not _wp_open:
 		return
 	_selected_option = clampi(option_idx, 0, 1)
 	confirm_selection()
-
 
 func _refresh_waypoint_button_visuals() -> void:
 	if _btn_extract == null or _btn_descend == null:
@@ -205,27 +203,25 @@ func _refresh_waypoint_button_visuals() -> void:
 		btns[i].add_theme_color_override("font_color", col)
 		btns[i].add_theme_color_override("font_focus_color", Color(1.0, 0.95, 0.65))
 
-
-func _make_style(bg: Color, border: Color, bw: int) -> StyleBoxFlat:
+func _make_style(bg: Color, border: Color, bw: int, pad: float = 12.0) -> StyleBoxFlat:
 	var s: StyleBoxFlat = StyleBoxFlat.new()
 	s.bg_color = bg
 	s.border_color = border
 	s.set_border_width_all(bw)
 	s.set_corner_radius_all(6)
-	s.set_content_margin_all(12.0)
+	s.set_content_margin_all(pad)
 	return s
-
 
 func _make_label(parent: Container, font_size: int, col: Color) -> Label:
 	var lbl: Label = Label.new()
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lbl.add_theme_font_size_override("font_size", font_size)
 	lbl.add_theme_color_override("font_color", col)
 	parent.add_child(lbl)
 	return lbl
-
 
 func _make_button(parent: Container, callback: Callable) -> Button:
 	var btn: Button = Button.new()

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "chronicles": [
+    {
+      "id": "lore_lantern_charter",
+      "chapter": "I · FOUNDING",
+      "title": "The Charter of the Lantern Guild",
+      "biome_id": "hideout",
+      "unlocked_by_default": true,
+      "discovery_hint": "Kept in every recruit's satchel upon joining the Guild.",
+      "body": "When the First Cartographers mapped the fractured reaches beyond the Valley, they swore one oath above all: never let a road go dark. The Lantern Guild was founded not to conquer the wilds, but to keep hearths lit, bridges mended, and forgotten relics catalogued before the Archive Rift could swallow them whole."
+    },
+    {
+      "id": "lore_great_archiving",
+      "chapter": "II · THE RIFT",
+      "title": "The Great Archiving",
+      "biome_id": "hideout",
+      "unlocked_by_default": true,
+      "discovery_hint": "Inscribed above the Archive Portal in the Guild Hall.",
+      "body": "Three centuries ago, the Grand Librarians tried to preserve every memory of the realm inside a single crystalline vault. The vault cracked under the weight of centuries, folding stone, water, fire, and frost into an endless shifting labyrinth: the Archive Rift. Every floor is a remembered room, replaying its final battle."
+    },
+    {
+      "id": "lore_mossy_guildlands",
+      "chapter": "III · REALM",
+      "title": "Chronicle of the Mossy Guildlands",
+      "biome_id": "mossy_guildlands",
+      "unlocked_by_default": false,
+      "discovery_hint": "Discover a Lore Stone or clear a floor in the Mossy Guildlands.",
+      "body": "Once the breadbasket of the Old Charter, the Mossy Guildlands are crossed by ancient flagstone causeways and ivy-wrapped watchtowers. Heartwood oaks still sprout along the ruined milestones, their amber sap prized by Guild runemakers for binding lantern wicks that never gutter in the rain."
+    },
+    {
+      "id": "lore_boss_moss_sovereign",
+      "chapter": "IV · GUARDIAN",
+      "title": "The Bramble-Crowned Sovereign",
+      "biome_id": "mossy_guildlands",
+      "unlocked_by_default": false,
+      "discovery_hint": "Discover a Lore Stone in the Mossy Guildlands or defeat its Biome Boss.",
+      "body": "Old wardens tell of a massive horned guardian that slept beneath the mossy crossroads until Rift resonance woke its roots. It does not hunt out of malice; it mistakes every armed traveler for the timber-barons who once burned the outer groves."
+    },
+    {
+      "id": "lore_sunken_aqueducts",
+      "chapter": "V · REALM",
+      "title": "Chronicle of the Sunken Aqueducts",
+      "biome_id": "sunken_aqueducts",
+      "unlocked_by_default": false,
+      "discovery_hint": "Discover a Lore Stone or clear a floor in the Sunken Aqueducts.",
+      "body": "Built to carry glacial meltwater to seven hilltop cities, the great arches sank slowly into a turquoise basin when the valley floor shifted. Today, cyan lantern-buoys drift through the flooded colonnades, and silt-iron ingots still gleam beneath the cascading sluice-gates."
+    },
+    {
+      "id": "lore_boss_aqueduct_warden",
+      "chapter": "VI · GUARDIAN",
+      "title": "The Tidemender Automaton",
+      "biome_id": "sunken_aqueducts",
+      "unlocked_by_default": false,
+      "discovery_hint": "Discover a Lore Stone in the Sunken Aqueducts or defeat its Biome Boss.",
+      "body": "Forged from bronze and storm-conduit coils, the Tidemender was designed to regulate floodgates with arcs of harmless static. Centuries of mineral buildup turned its calibration surges into crackling lightning cascades that leap across every puddle in the chamber."
+    },
+    {
+      "id": "lore_ember_basalt_ruins",
+      "chapter": "VII · REALM",
+      "title": "Chronicle of the Ember Basalt Ruins",
+      "biome_id": "ember_basalt_ruins",
+      "unlocked_by_default": false,
+      "discovery_hint": "Discover a Lore Stone or clear a floor in the Ember Basalt Ruins.",
+      "body": "Along the volcanic rift-line stand the soot-blackened forge bridges of the Basalt Smiths. Even abandoned, their obsidian crucibles still radiate a steady kiln-heat, turning spilled lamp-oil into roaring curtains of flame at the slightest spark."
+    },
+    {
+      "id": "lore_boss_ember_colossus",
+      "chapter": "VIII · GUARDIAN",
+      "title": "The Kiln-Heart Colossus",
+      "biome_id": "ember_basalt_ruins",
+      "unlocked_by_default": false,
+      "discovery_hint": "Discover a Lore Stone in the Ember Basalt Ruins or defeat its Biome Boss.",
+      "body": "When the last furnace-master departed, the central smelter refused to cool. Slag and basalt fused around its molten core, giving birth to a towering sentinel that patrols the broken bridge arches, hurling mortar embers at anyone who steps too close to the forge."
+    },
+    {
+      "id": "lore_frostglass_conservatory",
+      "chapter": "IX · REALM",
+      "title": "Chronicle of the Frostglass Conservatory",
+      "biome_id": "frostglass_conservatory",
+      "unlocked_by_default": false,
+      "discovery_hint": "Discover a Lore Stone or clear a floor in the Frostglass Conservatory.",
+      "body": "High above the timberline, royal botanists raised cathedral domes of star-spun glass to shelter rare alpine blooms beneath the aurora. When the heating pipes froze solid, the greenhouses became silent crystal labyrinths where every footstep slides across mirror-smooth sheet ice."
+    },
+    {
+      "id": "lore_boss_frost_matriarch",
+      "chapter": "X · GUARDIAN",
+      "title": "The Prism Matriarch",
+      "biome_id": "frostglass_conservatory",
+      "unlocked_by_default": false,
+      "discovery_hint": "Discover a Lore Stone in the Frostglass Conservatory or defeat its Biome Boss.",
+      "body": "Refracting the northern aurora through a hundred shattered panes, the Prism Matriarch guards the innermost seed-vault. Scholars say her crystalline chimes can freeze a rushing brook in a single heartbeat — yet shatter cleanly when slammed against a stone pillar."
+    },
+    {
+      "id": "lore_hollow_archivist",
+      "chapter": "XI · FORBIDDEN",
+      "title": "Whispers of the Hollow Archivist",
+      "biome_id": "rift_secret",
+      "unlocked_by_default": false,
+      "discovery_hint": "Discover ancient Lore Stones or summon the Hollow Archivist.",
+      "body": "At the bottom of the Rift sits the First Librarian who refused to leave the vault when it fractured. Robed in drifting parchment and pale lantern-fire, the Hollow Archivist still grades every intruder's footwork, waiting for a successor worthy of sealing the cracked index forever."
+    },
+    {
+      "id": "lore_last_oath",
+      "chapter": "XII · EPILOGUE",
+      "title": "The Last Lantern-Keeper's Oath",
+      "biome_id": "hideout",
+      "unlocked_by_default": false,
+      "discovery_hint": "Unlock at least 6 other Guild Chronicles to reveal this final entry.",
+      "body": "A guild is not its walls, nor its vaults of gold, nor the trophies hung beside the hearth. It is the warm light you carry back from the edge of the map so the next traveler knows the way home. Keep the lantern trimmed, Archivist — the frontier is wider than we ever dreamed."
+    }
+  ]
+}

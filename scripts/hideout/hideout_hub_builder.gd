@@ -1,6 +1,6 @@
 class_name HideoutHubBuilder
 extends RefCounted
-## HideoutHubBuilder — spawns the v2 Guild Hub Archive Portal & quickbar (keeps personal_hideout.gd <= 250 lines).
+## HideoutHubBuilder — spawns the v2/v3.1 Guild Hub Archive Portal & quickbar (keeps personal_hideout.gd <= 250 lines).
 
 
 static func ensure_archive_portal(props_root: Node3D, room_width: int) -> void:
@@ -44,7 +44,7 @@ static func build_hub_quickbar(parent: Node) -> CanvasLayer:
 	panel.add_theme_stylebox_override("panel", st)
 	bar.add_child(panel)
 	var lbl: Label = Label.new()
-	lbl.text = "HUB: [C] Craft  [U] Bundles  [M] Farm  [F] Fish  [T] NPCs  [N] Bestiary  [B] Build  [G] World  [R] Rift"
+	lbl.text = "HUB: [C] Craft  [U] Bundles  [M] Farm  [F] Fish  [T] NPCs  [L] Lore  [N] Bestiary  [B] Build  [G] World  [R] Rift"
 	lbl.add_theme_font_size_override("font_size", 12)
 	lbl.add_theme_color_override("font_color", Color(0.96, 0.88, 0.66))
 	panel.add_child(lbl)

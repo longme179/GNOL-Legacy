@@ -1,10 +1,9 @@
 class_name OverworldExpedition
 extends Node3D
-## OverworldExpedition — keyboard-only 3D overworld expedition scene controller (P2-T3).
+## OverworldExpedition — keyboard-only 3D overworld expedition scene controller (P2-T3 / v3.1).
 
 const HOP_DURATION: float = 0.08
 const HOP_HEIGHT: float = 0.08
-
 const PLAYER_ACTOR_ID: StringName = &"player"
 
 var _streamer: ChunkStreamer3D = null
@@ -28,6 +27,7 @@ var _loot_banner: LootCelebrationBanner = null
 var _res_nodes: OverworldResourceNodes = null
 var _fishing: FishingMinigameModal = null
 var _dialogue: RpgDialogueModal = null
+var _lore_modal: LoreCodexModal = null
 
 
 func _ready() -> void:
@@ -40,12 +40,11 @@ func _ready() -> void:
 	_fill_light = get_node_or_null("HearthFillLight") as OmniLight3D
 	_dust_motes = BiomeLightingDirector.ensure_dust_motes(self, Vector3(16.0, 1.5, 16.0))
 	_build_expedition_banner()
-	_poi_interactor = OverworldPoiInteractor.new()
-	_poi_interactor.name = "OverworldPoiInteractor"
-	add_child(_poi_interactor)
+	_poi_interactor = OverworldPoiInteractor.new(); _poi_interactor.name = "OverworldPoiInteractor"; add_child(_poi_interactor)
 	_loot_banner = LootCelebrationBanner.ensure_in_scene(self)
 	_res_nodes = OverworldResourceNodes.new(); _res_nodes.name = "OverworldResourceNodes"; add_child(_res_nodes)
 	_fishing = FishingMinigameModal.new(); add_child(_fishing); _dialogue = RpgDialogueModal.new(); add_child(_dialogue)
+	_lore_modal = LoreCodexModal.new(); _lore_modal.name = "LoreCodexModal"; add_child(_lore_modal)
 
 	if not InputMap.has_action(&"move_north"):
 		ArenaSessionBridge.register_fallback_input_map(&"STANDARD_WASD")
@@ -61,8 +60,7 @@ func _ready() -> void:
 
 func reset_expedition(seed_text: String = "", preserve_state: bool = false) -> void:
 	var use_seed: String = seed_text if not seed_text.is_empty() else OverworldGenerator.DEFAULT_RUN_SEED
-	_registry = ResourceRegistry.new()
-	_registry.load_all()
+	_registry = ResourceRegistry.new(); _registry.load_all()
 	var gs: Node = ArenaSessionBridge.al(self, "GameState")
 	var sm: Node = ArenaSessionBridge.al(self, "SaveManager")
 	if sm != null: sm.set("restored_from_disk", false)
@@ -70,8 +68,7 @@ func reset_expedition(seed_text: String = "", preserve_state: bool = false) -> v
 	if preserve_state and gs != null:
 		_player_world_cell = gs.get("player_cell") as Vector2i
 		_player_facing = gs.get("player_facing") as Vector2i
-		if _paper_doll != null and _paper_doll.has_method("apply_facing"):
-			_paper_doll.call("apply_facing", _player_facing)
+		if _paper_doll != null and _paper_doll.has_method("apply_facing"): _paper_doll.call("apply_facing", _player_facing)
 	else:
 		_player_world_cell = OverworldGenerator.START_LOCAL_CELL
 		_player_facing = GridCoords.DIR_SOUTH
@@ -87,51 +84,33 @@ func reset_expedition(seed_text: String = "", preserve_state: bool = false) -> v
 		_streamer.configure(use_seed, _registry)
 		var chunk_data: Dictionary = _streamer.stream_around_world_cell(_player_world_cell)
 		BiomeLightingDirector.apply_biome_palette(_world_env, _dir_light, _fill_light, chunk_data.get("biome_def", {}) as Dictionary, _dust_motes)
-		if _poi_interactor != null:
-			_poi_interactor.sync_for_chunk(use_seed, chunk_data, gs)
+		if _poi_interactor != null: _poi_interactor.sync_for_chunk(use_seed, chunk_data, gs)
 		if _res_nodes != null: _res_nodes.sync_for_chunk(use_seed, chunk_data, gs)
 
-	if _player_actor != null:
-		_player_actor.position = GridCoords.cell_to_world(_player_world_cell, 0.0)
-	if _fill_light != null:
-		_fill_light.position = GridCoords.cell_to_world(_player_world_cell, 2.4)
-	if _dust_motes != null:
-		_dust_motes.position = GridCoords.cell_to_world(_player_world_cell, 1.5)
-	if _camera_rig != null and _camera_rig.has_method("snap_to_target"):
-		_camera_rig.call("snap_to_target")
+	if _player_actor != null: _player_actor.position = GridCoords.cell_to_world(_player_world_cell, 0.0)
+	if _fill_light != null: _fill_light.position = GridCoords.cell_to_world(_player_world_cell, 2.4)
+	if _dust_motes != null: _dust_motes.position = GridCoords.cell_to_world(_player_world_cell, 1.5)
+	if _camera_rig != null and _camera_rig.has_method("snap_to_target"): _camera_rig.call("snap_to_target")
 	_refresh_banner("")
 
 
-func get_player_world_cell() -> Vector2i:
-	return _player_world_cell
-
-
-func get_active_chunk_coord() -> Vector2i:
-	return _streamer.active_chunk_coord if _streamer != null else Vector2i.ZERO
-
-
+func get_player_world_cell() -> Vector2i: return _player_world_cell
+func get_active_chunk_coord() -> Vector2i: return _streamer.active_chunk_coord if _streamer != null else Vector2i.ZERO
 func get_active_biome_id() -> StringName:
-	if _streamer == null:
-		return &"mossy_guildlands"
-	var data: Dictionary = _streamer.get_active_chunk_data()
-	return data.get("biome_id", &"mossy_guildlands") as StringName
+	if _streamer == null: return &"mossy_guildlands"
+	return _streamer.get_active_chunk_data().get("biome_id", &"mossy_guildlands") as StringName
 
 
 func step_direction(step: Vector2i) -> bool:
-	if step == Vector2i.ZERO or _streamer == null:
-		return false
+	if step == Vector2i.ZERO or _streamer == null: return false
 	_player_facing = step
-	if _paper_doll != null and _paper_doll.has_method("apply_facing"):
-		_paper_doll.call("apply_facing", step)
+	if _paper_doll != null and _paper_doll.has_method("apply_facing"): _paper_doll.call("apply_facing", step)
 
 	var target_cell: Vector2i = _player_world_cell + step
 	if not _streamer.is_world_cell_walkable(target_cell):
 		var blocked_tile: TileState = _streamer.get_tile_at_world_cell(target_cell)
-		var tile_key: StringName = &"TILE_STONE_FLOOR"
-		if blocked_tile != null:
-			tile_key = StringName("TILE_" + String(blocked_tile.base_terrain).to_upper())
-		var tile_label: String = ArenaSessionBridge.t(self, tile_key)
-		_refresh_banner(ArenaSessionBridge.t(self, &"WORLD_BLOCKED_HINT", {"tile": tile_label}))
+		var tile_key: StringName = StringName("TILE_" + String(blocked_tile.base_terrain).to_upper()) if blocked_tile != null else &"TILE_STONE_FLOOR"
+		_refresh_banner(ArenaSessionBridge.t(self, &"WORLD_BLOCKED_HINT", {"tile": ArenaSessionBridge.t(self, tile_key)}))
 		return false
 
 	var prev_cell: Vector2i = _player_world_cell
@@ -158,15 +137,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		var nres: Dictionary = _res_nodes.try_interact(_player_world_cell, gs, _loot_banner, _dialogue) if _res_nodes != null else {}
 		if bool(nres.get("handled", false)):
 			_refresh_banner(str(nres.get("message", ""))); ArenaSessionBridge.mark_handled(self); return
-	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo and ((event as InputEventKey).keycode == KEY_H or (event as InputEventKey).keycode == KEY_F):
-		if (event as InputEventKey).keycode == KEY_F and _fishing != null:
+	var step: Vector2i = ArenaSessionBridge.read_cardinal_step(self, event)
+	if step != Vector2i.ZERO: ArenaSessionBridge.mark_handled(self); step_direction(step); return
+	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:
+		var kc: int = (event as InputEventKey).keycode
+		if kc == KEY_F and _fishing != null:
 			_fishing.open_fishing(String(get_active_biome_id())); ArenaSessionBridge.mark_handled(self); return
-		if (event as InputEventKey).keycode == KEY_H:
+		if kc == KEY_L and _lore_modal != null:
+			_lore_modal.open_modal(); ArenaSessionBridge.mark_handled(self); return
+		if kc == KEY_H:
 			ArenaSessionBridge.mark_handled(self)
 			if is_inside_tree() and DisplayServer.get_name() != "headless": get_tree().change_scene_to_file("res://scenes/main/personal_hideout.tscn")
 			return
-	var step: Vector2i = ArenaSessionBridge.read_cardinal_step(self, event)
-	if step != Vector2i.ZERO: ArenaSessionBridge.mark_handled(self); step_direction(step)
+
 
 func _commit_world_turn(action_type: StringName, to_cell: Vector2i, facing: Vector2i) -> void:
 	var tm: Node = ArenaSessionBridge.al(self, "TurnManager")
@@ -174,40 +157,35 @@ func _commit_world_turn(action_type: StringName, to_cell: Vector2i, facing: Vect
 
 
 func _animate_player_step(from_cell: Vector2i, to_cell: Vector2i) -> void:
-	if _player_actor == null:
-		return
+	if _player_actor == null: return
 	var to_world: Vector3 = GridCoords.cell_to_world(to_cell, 0.0)
-	if _move_tween != null and _move_tween.is_valid():
-		_move_tween.kill()
-	if not is_inside_tree():
-		_player_actor.position = to_world
-		return
+	if _move_tween != null and _move_tween.is_valid(): _move_tween.kill()
+	if not is_inside_tree(): _player_actor.position = to_world; return
 	var from_world: Vector3 = GridCoords.cell_to_world(from_cell, 0.0)
 	var mid_world: Vector3 = from_world.lerp(to_world, 0.5) + Vector3(0.0, HOP_HEIGHT, 0.0)
 	_move_tween = create_tween()
 	_move_tween.tween_property(_player_actor, "position", mid_world, HOP_DURATION * 0.5)
 	_move_tween.tween_property(_player_actor, "position", to_world, HOP_DURATION * 0.5)
-	if _fill_light != null:
-		_fill_light.position = Vector3(to_world.x, 2.4, to_world.z)
-	if _dust_motes != null:
-		_dust_motes.position = Vector3(to_world.x, 1.5, to_world.z)
+	if _fill_light != null: _fill_light.position = Vector3(to_world.x, 2.4, to_world.z)
+	if _dust_motes != null: _dust_motes.position = Vector3(to_world.x, 1.5, to_world.z)
 
 
 func _on_chunk_loaded(_chunk_coord: Vector2i, _biome_id: StringName) -> void:
 	if _streamer != null:
 		var chunk_data: Dictionary = _streamer.get_active_chunk_data()
 		BiomeLightingDirector.apply_biome_palette(_world_env, _dir_light, _fill_light, chunk_data.get("biome_def", {}) as Dictionary, _dust_motes)
-		if _poi_interactor != null:
-			_poi_interactor.sync_for_chunk(_streamer.run_seed, chunk_data, ArenaSessionBridge.al(self, "GameState"))
+		if _poi_interactor != null: _poi_interactor.sync_for_chunk(_streamer.run_seed, chunk_data, ArenaSessionBridge.al(self, "GameState"))
 		if _res_nodes != null: _res_nodes.sync_for_chunk(_streamer.run_seed, chunk_data, ArenaSessionBridge.al(self, "GameState"))
 
 
 func _build_expedition_banner() -> void:
 	var layer: CanvasLayer = CanvasLayer.new(); layer.name = "ExpeditionBanner"; layer.layer = 12; add_child(layer)
 	var panel: PanelContainer = PanelContainer.new(); panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.set_anchors_preset(Control.PRESET_CENTER_TOP); panel.grow_horizontal = Control.GROW_DIRECTION_BOTH; panel.position = Vector2(0.0, 14.0)
-	var style: StyleBoxFlat = StyleBoxFlat.new(); style.bg_color = Color(0.09, 0.08, 0.13, 0.85)
-	style.border_color = Color(0.76, 0.62, 0.38, 0.78); style.set_border_width_all(1); style.set_corner_radius_all(6); style.set_content_margin_all(10.0)
+	panel.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	panel.offset_left = 300.0; panel.offset_right = -300.0; panel.offset_top = 12.0
+	panel.custom_minimum_size = Vector2(480.0, 0.0)
+	var style: StyleBoxFlat = StyleBoxFlat.new(); style.bg_color = Color(0.09, 0.08, 0.13, 0.86)
+	style.border_color = Color(0.76, 0.62, 0.38, 0.80); style.set_border_width_all(1); style.set_corner_radius_all(6); style.set_content_margin_all(10.0)
 	panel.add_theme_stylebox_override("panel", style); layer.add_child(panel)
 	var vbox: VBoxContainer = VBoxContainer.new(); vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vbox.add_theme_constant_override("separation", 3); panel.add_child(vbox)
@@ -216,9 +194,11 @@ func _build_expedition_banner() -> void:
 	_lbl_poi = _make_banner_label(vbox, 13, Color(0.76, 0.90, 0.78))
 	_lbl_status = _make_banner_label(vbox, 12, Color(0.95, 0.76, 0.62))
 
+
 func _make_banner_label(parent: Container, font_size: int, col: Color) -> Label:
 	var lbl: Label = Label.new(); lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE; lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.add_theme_font_size_override("font_size", font_size); lbl.add_theme_color_override("font_color", col); parent.add_child(lbl); return lbl
+
 
 func _refresh_banner(status_msg: String) -> void:
 	if _lbl_biome == null or _streamer == null: return
@@ -239,6 +219,7 @@ func _refresh_banner(status_msg: String) -> void:
 		poi_label = ArenaSessionBridge.t(self, StringName(str(chosen_poi.get("i18n_name_key", "WORLD_POI_NONE"))))
 	_lbl_poi.text = ArenaSessionBridge.t(self, &"WORLD_POI_LABEL", {"poi": poi_label})
 	var near_hint: String = _poi_interactor.get_nearby_prompt(_player_world_cell) if _poi_interactor != null else ""
+	if near_hint.is_empty() and _res_nodes != null: near_hint = _res_nodes.get_nearby_hint(_player_world_cell)
 	if not status_msg.is_empty(): _lbl_status.text = status_msg
-	elif not near_hint.is_empty(): _lbl_status.text = near_hint + "  |  [H] Return to Hideout"
-	else: _lbl_status.text = ArenaSessionBridge.t(self, &"WORLD_CONTROLS_HINT") + "  |  [Enter] Interact  |  [H] Hideout"
+	elif not near_hint.is_empty(): _lbl_status.text = near_hint + "  |  [L] Lore  |  [H] Hideout"
+	else: _lbl_status.text = "[WASD] Move  |  [Enter] Interact  |  [F] Fish  |  [L] Lore  |  [H] Hideout"

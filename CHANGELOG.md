@@ -2,6 +2,14 @@
 
 All notable changes to **GNOL Legacy** are documented in this file.
 
+## [3.1.0] - 2026-12-14
+
+### Panoramic HD-2D Sky Backdrops, Continuous Tactical Movement, Bigger Overworld & Guild Lore Codex
+- **5 Painted Panoramic HD-2D Sky Backdrops (`1024x512`)**: Added `bg_mossy_guildlands.png`, `bg_sunken_aqueducts.png`, `bg_ember_basalt_ruins.png`, `bg_frostglass_conservatory.png`, and `bg_guild_hideout_dusk.png` wired into `BiomeLightingDirector` (`PanoramaSkyMaterial` while preserving `TONE_MAPPER_FILMIC` & `SHADOW_ORTHOGONAL`).
+- **Tactical Combat Movement & HUD Layout Fixes**: Fixed Step-2 movement in `TurnManager` (no longer stalls after free step 1 — commits a full-turn move cleanly) and fixed `RiftRunHud` banner width (`>= 480px`) & docking (`offset_top >= 120`) below `ArenaCombatHUD`.
+- **Expanded Seamless 3×3 Overworld Streaming**: Upgraded `ChunkStreamer3D` & `OverworldGenerator` to render a full 3×3 chunk neighborhood (`96×96` tiles) with walkable stone causeway gates.
+- **Guild Lore Codex (`data/world/guild_lore_codex.json`)**: Added 12 discoverable Guild Chronicles (`GuildLoreCodex`, `LoreCodexModal`), 2 starter chronicles unlocked by default, Overworld Lore Stone discoveries (`+10` Archive Shards), and `scripts/tests/test_v3_1_bugfix_lore_world.gd`.
+
 ## [3.0.0] - 2026-12-14
 
 ### "The Living Guild & Sandbox Frontier" (4-Pillar Expansion)

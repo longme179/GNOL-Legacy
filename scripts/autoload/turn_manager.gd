@@ -166,9 +166,7 @@ func _in_tactical_combat() -> bool:
 
 
 func _commit_tactical_turn(action_type: StringName, payload: Dictionary) -> void:
-	if action_type == ACTION_MOVE and not bool(payload.get("commit_full_turn", false)):
-		if move_used_this_turn:
-			return
+	if action_type == ACTION_MOVE and not bool(payload.get("commit_full_turn", false)) and not move_used_this_turn:
 		var prev_cell: Vector2i = GameState.player_cell
 		if active_pipeline.apply_player_free_move(payload):
 			move_used_this_turn = true

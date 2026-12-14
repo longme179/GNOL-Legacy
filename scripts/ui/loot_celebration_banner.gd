@@ -1,6 +1,6 @@
 class_name LootCelebrationBanner
 extends CanvasLayer
-## LootCelebrationBanner — Terraria/Soul Knight-inspired juicy loot & rare-drop toast banner (v2.0).
+## LootCelebrationBanner — Terraria/Soul Knight-inspired juicy loot & rare-drop toast banner (v2.0 / v3.1).
 
 const RARITY_COLORS: Dictionary = {
 	&"COMMON": Color(0.92, 0.90, 0.84),
@@ -44,7 +44,10 @@ func _build_ui() -> void:
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_panel.position = Vector2(0.0, 112.0)
+	_panel.offset_left = -220.0
+	_panel.offset_right = 220.0
+	_panel.offset_top = 198.0
+	_panel.custom_minimum_size = Vector2(440.0, 0.0)
 	_panel.visible = false
 
 	_style = StyleBoxFlat.new()

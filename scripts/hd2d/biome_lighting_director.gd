@@ -3,6 +3,16 @@ extends Node
 ## BiomeLightingDirector — unified gl_compatibility & Godot 4.3+ safe HD-2D lighting and dust mote manager (P4-T2).
 
 const DUST_MOTES_SCENE_PATH: String = "res://scenes/vfx/cozy_dust_motes.tscn"
+const BIOME_SKY_PATHS: Dictionary = {
+	&"mossy_guildlands": "res://assets/backgrounds/bg_mossy_guildlands.png",
+	&"sunken_aqueducts": "res://assets/backgrounds/bg_sunken_aqueducts.png",
+	&"ember_basalt_ruins": "res://assets/backgrounds/bg_ember_basalt_ruins.png",
+	&"frostglass_conservatory": "res://assets/backgrounds/bg_frostglass_conservatory.png",
+	&"guild_library": "res://assets/backgrounds/bg_guild_hideout_dusk.png",
+	&"dusk": "res://assets/backgrounds/bg_guild_hideout_dusk.png",
+	&"dawn": "res://assets/backgrounds/bg_mossy_guildlands.png",
+	&"night": "res://assets/backgrounds/bg_frostglass_conservatory.png",
+}
 const PRESET_ALIASES: Dictionary = {
 	&"forest": &"mossy_guildlands",
 	&"crypt": &"sunken_aqueducts",
@@ -60,6 +70,26 @@ static func enforce_compat_environment(env: Environment) -> void:
 	env.fog_enabled = false
 
 
+static func get_biome_sky_path(biome_id: String) -> String:
+	var canonical: StringName = PRESET_ALIASES.get(StringName(biome_id), StringName(biome_id)) as StringName
+	return str(BIOME_SKY_PATHS.get(canonical, ""))
+
+
+static func _apply_sky_backdrop(env: Environment, sky_path: String, energy: float = 0.90) -> void:
+	if env == null or sky_path.is_empty() or not ResourceLoader.exists(sky_path):
+		return
+	var tex: Texture2D = load(sky_path) as Texture2D
+	if tex == null:
+		return
+	var sky_mat: PanoramaSkyMaterial = PanoramaSkyMaterial.new()
+	sky_mat.panorama = tex
+	sky_mat.energy_multiplier = energy
+	var sky: Sky = Sky.new()
+	sky.sky_material = sky_mat
+	env.sky = sky
+	env.background_mode = Environment.BG_SKY
+
+
 static func apply_biome_palette(
 	world_env: WorldEnvironment,
 	dir_light: DirectionalLight3D,
@@ -67,11 +97,13 @@ static func apply_biome_palette(
 	biome_def: Dictionary,
 	dust_motes: Node = null
 ) -> void:
+	var bid_str: String = str(biome_def.get("id", "arena_tactical"))
 	var pal: Dictionary = biome_def.get("ambient_palette", {}) as Dictionary
 	if pal.is_empty():
-		var bid: StringName = StringName(str(biome_def.get("id", "arena_tactical")))
-		pal = get_preset_palette(bid)
+		pal = get_preset_palette(StringName(bid_str))
 	apply_palette_dict(world_env, dir_light, fill_light, pal, dust_motes)
+	if world_env != null and world_env.environment != null:
+		_apply_sky_backdrop(world_env.environment, get_biome_sky_path(bid_str), 0.90)
 
 
 static func apply_palette_dict(
@@ -112,6 +144,8 @@ static func apply_preset(scene_root: Node3D, preset_id: StringName, registry: Re
 	var dust_motes: Node = scene_root.get_node_or_null("CozyDustMotes")
 	var pal: Dictionary = get_preset_palette(preset_id, registry)
 	apply_palette_dict(world_env, dir_light, fill_light, pal, dust_motes)
+	if world_env != null and world_env.environment != null:
+		_apply_sky_backdrop(world_env.environment, get_biome_sky_path(String(preset_id)), 0.88)
 
 
 static func apply_hideout_time_of_day(scene_root: Node3D, time_of_day: StringName = &"dusk") -> void:

@@ -1,6 +1,6 @@
 class_name OverworldGenerator
 extends RefCounted
-## OverworldGenerator — deterministic 32x32 FastNoiseLite + POI chunk generator (P2-T3).
+## OverworldGenerator — deterministic 32x32 FastNoiseLite + stone causeways + POI chunk generator (P2-T3 / v3.1).
 
 const CHUNK_SIZE: int = 32
 const GATE_MID: int = 16
@@ -43,7 +43,7 @@ func select_biome_for_chunk(run_seed: String, chunk_coord: Vector2i) -> StringNa
 	var biome_noise: FastNoiseLite = FastNoiseLite.new()
 	biome_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
 	biome_noise.fractal_type = FastNoiseLite.FRACTAL_NONE
-	biome_noise.frequency = 0.035
+	biome_noise.frequency = 0.025
 	biome_noise.seed = int(DeterministicRNG.fnv1a_32(run_seed + "::BIOME_MAP") & 0x7FFFFFFF)
 	var sample_x: float = float(chunk_coord.x * CHUNK_SIZE) + 16.5
 	var sample_z: float = float(chunk_coord.y * CHUNK_SIZE) + 16.5
@@ -70,7 +70,7 @@ func generate_chunk(run_seed: String, chunk_coord: Vector2i, forced_biome_id: St
 		Vector2i(0, GATE_MID),
 		Vector2i(CHUNK_SIZE - 1, GATE_MID),
 	]
-	_clear_gate_lanes(grid, edge_gates)
+	_carve_ancient_roads(grid, edge_gates)
 
 	var stitch_result: Dictionary = PoiStitcher.stitch_chunk_pois(
 		grid,
@@ -113,7 +113,7 @@ func _populate_biome_terrain(
 	terrain_noise.fractal_type = FastNoiseLite.FRACTAL_FBM
 	terrain_noise.fractal_octaves = clampi(int(noise_cfg.get("octaves", 3)), 1, 6)
 	terrain_noise.fractal_lacunarity = float(noise_cfg.get("lacunarity", 2.0))
-	terrain_noise.frequency = float(noise_cfg.get("frequency", 0.09))
+	terrain_noise.frequency = float(noise_cfg.get("frequency", 0.08))
 	terrain_noise.seed = int(DeterministicRNG.fnv1a_32("%s::NOISE::%s" % [run_seed, String(biome_id)]) & 0x7FFFFFFF)
 
 	var detail_noise: FastNoiseLite = FastNoiseLite.new()
@@ -205,16 +205,23 @@ func _apply_tile_choice(grid: TacticalGrid, cell: Vector2i, tile_id: StringName)
 		grid.set_base_terrain(cell, tile_id)
 
 
-func _clear_gate_lanes(grid: TacticalGrid, edge_gates: Array[Vector2i]) -> void:
-	var clear_list: Array[Vector2i] = [START_LOCAL_CELL]
-	clear_list.append_array(edge_gates)
-	for cell: Vector2i in clear_list:
-		grid.set_base_terrain(cell, &"stone_floor")
-		grid.set_surface(cell, &"", -1)
-	for offset: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-		var around: Vector2i = START_LOCAL_CELL + offset
-		grid.set_base_terrain(around, &"stone_floor")
-		grid.set_surface(around, &"", -1)
+func _carve_ancient_roads(grid: TacticalGrid, edge_gates: Array[Vector2i]) -> void:
+	# Carve scenic 2-tile-wide ancient Guild stone causeways linking N/S/E/W gates across chunks!
+	for i: int in range(CHUNK_SIZE):
+		for cell: Vector2i in [Vector2i(GATE_MID, i), Vector2i(i, GATE_MID)]:
+			var cur: TileState = grid.get_tile(cell)
+			var road_tile: StringName = &"stone_bridge" if (cur != null and (cur.base_terrain == &"shallow_water" or cur.base_terrain == &"chasm_pit")) else &"stone_floor"
+			grid.set_base_terrain(cell, road_tile)
+			grid.set_surface(cell, &"", -1)
+	# Clear a welcoming 3x3 crossroads plaza at chunk center
+	for dz: int in range(-1, 2):
+		for dx: int in range(-1, 2):
+			var c: Vector2i = START_LOCAL_CELL + Vector2i(dx, dz)
+			grid.set_base_terrain(c, &"stone_floor")
+			grid.set_surface(c, &"", -1)
+	for gate: Vector2i in edge_gates:
+		grid.set_base_terrain(gate, &"stone_floor")
+		grid.set_surface(gate, &"", -1)
 
 
 func _compute_chunk_checksum(biome_id: StringName, grid: TacticalGrid, pois: Array) -> String:

@@ -1,8 +1,9 @@
 class_name OverworldResourceNodes
 extends Node3D
-## OverworldResourceNodes — Spawns harvestable Biome Resource Nodes & RPG Maker Mystery Events per chunk (v3.0).
+## OverworldResourceNodes — Spawns harvestable Biome Resource Nodes, RPG Maker Mystery Events & Lore Stones per chunk (v3.0 / v3.1).
 
 const PIXEL_SIZE: float = 0.03125
+const LORE_STONE_TEX: String = "res://assets/sprites/environment/env_mossy_obelisk.png"
 const BIOME_NODES: Dictionary = {
 	&"mossy_guildlands": {"tex": "res://assets/sprites/environment/node_heartwood_tree.png", "primary": "mat_heartwood", "rare": "mat_moss_stone"},
 	&"sunken_aqueducts": {"tex": "res://assets/sprites/environment/node_silt_iron.png", "primary": "mat_silt_iron", "rare": "mat_aqua_pearl"},
@@ -12,11 +13,12 @@ const BIOME_NODES: Dictionary = {
 
 var active_nodes: Array[Dictionary] = []
 var active_event: Dictionary = {}
+var active_lore_stone: Dictionary = {}
 
 
 func sync_for_chunk(run_seed: String, chunk_data: Dictionary, gs: Node) -> void:
 	for c: Node in get_children(): remove_child(c); c.queue_free()
-	active_nodes.clear(); active_event = {}
+	active_nodes.clear(); active_event = {}; active_lore_stone = {}
 	var grid: TacticalGrid = chunk_data.get("grid", null) as TacticalGrid
 	if grid == null: return
 	var cc: Vector2i = chunk_data.get("chunk_coord", Vector2i.ZERO) as Vector2i
@@ -42,6 +44,14 @@ func sync_for_chunk(run_seed: String, chunk_data: Dictionary, gs: Node) -> void:
 		var spr_e: Sprite3D = _spawn_spr("MysteryEvent", str(pick.get("portrait", cfg["tex"])), ev_cell)
 		active_event = {"event": pick, "world_cell": ev_cell, "node": spr_e, "resolved": false}
 
+	# Spawn 1 Ancient Guild Lore Stone per chunk along the western causeway approach
+	var lore_cell: Vector2i = Vector2i(base_wx + 12, base_wz + 15)
+	var spr_l: Sprite3D = _spawn_spr("LoreStone", LORE_STONE_TEX, lore_cell)
+	var glow: OmniLight3D = OmniLight3D.new()
+	glow.light_color = Color(0.95, 0.80, 0.42); glow.light_energy = 1.35; glow.omni_range = 3.6; glow.position = Vector3(0.0, 1.2, 0.2)
+	spr_l.add_child(glow)
+	active_lore_stone = {"world_cell": lore_cell, "biome_id": String(biome_id), "node": spr_l, "read": false}
+
 
 func get_nearby_hint(player_cell: Vector2i) -> String:
 	for n: Dictionary in active_nodes:
@@ -50,6 +60,9 @@ func get_nearby_hint(player_cell: Vector2i) -> String:
 	if not active_event.is_empty() and not bool(active_event.get("resolved", false)):
 		if GridCoords.manhattan_distance(player_cell, active_event["world_cell"] as Vector2i) <= 1:
 			return "[Enter] Investigate %s" % str((active_event["event"] as Dictionary).get("title", "Mystery Event"))
+	if not active_lore_stone.is_empty():
+		if GridCoords.manhattan_distance(player_cell, active_lore_stone["world_cell"] as Vector2i) <= 1:
+			return "[Enter] Read Ancient Lore Stone"
 	return ""
 
 
@@ -59,8 +72,7 @@ func try_interact(player_cell: Vector2i, gs: Node, banner: LootCelebrationBanner
 	for n: Dictionary in active_nodes:
 		if GridCoords.manhattan_distance(player_cell, n["world_cell"] as Vector2i) <= 1:
 			var yield_amt: int = int(meta.get("v3_tool_tier", 1)) if meta != null else 1
-			var p_id: String = str(n["primary"])
-			var r_id: String = str(n["rare"])
+			var p_id: String = str(n["primary"]); var r_id: String = str(n["rare"])
 			if meta != null:
 				GuildBagState.add_material(meta, p_id, yield_amt)
 				GuildBagState.add_material(meta, r_id, 1)
@@ -75,9 +87,17 @@ func try_interact(player_cell: Vector2i, gs: Node, banner: LootCelebrationBanner
 		if GridCoords.manhattan_distance(player_cell, active_event["world_cell"] as Vector2i) <= 1:
 			active_event["resolved"] = true
 			var ev: Dictionary = active_event["event"] as Dictionary
-			if dlg != null:
-				dlg.open_dialogue(ev, str(ev.get("portrait", "")), "")
+			if dlg != null: dlg.open_dialogue(ev, str(ev.get("portrait", "")), "")
 			return {"handled": true, "message": "Triggered %s!" % str(ev.get("title", "Mystery Event"))}
+
+	if not active_lore_stone.is_empty():
+		if GridCoords.manhattan_distance(player_cell, active_lore_stone["world_cell"] as Vector2i) <= 1:
+			active_lore_stone["read"] = true
+			var res: Dictionary = GuildLoreCodex.discover_next_lore_stone(meta, str(active_lore_stone.get("biome_id", "mossy_guildlands")))
+			var title: String = str(res.get("title", "Guild Chronicle"))
+			var sub: String = "+10 Archive Shards  |  +15 Fame  |  Press [L] to read" if bool(res.get("newly_unlocked", false)) else "Press [L] to open Guild Lore Codex"
+			if banner != null: banner.show_loot_drop(title, sub, &"EPIC", ["[LORE STONE]"])
+			return {"handled": true, "message": "Lore Stone: %s — Press [L] to open Codex" % title, "lore": res}
 	return {"handled": false}
 
 
