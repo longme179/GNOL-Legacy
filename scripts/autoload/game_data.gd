@@ -6,6 +6,7 @@ const RECIPES_PATH: String = "res://data/v4/recipes_v4.json"
 const ENTITIES_PATH: String = "res://data/v4/entities_v4.json"
 const WORLD_PATH: String = "res://data/v4/world_v4.json"
 const PROGRESSION_PATH: String = "res://data/v4/progression_v4.json"
+const QUESTS_PATH: String = "res://data/v4/quests_v4.json"
 const COSMETICS_PATH: String = "res://data/cosmetics/cosmetics_catalog.json"
 const DYES_PATH: String = "res://data/cosmetics/dye_palettes.json"
 
@@ -23,6 +24,7 @@ var cosmetics_by_id: Dictionary = {}
 var dye_palettes_by_id: Dictionary = {}
 var dye_order: Array[String] = []
 var progression_data: Dictionary = {}
+var quests_data: Dictionary = {}
 var _icon_cache: Dictionary = {}
 
 
@@ -95,6 +97,7 @@ func load_all() -> void:
 			dye_palettes_by_id[did] = dp
 			dye_order.append(did)
 	progression_data = _read_json_dict(PROGRESSION_PATH)
+	quests_data = _read_json_dict(QUESTS_PATH)
 
 
 func get_item(item_id: String) -> Dictionary:
@@ -130,6 +133,10 @@ func get_dye(dye_id: String) -> Dictionary:
 
 func get_progression_data() -> Dictionary:
 	return progression_data
+
+
+func get_quests_data() -> Dictionary:
+	return quests_data
 
 
 func _read_json_dict(path: String) -> Dictionary:

@@ -68,7 +68,7 @@ func _refresh_inventory_grid() -> void:
 		btn.add_theme_stylebox_override("hover", sb_h)
 		if not iid.is_empty() and qty > 0:
 			var def: Dictionary = gd.call("get_item", iid) as Dictionary if gd != null else {}
-			var nm: String = str(def.get("name", iid))
+			var nm: String = ReforgeTinkerSystem.format_item_name(def, str(sl.get("prefix", "")))
 			btn.tooltip_text = "%s (x%d)\nLeft-Click: Equip or Swap with Hotbar" % [nm, qty]
 			var tr: TextureRect = TextureRect.new()
 			tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -130,9 +130,10 @@ func _refresh_equipment() -> void:
 	var acc_str: String = ", ".join(acc_names) if not acc_names.is_empty() else "None"
 	var dye_id: String = _paper_doll.active_dye_id if _paper_doll != null else "dye_guild_classic"
 	var dye_lbl: String = dye_id.replace("dye_", "").replace("_", " ").capitalize()
-	_lbl_equip.text = "Head: %s | Body: %s | Legs: %s\nAccessories: %s\nBonuses: +%d DEF  +%d HP  +%d MP  +%d DMG  |  Dye: %s" % [
+	var set_s: String = "  |  Set: %s (%s)" % [str(b.get("set_name", "")), str(b.get("set_desc", ""))] if not str(b.get("set_name", "")).is_empty() else ""
+	_lbl_equip.text = "Head: %s | Body: %s | Legs: %s\nAccessories: %s\nBonuses: +%d DEF  +%d HP  +%d MP  +%d DMG  |  Dye: %s%s" % [
 		head_s, body_s, legs_s, acc_str,
-		int(b.get("defense", 0)), int(b.get("max_hp", 0)), int(b.get("max_mana", 0)), int(b.get("damage", 0)), dye_lbl
+		int(b.get("defense", 0)), int(b.get("max_hp", 0)), int(b.get("max_mana", 0)), int(b.get("damage", 0)), dye_lbl, set_s
 	]
 	_lbl_gold.text = "Gold: %dg" % _inv.gold
 

@@ -1,5 +1,19 @@
 # Changelog — GNOL Legacy
 
+## [4.5.0] — Complete Deep Progression Master Plan (v4.3 Seasons & Bundles + v4.4 Sets & Reforging + v4.5 Eclipse, NPC Hearts & Guild Quests)
+### Added — Seasons, Weather & Archive Bundles (Master Plan Phase 2)
+- **4-Season Calendar & Weather (`scripts/progression/season_weather_system.gd`)**: 14-day seasons (*Spring, Summer, Autumn, Winter*, 56-day year), deterministic daily weather (`SUNNY`, `RAIN`, `SNOW`, `STARFALL`) with animated rain/snow overlay, seasonal lighting tints, **rainy-day auto-watering** of all surface crops, and seasonal crop rules.
+- **4 Guild Archive Bundles (`scripts/progression/archive_bundle_system.gd`)**: *Meadow Harvest* (Guild Greenhouse — grow any crop in any season), *Guild Smelter* (Minecart Waystone Fast-Travel across all 4 biome rings), *Angler's Ledger* (Quality Bait & Tackle +16px catch zone & +20g bonus), and *Arcane Relic* (+12% all damage & +1 Minion Cap).
+
+### Added — Class Set Bonuses, Reforging & Tinker's Bench (Master Plan Phase 3)
+- **5 Full Armor Sets & 12 New `16×16` Pixel Art Icons**: Added `arm_copper_mail`, `arm_iron_helm`, `arm_frost_robe`, `arm_ember_plate`, `arm_astral_crown` completing 5 distinct Set Bonuses (*Copper* +15% mining speed, *Iron* +4 DEF & Thorns, *Frostglass* +25% Magic DMG & +30 MP, *Emberite* +40 HP & +8 DMG, *Astral* +1 Minion & +20 Speed).
+- **12 Terraria Reforge Prefixes & Tinker's Bench (`scripts/progression/reforge_tinker_system.gd`)**: Roll *Broken → Legendary* modifiers on weapons, tools, and accessories with per-slot persistence in `InventoryComponent` + 3 Tinker's Bench combined accessories (`acc_celestial_compass`, `acc_aegis_shroud`, `acc_archivist_talisman`) (**82 items, 50 recipes**).
+
+### Added — Eclipse Awakening (F21–30), NPC Gifting & Daily Guild Quests (Master Plan Phase 4)
+- **Eclipse Awakening & Abyssal Mines F21–30**: Defeating *Ember Basalt Titan* unseals **Abyssal Astral Depths (F21–30)**, Mine Elevators `F25`/`F30`, `ore_astral_shard` vein drops, `mat_eclipse_core` Hardmode enemy drops, and Tier-5 `wpn_eclipse_blade` crafting.
+- **NPC Friendship (0–10 Hearts) & Daily Guild Quests (`scripts/progression/guild_quest_system.gd`, `data/v4/quests_v4.json`)**: 3 rotating Daily Guild Board Quests, hotbar item Gifting in NPC shops (`Loved +50`, `Liked +25`), 3-Heart **15% Shop & Reforge Discount**, 6-Heart rare item gifts (including Mira's *Elixir of Second Wind*), and 10-Heart exclusive Guild Dye Palettes.
+- **Unified 5-Tab `[J]` Progression & Archive Journal (`scripts/ui/progression_journal_ui.gd`, `scripts/ui/journal_tabs_helper.gd`)**: Milestones & Travel (Elevators + Waystones), Skill Trees, Archive Bundles, Guild & Quests, and Reforge & Tiers.
+
 ## [4.2.0] — Core Progression Spine, Skill Mastery Tracks, Crystals, Mine Elevators & v4.1 Audit Fixes
 ### Added — Deep Progression Spine (`docs/v4_progression_master_plan.md` Phase 1)
 - **World Progression & Milestones (`scripts/progression/progression_state.gd`, `data/v4/progression_v4.json`)**:

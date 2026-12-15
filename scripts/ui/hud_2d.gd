@@ -38,6 +38,7 @@ func _ready() -> void:
 		eb.connect(&"boss_hp_changed", _on_boss_hp)
 		eb.connect(&"boss_defeated", _on_boss_defeated)
 		eb.connect(&"toast_requested", _on_toast)
+		eb.connect(&"season_changed", _on_season)
 
 
 func _exit_tree() -> void:
@@ -46,14 +47,15 @@ func _exit_tree() -> void:
 	for pair: Array in [
 		[&"player_stats_changed", _on_stats], [&"inventory_changed", _refresh_hotbar], [&"hotbar_selected", _on_hotbar_sel],
 		[&"world_time_changed", _on_time], [&"biome_changed", _on_biome], [&"mine_floor_changed", _on_floor],
-		[&"boss_spawned", _on_boss_spawned], [&"boss_hp_changed", _on_boss_hp], [&"boss_defeated", _on_boss_defeated], [&"toast_requested", _on_toast],
+		[&"boss_spawned", _on_boss_spawned], [&"boss_hp_changed", _on_boss_hp], [&"boss_defeated", _on_boss_defeated], [&"toast_requested", _on_toast], [&"season_changed", _on_season],
 	]:
 		if eb.is_connected(pair[0], pair[1]): eb.disconnect(pair[0], pair[1])
 
 
 var _biome_name: String = "Mossy Guildlands"
 var _floor_idx: int = 0
-var _day_str: String = "Day 1  08:00"
+var _day_str: String = "08:00 (DAWN)"
+var _season_str: String = "Spring Day 1 [SUNNY]"
 var _last_vitals: Array[int] = [100, 100, 50, 50, 0]
 
 func _process(delta: float) -> void:
@@ -72,12 +74,12 @@ func _on_stats(hp: int, max_hp: int, mana: int, max_mana: int, _stam: float, def
 	_lbl_vitals.text = "HP %d/%d  |  MP %d/%d  |  DEF %d  |  %dg" % [hp, max_hp, mana, max_mana, def_val, g]
 
 
-func _on_time(day: int, hour: float, phase: StringName, ev: StringName) -> void:
+func _on_time(_day: int, hour: float, phase: StringName, ev: StringName) -> void:
 	if not is_inside_tree(): return
 	var h_int: int = int(hour)
 	var m_int: int = int((hour - float(h_int)) * 60.0)
 	var ev_tag: String = (" [%s]" % String(ev)) if ev != &"NONE" else ""
-	_day_str = "Day %d  %02d:%02d (%s)%s" % [day, h_int, m_int, String(phase), ev_tag]
+	_day_str = "%02d:%02d (%s)%s" % [h_int, m_int, String(phase), ev_tag]
 	_update_world_label()
 
 
@@ -89,10 +91,15 @@ func _on_floor(fidx: int) -> void:
 	_floor_idx = fidx; _update_world_label()
 
 
+func _on_season(sid: StringName, d_in_s: int, weather: StringName) -> void:
+	_season_str = "%s Day %d [%s]" % [String(sid).capitalize(), d_in_s, String(weather)]
+	_update_world_label()
+
+
 func _update_world_label() -> void:
 	if _lbl_world == null: return
 	var loc: String = _biome_name if _floor_idx == 0 else "Underground Mine F%d" % _floor_idx
-	_lbl_world.text = "%s\n%s  |  [I] Craft  [J] Journal  [F1] Guide  [Esc] Menu" % [_day_str, loc]
+	_lbl_world.text = "%s  ·  %s\n%s  |  [I] Craft  [J] Journal  [F1] Guide  [Esc] Menu" % [_season_str, _day_str, loc]
 
 
 func _on_boss_spawned(_bid: String, bname: String, hp: int, max_hp: int) -> void:
@@ -146,7 +153,8 @@ func _refresh_hotbar() -> void:
 		_lbl_selected.text = "[Empty Hand] — LMB Attack/Mine · RMB/[E] Interact · [Space] Dash"
 	else:
 		var def: Dictionary = gd.call("get_item", cid) as Dictionary if gd != null else {}
-		_lbl_selected.text = "%s (%s)" % [str(def.get("name", cid)), str(def.get("type", "item")).capitalize()]
+		var nm_p: String = ReforgeTinkerSystem.format_item_name(def, str(cur.get("prefix", "")))
+		_lbl_selected.text = "%s (%s)" % [nm_p, str(def.get("type", "item")).capitalize()]
 
 
 func _build_ui() -> void:

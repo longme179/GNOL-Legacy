@@ -5,18 +5,25 @@ extends CanvasLayer
 signal closed()
 
 var _inv: InventoryComponent = null
+var _hub: ProgressionHub = null
+var _paper_doll: PaperDoll2D = null
 var _mode: StringName = &"NONE"
 var _chest_key: String = ""
 var _chest_slots: Array = []
+var _shop_npc_id: String = ""
 var _shop_items: Array = []
 var _title_lbl: Label = null
 var _sub_lbl: Label = null
 var _list_box: VBoxContainer = null
 var _action_btn: Button = null
+var _gift_btn: Button = null
+var _reforge_btn: Button = null
 
 
-func setup(inv: InventoryComponent) -> void:
+func setup(inv: InventoryComponent, hub: ProgressionHub = null, doll: PaperDoll2D = null) -> void:
 	_inv = inv
+	_hub = hub
+	_paper_doll = doll
 
 
 func _ready() -> void:
@@ -43,25 +50,25 @@ func close_ui() -> void:
 
 
 func _on_open_chest(chest_key: String, chest_slots: Array) -> void:
-	_mode = &"CHEST"
-	_chest_key = chest_key
-	_chest_slots = chest_slots
+	_mode = &"CHEST"; _chest_key = chest_key; _chest_slots = chest_slots; _shop_npc_id = ""
 	var parts: PackedStringArray = chest_key.split(":")
 	var fnum: int = int(parts[0].replace("f", "")) if parts.size() >= 1 else 0
 	var loc_s: String = ("Surface (%s)" % parts[1]) if (fnum == 0 and parts.size() >= 2) else ("Mine F%d (%s)" % [fnum, parts[1] if parts.size() >= 2 else "0,0"])
 	_title_lbl.text = "Wooden Chest — %s" % loc_s
 	_action_btn.text = "Deposit Selected Hotbar Item"
-	visible = true
-	_refresh()
+	_gift_btn.visible = false; _reforge_btn.visible = false
+	visible = true; _refresh()
 
 
-func _on_open_shop(_npc_id: String, npc_name: String, shop_items: Array) -> void:
-	_mode = &"SHOP"
-	_shop_items = shop_items
-	_title_lbl.text = "%s — Guild Shop" % npc_name
-	_action_btn.text = "Sell Selected Hotbar Item (50% Gold)"
-	visible = true
-	_refresh()
+func _on_open_shop(npc_id: String, npc_name: String, shop_items: Array) -> void:
+	_mode = &"SHOP"; _shop_npc_id = npc_id; _shop_items = shop_items
+	var hts: int = _hub.state.get_npc_hearts(npc_id) if _hub != null else 0
+	var disc_tag: String = " [-15%]" if hts >= 3 else ""
+	_title_lbl.text = "%s — Guild Shop (%d/10 Hearts)%s" % [npc_name, hts, disc_tag]
+	_action_btn.text = "Sell Selected (50%)"
+	_gift_btn.visible = (_hub != null)
+	_reforge_btn.visible = (_hub != null and npc_id == "npc_smith_borin")
+	visible = true; _refresh()
 
 
 func _refresh() -> void:
@@ -97,10 +104,11 @@ func _refresh() -> void:
 			)
 			_list_box.add_child(btn)
 	elif _mode == &"SHOP":
+		var disc: float = _hub.quests.get_shop_discount_mult(_shop_npc_id) if _hub != null else 1.0
 		for entry_v: Variant in _shop_items:
 			var iid: String = str(entry_v)
 			var def: Dictionary = gd.call("get_item", iid) as Dictionary if gd != null else {}
-			var price: int = maxi(5, int(def.get("value", 20)))
+			var price: int = maxi(4, int(roundf(float(maxi(5, int(def.get("value", 20)))) * disc)))
 			var btn: Button = Button.new()
 			btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			btn.disabled = _inv.gold < price
@@ -178,7 +186,7 @@ func _build_ui() -> void:
 	panel.set_anchors_preset(Control.PRESET_CENTER)
 	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
-	panel.custom_minimum_size = Vector2(520, 440)
+	panel.custom_minimum_size = Vector2(600, 440)
 	var sb: StyleBoxFlat = StyleBoxFlat.new()
 	sb.bg_color = Color(0.09, 0.08, 0.14, 0.96)
 	sb.border_color = Color(0.84, 0.72, 0.44, 0.95)
@@ -208,9 +216,28 @@ func _build_ui() -> void:
 	_sub_lbl.add_theme_color_override("font_color", Color(0.82, 0.92, 1.0))
 	vb.add_child(_sub_lbl)
 
-	_action_btn = Button.new()
-	_action_btn.pressed.connect(_on_primary_action)
-	vb.add_child(_action_btn)
+	var act_row: HBoxContainer = HBoxContainer.new(); act_row.add_theme_constant_override("separation", 6); vb.add_child(act_row)
+	_action_btn = Button.new(); _action_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _action_btn.pressed.connect(_on_primary_action); act_row.add_child(_action_btn)
+	_gift_btn = Button.new(); _gift_btn.text = "Gift Selected (+Hearts)"; _gift_btn.visible = false
+	_gift_btn.pressed.connect(func() -> void:
+		if _hub != null and not _shop_npc_id.is_empty():
+			var gr: Dictionary = _hub.quests.gift_selected_item(_shop_npc_id, _inv, _paper_doll)
+			if not bool(gr.get("ok", false)):
+				var eb: Node = get_node_or_null("/root/EventBus")
+				if eb != null: eb.emit_signal(&"toast_requested", str(gr.get("reason", "Cannot gift")), Color(1.0, 0.58, 0.45))
+			_refresh()
+	)
+	act_row.add_child(_gift_btn)
+	_reforge_btn = Button.new(); _reforge_btn.text = "Reforge Selected"; _reforge_btn.visible = false
+	_reforge_btn.pressed.connect(func() -> void:
+		if _hub != null:
+			var rr: Dictionary = ReforgeTinkerSystem.reforge_selected_slot(_inv, _hub.state)
+			if not bool(rr.get("ok", false)):
+				var eb: Node = get_node_or_null("/root/EventBus")
+				if eb != null: eb.emit_signal(&"toast_requested", str(rr.get("reason", "Cannot reforge")), Color(1.0, 0.58, 0.45))
+			_refresh()
+	)
+	act_row.add_child(_reforge_btn)
 
 	var sc: ScrollContainer = ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL

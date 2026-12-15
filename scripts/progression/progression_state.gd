@@ -6,12 +6,13 @@ const HEART_CRYSTAL_CAP: int = 10
 const HEART_CRYSTAL_HP: int = 20
 const STARLIGHT_CRYSTAL_CAP: int = 5
 const STARLIGHT_CRYSTAL_MANA: int = 20
-const ELEVATOR_CHECKPOINTS: Array[int] = [5, 10, 15, 20]
+const ELEVATOR_CHECKPOINTS: Array[int] = [5, 10, 15, 20, 25, 30]
 const BOSS_ELEVATOR_UNLOCK: Dictionary = {
 	"boss_briar_stag": 5,
 	"boss_tide_automaton": 10,
 	"boss_frost_archon": 15,
 	"boss_ember_titan": 20,
+	"boss_astral_wyrm": 30,
 }
 
 var bosses_defeated: Array[String] = []
@@ -25,6 +26,12 @@ var skill_xp: Dictionary = {"mining": 0, "farming": 0, "fishing": 0, "combat": 0
 var selected_perks: Dictionary = {}
 var npc_hearts: Dictionary = {}
 var completed_bundles: Array[String] = []
+var bundle_donations: Dictionary = {} # bundle_id -> {item_id: int}
+var claimed_heart_rewards: Dictionary = {} # "npc_id:6" -> true
+var completed_quests_day: int = 0
+var completed_quests_today: Array[String] = []
+var gifts_day: int = 0
+var gifts_today: Dictionary = {} # npc_id -> int count
 
 
 func record_boss_kill(boss_id: String, boss_name: String) -> Dictionary:
@@ -136,6 +143,12 @@ func to_dict() -> Dictionary:
 		"selected_perks": selected_perks.duplicate(true),
 		"npc_hearts": npc_hearts.duplicate(true),
 		"completed_bundles": completed_bundles.duplicate(),
+		"bundle_donations": bundle_donations.duplicate(true),
+		"claimed_heart_rewards": claimed_heart_rewards.duplicate(true),
+		"completed_quests_day": completed_quests_day,
+		"completed_quests_today": completed_quests_today.duplicate(),
+		"gifts_day": gifts_day,
+		"gifts_today": gifts_today.duplicate(true),
 	}
 
 
@@ -163,6 +176,17 @@ func apply_dict(d: Dictionary) -> void:
 	completed_bundles.clear()
 	for cb: Variant in d.get("completed_bundles", []) as Array:
 		completed_bundles.append(str(cb))
+	if d.get("bundle_donations", null) is Dictionary:
+		bundle_donations = (d["bundle_donations"] as Dictionary).duplicate(true)
+	if d.get("claimed_heart_rewards", null) is Dictionary:
+		claimed_heart_rewards = (d["claimed_heart_rewards"] as Dictionary).duplicate(true)
+	completed_quests_day = int(d.get("completed_quests_day", 0))
+	completed_quests_today.clear()
+	for qid: Variant in d.get("completed_quests_today", []) as Array:
+		completed_quests_today.append(str(qid))
+	gifts_day = int(d.get("gifts_day", 0))
+	if d.get("gifts_today", null) is Dictionary:
+		gifts_today = (d["gifts_today"] as Dictionary).duplicate(true)
 
 
 func _eb() -> Node:

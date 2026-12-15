@@ -1,0 +1,60 @@
+{
+  "schema_version": 4,
+  "npc_profiles": {
+    "npc_guide_lyra": {
+      "loved": ["herb_sunblossom", "pot_hearth_tea", "item_starlight_crystal"],
+      "liked": ["herb_moonberry", "mat_wood", "seed_sunblossom"],
+      "lv3_line": "You're becoming a true Archivist! Take 15% off everything at my stall.",
+      "lv6_gift": "item_starlight_crystal",
+      "lv6_line": "I found this Starlight Crystal in the Guild Vault—keep it for your Mana!",
+      "lv10_dye": "dye_starlight_sovereign",
+      "lv10_line": "You've restored the Guild's heart. Accept the Starlight Sovereign dye!"
+    },
+    "npc_smith_borin": {
+      "loved": ["bar_gold", "ore_emberite", "bar_iron"],
+      "liked": ["bar_copper", "ore_copper", "mat_obsidian"],
+      "lv3_line": "Fine hammerwork deserves a fair price—15% off my shop & Reforges!",
+      "lv6_gift": "bar_gold",
+      "lv6_line": "Fresh from my crucible—take these Gold Bars, Archivist!",
+      "lv10_dye": "dye_ember_gold",
+      "lv10_line": "A master smith honors a master delver. Wear the Ember Gold palette!"
+    },
+    "npc_merchant_pip": {
+      "loved": ["food_berry_tart", "bar_gold", "ore_astral_shard"],
+      "liked": ["fish_frost_trout", "herb_emberpepper", "pot_ember_tonic"],
+      "lv3_line": "Preferred Guild partner rate unlocked—15% off my entire caravan!",
+      "lv6_gift": "item_heart_crystal",
+      "lv6_line": "Snagged a genuine Heart Crystal from a distant caravan—it's yours!",
+      "lv10_dye": "dye_twilight_archive",
+      "lv10_line": "Only my closest friend gets the Twilight Archive dye palette!"
+    },
+    "npc_alchemist_mira": {
+      "loved": ["herb_moonberry", "herb_emberpepper", "herb_frostwheat"],
+      "liked": ["herb_sunblossom", "mat_gel", "pot_hearth_tea"],
+      "lv3_line": "My herb garden flourishes thanks to you—15% off all seeds & brews!",
+      "lv6_gift": "pot_second_wind",
+      "lv6_line": "Let me share my secret Elixir of Second Wind—brew more at your Cauldron!",
+      "lv10_dye": "dye_conservatory_sage",
+      "lv10_line": "Nature sings around you. Accept the Conservatory Sage dye palette!"
+    },
+    "npc_angler_finn": {
+      "loved": ["fish_frost_trout", "fish_guild_carp", "food_frost_bread"],
+      "liked": ["mat_gel", "herb_sunblossom", "bar_copper"],
+      "lv3_line": "Steady hands on the rod! Here's 15% off my angler supplies.",
+      "lv6_gift": "fish_frost_trout",
+      "lv6_line": "Caught a prime Frostglass Trout at dawn—take it for your journeys!",
+      "lv10_dye": "dye_aurora_frost",
+      "lv10_line": "Legend of the streams! The Aurora Frost dye palette is yours!"
+    }
+  },
+  "daily_quests": [
+    {"id": "q_copper_veins", "title": "Copper Vein Survey", "npc_id": "npc_smith_borin", "req_item": "ore_copper", "req_qty": 6, "reward_gold": 65, "reward_xp_track": "mining", "reward_xp": 45},
+    {"id": "q_iron_shipment", "title": "Guild Anvil Resupply", "npc_id": "npc_smith_borin", "req_item": "bar_iron", "req_qty": 3, "reward_gold": 110, "reward_xp_track": "mining", "reward_xp": 65},
+    {"id": "q_sunblossom_tea", "title": "Morning Blossom Steep", "npc_id": "npc_guide_lyra", "req_item": "herb_sunblossom", "req_qty": 4, "reward_gold": 75, "reward_xp_track": "farming", "reward_xp": 50},
+    {"id": "q_moonberry_order", "title": "Moonberry Preservation", "npc_id": "npc_alchemist_mira", "req_item": "herb_moonberry", "req_qty": 3, "reward_gold": 105, "reward_xp_track": "farming", "reward_xp": 60},
+    {"id": "q_pond_catch", "title": "Guildstream Catch", "npc_id": "npc_angler_finn", "req_item": "fish_guild_carp", "req_qty": 2, "reward_gold": 80, "reward_xp_track": "fishing", "reward_xp": 55},
+    {"id": "q_frost_angler", "title": "Frostglass Waters", "npc_id": "npc_angler_finn", "req_item": "fish_frost_trout", "req_qty": 2, "reward_gold": 140, "reward_xp_track": "fishing", "reward_xp": 75},
+    {"id": "q_slime_cleanup", "title": "Lantern Gel Collection", "npc_id": "npc_merchant_pip", "req_item": "mat_gel", "req_qty": 6, "reward_gold": 70, "reward_xp_track": "combat", "reward_xp": 50},
+    {"id": "q_ember_forging", "title": "Caldera Sample Delivery", "npc_id": "npc_merchant_pip", "req_item": "ore_emberite", "req_qty": 3, "reward_gold": 180, "reward_xp_track": "combat", "reward_xp": 95}
+  ]
+}

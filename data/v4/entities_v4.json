@@ -321,6 +321,14 @@
         {
           "id": "item_starlight_crystal",
           "qty": 1
+        },
+        {
+          "id": "ore_astral_shard",
+          "qty": 8
+        },
+        {
+          "id": "mat_eclipse_core",
+          "qty": 2
         }
       ]
     }
@@ -396,6 +404,7 @@
     {
       "id": "crop_sunblossom",
       "name": "Sunblossom",
+      "season": "spring",
       "seed_id": "seed_sunblossom",
       "yield_id": "herb_sunblossom",
       "days_to_grow": 2,
@@ -405,6 +414,7 @@
     {
       "id": "crop_moonberry",
       "name": "Moonberry",
+      "season": "autumn",
       "seed_id": "seed_moonberry",
       "yield_id": "herb_moonberry",
       "days_to_grow": 2,
@@ -414,6 +424,7 @@
     {
       "id": "crop_frostwheat",
       "name": "Frostwheat",
+      "season": "winter",
       "seed_id": "seed_frostwheat",
       "yield_id": "herb_frostwheat",
       "days_to_grow": 3,
@@ -423,6 +434,7 @@
     {
       "id": "crop_emberpepper",
       "name": "Emberpepper",
+      "season": "summer",
       "seed_id": "seed_emberpepper",
       "yield_id": "herb_emberpepper",
       "days_to_grow": 3,

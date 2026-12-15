@@ -59,7 +59,8 @@ func _physics_process(delta: float) -> void:
 	# Passive Mana & Stamina regeneration
 	var max_m: int = get_max_mana()
 	if mana < max_m:
-		_mana_regen_accum += delta * 5.0
+		var regen_rate: float = 8.0 if (skills != null and skills.has_perk("archmage")) else 5.0
+		_mana_regen_accum += delta * regen_rate
 		if _mana_regen_accum >= 1.0:
 			var add_m: int = int(_mana_regen_accum)
 			_mana_regen_accum -= float(add_m)
@@ -221,6 +222,11 @@ func take_damage(raw_dmg: int, knockback: Vector2 = Vector2.ZERO) -> void:
 	if ad != null: ad.call("play_hit")
 	var ebh: Node = get_node_or_null("/root/EventBus")
 	if ebh != null: ebh.emit_signal("damage_number_requested", global_position, "-%d" % dmg, Color(1.0, 0.36, 0.36)); ebh.emit_signal("screen_shake_requested", 3.5); ebh.emit_signal("vfx_burst_requested", global_position, Color(1.0, 0.42, 0.38), 7, 56.0)
+	var thorns_dmg: int = int(inventory.compute_stat_bonuses().get("thorns", 0))
+	if thorns_dmg > 0 and is_inside_tree():
+		for en: Node in get_tree().get_nodes_in_group("enemies"):
+			if en is Node2D and (en as Node2D).global_position.distance_to(global_position) <= 44.0 and en.has_method("take_damage"):
+				en.call("take_damage", thorns_dmg, ((en as Node2D).global_position - global_position).normalized() * 60.0)
 	if hp <= 0:
 		hp = get_max_hp()
 		mana = get_max_mana()

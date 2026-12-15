@@ -4,7 +4,7 @@
   "heart_crystal_hp": 20,
   "starlight_crystal_cap": 5,
   "starlight_crystal_mana": 20,
-  "elevator_floors": [5, 10, 15, 20],
+  "elevator_floors": [5, 10, 15, 20, 25, 30],
   "tiers": [
     {
       "id": "tier_0",
@@ -65,13 +65,81 @@
       "id": "tier_5",
       "tier": 5,
       "name": "Tier 5 — Eclipse Awakening",
-      "zone": "Post-Eclipse World & Deep Mines",
-      "materials": "Starlight Crystals & Astral Relics",
-      "station": "Astral Altar",
+      "zone": "Post-Eclipse World & Abyssal Mines F21-30",
+      "materials": "Astral Shards, Eclipse Cores & Starlight Crystals",
+      "station": "Astral Altar / Anvil",
       "gate_boss": "boss_astral_wyrm",
-      "elevator_floor": 20,
-      "unlock_summary": "Astral Staff, Mythic Relics & Endless Archive Mastery"
+      "elevator_floor": 30,
+      "unlock_summary": "Eclipse Starblade, Astral Set, Elevators F25/F30 & Endless Archive Mastery"
     }
+  ],
+  "seasons": [
+    {"id": "spring", "name": "Spring", "days": 14, "rain_chance": 0.35, "snow_chance": 0.0, "favored_crop": "crop_sunblossom", "festival": "Blossom Awakening (Day 14)", "tint": [1.00, 1.00, 0.96]},
+    {"id": "summer", "name": "Summer", "days": 14, "rain_chance": 0.20, "snow_chance": 0.0, "favored_crop": "crop_emberpepper", "festival": "Starfall Eve (Day 14)", "tint": [1.03, 0.98, 0.90]},
+    {"id": "autumn", "name": "Autumn", "days": 14, "rain_chance": 0.30, "snow_chance": 0.0, "favored_crop": "crop_moonberry", "festival": "Harvest Festival (Day 14)", "tint": [1.02, 0.93, 0.85]},
+    {"id": "winter", "name": "Winter", "days": 14, "rain_chance": 0.0, "snow_chance": 0.42, "favored_crop": "crop_frostwheat", "festival": "Frostglass Festival (Day 14)", "tint": [0.90, 0.96, 1.05]}
+  ],
+  "archive_bundles": [
+    {
+      "id": "bundle_meadow_harvest",
+      "name": "Meadow Harvest Bundle",
+      "reward_id": "greenhouse",
+      "reward_text": "Unlocks Guild Greenhouse (all crops grow in any season!)",
+      "requirements": {"herb_sunblossom": 4, "herb_moonberry": 3, "herb_frostwheat": 3, "herb_emberpepper": 3}
+    },
+    {
+      "id": "bundle_guild_smelter",
+      "name": "Guild Smelter Bundle",
+      "reward_id": "waystones",
+      "reward_text": "Unlocks Minecart Waystone Fast-Travel across all 4 biomes!",
+      "requirements": {"bar_copper": 6, "bar_iron": 6, "bar_gold": 4, "ore_frostglass": 6}
+    },
+    {
+      "id": "bundle_anglers_ledger",
+      "name": "Angler's Ledger Bundle",
+      "reward_id": "quality_tackle",
+      "reward_text": "Unlocks Quality Bait & Tackle (+16px fishing zone & +20g bonus catch)!",
+      "requirements": {"fish_guild_carp": 4, "fish_frost_trout": 4, "ore_iron": 4, "mat_gel": 6}
+    },
+    {
+      "id": "bundle_arcane_relic",
+      "name": "Arcane Relic Bundle",
+      "reward_id": "guild_blessing",
+      "reward_text": "Unlocks Guild Archive Blessing (+12% All Damage & +1 Minion Cap)!",
+      "requirements": {"pot_hearth_tea": 3, "pot_ember_tonic": 2, "ore_emberite": 6, "item_heart_crystal": 1}
+    }
+  ],
+  "waystones": [
+    {"id": "ws_clearing", "name": "Guild Clearing", "x": 0, "y": 0},
+    {"id": "ws_aqueduct", "name": "Sunken Aqueduct", "x": 92, "y": 0},
+    {"id": "ws_frost", "name": "Frostglass Hollow", "x": 0, "y": 160},
+    {"id": "ws_ember", "name": "Ember Caldera", "x": -215, "y": 0}
+  ],
+  "reforge_prefixes": [
+    {"id": "broken", "name": "Broken", "dmg_mult": 0.90, "def": 0, "mana": 0, "spd": 0.0, "weight": 6},
+    {"id": "dull", "name": "Dull", "dmg_mult": 0.95, "def": 0, "mana": 0, "spd": 0.0, "weight": 8},
+    {"id": "keen", "name": "Keen", "dmg_mult": 1.06, "def": 0, "mana": 0, "spd": 0.0, "weight": 14},
+    {"id": "swift", "name": "Swift", "dmg_mult": 1.08, "def": 0, "mana": 0, "spd": 8.0, "weight": 12},
+    {"id": "forceful", "name": "Forceful", "dmg_mult": 1.10, "def": 0, "mana": 0, "spd": 0.0, "weight": 12},
+    {"id": "guarding", "name": "Guarding", "dmg_mult": 1.00, "def": 3, "mana": 0, "spd": 0.0, "weight": 12},
+    {"id": "warding", "name": "Warding", "dmg_mult": 1.02, "def": 5, "mana": 0, "spd": 0.0, "weight": 8},
+    {"id": "arcane", "name": "Arcane", "dmg_mult": 1.06, "def": 0, "mana": 15, "spd": 0.0, "weight": 10},
+    {"id": "zealous", "name": "Zealous", "dmg_mult": 1.12, "def": 1, "mana": 0, "spd": 4.0, "weight": 8},
+    {"id": "godly", "name": "Godly", "dmg_mult": 1.14, "def": 2, "mana": 10, "spd": 6.0, "weight": 5},
+    {"id": "mythic", "name": "Mythic", "dmg_mult": 1.16, "def": 2, "mana": 20, "spd": 8.0, "weight": 3},
+    {"id": "legendary", "name": "Legendary", "dmg_mult": 1.18, "def": 4, "mana": 15, "spd": 12.0, "weight": 2}
+  ],
+  "armor_sets": [
+    {"id": "copper", "name": "Copper Guild Set", "min_pieces": 2, "defense": 2, "mining_mult": 1.15, "desc": "+15% Mining Power & +2 DEF"},
+    {"id": "iron", "name": "Iron Vanguard Set", "min_pieces": 2, "defense": 4, "thorns": 6, "desc": "+4 DEF & Thorns (6 reflect dmg)"},
+    {"id": "frostglass", "name": "Aurora Frost Set", "min_pieces": 2, "max_mana": 30, "magic_mult": 1.25, "desc": "+25% Magic DMG & +30 Max MP"},
+    {"id": "emberite", "name": "Ember Basalt Set", "min_pieces": 2, "max_hp": 40, "damage": 8, "desc": "+40 Max HP & +8 Weapon DMG"},
+    {"id": "astral", "name": "Astral Keeper Set", "min_pieces": 2, "minion_bonus": 1, "speed": 20.0, "damage": 10, "desc": "+1 Minion Cap, +20 Speed & +10 DMG"}
+  ],
+  "tinker_combos": [
+    {"id": "tinker_celestial", "inputs": ["acc_chrono_compass", "acc_sunforged_signet"], "output": "acc_celestial_compass", "name": "Celestial Chrono-Signet"},
+    {"id": "tinker_aegis", "inputs": ["acc_mist_cloak", "acc_sunforged_signet"], "output": "acc_aegis_shroud", "name": "Aegis Mist Shroud"},
+    {"id": "tinker_archivist", "inputs": ["acc_celestial_compass", "acc_mist_cloak"], "output": "acc_archivist_talisman", "name": "Grand Archivist Talisman"}
   ],
   "skill_tracks": [
     {

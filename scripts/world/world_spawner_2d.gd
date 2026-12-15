@@ -7,9 +7,25 @@ var chunk_mgr: ChunkManager2D = null
 var player: PlayerController2D = null
 var day_night: DayNightCycle2D = null
 var vfx: VfxDirector2D = null
-var skills: SkillMasterySystem = null
+var prog_hub: ProgressionHub = null
 var housed_npcs: Dictionary = {} # npc_id -> {"x": int, "y": int}
 var _spawn_timer: float = 3.5
+
+
+func _ready() -> void:
+	var eb: Node = get_node_or_null("/root/EventBus")
+	if eb != null: eb.connect(&"enemy_killed", _on_enemy_killed)
+
+
+func _exit_tree() -> void:
+	var eb: Node = get_node_or_null("/root/EventBus")
+	if eb != null and eb.is_connected(&"enemy_killed", _on_enemy_killed): eb.disconnect(&"enemy_killed", _on_enemy_killed)
+
+
+func _on_enemy_killed(_eid: String, pos: Vector2) -> void:
+	if prog_hub != null and chunk_mgr != null:
+		var ev: StringName = day_night.active_event if day_night != null else &"NONE"
+		prog_hub.on_enemy_killed(pos, chunk_mgr.active_floor, ev, spawn_drop)
 
 
 func setup(p_root: Node2D, p_chunks: ChunkManager2D, p_player: PlayerController2D, p_dn: DayNightCycle2D) -> void:
@@ -61,7 +77,7 @@ func perform_melee_swing(origin: Vector2, aim_dir: Vector2, dmg: int, kb: float)
 func summon_minion(dmg: int) -> void:
 	if entities_root == null or player == null:
 		return
-	var cap: int = skills.get_minion_cap() if skills != null else 2
+	var cap: int = prog_hub.get_minion_cap(player.inventory) if prog_hub != null else 2
 	var existing: Array[Node] = get_tree().get_nodes_in_group("summons")
 	while existing.size() >= cap:
 		var old: Node = existing.pop_front() as Node
@@ -180,7 +196,13 @@ func _try_spawn_ambient_enemy(is_night: bool, is_bm: bool) -> void:
 
 func handle_weapon_attack(aim_dir: Vector2, dmg: int, item_def: Dictionary) -> void:
 	var wclass: String = str(item_def.get("weapon_class", "melee"))
-	var scaled_dmg: int = maxi(1, int(roundf(float(dmg) * (skills.get_combat_damage_mult(wclass) if skills != null else 1.0))))
+	var mult: float = prog_hub.get_global_damage_mult(wclass) if prog_hub != null else 1.0
+	var bonus: Dictionary = player.inventory.compute_stat_bonuses() if player != null else {}
+	if wclass == "magic": mult *= float(bonus.get("magic_mult", 1.0))
+	var sel_sl: Dictionary = player.inventory.get_selected_slot() if player != null else {}
+	var pref_id: String = str(sel_sl.get("prefix", ""))
+	if not pref_id.is_empty(): mult *= float(ReforgeTinkerSystem.get_prefix_def(pref_id).get("dmg_mult", 1.0))
+	var scaled_dmg: int = maxi(1, int(roundf(float(dmg) * mult)))
 	var mcost: int = int(item_def.get("mana_cost", 0))
 	if mcost > 0:
 		if player.mana < mcost:

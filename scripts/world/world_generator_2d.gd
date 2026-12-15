@@ -32,7 +32,9 @@ func get_biome_for_cell(cell: Vector2i, mine_floor: int = 0) -> Dictionary:
 			return {"id": "sunken_aqueduct", "name": "Iron Depths (F%d)" % mine_floor, "ground_tile": 14, "alt_ground": 8, "wall_tile": 3, "ore_tile": 5, "tree_tile": -1}
 		if mine_floor <= 14:
 			return {"id": "frostglass_hollow", "name": "Frostglass Caverns (F%d)" % mine_floor, "ground_tile": 11, "alt_ground": 14, "wall_tile": 7, "ore_tile": 6, "tree_tile": -1}
-		return {"id": "ember_caldera", "name": "Emberite Abyss (F%d)" % mine_floor, "ground_tile": 12, "alt_ground": 14, "wall_tile": 9, "ore_tile": 8, "tree_tile": -1}
+		if mine_floor <= 20:
+			return {"id": "ember_caldera", "name": "Emberite Abyss (F%d)" % mine_floor, "ground_tile": 12, "alt_ground": 14, "wall_tile": 9, "ore_tile": 8, "tree_tile": -1}
+		return {"id": "ember_caldera", "name": "Abyssal Astral Depths (F%d)" % mine_floor, "ground_tile": 12, "alt_ground": 11, "wall_tile": 9, "ore_tile": 8, "tree_tile": -1}
 
 	var dist: float = Vector2(cell).length()
 	var gd: Node = Engine.get_main_loop().root.get_node_or_null("/root/GameData") if Engine.get_main_loop() is SceneTree else null

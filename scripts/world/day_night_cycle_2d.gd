@@ -10,6 +10,7 @@ var day: int = 1
 var hour: float = 8.0 # Starts at 08:00 AM
 var active_event: StringName = &"NONE" # NONE, BLOOD_MOON, STARFALL
 var in_mine: bool = false
+var season_tint: Color = Color.WHITE
 var _emit_accum: float = 0.0
 
 
@@ -79,17 +80,18 @@ func _advance_to_next_day() -> void:
 func _compute_tint() -> Color:
 	if in_mine:
 		return Color(0.24, 0.25, 0.34, 1.0)
+	var base_c: Color = Color(0.25, 0.27, 0.44, 1.0)
 	if hour >= 8.5 and hour < 17.0:
-		return Color(1.0, 0.99, 0.96, 1.0)
-	if hour >= 5.5 and hour < 8.5:
+		base_c = Color(1.0, 0.99, 0.96, 1.0)
+	elif hour >= 5.5 and hour < 8.5:
 		var t: float = (hour - 5.5) / 3.0
-		return Color(0.32, 0.34, 0.52, 1.0).lerp(Color(1.0, 0.94, 0.86, 1.0), t)
-	if hour >= 17.0 and hour < 20.0:
+		base_c = Color(0.32, 0.34, 0.52, 1.0).lerp(Color(1.0, 0.94, 0.86, 1.0), t)
+	elif hour >= 17.0 and hour < 20.0:
 		var t2: float = (hour - 17.0) / 3.0
-		return Color(1.0, 0.82, 0.62, 1.0).lerp(Color(0.28, 0.28, 0.48, 1.0), t2)
-	if active_event == &"BLOOD_MOON":
-		return Color(0.48, 0.22, 0.28, 1.0)
-	return Color(0.25, 0.27, 0.44, 1.0)
+		base_c = Color(1.0, 0.82, 0.62, 1.0).lerp(Color(0.28, 0.28, 0.48, 1.0), t2)
+	elif active_event == &"BLOOD_MOON":
+		base_c = Color(0.48, 0.22, 0.28, 1.0)
+	return Color(clampf(base_c.r * season_tint.r, 0.0, 1.0), clampf(base_c.g * season_tint.g, 0.0, 1.0), clampf(base_c.b * season_tint.b, 0.0, 1.0), 1.0)
 
 
 func _emit_time() -> void:

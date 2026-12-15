@@ -16,20 +16,36 @@ func water_cell(floor_idx: int, cell: Vector2i) -> void:
 		(crops[key] as Dictionary)["watered"] = true
 
 
-func on_new_day(chunk_mgr: ChunkManager2D) -> void:
+func water_all_surface_crops(chunk_mgr: ChunkManager2D = null) -> int:
+	var count: int = 0
+	for k: Variant in crops.keys():
+		var rec: Dictionary = crops[k] as Dictionary
+		if int(rec.get("floor", 0)) == 0:
+			rec["watered"] = true
+			count += 1
+			if chunk_mgr != null and chunk_mgr.active_floor == 0:
+				var cell: Vector2i = Vector2i(int(rec.get("x", 0)), int(rec.get("y", 0)))
+				chunk_mgr.set_tile_at(&"ground", cell, 4)
+	return count
+
+
+func on_new_day(chunk_mgr: ChunkManager2D, seasons: SeasonWeatherSystem = null, has_greenhouse: bool = false, keep_water_chance: float = 0.0) -> void:
 	if chunk_mgr == null:
 		return
 	for k: Variant in crops.keys():
 		var rec: Dictionary = crops[k] as Dictionary
 		var fl: int = int(rec.get("floor", 0))
 		var cell: Vector2i = Vector2i(int(rec.get("x", 0)), int(rec.get("y", 0)))
-		if bool(rec.get("watered", false)):
+		var cid: String = str(rec.get("crop_id", "crop_sunblossom"))
+		var can_grow: bool = seasons == null or seasons.is_crop_in_season(cid, has_greenhouse)
+		if bool(rec.get("watered", false)) and can_grow:
 			var st: int = mini(2, int(rec.get("stage", 0)) + 1)
 			rec["stage"] = st
-			rec["watered"] = false
+			var stay_wet: bool = keep_water_chance > 0.0 and randf() < keep_water_chance
+			rec["watered"] = stay_wet
 			if fl == chunk_mgr.active_floor:
 				chunk_mgr.set_tile_at(&"object", cell, 12 + st)
-				chunk_mgr.set_tile_at(&"ground", cell, 3)
+				chunk_mgr.set_tile_at(&"ground", cell, 4 if stay_wet else 3)
 
 
 func harvest_cell(floor_idx: int, cell: Vector2i) -> Dictionary:

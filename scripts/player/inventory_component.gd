@@ -9,6 +9,7 @@ const ACCESSORY_SLOTS: int = 5
 var slots: Array[Dictionary] = [] # {"id": String, "qty": int} or {}
 var armor: Dictionary = {"head": "", "body": "", "legs": ""}
 var accessories: Array[String] = ["", "", "", "", ""]
+var acc_prefixes: Array[String] = ["", "", "", "", ""]
 var selected_hotbar: int = 0
 var gold: int = 50
 
@@ -128,8 +129,16 @@ func equip_from_slot(slot_idx: int) -> bool:
 		var target_i: int = accessories.find("")
 		if target_i < 0: target_i = 0
 		var prev_a: String = accessories[target_i]
+		var prev_p: String = acc_prefixes[target_i] if target_i < acc_prefixes.size() else ""
+		var new_p: String = str(sl.get("prefix", ""))
 		accessories[target_i] = item_id
-		slots[slot_idx] = {"id": prev_a, "qty": 1} if not prev_a.is_empty() else {}
+		acc_prefixes[target_i] = new_p
+		if not prev_a.is_empty():
+			var out_sl: Dictionary = {"id": prev_a, "qty": 1}
+			if not prev_p.is_empty(): out_sl["prefix"] = prev_p
+			slots[slot_idx] = out_sl
+		else:
+			slots[slot_idx] = {}
 		_emit_change(false)
 		return true
 	return false
@@ -141,14 +150,27 @@ func compute_stat_bonuses() -> Dictionary:
 	var max_mana: int = 0
 	var dmg: int = 0
 	var speed: float = 0.0
+	var mining_mult: float = 1.0
+	var magic_mult: float = 1.0
+	var minion_bonus: int = 0
+	var thorns: int = 0
+	var set_name: String = ""
+	var set_desc: String = ""
 	var gd: Node = _gd()
 	if gd == null:
-		return {"defense": 0, "max_hp": 0, "max_mana": 0, "damage": 0, "speed": 0.0}
+		return {"defense": 0, "max_hp": 0, "max_mana": 0, "damage": 0, "speed": 0.0, "mining_mult": 1.0, "magic_mult": 1.0, "minion_bonus": 0, "thorns": 0, "set_name": "", "set_desc": ""}
 	var ids: Array[String] = []
 	for k: Variant in armor.values():
 		if not str(k).is_empty(): ids.append(str(k))
-	for a: String in accessories:
-		if not a.is_empty(): ids.append(a)
+	for i: int in range(accessories.size()):
+		if not accessories[i].is_empty():
+			ids.append(accessories[i])
+			var ap: String = acc_prefixes[i] if i < acc_prefixes.size() else ""
+			if not ap.is_empty():
+				var pdef: Dictionary = ReforgeTinkerSystem.get_prefix_def(ap)
+				defense += int(pdef.get("def", 0))
+				max_mana += int(pdef.get("mana", 0))
+				speed += float(pdef.get("spd", 0.0))
 	for iid: String in ids:
 		var d: Dictionary = gd.call("get_item", iid) as Dictionary
 		defense += int(d.get("defense", 0))
@@ -156,11 +178,24 @@ func compute_stat_bonuses() -> Dictionary:
 		max_mana += int(d.get("max_mana_bonus", 0))
 		dmg += int(d.get("damage_bonus", 0))
 		speed += float(d.get("speed_bonus", 0.0))
-	return {"defense": defense, "max_hp": max_hp, "max_mana": max_mana, "damage": dmg, "speed": speed}
+	var aset: Dictionary = ReforgeTinkerSystem.evaluate_armor_set(self)
+	if not aset.is_empty():
+		defense += int(aset.get("defense", 0))
+		max_hp += int(aset.get("max_hp", 0))
+		max_mana += int(aset.get("max_mana", 0))
+		dmg += int(aset.get("damage", 0))
+		speed += float(aset.get("speed", 0.0))
+		mining_mult *= float(aset.get("mining_mult", 1.0))
+		magic_mult *= float(aset.get("magic_mult", 1.0))
+		minion_bonus += int(aset.get("minion_bonus", 0))
+		thorns += int(aset.get("thorns", 0))
+		set_name = str(aset.get("name", ""))
+		set_desc = str(aset.get("desc", ""))
+	return {"defense": defense, "max_hp": max_hp, "max_mana": max_mana, "damage": dmg, "speed": speed, "mining_mult": mining_mult, "magic_mult": magic_mult, "minion_bonus": minion_bonus, "thorns": thorns, "set_name": set_name, "set_desc": set_desc}
 
 
 func to_dict() -> Dictionary:
-	return {"slots": slots.duplicate(true), "armor": armor.duplicate(true), "accessories": accessories.duplicate(), "selected": selected_hotbar, "gold": gold}
+	return {"slots": slots.duplicate(true), "armor": armor.duplicate(true), "accessories": accessories.duplicate(), "acc_prefixes": acc_prefixes.duplicate(), "selected": selected_hotbar, "gold": gold}
 
 
 func apply_dict(d: Dictionary) -> void:
@@ -177,6 +212,11 @@ func apply_dict(d: Dictionary) -> void:
 			accessories.append(str(a))
 		while accessories.size() < ACCESSORY_SLOTS:
 			accessories.append("")
+	acc_prefixes = ["", "", "", "", ""]
+	if d.get("acc_prefixes", null) is Array:
+		var raw_p: Array = d["acc_prefixes"] as Array
+		for i: int in range(mini(ACCESSORY_SLOTS, raw_p.size())):
+			acc_prefixes[i] = str(raw_p[i])
 	selected_hotbar = clampi(int(d.get("selected", 0)), 0, HOTBAR_SIZE - 1)
 	gold = int(d.get("gold", 50))
 	_emit_change(true)

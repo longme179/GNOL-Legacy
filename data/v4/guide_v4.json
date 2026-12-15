@@ -1,5 +1,5 @@
 {
-  "version": "4.2.0",
+  "version": "4.5.0",
   "chapters": [
     {
       "id": "controls",
@@ -38,8 +38,8 @@
     },
     {
       "id": "bosses_events",
-      "title": "8. 5 Bosses & Night Events",
-      "body": "5 MULTI-PHASE BOSSES & PROGRESSION SPINE\nCraft Boss Summoners at an Anvil (or interact with a Boss Altar in the wild) to challenge:\n1. Briar Stag Sovereign (Mossy Guildlands -> Unlocks Mine Elevator F5)\n2. Sunken Tide Automaton (Sunken Aqueduct -> Unlocks Mine Elevator F10)\n3. Frostglass Archon (Frostglass Hollow -> Unlocks Mine Elevator F15 & +1 Minion Cap)\n4. Ember Basalt Titan (Ember Caldera -> Unlocks Mine Elevator F20 & Eclipse Awakening!)\n5. Astral Archive Wyrm (Final Boss — Night / Starfall)\n\nPERMANENT GROWTH & SKILL MASTERY ([J] JOURNAL)\n- Heart Crystals (+20 Max HP, up to 10x: 100->300 HP) & Starlight Crystals (+20 Max Mana, up to 5x: 50->150 MP) drop from Bosses, Mines F3+, Pip's shop, or crafting.\n- Earn XP naturally in Mining, Farming, Fishing & Combat (Lv 1-10) and pick specialized Perks at Level 3 and Level 6 inside [J] Progression Journal!\n\nDAY/NIGHT & WORLD EVENTS\nA full 24h day lasts 6 real minutes. Night falls at 20:00 with increased monster spawns. Rare nights trigger a BLOOD MOON or STARFALL."
+      "title": "8. Seasons, Bundles, Reforging & Eclipse",
+      "body": "SEASONS, WEATHER & ARCHIVE BUNDLES (v4.3)\n- 4 Seasons (Spring, Summer, Autumn, Winter — 14 days each). Rain auto-waters all surface crops!\n- Complete 4 Guild Archive Bundles inside [J] Journal to unlock the Guild Greenhouse (grow any crop in any season), Minecart Waystone Fast-Travel, Quality Bait & Tackle, and the Guild Archive Blessing (+12% DMG & +1 Minion Cap).\n\nCLASS SET BONUSES, REFORGING & TINKER'S BENCH (v4.4)\n- Equip 2+ matching armor pieces (Copper, Iron, Frostglass, Emberite, or Astral) for unique Set Bonuses.\n- Visit Borin the Runesmith (or [J] Reforge & Tiers tab) to roll 12 Terraria-style prefixes (up to Mythic & Legendary) and combine accessories at the Tinker's Bench.\n\nECLIPSE AWAKENING (F21-30), NPC HEARTS & DAILY QUESTS (v4.5)\n- Defeat Ember Basalt Titan to awaken the Eclipse, unsealing Abyssal Mines F21-30, Astral Shards, Eclipse Cores, and the Astral Archive Wyrm!\n- Gift Loved items to Guild NPCs & turn in 3 Daily Guild Quests in [J] Journal to earn 0-10 Hearts (3H: -15% Shop & Reforge Discount, 6H: Rare Gift, 10H: Exclusive Dye Palette)."
     }
   ]
 }

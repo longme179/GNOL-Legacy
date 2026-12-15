@@ -389,6 +389,109 @@
         "bar_gold": 2,
         "ore_frostglass": 3
       }
+    },
+    {
+      "id": "rec_copper_mail",
+      "station": "anvil",
+      "output_id": "arm_copper_mail",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_copper": 10
+      }
+    },
+    {
+      "id": "rec_iron_helm",
+      "station": "anvil",
+      "output_id": "arm_iron_helm",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_iron": 8
+      }
+    },
+    {
+      "id": "rec_frost_robe",
+      "station": "anvil",
+      "output_id": "arm_frost_robe",
+      "output_qty": 1,
+      "ingredients": {
+        "ore_frostglass": 10,
+        "bar_gold": 4
+      }
+    },
+    {
+      "id": "rec_ember_plate",
+      "station": "anvil",
+      "output_id": "arm_ember_plate",
+      "output_qty": 1,
+      "ingredients": {
+        "ore_emberite": 14,
+        "mat_obsidian": 8
+      }
+    },
+    {
+      "id": "rec_astral_crown",
+      "station": "anvil",
+      "output_id": "arm_astral_crown",
+      "output_qty": 1,
+      "ingredients": {
+        "ore_astral_shard": 8,
+        "mat_eclipse_core": 2,
+        "bar_gold": 6
+      }
+    },
+    {
+      "id": "rec_eclipse_blade",
+      "station": "anvil",
+      "output_id": "wpn_eclipse_blade",
+      "output_qty": 1,
+      "ingredients": {
+        "ore_astral_shard": 10,
+        "mat_eclipse_core": 3,
+        "ore_emberite": 6
+      }
+    },
+    {
+      "id": "rec_tinker_celestial_compass",
+      "station": "anvil",
+      "output_id": "acc_celestial_compass",
+      "output_qty": 1,
+      "ingredients": {
+        "acc_chrono_compass": 1,
+        "acc_sunforged_signet": 1
+      }
+    },
+    {
+      "id": "rec_tinker_aegis_shroud",
+      "station": "anvil",
+      "output_id": "acc_aegis_shroud",
+      "output_qty": 1,
+      "ingredients": {
+        "acc_mist_cloak": 1,
+        "acc_sunforged_signet": 1
+      }
+    },
+    {
+      "id": "rec_tinker_archivist_talisman",
+      "station": "anvil",
+      "output_id": "acc_archivist_talisman",
+      "output_qty": 1,
+      "ingredients": {
+        "acc_celestial_compass": 1,
+        "acc_mist_cloak": 1,
+        "ore_astral_shard": 4
+      }
+    },
+    {
+      "id": "rec_second_wind",
+      "station": "cauldron",
+      "output_id": "pot_second_wind",
+      "output_qty": 2,
+      "ingredients": {
+        "herb_sunblossom": 2,
+        "herb_moonberry": 2,
+        "herb_frostwheat": 1,
+        "herb_emberpepper": 1
+      }
     }
   ]
 }

@@ -22,8 +22,8 @@ func _run_qa() -> void:
 	var gd: Node = root.get_node_or_null("GameData")
 	_assert(gd != null, "Autoload GameData is present")
 	if gd != null:
-		_assert((gd.get("items_by_id") as Dictionary).size() >= 70, "GameData loaded >= 70 v4.2 items")
-		_assert((gd.get("recipes") as Array).size() >= 40, "GameData loaded >= 40 proximity recipes")
+		_assert((gd.get("items_by_id") as Dictionary).size() >= 82, "GameData loaded >= 82 v4.5 items")
+		_assert((gd.get("recipes") as Array).size() >= 50, "GameData loaded >= 50 proximity recipes")
 		_assert((gd.get("bosses_by_id") as Dictionary).size() == 5, "GameData loaded 5 bosses")
 		_assert((gd.get("npcs_by_id") as Dictionary).size() == 5, "GameData loaded 5 Guild NPCs")
 		_assert((gd.get("cosmetics_by_id") as Dictionary).size() >= 50, "GameData preserved >= 50 cosmetics")
@@ -31,6 +31,11 @@ func _run_qa() -> void:
 		var pdata: Dictionary = gd.call("get_progression_data") as Dictionary
 		_assert((pdata.get("tiers", []) as Array).size() == 6, "GameData loaded 6 progression tiers")
 		_assert((pdata.get("skill_tracks", []) as Array).size() == 4, "GameData loaded 4 skill mastery tracks")
+		_assert((pdata.get("archive_bundles", []) as Array).size() == 4, "GameData loaded 4 Archive Bundles")
+		_assert((pdata.get("reforge_prefixes", []) as Array).size() == 12, "GameData loaded 12 Reforge Prefixes")
+		_assert((pdata.get("armor_sets", []) as Array).size() == 5, "GameData loaded 5 Class Armor Sets")
+		var qdata: Dictionary = gd.call("get_quests_data") as Dictionary
+		_assert((qdata.get("daily_quests", []) as Array).size() >= 8, "GameData loaded >= 8 Daily Guild Quests")
 
 	# 1. WorldGenerator2D Surface + Mine F1..20
 	var wgen: WorldGenerator2D = WorldGenerator2D.new(20260401)
@@ -129,11 +134,57 @@ func _run_qa() -> void:
 	_assert(p_rt.eclipse_awakened and p_rt.get_perm_hp_bonus() == 20 and p_rt.mine_elevator_max == 20, "ProgressionState save/load round-trip preserves milestones & crystals")
 	sms.queue_free()
 
+	# 6. v4.3.0 Seasons, Weather & Archive Bundles + Greenhouse
+	var hub: ProgressionHub = ProgressionHub.new()
+	root.add_child(hub)
+	var dn: DayNightCycle2D = DayNightCycle2D.new()
+	root.add_child(dn)
+	hub.sync_world_day(1, 20260401, dn, crops, cm, false)
+	_assert(hub.seasons.current_season == &"spring" and hub.seasons.day_in_season == 1, "Day 1 is Spring Day 1")
+	_assert(hub.seasons.is_crop_in_season("crop_sunblossom", false) and not hub.seasons.is_crop_in_season("crop_frostwheat", false), "Seasonal crop rule restricts out-of-season Frostwheat in Spring")
+	var binv: InventoryComponent = InventoryComponent.new()
+	binv.gold = 500
+	binv.add_item("herb_sunblossom", 4); binv.add_item("herb_moonberry", 3); binv.add_item("herb_frostwheat", 3); binv.add_item("herb_emberpepper", 3)
+	var bres: Dictionary = hub.bundles.donate_for_bundle("bundle_meadow_harvest", binv)
+	_assert(bool(bres.get("completed", false)) and hub.bundles.has_greenhouse(), "Completing Meadow Harvest Bundle unlocks Guild Greenhouse")
+	_assert(hub.seasons.is_crop_in_season("crop_frostwheat", hub.bundles.has_greenhouse()), "Guild Greenhouse allows Frostwheat in Spring")
+	hub.sync_world_day(15, 20260401, dn, crops, cm, false)
+	_assert(hub.seasons.current_season == &"summer" and hub.seasons.day_in_season == 1, "Day 15 transitions cleanly to Summer Day 1")
+
+	# 7. v4.4.0 Class Armor Set Bonuses, Reforging & Tinker's Bench
+	binv.add_item("arm_iron_helm", 1); binv.add_item("arm_iron_mail", 1)
+	binv.armor["head"] = "arm_iron_helm"; binv.armor["body"] = "arm_iron_mail"
+	var sbon: Dictionary = binv.compute_stat_bonuses()
+	_assert(str(sbon.get("set_name", "")) == "Iron Vanguard Set" and int(sbon.get("thorns", 0)) == 6, "2-piece Iron armor activates Iron Vanguard Set Bonus (+4 DEF & Thorns)")
+	binv.slots[0] = {"id": "wpn_copper_blade", "qty": 1}; binv.selected_hotbar = 0
+	var rf_res: Dictionary = ReforgeTinkerSystem.reforge_selected_slot(binv, hub.state)
+	_assert(bool(rf_res.get("ok", false)) and not str(binv.slots[0].get("prefix", "")).is_empty(), "ReforgeTinkerSystem rolls prefix onto selected weapon")
+	binv.add_item("acc_chrono_compass", 1); binv.add_item("acc_sunforged_signet", 1)
+	var tk_res: Dictionary = ReforgeTinkerSystem.try_tinker_combine("tinker_celestial", binv)
+	_assert(bool(tk_res.get("ok", false)) and binv.count_item("acc_celestial_compass") == 1, "Tinker's Bench combines Chrono Compass + Signet into Celestial Chrono-Signet")
+
+	# 8. v4.5.0 Abyssal Mines F21-30, Daily Guild Quests & NPC Gifting/Hearts
+	var abyss_bm: Dictionary = wgen.get_biome_for_cell(Vector2i(5, 5), 25)
+	_assert(str(abyss_bm.get("name", "")).begins_with("Abyssal Astral Depths"), "WorldGenerator2D generates Abyssal Astral Depths on Mine F21-30")
+	var dqs: Array[Dictionary] = hub.quests.get_daily_quests()
+	_assert(dqs.size() == 3, "GuildQuestSystem serves 3 rotating Daily Guild Quests")
+	var q0: Dictionary = dqs[0]
+	binv.add_item(str(q0.get("req_item", "ore_copper")), int(q0.get("req_qty", 6)))
+	var qres: Dictionary = hub.quests.turn_in_quest(str(q0.get("id", "")), binv, hub.skills)
+	_assert(bool(qres.get("ok", false)) and hub.quests.is_quest_completed(str(q0.get("id", ""))), "Daily Guild Quest turn-in awards Gold, XP & NPC Friendship")
+	binv.slots[1] = {"id": "bar_gold", "qty": 2}; binv.selected_hotbar = 1
+	var gres: Dictionary = hub.quests.gift_selected_item("npc_smith_borin", binv)
+	_assert(bool(gres.get("ok", false)) and int(gres.get("pts", 0)) == 50, "Gifting Loved item (Gold Bar) to Borin awards +50 Friendship pts")
+	hub.state.add_npc_friendship("npc_smith_borin", 300)
+	_assert(hub.quests.get_shop_discount_mult("npc_smith_borin") < 0.90, "3+ Hearts unlocks 15% Guild Shop & Reforge Discount")
+	hub.queue_free()
+	dn.queue_free()
+
 	cm.queue_free()
 	crops.queue_free()
 
 	if _failures.is_empty():
-		print("=== ALL GNOL LEGACY v4.2.0 QA TESTS PASSED ===")
+		print("=== ALL GNOL LEGACY v4.5.0 QA TESTS PASSED ===")
 		quit(0)
 	else:
 		print("=== QA FAILED (%d errors) ===" % _failures.size())
