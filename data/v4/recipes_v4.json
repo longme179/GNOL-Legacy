@@ -311,6 +311,84 @@
         "ore_frostglass": 8,
         "bar_gold": 6
       }
+    },
+    {
+      "id": "rec_berry_tart",
+      "station": "cauldron",
+      "output_id": "food_berry_tart",
+      "output_qty": 1,
+      "ingredients": {
+        "herb_moonberry": 2,
+        "herb_sunblossom": 1
+      }
+    },
+    {
+      "id": "rec_frost_bread",
+      "station": "furnace",
+      "output_id": "food_frost_bread",
+      "output_qty": 1,
+      "ingredients": {
+        "herb_frostwheat": 2,
+        "mat_wood": 1
+      }
+    },
+    {
+      "id": "rec_ember_tonic",
+      "station": "cauldron",
+      "output_id": "pot_ember_tonic",
+      "output_qty": 1,
+      "ingredients": {
+        "herb_emberpepper": 2,
+        "mat_gel": 2
+      }
+    },
+    {
+      "id": "rec_seed_moonberry",
+      "station": "workbench",
+      "output_id": "seed_moonberry",
+      "output_qty": 2,
+      "ingredients": {
+        "herb_moonberry": 1
+      }
+    },
+    {
+      "id": "rec_seed_frostwheat",
+      "station": "workbench",
+      "output_id": "seed_frostwheat",
+      "output_qty": 2,
+      "ingredients": {
+        "herb_frostwheat": 1
+      }
+    },
+    {
+      "id": "rec_seed_emberpepper",
+      "station": "workbench",
+      "output_id": "seed_emberpepper",
+      "output_qty": 2,
+      "ingredients": {
+        "herb_emberpepper": 1
+      }
+    },
+    {
+      "id": "rec_heart_crystal",
+      "station": "cauldron",
+      "output_id": "item_heart_crystal",
+      "output_qty": 1,
+      "ingredients": {
+        "herb_sunblossom": 3,
+        "herb_moonberry": 2,
+        "bar_iron": 2
+      }
+    },
+    {
+      "id": "rec_starlight_crystal",
+      "station": "anvil",
+      "output_id": "item_starlight_crystal",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_gold": 2,
+        "ore_frostglass": 3
+      }
     }
   ]
 }

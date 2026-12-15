@@ -91,6 +91,9 @@ func _physics_process(delta: float) -> void:
 
 	_knockback = _knockback.move_toward(Vector2.ZERO, 420.0 * delta)
 	move_and_slide()
+	if _sprite != null:
+		var wb: float = sin(float(Time.get_ticks_msec()) * 0.012) * (0.08 if velocity.length() > 6.0 else 0.03)
+		_sprite.scale = Vector2(0.55 * (1.0 + wb), 0.55 * (1.0 - wb))
 	if _sprite != null and absf(dir.x) > 0.1:
 		_sprite.flip_h = dir.x < 0.0
 
@@ -105,6 +108,8 @@ func take_damage(amount: int, kb: Vector2 = Vector2.ZERO) -> void:
 	_flash_t = 0.12
 	var ad: Node = get_node_or_null("/root/AudioDirector")
 	if ad != null: ad.call("play_hit")
+	var ebe: Node = get_node_or_null("/root/EventBus")
+	if ebe != null: ebe.emit_signal("damage_number_requested", global_position, str(amount), Color(1.0, 0.94, 0.65)); ebe.emit_signal("vfx_burst_requested", global_position, Color(1.0, 0.85, 0.45), 6, 60.0)
 	if hp <= 0:
 		_die()
 
@@ -116,4 +121,8 @@ func _die() -> void:
 			if randf() <= float(d.get("chance", 0.5)):
 				var q: int = randi_range(int(d.get("min", 1)), int(d.get("max", 1)))
 				_spawn_drop_cb.call(global_position, str(d.get("id", "mat_gel")), q)
+	var ebd: Node = get_node_or_null("/root/EventBus")
+	if ebd != null:
+		ebd.emit_signal(&"vfx_burst_requested", global_position, Color(0.85, 0.80, 0.95), 12, 74.0)
+		ebd.emit_signal(&"enemy_killed", enemy_id, global_position)
 	queue_free()

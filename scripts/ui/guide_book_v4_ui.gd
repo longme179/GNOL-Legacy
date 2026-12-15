@@ -99,7 +99,7 @@ func _build_ui() -> void:
 	var hdr: HBoxContainer = HBoxContainer.new()
 	main_vb.add_child(hdr)
 	var top_t: Label = Label.new()
-	top_t.text = "GNOL Legacy v4.0 — Adventurer's Guide Book [F1]"
+	top_t.text = "GNOL Legacy v4.2 — Adventurer's Guide Book [F1]"
 	top_t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_t.add_theme_font_size_override("font_size", 16)
 	top_t.add_theme_color_override("font_color", Color(0.98, 0.88, 0.56))

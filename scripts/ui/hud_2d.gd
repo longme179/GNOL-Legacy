@@ -92,7 +92,7 @@ func _on_floor(fidx: int) -> void:
 func _update_world_label() -> void:
 	if _lbl_world == null: return
 	var loc: String = _biome_name if _floor_idx == 0 else "Underground Mine F%d" % _floor_idx
-	_lbl_world.text = "%s\n%s  |  [I/Tab] Bag & Craft  [F1] Guide  [Esc] Menu" % [_day_str, loc]
+	_lbl_world.text = "%s\n%s  |  [I] Craft  [J] Journal  [F1] Guide  [Esc] Menu" % [_day_str, loc]
 
 
 func _on_boss_spawned(_bid: String, bname: String, hp: int, max_hp: int) -> void:
@@ -172,7 +172,7 @@ func _build_ui() -> void:
 	_boss_bar = _make_bar(bvb, Color(0.92, 0.20, 0.28, 1.0), 340, 14)
 
 	# Toast Banner
-	_toast_lbl = Label.new(); _toast_lbl.set_anchors_preset(Control.PRESET_CENTER_TOP); _toast_lbl.grow_horizontal = Control.GROW_DIRECTION_BOTH; _toast_lbl.offset_top = 66; _toast_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _toast_lbl.add_theme_font_size_override("font_size", 13); _toast_lbl.visible = false; root.add_child(_toast_lbl)
+	_toast_lbl = Label.new(); _toast_lbl.set_anchors_preset(Control.PRESET_CENTER_TOP); _toast_lbl.grow_horizontal = Control.GROW_DIRECTION_BOTH; _toast_lbl.offset_top = 80; _toast_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _toast_lbl.add_theme_font_size_override("font_size", 13); _toast_lbl.visible = false; root.add_child(_toast_lbl)
 
 	# Bottom-center 10-slot Hotbar
 	var bbot: VBoxContainer = VBoxContainer.new(); bbot.set_anchors_preset(Control.PRESET_CENTER_BOTTOM); bbot.grow_horizontal = Control.GROW_DIRECTION_BOTH; bbot.grow_vertical = Control.GROW_DIRECTION_BEGIN; bbot.offset_bottom = -10; bbot.add_theme_constant_override("separation", 4); root.add_child(bbot)

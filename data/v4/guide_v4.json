@@ -1,10 +1,10 @@
 {
-  "version": "4.0.0",
+  "version": "4.2.0",
   "chapters": [
     {
       "id": "controls",
       "title": "1. Controls & Basics",
-      "body": "MOVEMENT & EXPLORATION\n- WASD / Arrow Keys: Move in 8 directions across the seamless 2D world.\n- Space / Shift: Dash with brief invulnerability frames (uses Stamina).\n- Left-Click: Use selected Tool, swing Weapon, fire Ranged/Magic, summon Minion, eat Potion, plant Seed, or place Block/Furniture.\n- Right-Click / E: Interact with Doors, Chests, Beds (sleep to next morning), Crops (harvest), Mine Ladders (descend/ascend), Boss Altars, or Guild NPCs.\n\nHOTKEYS & MENUS\n- 1-0 or Mouse Wheel: Select Hotbar slot.\n- I or Tab: Open Inventory, Equipment & Proximity Crafting.\n- H: Validate enclosed room for Guild NPC Housing.\n- F1: Open this Adventurer's Guide.\n- F2: Cycle Paper-Doll Dye Palette (31 palettes).\n- F5: Quick-Save World.\n- M: Toggle Audio Mute.\n- Esc: Pause Menu."
+      "body": "MOVEMENT & EXPLORATION\n- WASD / Arrow Keys: Move in 8 directions across the seamless 2D world.\n- Space / Shift: Dash with brief invulnerability frames (uses Stamina).\n- Left-Click: Use selected Tool, swing Weapon, fire Ranged/Magic, summon Minion, eat Potion/Crystal, plant Seed, or place Block/Furniture.\n- Right-Click / E: Interact with Doors, Chests, Beds (sleep to next morning), Crops (harvest), Mine Ladders (descend/ascend), Boss Altars, or Guild NPCs.\n\nHOTKEYS & MENUS\n- 1-0 or Mouse Wheel: Select Hotbar slot.\n- I or Tab: Open Inventory, Equipment & Proximity Crafting.\n- J: Open Progression Journal (Boss Milestones, Mine Elevators, 4 Skill Trees & Perks).\n- H: Validate enclosed room for Guild NPC Housing.\n- F1: Open this Adventurer's Guide.\n- F2: Cycle Paper-Doll Dye Palette (31 palettes).\n- F5: Quick-Save World.\n- M: Toggle Audio Mute.\n- Esc: Pause Menu."
     },
     {
       "id": "mining_biomes",
@@ -39,7 +39,7 @@
     {
       "id": "bosses_events",
       "title": "8. 5 Bosses & Night Events",
-      "body": "5 MULTI-PHASE BOSSES\nCraft Boss Summoners at an Anvil (or interact with a Boss Altar in the wild) to challenge:\n1. Briar Stag Sovereign (Mossy Guildlands)\n2. Sunken Tide Automaton (Sunken Aqueduct)\n3. Frostglass Archon (Frostglass Hollow)\n4. Ember Basalt Titan (Ember Caldera)\n5. Astral Archive Wyrm (Final Boss — Night / Starfall)\n\nEach Boss enters Phase 2 below 55% HP with faster dashes and denser radial bullet patterns!\n\nDAY/NIGHT & WORLD EVENTS\nA full 24h day lasts 6 real minutes. Night falls at 20:00 with increased monster spawns. Rare nights trigger a BLOOD MOON (boosted enemy danger & loot) or STARFALL (mystical mana surge)."
+      "body": "5 MULTI-PHASE BOSSES & PROGRESSION SPINE\nCraft Boss Summoners at an Anvil (or interact with a Boss Altar in the wild) to challenge:\n1. Briar Stag Sovereign (Mossy Guildlands -> Unlocks Mine Elevator F5)\n2. Sunken Tide Automaton (Sunken Aqueduct -> Unlocks Mine Elevator F10)\n3. Frostglass Archon (Frostglass Hollow -> Unlocks Mine Elevator F15 & +1 Minion Cap)\n4. Ember Basalt Titan (Ember Caldera -> Unlocks Mine Elevator F20 & Eclipse Awakening!)\n5. Astral Archive Wyrm (Final Boss — Night / Starfall)\n\nPERMANENT GROWTH & SKILL MASTERY ([J] JOURNAL)\n- Heart Crystals (+20 Max HP, up to 10x: 100->300 HP) & Starlight Crystals (+20 Max Mana, up to 5x: 50->150 MP) drop from Bosses, Mines F3+, Pip's shop, or crafting.\n- Earn XP naturally in Mining, Farming, Fishing & Combat (Lv 1-10) and pick specialized Perks at Level 3 and Level 6 inside [J] Progression Journal!\n\nDAY/NIGHT & WORLD EVENTS\nA full 24h day lasts 6 real minutes. Night falls at 20:00 with increased monster spawns. Rare nights trigger a BLOOD MOON or STARFALL."
     }
   ]
 }

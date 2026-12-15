@@ -11,7 +11,7 @@
       "cooldown": 0.28,
       "max_stack": 1,
       "value": 10,
-      "icon": "res://assets/sprites/icons/ico_ui_build.png"
+      "icon": "res://assets/v4_items/tool_wood_pick.png"
     },
     {
       "id": "tool_copper_pick",
@@ -23,7 +23,7 @@
       "cooldown": 0.24,
       "max_stack": 1,
       "value": 35,
-      "icon": "res://assets/sprites/icons/ico_ui_build.png"
+      "icon": "res://assets/v4_items/tool_copper_pick.png"
     },
     {
       "id": "tool_iron_pick",
@@ -35,7 +35,7 @@
       "cooldown": 0.21,
       "max_stack": 1,
       "value": 80,
-      "icon": "res://assets/sprites/icons/ico_ui_build.png"
+      "icon": "res://assets/v4_items/tool_iron_pick.png"
     },
     {
       "id": "tool_frost_pick",
@@ -47,7 +47,7 @@
       "cooldown": 0.18,
       "max_stack": 1,
       "value": 180,
-      "icon": "res://assets/sprites/icons/ico_gear_frostglass_halberd.png"
+      "icon": "res://assets/v4_items/tool_frost_pick.png"
     },
     {
       "id": "tool_ember_pick",
@@ -59,7 +59,7 @@
       "cooldown": 0.16,
       "max_stack": 1,
       "value": 360,
-      "icon": "res://assets/sprites/icons/ico_gear_emberforge_hammer.png"
+      "icon": "res://assets/v4_items/tool_ember_pick.png"
     },
     {
       "id": "tool_wood_axe",
@@ -71,7 +71,7 @@
       "cooldown": 0.3,
       "max_stack": 1,
       "value": 15,
-      "icon": "res://assets/sprites/icons/ico_gear_emberforge_hammer.png"
+      "icon": "res://assets/v4_items/tool_wood_axe.png"
     },
     {
       "id": "tool_iron_axe",
@@ -83,7 +83,7 @@
       "cooldown": 0.24,
       "max_stack": 1,
       "value": 70,
-      "icon": "res://assets/sprites/icons/ico_gear_frostglass_halberd.png"
+      "icon": "res://assets/v4_items/tool_iron_axe.png"
     },
     {
       "id": "tool_hoe",
@@ -95,7 +95,7 @@
       "cooldown": 0.25,
       "max_stack": 1,
       "value": 20,
-      "icon": "res://assets/sprites/icons/ico_ui_farm.png"
+      "icon": "res://assets/v4_items/tool_hoe.png"
     },
     {
       "id": "tool_watering_can",
@@ -107,7 +107,7 @@
       "cooldown": 0.22,
       "max_stack": 1,
       "value": 25,
-      "icon": "res://assets/sprites/icons/ico_pot_frost_vial.png"
+      "icon": "res://assets/v4_items/tool_watering_can.png"
     },
     {
       "id": "tool_fishing_rod",
@@ -119,7 +119,7 @@
       "cooldown": 0.35,
       "max_stack": 1,
       "value": 30,
-      "icon": "res://assets/sprites/icons/ico_ui_fish.png"
+      "icon": "res://assets/v4_items/tool_fishing_rod.png"
     },
     {
       "id": "wpn_copper_blade",
@@ -132,7 +132,7 @@
       "cooldown": 0.28,
       "max_stack": 1,
       "value": 45,
-      "icon": "res://assets/sprites/icons/ico_gear_tidecaller_spear.png"
+      "icon": "res://assets/v4_items/wpn_copper_blade.png"
     },
     {
       "id": "wpn_iron_halberd",
@@ -145,7 +145,7 @@
       "cooldown": 0.3,
       "max_stack": 1,
       "value": 110,
-      "icon": "res://assets/sprites/icons/ico_gear_frostglass_halberd.png"
+      "icon": "res://assets/v4_items/wpn_iron_halberd.png"
     },
     {
       "id": "wpn_ember_hammer",
@@ -158,7 +158,7 @@
       "cooldown": 0.36,
       "max_stack": 1,
       "value": 320,
-      "icon": "res://assets/sprites/icons/ico_gear_emberforge_hammer.png"
+      "icon": "res://assets/v4_items/wpn_ember_hammer.png"
     },
     {
       "id": "wpn_hunter_bow",
@@ -171,7 +171,7 @@
       "cooldown": 0.32,
       "max_stack": 1,
       "value": 55,
-      "icon": "res://assets/sprites/icons/ico_gear_tidecaller_spear.png"
+      "icon": "res://assets/v4_items/wpn_hunter_bow.png"
     },
     {
       "id": "wpn_frost_crossbow",
@@ -184,7 +184,7 @@
       "cooldown": 0.22,
       "max_stack": 1,
       "value": 210,
-      "icon": "res://assets/sprites/icons/ico_gear_frostglass_halberd.png"
+      "icon": "res://assets/v4_items/wpn_frost_crossbow.png"
     },
     {
       "id": "wpn_astral_staff",
@@ -198,7 +198,7 @@
       "cooldown": 0.28,
       "max_stack": 1,
       "value": 195,
-      "icon": "res://assets/sprites/icons/ico_gear_astral_lantern_staff.png"
+      "icon": "res://assets/v4_items/wpn_astral_staff.png"
     },
     {
       "id": "wpn_wisp_tome",
@@ -210,7 +210,7 @@
       "cooldown": 0.5,
       "max_stack": 1,
       "value": 150,
-      "icon": "res://assets/sprites/icons/ico_ui_lore.png"
+      "icon": "res://assets/v4_items/wpn_wisp_tome.png"
     },
     {
       "id": "arm_copper_helm",
@@ -221,7 +221,7 @@
       "max_stack": 1,
       "value": 45,
       "cosmetic_id": "cosmetic_hat_starlit_hood",
-      "icon": "res://assets/sprites/icons/ico_gear_starlit_hood.png"
+      "icon": "res://assets/v4_items/arm_copper_helm.png"
     },
     {
       "id": "arm_iron_mail",
@@ -231,7 +231,7 @@
       "defense": 6,
       "max_stack": 1,
       "value": 95,
-      "icon": "res://assets/sprites/icons/ico_gear_first_keeper_mantle.png"
+      "icon": "res://assets/v4_items/arm_iron_mail.png"
     },
     {
       "id": "arm_frost_tiara",
@@ -243,7 +243,7 @@
       "max_stack": 1,
       "value": 220,
       "cosmetic_id": "cosmetic_hat_bramble_crown",
-      "icon": "res://assets/sprites/icons/ico_gear_aurora_tiara.png"
+      "icon": "res://assets/v4_items/arm_frost_tiara.png"
     },
     {
       "id": "arm_basalt_helm",
@@ -254,7 +254,7 @@
       "max_hp_bonus": 30,
       "max_stack": 1,
       "value": 360,
-      "icon": "res://assets/sprites/icons/ico_gear_basalt_horned_helm.png"
+      "icon": "res://assets/v4_items/arm_basalt_helm.png"
     },
     {
       "id": "arm_keeper_mantle",
@@ -266,7 +266,7 @@
       "max_stack": 1,
       "value": 280,
       "cosmetic_id": "cosmetic_cloak_first_keeper",
-      "icon": "res://assets/sprites/icons/ico_gear_first_keeper_mantle.png"
+      "icon": "res://assets/v4_items/arm_keeper_mantle.png"
     },
     {
       "id": "acc_sunforged_signet",
@@ -276,7 +276,7 @@
       "damage_bonus": 4,
       "max_stack": 1,
       "value": 140,
-      "icon": "res://assets/sprites/icons/ico_gear_sunforged_signet.png"
+      "icon": "res://assets/v4_items/acc_sunforged_signet.png"
     },
     {
       "id": "acc_chrono_compass",
@@ -285,7 +285,7 @@
       "speed_bonus": 26.0,
       "max_stack": 1,
       "value": 150,
-      "icon": "res://assets/sprites/icons/ico_gear_chrono_compass.png"
+      "icon": "res://assets/v4_items/acc_chrono_compass.png"
     },
     {
       "id": "acc_mist_cloak",
@@ -295,7 +295,7 @@
       "max_hp_bonus": 25,
       "max_stack": 1,
       "value": 170,
-      "icon": "res://assets/sprites/icons/ico_gear_aqueduct_mist_cloak.png"
+      "icon": "res://assets/v4_items/acc_mist_cloak.png"
     },
     {
       "id": "mat_wood",
@@ -303,7 +303,7 @@
       "type": "material",
       "max_stack": 999,
       "value": 2,
-      "icon": "res://assets/sprites/environment/node_heartwood_tree.png"
+      "icon": "res://assets/v4_items/mat_wood.png"
     },
     {
       "id": "mat_stone",
@@ -311,7 +311,7 @@
       "type": "material",
       "max_stack": 999,
       "value": 2,
-      "icon": "res://assets/sprites/environment/env_mossy_obelisk.png"
+      "icon": "res://assets/v4_items/mat_stone.png"
     },
     {
       "id": "mat_dirt_block",
@@ -321,7 +321,7 @@
       "place_tile": 0,
       "max_stack": 999,
       "value": 1,
-      "icon": "res://assets/sprites/props/prop_conservatory_moss_mat.png"
+      "icon": "res://assets/v4_items/mat_dirt_block.png"
     },
     {
       "id": "mat_wood_wall",
@@ -331,7 +331,7 @@
       "place_tile": 2,
       "max_stack": 999,
       "value": 3,
-      "icon": "res://assets/sprites/props/prop_oak_study_desk.png"
+      "icon": "res://assets/v4_items/mat_wood_wall.png"
     },
     {
       "id": "ore_copper",
@@ -339,7 +339,7 @@
       "type": "material",
       "max_stack": 999,
       "value": 5,
-      "icon": "res://assets/sprites/icons/ico_ui_gold.png"
+      "icon": "res://assets/v4_items/ore_copper.png"
     },
     {
       "id": "bar_copper",
@@ -347,7 +347,7 @@
       "type": "material",
       "max_stack": 999,
       "value": 15,
-      "icon": "res://assets/sprites/icons/ico_ui_gold.png"
+      "icon": "res://assets/v4_items/bar_copper.png"
     },
     {
       "id": "ore_iron",
@@ -355,7 +355,7 @@
       "type": "material",
       "max_stack": 999,
       "value": 9,
-      "icon": "res://assets/sprites/environment/node_silt_iron.png"
+      "icon": "res://assets/v4_items/ore_iron.png"
     },
     {
       "id": "bar_iron",
@@ -363,7 +363,7 @@
       "type": "material",
       "max_stack": 999,
       "value": 26,
-      "icon": "res://assets/sprites/icons/ico_ui_shard.png"
+      "icon": "res://assets/v4_items/bar_iron.png"
     },
     {
       "id": "ore_gold",
@@ -371,7 +371,7 @@
       "type": "material",
       "max_stack": 999,
       "value": 16,
-      "icon": "res://assets/sprites/icons/ico_ui_gold.png"
+      "icon": "res://assets/v4_items/ore_gold.png"
     },
     {
       "id": "bar_gold",
@@ -379,7 +379,7 @@
       "type": "material",
       "max_stack": 999,
       "value": 45,
-      "icon": "res://assets/sprites/icons/ico_ui_gold.png"
+      "icon": "res://assets/v4_items/bar_gold.png"
     },
     {
       "id": "ore_frostglass",
@@ -387,7 +387,7 @@
       "type": "material",
       "max_stack": 999,
       "value": 22,
-      "icon": "res://assets/sprites/environment/node_frost_crystal.png"
+      "icon": "res://assets/v4_items/ore_frostglass.png"
     },
     {
       "id": "ore_emberite",
@@ -395,7 +395,7 @@
       "type": "material",
       "max_stack": 999,
       "value": 34,
-      "icon": "res://assets/sprites/environment/node_ember_ore.png"
+      "icon": "res://assets/v4_items/ore_emberite.png"
     },
     {
       "id": "mat_obsidian",
@@ -403,7 +403,7 @@
       "type": "material",
       "max_stack": 999,
       "value": 28,
-      "icon": "res://assets/sprites/icons/ico_ui_rift.png"
+      "icon": "res://assets/v4_items/mat_obsidian.png"
     },
     {
       "id": "mat_gel",
@@ -411,7 +411,7 @@
       "type": "material",
       "max_stack": 999,
       "value": 4,
-      "icon": "res://assets/sprites/icons/ico_pot_oil_flask.png"
+      "icon": "res://assets/v4_items/mat_gel.png"
     },
     {
       "id": "place_torch",
@@ -421,7 +421,7 @@
       "place_tile": 8,
       "max_stack": 99,
       "value": 4,
-      "icon": "res://assets/sprites/environment/env_lantern_post.png"
+      "icon": "res://assets/v4_items/place_torch.png"
     },
     {
       "id": "place_lantern",
@@ -431,7 +431,7 @@
       "place_tile": 9,
       "max_stack": 99,
       "value": 18,
-      "icon": "res://assets/sprites/environment/env_lantern_post.png"
+      "icon": "res://assets/v4_items/place_lantern.png"
     },
     {
       "id": "place_workbench",
@@ -441,7 +441,7 @@
       "place_tile": 2,
       "max_stack": 20,
       "value": 15,
-      "icon": "res://assets/sprites/environment/station_carpenter_bench.png"
+      "icon": "res://assets/v4_items/place_workbench.png"
     },
     {
       "id": "place_furnace",
@@ -451,7 +451,7 @@
       "place_tile": 3,
       "max_stack": 20,
       "value": 30,
-      "icon": "res://assets/sprites/icons/ico_pot_oil_flask.png"
+      "icon": "res://assets/v4_items/place_furnace.png"
     },
     {
       "id": "place_anvil",
@@ -461,7 +461,7 @@
       "place_tile": 4,
       "max_stack": 20,
       "value": 60,
-      "icon": "res://assets/sprites/environment/station_runesmith_anvil.png"
+      "icon": "res://assets/v4_items/place_anvil.png"
     },
     {
       "id": "place_cauldron",
@@ -471,7 +471,7 @@
       "place_tile": 5,
       "max_stack": 20,
       "value": 55,
-      "icon": "res://assets/sprites/environment/station_alchemist_cauldron.png"
+      "icon": "res://assets/v4_items/place_cauldron.png"
     },
     {
       "id": "place_chest",
@@ -481,7 +481,7 @@
       "place_tile": 6,
       "max_stack": 20,
       "value": 25,
-      "icon": "res://assets/sprites/icons/ico_ui_bundles.png"
+      "icon": "res://assets/v4_items/place_chest.png"
     },
     {
       "id": "place_bed",
@@ -491,7 +491,7 @@
       "place_tile": 7,
       "max_stack": 10,
       "value": 40,
-      "icon": "res://assets/sprites/props/prop_woven_guild_rug.png"
+      "icon": "res://assets/v4_items/place_bed.png"
     },
     {
       "id": "place_door",
@@ -501,7 +501,7 @@
       "place_tile": 10,
       "max_stack": 20,
       "value": 12,
-      "icon": "res://assets/sprites/environment/env_ruin_portal.png"
+      "icon": "res://assets/v4_items/place_door.png"
     },
     {
       "id": "place_wood_floor",
@@ -511,7 +511,7 @@
       "place_tile": 9,
       "max_stack": 999,
       "value": 2,
-      "icon": "res://assets/sprites/props/prop_hearthside_braided_rug.png"
+      "icon": "res://assets/v4_items/place_wood_floor.png"
     },
     {
       "id": "seed_sunblossom",
@@ -520,7 +520,7 @@
       "crop_id": "crop_sunblossom",
       "max_stack": 99,
       "value": 8,
-      "icon": "res://assets/sprites/icons/ico_ui_farm.png"
+      "icon": "res://assets/v4_items/seed_sunblossom.png"
     },
     {
       "id": "herb_sunblossom",
@@ -529,7 +529,7 @@
       "heal_hp": 18,
       "max_stack": 99,
       "value": 15,
-      "icon": "res://assets/sprites/icons/ico_herb_sunblossom.png"
+      "icon": "res://assets/v4_items/herb_sunblossom.png"
     },
     {
       "id": "fish_guild_carp",
@@ -538,7 +538,7 @@
       "heal_hp": 25,
       "max_stack": 99,
       "value": 22,
-      "icon": "res://assets/sprites/icons/ico_fish_moss_carp.png"
+      "icon": "res://assets/v4_items/fish_guild_carp.png"
     },
     {
       "id": "fish_frost_trout",
@@ -548,7 +548,7 @@
       "heal_mana": 20,
       "max_stack": 99,
       "value": 45,
-      "icon": "res://assets/sprites/icons/ico_fish_frost_trout.png"
+      "icon": "res://assets/v4_items/fish_frost_trout.png"
     },
     {
       "id": "pot_hearth_tea",
@@ -558,7 +558,7 @@
       "heal_mana": 25,
       "max_stack": 30,
       "value": 35,
-      "icon": "res://assets/sprites/icons/ico_pot_hearth_tea.png"
+      "icon": "res://assets/v4_items/pot_hearth_tea.png"
     },
     {
       "id": "sum_briar_stag",
@@ -567,7 +567,7 @@
       "boss_id": "boss_briar_stag",
       "max_stack": 10,
       "value": 60,
-      "icon": "res://assets/sprites/icons/ico_gear_bramble_stag_crown.png"
+      "icon": "res://assets/v4_items/sum_briar_stag.png"
     },
     {
       "id": "sum_tide_automaton",
@@ -576,7 +576,7 @@
       "boss_id": "boss_tide_automaton",
       "max_stack": 10,
       "value": 90,
-      "icon": "res://assets/sprites/icons/ico_boss_summoner.png"
+      "icon": "res://assets/v4_items/sum_tide_automaton.png"
     },
     {
       "id": "sum_frost_archon",
@@ -585,7 +585,7 @@
       "boss_id": "boss_frost_archon",
       "max_stack": 10,
       "value": 130,
-      "icon": "res://assets/sprites/icons/ico_ui_shard.png"
+      "icon": "res://assets/v4_items/sum_frost_archon.png"
     },
     {
       "id": "sum_ember_titan",
@@ -594,7 +594,7 @@
       "boss_id": "boss_ember_titan",
       "max_stack": 10,
       "value": 180,
-      "icon": "res://assets/sprites/icons/ico_gear_emberforge_hammer.png"
+      "icon": "res://assets/v4_items/sum_ember_titan.png"
     },
     {
       "id": "sum_astral_wyrm",
@@ -603,7 +603,114 @@
       "boss_id": "boss_astral_wyrm",
       "max_stack": 10,
       "value": 250,
-      "icon": "res://assets/sprites/icons/ico_gear_astral_lantern_staff.png"
+      "icon": "res://assets/v4_items/sum_astral_wyrm.png"
+    },
+    {
+      "id": "seed_moonberry",
+      "name": "Moonberry Seeds",
+      "type": "seed",
+      "crop_id": "crop_moonberry",
+      "max_stack": 99,
+      "value": 18,
+      "icon": "res://assets/v4_items/seed_moonberry.png"
+    },
+    {
+      "id": "herb_moonberry",
+      "name": "Moonberry Cluster",
+      "type": "consumable",
+      "heal_hp": 18,
+      "heal_mana": 22,
+      "max_stack": 99,
+      "value": 34,
+      "icon": "res://assets/v4_items/herb_moonberry.png"
+    },
+    {
+      "id": "seed_frostwheat",
+      "name": "Frostwheat Seeds",
+      "type": "seed",
+      "crop_id": "crop_frostwheat",
+      "max_stack": 99,
+      "value": 24,
+      "icon": "res://assets/v4_items/seed_frostwheat.png"
+    },
+    {
+      "id": "herb_frostwheat",
+      "name": "Frostwheat Sheaf",
+      "type": "consumable",
+      "heal_hp": 25,
+      "heal_mana": 18,
+      "max_stack": 99,
+      "value": 46,
+      "icon": "res://assets/v4_items/herb_frostwheat.png"
+    },
+    {
+      "id": "seed_emberpepper",
+      "name": "Emberpepper Seeds",
+      "type": "seed",
+      "crop_id": "crop_emberpepper",
+      "max_stack": 99,
+      "value": 32,
+      "icon": "res://assets/v4_items/seed_emberpepper.png"
+    },
+    {
+      "id": "herb_emberpepper",
+      "name": "Emberpepper Pod",
+      "type": "consumable",
+      "heal_hp": 32,
+      "heal_mana": 28,
+      "max_stack": 99,
+      "value": 64,
+      "icon": "res://assets/v4_items/herb_emberpepper.png"
+    },
+    {
+      "id": "food_berry_tart",
+      "name": "Moonberry Tart",
+      "type": "consumable",
+      "heal_hp": 55,
+      "heal_mana": 45,
+      "max_stack": 30,
+      "value": 85,
+      "icon": "res://assets/v4_items/food_berry_tart.png"
+    },
+    {
+      "id": "food_frost_bread",
+      "name": "Frostwheat Loaf",
+      "type": "consumable",
+      "heal_hp": 70,
+      "heal_mana": 30,
+      "max_stack": 30,
+      "value": 95,
+      "icon": "res://assets/v4_items/food_frost_bread.png"
+    },
+    {
+      "id": "pot_ember_tonic",
+      "name": "Emberfury Tonic",
+      "type": "consumable",
+      "heal_hp": 90,
+      "heal_mana": 60,
+      "max_stack": 30,
+      "value": 135,
+      "icon": "res://assets/v4_items/pot_ember_tonic.png"
+    },
+    {
+      "id": "item_heart_crystal",
+      "name": "Heart Crystal",
+      "type": "consumable",
+      "perm_max_hp": 20,
+      "heal_hp": 20,
+      "max_stack": 10,
+      "value": 120,
+      "icon": "res://assets/v4_items/item_heart_crystal.png"
+    },
+    {
+      "id": "item_starlight_crystal",
+      "name": "Starlight Crystal",
+      "type": "consumable",
+      "perm_max_mana": 20,
+      "heal_mana": 20,
+      "max_stack": 10,
+      "value": 140,
+      "icon": "res://assets/v4_items/item_starlight_crystal.png"
     }
   ]
 }

@@ -60,6 +60,14 @@ func update_motion(vel: Vector2, is_attacking: bool, delta: float) -> void:
 		_anim_col = 0
 	if is_attacking:
 		_anim_col = 2
+		scale = scale.lerp(Vector2(1.14, 0.88), minf(1.0, delta * 20.0))
+	elif vel.length_squared() > 16.0:
+		var bob: float = sin(_walk_timer * 2.5)
+		scale = scale.lerp(Vector2(1.0 + bob * 0.06, 1.0 - bob * 0.06), minf(1.0, delta * 16.0))
+		position.y = -absf(bob) * 1.8
+	else:
+		scale = scale.lerp(Vector2.ONE, minf(1.0, delta * 12.0))
+		position.y = lerpf(position.y, 0.0, minf(1.0, delta * 12.0))
 	var cloak: Sprite2D = _sprites.get("cloak_wings", null) as Sprite2D
 	if cloak != null:
 		cloak.z_index = 4 if _facing_row == 3 else -1

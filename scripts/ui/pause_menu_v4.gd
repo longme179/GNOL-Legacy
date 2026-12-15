@@ -5,6 +5,7 @@ extends CanvasLayer
 signal resume_requested()
 signal save_requested()
 signal guide_requested()
+signal journal_requested()
 signal housing_check_requested()
 signal dye_cycle_requested()
 signal main_menu_requested()
@@ -70,7 +71,7 @@ func _build_ui() -> void:
 	panel.add_child(vb)
 
 	var title: Label = Label.new()
-	title.text = "GNOL Legacy v4.0 — Paused"
+	title.text = "GNOL Legacy v4.2 — Paused"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 18)
 	title.add_theme_color_override("font_color", Color(0.98, 0.88, 0.56))
@@ -79,6 +80,7 @@ func _build_ui() -> void:
 	_add_btn(vb, "Resume Adventure [Esc]", func() -> void: resume_requested.emit())
 	_add_btn(vb, "Save World [F5]", func() -> void: save_requested.emit())
 	_add_btn(vb, "Adventurer's Guide [F1]", func() -> void: guide_requested.emit())
+	_add_btn(vb, "Progression Journal [J]", func() -> void: journal_requested.emit())
 	_add_btn(vb, "Check Room Housing [H]", func() -> void: housing_check_requested.emit())
 	_add_btn(vb, "Cycle Dye Palette [F2]", func() -> void: dye_cycle_requested.emit())
 	_btn_mute = _add_btn(vb, "Audio: ON [M]", func() -> void:

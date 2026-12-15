@@ -90,6 +90,102 @@
           "max": 2
         }
       ]
+    },
+    {
+      "id": "enemy_cave_bat",
+      "name": "Hollow Cave Bat",
+      "biome": "mossy_guildlands",
+      "hp": 26,
+      "damage": 9,
+      "speed": 70.0,
+      "behavior": "hop_chase",
+      "sprite": "res://assets/sprites/enemies/spr_enemy_conduit_wisp.png",
+      "drops": [
+        {
+          "id": "mat_gel",
+          "chance": 0.7,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "seed_moonberry",
+          "chance": 0.35,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "enemy_aqueduct_jelly",
+      "name": "Aqueduct Mist Jelly",
+      "biome": "sunken_aqueduct",
+      "hp": 54,
+      "damage": 13,
+      "speed": 52.0,
+      "behavior": "ranged_kite",
+      "sprite": "res://assets/sprites/enemies/spr_enemy_archive_golem.png",
+      "drops": [
+        {
+          "id": "mat_gel",
+          "chance": 0.85,
+          "min": 2,
+          "max": 3
+        },
+        {
+          "id": "seed_moonberry",
+          "chance": 0.4,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "enemy_frost_stalker",
+      "name": "Frostglass Stalker",
+      "biome": "frostglass_hollow",
+      "hp": 105,
+      "damage": 22,
+      "speed": 74.0,
+      "behavior": "charge",
+      "sprite": "res://assets/sprites/enemies/spr_enemy_ruin_beetle.png",
+      "drops": [
+        {
+          "id": "ore_frostglass",
+          "chance": 0.65,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "seed_frostwheat",
+          "chance": 0.45,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "enemy_magma_imp",
+      "name": "Caldera Magma Imp",
+      "biome": "ember_caldera",
+      "hp": 120,
+      "damage": 26,
+      "speed": 68.0,
+      "behavior": "ranged_kite",
+      "sprite": "res://assets/sprites/enemies/spr_enemy_conduit_wisp.png",
+      "drops": [
+        {
+          "id": "ore_emberite",
+          "chance": 0.6,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "seed_emberpepper",
+          "chance": 0.45,
+          "min": 1,
+          "max": 2
+        }
+      ]
     }
   ],
   "bosses": [
@@ -112,6 +208,10 @@
         },
         {
           "id": "sum_tide_automaton",
+          "qty": 1
+        },
+        {
+          "id": "item_heart_crystal",
           "qty": 1
         }
       ]
@@ -136,6 +236,10 @@
         {
           "id": "sum_frost_archon",
           "qty": 1
+        },
+        {
+          "id": "item_heart_crystal",
+          "qty": 1
         }
       ]
     },
@@ -158,6 +262,10 @@
         },
         {
           "id": "sum_ember_titan",
+          "qty": 1
+        },
+        {
+          "id": "item_heart_crystal",
           "qty": 1
         }
       ]
@@ -182,6 +290,10 @@
         {
           "id": "sum_astral_wyrm",
           "qty": 1
+        },
+        {
+          "id": "item_starlight_crystal",
+          "qty": 1
         }
       ]
     },
@@ -204,6 +316,10 @@
         },
         {
           "id": "wpn_astral_staff",
+          "qty": 1
+        },
+        {
+          "id": "item_starlight_crystal",
           "qty": 1
         }
       ]
@@ -243,7 +359,9 @@
         "place_lantern",
         "place_chest",
         "place_bed",
-        "acc_chrono_compass"
+        "acc_chrono_compass",
+        "item_heart_crystal",
+        "item_starlight_crystal"
       ]
     },
     {
@@ -255,7 +373,10 @@
         "seed_sunblossom",
         "pot_hearth_tea",
         "place_cauldron",
-        "wpn_wisp_tome"
+        "wpn_wisp_tome",
+        "seed_moonberry",
+        "seed_frostwheat",
+        "seed_emberpepper"
       ]
     },
     {
@@ -278,6 +399,33 @@
       "seed_id": "seed_sunblossom",
       "yield_id": "herb_sunblossom",
       "days_to_grow": 2,
+      "yield_min": 2,
+      "yield_max": 3
+    },
+    {
+      "id": "crop_moonberry",
+      "name": "Moonberry",
+      "seed_id": "seed_moonberry",
+      "yield_id": "herb_moonberry",
+      "days_to_grow": 2,
+      "yield_min": 2,
+      "yield_max": 4
+    },
+    {
+      "id": "crop_frostwheat",
+      "name": "Frostwheat",
+      "seed_id": "seed_frostwheat",
+      "yield_id": "herb_frostwheat",
+      "days_to_grow": 3,
+      "yield_min": 2,
+      "yield_max": 3
+    },
+    {
+      "id": "crop_emberpepper",
+      "name": "Emberpepper",
+      "seed_id": "seed_emberpepper",
+      "yield_id": "herb_emberpepper",
+      "days_to_grow": 3,
       "yield_min": 2,
       "yield_max": 3
     }

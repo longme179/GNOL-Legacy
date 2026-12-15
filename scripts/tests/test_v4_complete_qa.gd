@@ -22,12 +22,15 @@ func _run_qa() -> void:
 	var gd: Node = root.get_node_or_null("GameData")
 	_assert(gd != null, "Autoload GameData is present")
 	if gd != null:
-		_assert((gd.get("items_by_id") as Dictionary).size() >= 55, "GameData loaded >= 55 v4 items")
-		_assert((gd.get("recipes") as Array).size() >= 30, "GameData loaded >= 30 proximity recipes")
+		_assert((gd.get("items_by_id") as Dictionary).size() >= 70, "GameData loaded >= 70 v4.2 items")
+		_assert((gd.get("recipes") as Array).size() >= 40, "GameData loaded >= 40 proximity recipes")
 		_assert((gd.get("bosses_by_id") as Dictionary).size() == 5, "GameData loaded 5 bosses")
 		_assert((gd.get("npcs_by_id") as Dictionary).size() == 5, "GameData loaded 5 Guild NPCs")
 		_assert((gd.get("cosmetics_by_id") as Dictionary).size() >= 50, "GameData preserved >= 50 cosmetics")
 		_assert((gd.get("dye_order") as Array).size() >= 30, "GameData preserved >= 30 dye palettes")
+		var pdata: Dictionary = gd.call("get_progression_data") as Dictionary
+		_assert((pdata.get("tiers", []) as Array).size() == 6, "GameData loaded 6 progression tiers")
+		_assert((pdata.get("skill_tracks", []) as Array).size() == 4, "GameData loaded 4 skill mastery tracks")
 
 	# 1. WorldGenerator2D Surface + Mine F1..20
 	var wgen: WorldGenerator2D = WorldGenerator2D.new(20260401)
@@ -105,11 +108,32 @@ func _run_qa() -> void:
 	var harv: Dictionary = crops.harvest_cell(0, Vector2i(20, 20))
 	_assert(not harv.is_empty(), "CropManager2D grows watered crop to harvestable stage over 2 days")
 
+	# 5. v4.2.0 Core Progression Spine, Heart/Starlight Crystals, Skills & Elevators
+	var pstate: ProgressionState = ProgressionState.new()
+	var hc_res: Dictionary = pstate.use_heart_crystal()
+	var sc_res: Dictionary = pstate.use_starlight_crystal()
+	_assert(bool(hc_res.get("ok", false)) and pstate.get_perm_hp_bonus() == 20, "Heart Crystal grants +20 permanent Max HP")
+	_assert(bool(sc_res.get("ok", false)) and pstate.get_perm_mana_bonus() == 20, "Starlight Crystal grants +20 permanent Max Mana")
+	pstate.record_boss_kill("boss_briar_stag", "Briar Stag Sovereign")
+	_assert(pstate.has_defeated_boss("boss_briar_stag") and pstate.mine_elevator_max >= 5, "Defeating Briar Stag unlocks Mine Elevator F5")
+	pstate.record_boss_kill("boss_ember_titan", "Ember Basalt Titan")
+	_assert(pstate.eclipse_awakened and pstate.mine_elevator_max >= 20, "Defeating Ember Titan triggers Eclipse Awakening & F20 Elevator")
+	var sms: SkillMasterySystem = SkillMasterySystem.new()
+	sms.setup(pstate)
+	root.add_child(sms)
+	sms.grant_xp("mining", 260)
+	_assert(sms.get_level("mining") >= 3, "SkillMasterySystem levels Mining up to >= Lv3")
+	_assert(sms.select_perk("mining", 3, "prospector") and sms.has_perk("prospector"), "SkillMasterySystem selects Lv3 Prospector perk")
+	var p_rt: ProgressionState = ProgressionState.new()
+	p_rt.apply_dict(pstate.to_dict())
+	_assert(p_rt.eclipse_awakened and p_rt.get_perm_hp_bonus() == 20 and p_rt.mine_elevator_max == 20, "ProgressionState save/load round-trip preserves milestones & crystals")
+	sms.queue_free()
+
 	cm.queue_free()
 	crops.queue_free()
 
 	if _failures.is_empty():
-		print("=== ALL GNOL LEGACY v4.0 QA TESTS PASSED ===")
+		print("=== ALL GNOL LEGACY v4.2.0 QA TESTS PASSED ===")
 		quit(0)
 	else:
 		print("=== QA FAILED (%d errors) ===" % _failures.size())

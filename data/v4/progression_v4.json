@@ -1,0 +1,130 @@
+{
+  "schema_version": 4,
+  "heart_crystal_cap": 10,
+  "heart_crystal_hp": 20,
+  "starlight_crystal_cap": 5,
+  "starlight_crystal_mana": 20,
+  "elevator_floors": [5, 10, 15, 20],
+  "tiers": [
+    {
+      "id": "tier_0",
+      "tier": 0,
+      "name": "Tier 0 — Guild Clearing",
+      "zone": "Surface Center",
+      "materials": "Wood, Stone, Gel, Sunblossom",
+      "station": "Hand -> Workbench",
+      "gate_boss": "",
+      "elevator_floor": 0,
+      "unlock_summary": "Starter Cabin, Lyra the Archivist, Basic Tools & Chests"
+    },
+    {
+      "id": "tier_1",
+      "tier": 1,
+      "name": "Tier 1 — Mossy Guildlands",
+      "zone": "Inner Ring & Mines F1-5",
+      "materials": "Copper Ore, Moonberry, Guild Carp",
+      "station": "Furnace + Anvil",
+      "gate_boss": "boss_briar_stag",
+      "elevator_floor": 5,
+      "unlock_summary": "Mine Elevator F5, Copper Tier Gear & Heart Crystal Drops"
+    },
+    {
+      "id": "tier_2",
+      "tier": 2,
+      "name": "Tier 2 — Sunken Aqueduct",
+      "zone": "Mid Ring & Mines F6-10",
+      "materials": "Iron Ore, Mist Cloth, Aqueduct Catch",
+      "station": "Iron Anvil + Cauldron",
+      "gate_boss": "boss_tide_automaton",
+      "elevator_floor": 10,
+      "unlock_summary": "Mine Elevator F10, Iron Tier Gear & Aqua Relics"
+    },
+    {
+      "id": "tier_3",
+      "tier": 3,
+      "name": "Tier 3 — Frostglass Hollow",
+      "zone": "Outer Ring & Mines F11-15",
+      "materials": "Gold Ore, Frostglass, Frostwheat",
+      "station": "Frostglass Forge",
+      "gate_boss": "boss_frost_archon",
+      "elevator_floor": 15,
+      "unlock_summary": "Mine Elevator F15, +1 Minion Cap & Frost-forged Weapons"
+    },
+    {
+      "id": "tier_4",
+      "tier": 4,
+      "name": "Tier 4 — Ember Basalt Caldera",
+      "zone": "Rim & Mines F16-20",
+      "materials": "Emberite, Obsidian, Emberpepper",
+      "station": "Emberite Forge",
+      "gate_boss": "boss_ember_titan",
+      "elevator_floor": 20,
+      "unlock_summary": "Mine Elevator F20 & Triggers Eclipse Awakening!"
+    },
+    {
+      "id": "tier_5",
+      "tier": 5,
+      "name": "Tier 5 — Eclipse Awakening",
+      "zone": "Post-Eclipse World & Deep Mines",
+      "materials": "Starlight Crystals & Astral Relics",
+      "station": "Astral Altar",
+      "gate_boss": "boss_astral_wyrm",
+      "elevator_floor": 20,
+      "unlock_summary": "Astral Staff, Mythic Relics & Endless Archive Mastery"
+    }
+  ],
+  "skill_tracks": [
+    {
+      "id": "mining",
+      "name": "Mining & Smithing",
+      "passive_desc": "+4% Pickaxe Power per level",
+      "lv3_perks": [
+        {"id": "prospector", "name": "Prospector", "desc": "+20% chance for double ore drops"},
+        {"id": "delver", "name": "Delver", "desc": "+10% move speed & brighter delve focus"}
+      ],
+      "lv6_perks": [
+        {"id": "master_smelter", "name": "Master Smelter", "desc": "+20% bonus Mining XP & bar efficiency"},
+        {"id": "gem_hunter", "name": "Gem Hunter", "desc": "Extra Heart Crystal drop chance in Mines F3+"}
+      ]
+    },
+    {
+      "id": "farming",
+      "name": "Farming & Foraging",
+      "passive_desc": "+5% Crop & Forage sell value per level",
+      "lv3_perks": [
+        {"id": "botanist", "name": "Botanist", "desc": "+25% chance for bonus crop harvest yield"},
+        {"id": "artisan", "name": "Artisan", "desc": "+20% stronger food & potion healing"}
+      ],
+      "lv6_perks": [
+        {"id": "sprinkler_eng", "name": "Sprinkler Engineer", "desc": "Watering Can waters adjacent soil tiles"},
+        {"id": "green_thumb", "name": "Green Thumb", "desc": "25% chance watered soil stays watered overnight"}
+      ]
+    },
+    {
+      "id": "fishing",
+      "name": "Fishing Mastery",
+      "passive_desc": "+4px wider gold catch zone per level",
+      "lv3_perks": [
+        {"id": "treasure_hunter", "name": "Treasure Hunter", "desc": "+25% bonus gold & ore on every catch"},
+        {"id": "quick_reel", "name": "Quick Reel", "desc": "+12px extra catch zone forgiveness"}
+      ],
+      "lv6_perks": [
+        {"id": "master_angler", "name": "Master Angler", "desc": "+50% bonus Fishing XP & double fish chance"},
+        {"id": "relic_dredger", "name": "Relic Dredger", "desc": "Rare chance to dredge Starlight Crystal"}
+      ]
+    },
+    {
+      "id": "combat",
+      "name": "Combat Mastery",
+      "passive_desc": "+3% Weapon & Spell damage per level",
+      "lv3_perks": [
+        {"id": "vanguard", "name": "Vanguard", "desc": "+12% Melee & Ranged damage"},
+        {"id": "wisp_lord", "name": "Wisp Lord", "desc": "+1 Maximum Summon Minion slot"}
+      ],
+      "lv6_perks": [
+        {"id": "iron_will", "name": "Iron Will", "desc": "+4 permanent Defense"},
+        {"id": "archmage", "name": "Archmage", "desc": "+15% Magic damage & faster Mana regen"}
+      ]
+    }
+  ]
+}

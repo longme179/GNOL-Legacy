@@ -13,6 +13,8 @@ signal interact_requested(target_cell: Vector2i)
 signal player_died()
 
 var inventory: InventoryComponent = InventoryComponent.new()
+var progression: ProgressionState = null
+var skills: SkillMasterySystem = null
 var paper_doll: PaperDoll2D = null
 var camera: Camera2D = null
 var _swing_arc: Polygon2D = null
@@ -33,34 +35,17 @@ var _invuln_timer: float = 0.0
 var _knockback_vel: Vector2 = Vector2.ZERO
 var ui_blocks_world: bool = false
 
-
 func _ready() -> void:
-	add_to_group("player")
-	y_sort_enabled = true
-	var cs: CollisionShape2D = CollisionShape2D.new()
-	var circ: CircleShape2D = CircleShape2D.new()
-	circ.radius = 5.5
-	cs.shape = circ
-	add_child(cs)
-
-	paper_doll = PaperDoll2D.new()
-	paper_doll.name = "PaperDoll2D"
-	add_child(paper_doll)
-
+	add_to_group("player"); y_sort_enabled = true
+	var cs: CollisionShape2D = CollisionShape2D.new(); var circ: CircleShape2D = CircleShape2D.new()
+	circ.radius = 5.5; cs.shape = circ; add_child(cs)
+	paper_doll = PaperDoll2D.new(); paper_doll.name = "PaperDoll2D"; add_child(paper_doll)
 	_swing_arc = Polygon2D.new()
 	_swing_arc.polygon = PackedVector2Array([Vector2(4, -12), Vector2(22, -8), Vector2(26, 0), Vector2(22, 8), Vector2(4, 12)])
-	_swing_arc.color = Color(1.0, 0.92, 0.65, 0.55)
-	_swing_arc.visible = false
-	add_child(_swing_arc)
-
-	camera = Camera2D.new()
-	camera.name = "Camera2D"
-	camera.zoom = Vector2(3.0, 3.0)
-	camera.position_smoothing_enabled = true
-	camera.position_smoothing_speed = 9.0
-	add_child(camera)
+	_swing_arc.color = Color(1.0, 0.92, 0.65, 0.55); _swing_arc.visible = false; add_child(_swing_arc)
+	camera = Camera2D.new(); camera.name = "Camera2D"; camera.zoom = Vector2(3.0, 3.0)
+	camera.position_smoothing_enabled = true; camera.position_smoothing_speed = 9.0; add_child(camera)
 	emit_stats()
-
 
 func _physics_process(delta: float) -> void:
 	if _use_cd > 0.0: _use_cd = maxf(0.0, _use_cd - delta)
@@ -94,7 +79,8 @@ func _physics_process(delta: float) -> void:
 		_dash_timer = maxf(0.0, _dash_timer - delta)
 		velocity = _dash_dir * DASH_SPEED
 	else:
-		velocity = move_dir * (BASE_SPEED + float(bonus.get("speed", 0.0))) + _knockback_vel
+		var spd_b: float = float(bonus.get("speed", 0.0)) + (skills.get_speed_bonus() if skills != null else 0.0)
+		velocity = move_dir * (BASE_SPEED + spd_b) + _knockback_vel
 		_knockback_vel = _knockback_vel.move_toward(Vector2.ZERO, 480.0 * delta)
 
 	move_and_slide()
@@ -104,7 +90,6 @@ func _physics_process(delta: float) -> void:
 	# Hold left-mouse button to continuously mine / swing / fire
 	if not ui_blocks_world and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and _use_cd <= 0.0:
 		_trigger_primary_action()
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	if ui_blocks_world:
@@ -132,7 +117,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif mb.button_index == MOUSE_BUTTON_RIGHT:
 			_trigger_interact()
 
-
 func _try_dash() -> void:
 	if _dash_cd > 0.0 or stamina < 20.0:
 		return
@@ -142,8 +126,9 @@ func _try_dash() -> void:
 	_invuln_timer = maxf(_invuln_timer, DASH_DURATION + 0.06)
 	var dir: Vector2 = velocity.normalized() if velocity.length_squared() > 4.0 else (get_global_mouse_position() - global_position).normalized()
 	_dash_dir = dir if dir.length_squared() > 0.01 else Vector2.DOWN
+	var ebd: Node = get_node_or_null("/root/EventBus")
+	if ebd != null: ebd.emit_signal(&"vfx_burst_requested", global_position, Color(0.68, 0.90, 1.0), 8, 64.0)
 	emit_stats()
-
 
 func _trigger_primary_action() -> void:
 	var sl: Dictionary = inventory.get_selected_slot()
@@ -179,7 +164,6 @@ func _trigger_primary_action() -> void:
 	_show_swing(aim_dir)
 	action_requested.emit(&"weapon", target_cell, aim_dir, {"id": "hand", "weapon_class": "melee", "damage": 5, "knockback": 90.0, "range": 22.0})
 
-
 func _trigger_interact() -> void:
 	var aim_pos: Vector2 = get_global_mouse_position()
 	if global_position.distance_to(aim_pos) > (REACH_TILES + 1.0) * 16.0:
@@ -187,23 +171,34 @@ func _trigger_interact() -> void:
 	var target_cell: Vector2i = Vector2i(floori(aim_pos.x / 16.0), floori(aim_pos.y / 16.0))
 	interact_requested.emit(target_cell)
 
-
 func _consume_potion(def: Dictionary) -> void:
-	if not inventory.consume_selected(1):
-		return
-	hp = mini(get_max_hp(), hp + int(def.get("heal_hp", 0)))
-	mana = mini(get_max_mana(), mana + int(def.get("heal_mana", 0)))
+	var perm_hp: int = int(def.get("perm_max_hp", 0))
+	var perm_mp: int = int(def.get("perm_max_mana", 0))
+	if perm_hp > 0 and progression != null:
+		var r: Dictionary = progression.use_heart_crystal()
+		if not bool(r.get("ok", false)):
+			var ebf: Node = get_node_or_null("/root/EventBus")
+			if ebf != null: ebf.emit_signal(&"toast_requested", str(r.get("reason", "Max HP cap")), Color(1.0, 0.55, 0.45))
+			return
+	if perm_mp > 0 and progression != null:
+		var r2: Dictionary = progression.use_starlight_crystal()
+		if not bool(r2.get("ok", false)):
+			var ebf2: Node = get_node_or_null("/root/EventBus")
+			if ebf2 != null: ebf2.emit_signal(&"toast_requested", str(r2.get("reason", "Max Mana cap")), Color(1.0, 0.55, 0.45))
+			return
+	if not inventory.consume_selected(1): return
+	var heal_mult: float = 1.20 if (skills != null and skills.has_perk("artisan")) else 1.0
+	hp = mini(get_max_hp(), hp + int(roundf(float(int(def.get("heal_hp", 0))) * heal_mult)))
+	mana = mini(get_max_mana(), mana + int(roundf(float(int(def.get("heal_mana", 0))) * heal_mult)))
 	var ad: Node = get_node_or_null("/root/AudioDirector")
 	if ad != null: ad.call("play_pickup")
 	emit_stats()
-
 
 func _show_swing(aim_dir: Vector2) -> void:
 	if _swing_arc != null:
 		_swing_arc.rotation = aim_dir.angle()
 		_swing_arc.visible = true
 		_swing_timer = 0.12
-
 
 func pickup_item(item_id: String, qty: int) -> bool:
 	var added: int = inventory.add_item(item_id, qty)
@@ -212,7 +207,6 @@ func pickup_item(item_id: String, qty: int) -> bool:
 		if ad != null: ad.call("play_pickup")
 		return true
 	return false
-
 
 func take_damage(raw_dmg: int, knockback: Vector2 = Vector2.ZERO) -> void:
 	if _invuln_timer > 0.0:
@@ -225,6 +219,8 @@ func take_damage(raw_dmg: int, knockback: Vector2 = Vector2.ZERO) -> void:
 	if paper_doll != null: paper_doll.trigger_hit_flash()
 	var ad: Node = get_node_or_null("/root/AudioDirector")
 	if ad != null: ad.call("play_hit")
+	var ebh: Node = get_node_or_null("/root/EventBus")
+	if ebh != null: ebh.emit_signal("damage_number_requested", global_position, "-%d" % dmg, Color(1.0, 0.36, 0.36)); ebh.emit_signal("screen_shake_requested", 3.5); ebh.emit_signal("vfx_burst_requested", global_position, Color(1.0, 0.42, 0.38), 7, 56.0)
 	if hp <= 0:
 		hp = get_max_hp()
 		mana = get_max_mana()
@@ -234,10 +230,9 @@ func take_damage(raw_dmg: int, knockback: Vector2 = Vector2.ZERO) -> void:
 		if eb != null: eb.emit_signal(&"toast_requested", "You were knocked out and returned to your Guild Bed!", Color(1.0, 0.52, 0.45))
 	emit_stats()
 
-
-func get_max_hp() -> int: return base_max_hp + int(inventory.compute_stat_bonuses().get("max_hp", 0))
-func get_max_mana() -> int: return base_max_mana + int(inventory.compute_stat_bonuses().get("max_mana", 0))
-func get_defense() -> int: return int(inventory.compute_stat_bonuses().get("defense", 0))
+func get_max_hp() -> int: return base_max_hp + int(inventory.compute_stat_bonuses().get("max_hp", 0)) + (progression.get_perm_hp_bonus() if progression != null else 0)
+func get_max_mana() -> int: return base_max_mana + int(inventory.compute_stat_bonuses().get("max_mana", 0)) + (progression.get_perm_mana_bonus() if progression != null else 0)
+func get_defense() -> int: return int(inventory.compute_stat_bonuses().get("defense", 0)) + (skills.get_defense_bonus() if skills != null else 0)
 func get_damage_bonus() -> int: return int(inventory.compute_stat_bonuses().get("damage", 0))
 
 func emit_stats() -> void:

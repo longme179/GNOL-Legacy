@@ -119,6 +119,8 @@ func _perform_pattern(dir: Vector2) -> void:
 func take_damage(amount: int, _kb: Vector2 = Vector2.ZERO) -> void:
 	hp = maxi(0, hp - maxi(1, amount))
 	_flash_t = 0.10
+	var ebb: Node = get_node_or_null("/root/EventBus")
+	if ebb != null: ebb.emit_signal("damage_number_requested", global_position, str(amount), Color(1.0, 0.88, 0.42)); ebb.emit_signal("vfx_burst_requested", global_position, Color(1.0, 0.62, 0.34), 8, 72.0)
 	if phase == 1 and hp <= int(max_hp * 0.55):
 		phase = 2
 		var eb2: Node = get_node_or_null("/root/EventBus")

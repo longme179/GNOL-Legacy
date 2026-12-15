@@ -5,6 +5,7 @@ const ITEMS_PATH: String = "res://data/v4/items_v4.json"
 const RECIPES_PATH: String = "res://data/v4/recipes_v4.json"
 const ENTITIES_PATH: String = "res://data/v4/entities_v4.json"
 const WORLD_PATH: String = "res://data/v4/world_v4.json"
+const PROGRESSION_PATH: String = "res://data/v4/progression_v4.json"
 const COSMETICS_PATH: String = "res://data/cosmetics/cosmetics_catalog.json"
 const DYES_PATH: String = "res://data/cosmetics/dye_palettes.json"
 
@@ -21,6 +22,7 @@ var objects_by_id: Dictionary = {}
 var cosmetics_by_id: Dictionary = {}
 var dye_palettes_by_id: Dictionary = {}
 var dye_order: Array[String] = []
+var progression_data: Dictionary = {}
 var _icon_cache: Dictionary = {}
 
 
@@ -92,6 +94,7 @@ func load_all() -> void:
 			var did: String = str((dp as Dictionary).get("id", ""))
 			dye_palettes_by_id[did] = dp
 			dye_order.append(did)
+	progression_data = _read_json_dict(PROGRESSION_PATH)
 
 
 func get_item(item_id: String) -> Dictionary:
@@ -123,6 +126,10 @@ func get_dye(dye_id: String) -> Dictionary:
 	if dye_palettes_by_id.has(dye_id):
 		return dye_palettes_by_id[dye_id] as Dictionary
 	return dye_palettes_by_id.get("dye_guild_classic", {}) as Dictionary
+
+
+func get_progression_data() -> Dictionary:
+	return progression_data
 
 
 func _read_json_dict(path: String) -> Dictionary:

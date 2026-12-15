@@ -23,12 +23,14 @@ func _ready() -> void:
 	_panel.visible = false
 
 
-func start_fishing(biome_id: StringName) -> void:
+func start_fishing(biome_id: StringName, extra_zone_px: float = 0.0) -> void:
 	_biome_id = biome_id
 	_active = true
 	_cursor_x = 0.0
 	_cursor_dir = 1.0
-	_zone_start = randf_range(40.0, 170.0)
+	_zone_w = clampf(64.0 + extra_zone_px, 64.0, 140.0)
+	_zone.size.x = _zone_w
+	_zone_start = randf_range(24.0, maxf(28.0, 254.0 - _zone_w))
 	_zone.position.x = _zone_start
 	_panel.visible = true
 	_lbl_info.text = "Fishing in %s — Press [Space] or [Click] inside the gold zone!" % String(biome_id).replace("_", " ").capitalize()

@@ -1,23 +1,38 @@
 # Changelog — GNOL Legacy
 
-## [4.0.0] — Pure 2D Terraria × Stardew Valley Rewrite (`v4-rewrite`)
-### Architecture
-- Complete rewrite from 2.5D/3D tactical turn-based prototype to a **Pure 2D Top-Down 3/4 Action-Sandbox RPG** in Godot 4.3+ (`gl_compatibility`).
-- Modular GDScript 4 architecture (`<= 250 lines` per script, strict static typing).
-- New crisp `16×16` pixel-art tileset atlases (`gnol_v4_terrain.png`, `gnol_v4_walls.png`, `gnol_v4_objects.png`) and 2D RGB dye/hit-flash shaders.
-- Preserved 100% of existing 168+ pixel-art sprites, 52 cosmetics, 31 dye palettes, and translations.
+## [4.2.0] — Core Progression Spine, Skill Mastery Tracks, Crystals, Mine Elevators & v4.1 Audit Fixes
+### Added — Deep Progression Spine (`docs/v4_progression_master_plan.md` Phase 1)
+- **World Progression & Milestones (`scripts/progression/progression_state.gd`, `data/v4/progression_v4.json`)**:
+  - Tracked first-kill & kill counts for all 5 Gatekeeper Bosses, **Mine Elevator Checkpoints (`F5`, `F10`, `F15`, `F20`)**, **Eclipse Awakening** trigger on defeating Ember Basalt Titan, NPC friendship hearts (`0–10`), and full `WorldSave` persistence.
+- **Permanent Vitals Upgrades**:
+  - Added **Heart Crystal** (`+20` permanent Max HP, up to 10×: `100 → 300 HP`) and **Starlight Crystal** (`+20` permanent Max Mana, up to 5×: `50 → 150 MP`) with bespoke `#1a1420`-outlined `16×16` icons (`assets/v4_items/`), Boss drops, F3+ ore vein drops, Pip shop stock, and crafting recipes (**70 items, 40 recipes**).
+- **4 Active Skill Mastery Tracks (`scripts/progression/skill_mastery_system.gd`)**:
+  - *Mining & Smithing*, *Farming & Foraging*, *Fishing Mastery*, and *Combat Mastery* (`Lv. 1–10`) with natural XP gain, real passive scaling, and clickable **Lv. 3 & Lv. 6 Perk** choices (*Prospector, Delver, Master Smelter, Gem Hunter, Botanist, Artisan, Treasure Hunter, Quick Reel, Vanguard, Wisp Lord, Iron Will, Archmage*).
+- **Progression Journal UI (`[J]`, `scripts/ui/progression_journal_ui.gd`)**:
+  - 4-tab modal (*Milestones & Elevators* with 1-click Mine Elevator warp, *Skill Trees*, *World Tiers*, *Guild NPCs*), integrated into HUD hints and Pause Menu.
 
-### Added
-- **World Engine**: Deterministic 4-ring 512×512 Surface Overworld + 20-floor Underground Mine Shafts, 32×32 chunk streaming, delta-based `WorldSave` (`F5` + auto-save).
-- **Sandbox & Crafting**: 59 items, 32 proximity-station recipes, 40-slot inventory (10 hotbar + 30 backpack + armor + 5 accessories), 20-slot Wooden Chests.
-- **Combat & Bosses**: 8-dir movement + Dash i-frames, Melee/Ranged/Magic/Summon combat, biome/night/mine enemy AI, 5 multi-phase Bosses.
-- **Life-Sim**: 24h Day/Night cycle (`CanvasModulate` + `PointLight2D`, `Blood Moon`, `Starfall`), Stardew-style Crop Farming, Timing-Bar Fishing Minigame, Terraria-style Room Housing Validator (`H`) for 5 Guild NPCs with shops.
-- **UI & QA**: Complete 2D HUD, Inventory & Crafting UI (`I`/`Tab`), Chest & Shop UI, 8-chapter Adventurer's Guide Book (`F1`), Pause Menu (`Esc`), Main Menu with World Seed, and headless QA suite (`test_v4_complete_qa.gd`).
-- **v4.0.0 Pre-Release Audit & Bugfix Pass**:
-  - Fixed `ChunkManager2D._build_tileset()` registration order (`add_source` before `add_collision_polygon`) restoring full 2D physics collisions on all walls, ores, water, trees, and furniture (0 Godot boot errors).
-  - Fixed `PaperDoll2D` dye shader uniform names (`primary_color`/`secondary_color`/`accent_color`/`dye_strength`) so `[F2]` dye cycling works cleanly across all 31 palettes without tinting the base Body layer, and fixed armor cosmetic slot mapping (`hat`/`armor`/`cloak_wings`).
-  - Redesigned `InventoryCraftUI` 40-slot Backpack into crisp icon-first `44×44` bordered tiles + 2-line word-wrapped Proximity Crafting recipes (zero icon crushing or horizontal scrollbars) and remapped 29 item icons in `items_v4.json` to matching pixel-art assets.
-  - Fixed unreadable 7px world-space NPC nameplates (`NpcActor2D`), enabled UI font grayscale AA (`project.godot`), added opaque Guide Book backdrop + `[F1]`/`[Esc]` support on Main Menu & Gameplay, fixed `PlayerController2D` missing `player_died` emit, made `CraftingSystem2D` atomic on full inventories, stacked chest deposits, synced HUD Gold on shop buy/sell, prevented duplicate NPC assignment to the same room, updated Mine spawn offset `(0,2)`, synced `guide_v4.json`, fixed `test_v4_complete_qa.gd` autoload initialization, and updated `.github/workflows/export_and_deploy.yml` for v4.0 CI + x86_64/Web releases.
+### Fixed — v4.1.0 Code Audit & Regression Fixes
+- Fixed `EnemyAI2D` GDScript parse error (broken indentation on despawn block) so `v4.1.0` compiles cleanly.
+- Fixed `VfxDirector2D.emit_tool_vfx` dictionary keys (`ratio` / `action == "watered"` / `action == "tilled"`) so 3-stage mining cracks & watering splashes actually trigger; wired dash VFX burst and supersampled `DamageNumber2D` & `NpcActor2D` text.
+- Re-applied and verified all `v4.0.0` critical fixes over the `v4.1.0` merge (`ChunkManager2D` TileSet physics collision layer order, `PaperDoll2D` dye shader uniforms & cosmetic slot mapping, `InventoryCraftUI` 44×44 bordered icon grid & 2-line crafting wrap, atomic `CraftingSystem2D`, `ChestShopUI` stacking & HUD Gold sync, `MainMenuV4`/`GuideBookV4UI` `[F1]`/`[Esc]` & opaque backdrop, `PlayerController2D` `player_died.emit()`, `project.godot` MSDF font + `import_etc2_astc=true` for macOS CI, and v4 CI workflow).
+
+## [4.1.0] — Unified Pixel Art, Content Depth, VFX/Animations & Progression Blueprint (`v4-rewrite`)
+### Visual Style Unification
+- Redesigned all 3 `16×16` tileset atlases (`gnol_v4_terrain.png`, `gnol_v4_walls.png`, `gnol_v4_objects.png`) with top-down 3/4 depth bevels and warm Storybook 16-bit palettes.
+- Generated **68 bespoke `16×16` item icons** (`assets/v4_items/*.png`) sharing the exact `#1a1420` dark-plum ink outline and material ramps of `PaperDoll2D` and the redesigned map tilesets (`tools/generate_v4_unified_art.py`).
+
+### Added — Gameplay Depth, Animations & VFX
+- **VFX & Juice**: Added `VfxDirector2D` (mining/chopping debris bursts, melee crescent slash arcs, Boss Phase-2 shockwaves, dash bursts, footstep dust, watering splashes, ambient biome fireflies/snowflakes/embers, camera screen shake) and `DamageNumber2D` floating combat popups.
+- **Animations**: Added squash-and-stretch walk bob & attack lunge to `PaperDoll2D` and animated hop/bounce scaling to `EnemyAI2D`.
+- **World UX**: Added `TileCursor2D` (in-reach/out-of-reach hover reticle + 3-stage mining crack overlay) and `Minimap2D` (live top-right pixel-art minimap showing terrain, walls, NPCs, Bosses, and Mine Ladder).
+- **Content Expansion**: Expanded to **68 items**, **38 recipes**, **4 crops** (*Sunblossom, Moonberry, Frostwheat, Emberpepper*), and **8 enemies** (added *Hollow Cave Bat, Aqueduct Mist Jelly, Frostglass Stalker, Caldera Magma Imp*).
+
+### Added — Progression Blueprint & Agent Handoff
+- Authored **`docs/v4_progression_master_plan.md`** (deep 6-tier Terraria × Stardew progression specification for `v4.2`–`v4.5`, intentionally not implemented yet).
+- Authored **`docs/HANDOFF_v4_1.md`** for seamless handoff to follow-up agents (staying strictly on `v4.x.x`).
+
+## [4.0.0] — Pure 2D Terraria × Stardew Valley Rewrite (`v4-rewrite`)
+- Complete rewrite from 2.5D/3D tactical prototype to Pure 2D Top-Down 3/4 Action-Sandbox RPG in Godot 4.3+.
 
 ## [3.3.0] — Legacy 2.5D Tactical Edition
 - Archived on `main` at commit `b64b03d`.
