@@ -25,10 +25,10 @@ env:
 
 jobs:
   # ---------------------------------------------------------------------------
-  # JOB 1: Full Deterministic Regression, Sprite Audit, Balance Sim & D1 Gate
+  # JOB 1: GNOL Legacy v4.0 Contract Audit, Sprite Audit, Headless QA & Scene Boots
   # ---------------------------------------------------------------------------
   verify:
-    name: Verify Phases 0-4, Sprite Audit, Combat Sim & Local D1
+    name: Verify v4.0 Contract, Sprites, Headless QA & Scene Boots
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -39,11 +39,6 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Set Up Node.js 22 (Local Worker & D1 Harness)
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
       - name: Set Up Godot 4.7.2 (Headless + Export Templates)
         uses: chickensoft-games/setup-godot@v2
         with:
@@ -51,18 +46,17 @@ jobs:
           use-dotnet: false
           include-templates: true
 
-      - name: Run Full Verification & Release Gate Suite
+      - name: Run Full v4.0 Verification & Release Gate Suite
         env:
           GODOT_BIN: godot
         run: |
-          python3 tools/verify_phase0.py
-          python3 tools/verify_phase1.py
-          python3 tools/verify_phase2.py
-          python3 tools/verify_phase3.py
+          python3 tools/audit_v4_contract.py
           python3 tools/audit_sprite_contract.py
-          python3 tools/simulate_combat_balance.py
-          node --experimental-strip-types tools/local_worker_d1_harness.mjs --selftest
-          python3 tools/verify_release_build.py --skip-chain --require-export
+          godot --headless --import --quit
+          godot --headless --path . -s res://scripts/tests/test_v4_complete_qa.gd
+          godot --headless --path . --quit-after 5 res://scenes/main/main_menu.tscn
+          godot --headless --path . --quit-after 5 res://scenes/main/sandbox_world.tscn 2>&1 | tee /tmp/v4_boot.log
+          ! grep -E "^ERROR:|SCRIPT ERROR" /tmp/v4_boot.log
 
   # ---------------------------------------------------------------------------
   # JOB 2: Export Desktop x86_64 (Windows/Linux/macOS) + Web & GitHub Release

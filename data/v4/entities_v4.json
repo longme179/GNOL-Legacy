@@ -1,0 +1,343 @@
+{
+  "schema_version": 4,
+  "enemies": [
+    {
+      "id": "enemy_moss_slime",
+      "name": "Mossy Guild Slime",
+      "biome": "mossy_guildlands",
+      "hp": 32,
+      "damage": 8,
+      "speed": 46.0,
+      "behavior": "hop_chase",
+      "sprite": "res://assets/sprites/enemies/spr_enemy_archive_golem.png",
+      "drops": [
+        {
+          "id": "mat_gel",
+          "chance": 0.9,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "seed_sunblossom",
+          "chance": 0.25,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "enemy_ruin_beetle",
+      "name": "Ruin Shell Beetle",
+      "biome": "sunken_aqueduct",
+      "hp": 65,
+      "damage": 14,
+      "speed": 56.0,
+      "behavior": "charge",
+      "sprite": "res://assets/sprites/enemies/spr_enemy_ruin_beetle.png",
+      "drops": [
+        {
+          "id": "ore_iron",
+          "chance": 0.6,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "mat_gel",
+          "chance": 0.5,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "enemy_conduit_wisp",
+      "name": "Frost Conduit Wisp",
+      "biome": "frostglass_hollow",
+      "hp": 85,
+      "damage": 19,
+      "speed": 64.0,
+      "behavior": "ranged_kite",
+      "sprite": "res://assets/sprites/enemies/spr_enemy_conduit_wisp.png",
+      "drops": [
+        {
+          "id": "ore_frostglass",
+          "chance": 0.55,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "enemy_ember_golem",
+      "name": "Basalt Ember Golem",
+      "biome": "ember_caldera",
+      "hp": 145,
+      "damage": 28,
+      "speed": 48.0,
+      "behavior": "charge",
+      "sprite": "res://assets/sprites/enemies/spr_enemy_mortar_sentinel.png",
+      "drops": [
+        {
+          "id": "ore_emberite",
+          "chance": 0.65,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "mat_obsidian",
+          "chance": 0.4,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "id": "boss_briar_stag",
+      "name": "Briar Stag Sovereign",
+      "biome": "mossy_guildlands",
+      "hp": 420,
+      "damage": 18,
+      "speed": 72.0,
+      "sprite": "res://assets/sprites/bosses/spr_boss_briar_stag.png",
+      "drops": [
+        {
+          "id": "bar_copper",
+          "qty": 10
+        },
+        {
+          "id": "acc_sunforged_signet",
+          "qty": 1
+        },
+        {
+          "id": "sum_tide_automaton",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "boss_tide_automaton",
+      "name": "Sunken Tide Automaton",
+      "biome": "sunken_aqueduct",
+      "hp": 720,
+      "damage": 24,
+      "speed": 64.0,
+      "sprite": "res://assets/sprites/bosses/spr_boss_tide_automaton.png",
+      "drops": [
+        {
+          "id": "bar_iron",
+          "qty": 12
+        },
+        {
+          "id": "acc_mist_cloak",
+          "qty": 1
+        },
+        {
+          "id": "sum_frost_archon",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "boss_frost_archon",
+      "name": "Frostglass Archon",
+      "biome": "frostglass_hollow",
+      "hp": 1150,
+      "damage": 32,
+      "speed": 82.0,
+      "sprite": "res://assets/sprites/bosses/spr_boss_clockwork_warden.png",
+      "drops": [
+        {
+          "id": "ore_frostglass",
+          "qty": 16
+        },
+        {
+          "id": "arm_frost_tiara",
+          "qty": 1
+        },
+        {
+          "id": "sum_ember_titan",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "boss_ember_titan",
+      "name": "Ember Basalt Titan",
+      "biome": "ember_caldera",
+      "hp": 1750,
+      "damage": 42,
+      "speed": 68.0,
+      "sprite": "res://assets/sprites/bosses/spr_boss_cinder_colossus.png",
+      "drops": [
+        {
+          "id": "ore_emberite",
+          "qty": 18
+        },
+        {
+          "id": "arm_basalt_helm",
+          "qty": 1
+        },
+        {
+          "id": "sum_astral_wyrm",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "boss_astral_wyrm",
+      "name": "Astral Archive Wyrm",
+      "biome": "ember_caldera",
+      "hp": 2500,
+      "damage": 50,
+      "speed": 92.0,
+      "sprite": "res://assets/sprites/bosses/boss_hollow_archivist.png",
+      "drops": [
+        {
+          "id": "arm_keeper_mantle",
+          "qty": 1
+        },
+        {
+          "id": "acc_chrono_compass",
+          "qty": 1
+        },
+        {
+          "id": "wpn_astral_staff",
+          "qty": 1
+        }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_guide_lyra",
+      "name": "Lyra the Archivist",
+      "role": "Guide & Lore",
+      "sprite": "res://assets/sprites/npcs/npc_lyra_herbalist.png",
+      "shop": [
+        "place_torch",
+        "seed_sunblossom",
+        "pot_hearth_tea",
+        "place_workbench"
+      ]
+    },
+    {
+      "id": "npc_smith_borin",
+      "name": "Borin the Runesmith",
+      "role": "Blacksmith",
+      "sprite": "res://assets/sprites/npcs/npc_bram_smith.png",
+      "shop": [
+        "tool_copper_pick",
+        "wpn_copper_blade",
+        "place_anvil",
+        "bar_copper"
+      ]
+    },
+    {
+      "id": "npc_merchant_pip",
+      "name": "Pip the Merchant",
+      "role": "Traveling Trader",
+      "sprite": "res://assets/sprites/npcs/npc_vex_collector.png",
+      "shop": [
+        "place_lantern",
+        "place_chest",
+        "place_bed",
+        "acc_chrono_compass"
+      ]
+    },
+    {
+      "id": "npc_alchemist_mira",
+      "name": "Mira the Alchemist",
+      "role": "Herbalist",
+      "sprite": "res://assets/sprites/npcs/npc_orin_librarian.png",
+      "shop": [
+        "seed_sunblossom",
+        "pot_hearth_tea",
+        "place_cauldron",
+        "wpn_wisp_tome"
+      ]
+    },
+    {
+      "id": "npc_angler_finn",
+      "name": "Finn the Angler",
+      "role": "Fisherman",
+      "sprite": "res://assets/sprites/npcs/npc_bram_smith.png",
+      "shop": [
+        "tool_fishing_rod",
+        "fish_guild_carp",
+        "fish_frost_trout",
+        "acc_mist_cloak"
+      ]
+    }
+  ],
+  "crops": [
+    {
+      "id": "crop_sunblossom",
+      "name": "Sunblossom",
+      "seed_id": "seed_sunblossom",
+      "yield_id": "herb_sunblossom",
+      "days_to_grow": 2,
+      "yield_min": 2,
+      "yield_max": 3
+    }
+  ],
+  "fish_by_biome": {
+    "mossy_guildlands": [
+      {
+        "id": "fish_guild_carp",
+        "weight": 70
+      },
+      {
+        "id": "ore_copper",
+        "weight": 20
+      },
+      {
+        "id": "pot_hearth_tea",
+        "weight": 10
+      }
+    ],
+    "sunken_aqueduct": [
+      {
+        "id": "fish_guild_carp",
+        "weight": 50
+      },
+      {
+        "id": "ore_iron",
+        "weight": 35
+      },
+      {
+        "id": "acc_mist_cloak",
+        "weight": 15
+      }
+    ],
+    "frostglass_hollow": [
+      {
+        "id": "fish_frost_trout",
+        "weight": 65
+      },
+      {
+        "id": "ore_frostglass",
+        "weight": 25
+      },
+      {
+        "id": "bar_gold",
+        "weight": 10
+      }
+    ],
+    "ember_caldera": [
+      {
+        "id": "fish_frost_trout",
+        "weight": 40
+      },
+      {
+        "id": "ore_emberite",
+        "weight": 45
+      },
+      {
+        "id": "mat_obsidian",
+        "weight": 15
+      }
+    ]
+  }
+}

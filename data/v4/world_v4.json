@@ -1,0 +1,358 @@
+{
+  "schema_version": 4,
+  "world_size_tiles": 512,
+  "chunk_size_tiles": 32,
+  "tile_size_px": 16,
+  "biomes": [
+    {
+      "id": "mossy_guildlands",
+      "name": "Mossy Guildlands",
+      "ring_min": 0,
+      "ring_max": 72,
+      "ground_tile": 0,
+      "alt_ground": 1,
+      "wall_tile": 1,
+      "ore_tile": 4,
+      "tree_tile": 0,
+      "music_mood": "cozy",
+      "boss_id": "boss_briar_stag"
+    },
+    {
+      "id": "sunken_aqueduct",
+      "name": "Sunken Aqueduct",
+      "ring_min": 72,
+      "ring_max": 140,
+      "ground_tile": 7,
+      "alt_ground": 8,
+      "wall_tile": 3,
+      "ore_tile": 5,
+      "tree_tile": 0,
+      "music_mood": "mystery",
+      "boss_id": "boss_tide_automaton"
+    },
+    {
+      "id": "frostglass_hollow",
+      "name": "Frostglass Hollow",
+      "ring_min": 140,
+      "ring_max": 205,
+      "ground_tile": 11,
+      "alt_ground": 14,
+      "wall_tile": 7,
+      "ore_tile": 6,
+      "tree_tile": 1,
+      "music_mood": "crystal",
+      "boss_id": "boss_frost_archon"
+    },
+    {
+      "id": "ember_caldera",
+      "name": "Ember Basalt Caldera",
+      "ring_min": 205,
+      "ring_max": 999,
+      "ground_tile": 12,
+      "alt_ground": 14,
+      "wall_tile": 9,
+      "ore_tile": 8,
+      "tree_tile": 1,
+      "music_mood": "intense",
+      "boss_id": "boss_ember_titan"
+    }
+  ],
+  "walls": [
+    {
+      "tile_id": 0,
+      "name": "Dirt Wall",
+      "hp": 25,
+      "req_pick": 10,
+      "drop_id": "mat_dirt_block",
+      "drop_qty": 1,
+      "solid": true
+    },
+    {
+      "tile_id": 1,
+      "name": "Mossy Stone Wall",
+      "hp": 45,
+      "req_pick": 10,
+      "drop_id": "mat_stone",
+      "drop_qty": 2,
+      "solid": true
+    },
+    {
+      "tile_id": 2,
+      "name": "Wood Wall",
+      "hp": 30,
+      "req_pick": 10,
+      "drop_id": "mat_wood_wall",
+      "drop_qty": 1,
+      "solid": true
+    },
+    {
+      "tile_id": 3,
+      "name": "Ancient Brick Wall",
+      "hp": 65,
+      "req_pick": 25,
+      "drop_id": "mat_stone",
+      "drop_qty": 2,
+      "solid": true
+    },
+    {
+      "tile_id": 4,
+      "name": "Copper Ore Vein",
+      "hp": 55,
+      "req_pick": 10,
+      "drop_id": "ore_copper",
+      "drop_qty": 2,
+      "solid": true
+    },
+    {
+      "tile_id": 5,
+      "name": "Iron Ore Vein",
+      "hp": 90,
+      "req_pick": 25,
+      "drop_id": "ore_iron",
+      "drop_qty": 2,
+      "solid": true
+    },
+    {
+      "tile_id": 6,
+      "name": "Gold Ore Vein",
+      "hp": 135,
+      "req_pick": 45,
+      "drop_id": "ore_gold",
+      "drop_qty": 2,
+      "solid": true
+    },
+    {
+      "tile_id": 7,
+      "name": "Frostglass Crystal",
+      "hp": 140,
+      "req_pick": 45,
+      "drop_id": "ore_frostglass",
+      "drop_qty": 2,
+      "solid": true
+    },
+    {
+      "tile_id": 8,
+      "name": "Emberite Ore Vein",
+      "hp": 210,
+      "req_pick": 70,
+      "drop_id": "ore_emberite",
+      "drop_qty": 2,
+      "solid": true
+    },
+    {
+      "tile_id": 9,
+      "name": "Obsidian Wall",
+      "hp": 260,
+      "req_pick": 70,
+      "drop_id": "mat_obsidian",
+      "drop_qty": 2,
+      "solid": true
+    },
+    {
+      "tile_id": 10,
+      "name": "Wooden Door (Closed)",
+      "hp": 30,
+      "req_pick": 10,
+      "drop_id": "place_door",
+      "drop_qty": 1,
+      "solid": true,
+      "is_door": true
+    },
+    {
+      "tile_id": 11,
+      "name": "Wooden Door (Open)",
+      "hp": 30,
+      "req_pick": 10,
+      "drop_id": "place_door",
+      "drop_qty": 1,
+      "solid": false,
+      "is_door": true
+    },
+    {
+      "tile_id": 12,
+      "name": "Wood Fence",
+      "hp": 25,
+      "req_pick": 10,
+      "drop_id": "mat_wood",
+      "drop_qty": 1,
+      "solid": true
+    },
+    {
+      "tile_id": 13,
+      "name": "Wall Torch",
+      "hp": 10,
+      "req_pick": 1,
+      "drop_id": "place_torch",
+      "drop_qty": 1,
+      "solid": false,
+      "light_radius": 6
+    },
+    {
+      "tile_id": 14,
+      "name": "Mine Shaft Ladder (Down)",
+      "hp": 9999,
+      "req_pick": 999,
+      "drop_id": "",
+      "drop_qty": 0,
+      "solid": false,
+      "mine_dir": 1
+    },
+    {
+      "tile_id": 15,
+      "name": "Mine Shaft Ladder (Up)",
+      "hp": 9999,
+      "req_pick": 999,
+      "drop_id": "",
+      "drop_qty": 0,
+      "solid": false,
+      "mine_dir": -1
+    }
+  ],
+  "objects": [
+    {
+      "tile_id": 0,
+      "name": "Oak Tree",
+      "hp": 40,
+      "tool": "axe",
+      "drop_id": "mat_wood",
+      "drop_qty": 4,
+      "solid": true
+    },
+    {
+      "tile_id": 1,
+      "name": "Frost Pine",
+      "hp": 70,
+      "tool": "axe",
+      "drop_id": "mat_wood",
+      "drop_qty": 5,
+      "solid": true
+    },
+    {
+      "tile_id": 2,
+      "name": "Workbench",
+      "hp": 25,
+      "tool": "pick",
+      "drop_id": "place_workbench",
+      "drop_qty": 1,
+      "station": "workbench",
+      "solid": true
+    },
+    {
+      "tile_id": 3,
+      "name": "Stone Furnace",
+      "hp": 35,
+      "tool": "pick",
+      "drop_id": "place_furnace",
+      "drop_qty": 1,
+      "station": "furnace",
+      "light_radius": 5,
+      "solid": true
+    },
+    {
+      "tile_id": 4,
+      "name": "Iron Anvil",
+      "hp": 45,
+      "tool": "pick",
+      "drop_id": "place_anvil",
+      "drop_qty": 1,
+      "station": "anvil",
+      "solid": true
+    },
+    {
+      "tile_id": 5,
+      "name": "Alchemist Cauldron",
+      "hp": 35,
+      "tool": "pick",
+      "drop_id": "place_cauldron",
+      "drop_qty": 1,
+      "station": "cauldron",
+      "solid": true
+    },
+    {
+      "tile_id": 6,
+      "name": "Wooden Chest",
+      "hp": 30,
+      "tool": "pick",
+      "drop_id": "place_chest",
+      "drop_qty": 1,
+      "is_chest": true,
+      "solid": true
+    },
+    {
+      "tile_id": 7,
+      "name": "Guild Bed",
+      "hp": 25,
+      "tool": "pick",
+      "drop_id": "place_bed",
+      "drop_qty": 1,
+      "is_bed": true,
+      "solid": false
+    },
+    {
+      "tile_id": 8,
+      "name": "Standing Torch",
+      "hp": 10,
+      "tool": "pick",
+      "drop_id": "place_torch",
+      "drop_qty": 1,
+      "light_radius": 7,
+      "solid": false
+    },
+    {
+      "tile_id": 9,
+      "name": "Lantern Post",
+      "hp": 20,
+      "tool": "pick",
+      "drop_id": "place_lantern",
+      "drop_qty": 1,
+      "light_radius": 9,
+      "solid": false
+    },
+    {
+      "tile_id": 10,
+      "name": "Boss Summon Altar",
+      "hp": 9999,
+      "tool": "none",
+      "drop_id": "",
+      "drop_qty": 0,
+      "is_altar": true,
+      "solid": true
+    },
+    {
+      "tile_id": 11,
+      "name": "Wild Herb Bush",
+      "hp": 12,
+      "tool": "any",
+      "drop_id": "seed_sunblossom",
+      "drop_qty": 2,
+      "solid": false
+    },
+    {
+      "tile_id": 12,
+      "name": "Crop Sprout",
+      "hp": 10,
+      "tool": "any",
+      "drop_id": "seed_sunblossom",
+      "drop_qty": 1,
+      "solid": false
+    },
+    {
+      "tile_id": 13,
+      "name": "Crop Growing",
+      "hp": 10,
+      "tool": "any",
+      "drop_id": "seed_sunblossom",
+      "drop_qty": 1,
+      "solid": false
+    },
+    {
+      "tile_id": 14,
+      "name": "Crop Ready",
+      "hp": 10,
+      "tool": "any",
+      "drop_id": "herb_sunblossom",
+      "drop_qty": 2,
+      "solid": false
+    }
+  ]
+}

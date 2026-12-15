@@ -1,0 +1,316 @@
+{
+  "schema_version": 4,
+  "recipes": [
+    {
+      "id": "rec_workbench",
+      "station": "hand",
+      "output_id": "place_workbench",
+      "output_qty": 1,
+      "ingredients": {
+        "mat_wood": 8
+      }
+    },
+    {
+      "id": "rec_torch",
+      "station": "hand",
+      "output_id": "place_torch",
+      "output_qty": 4,
+      "ingredients": {
+        "mat_wood": 2,
+        "mat_gel": 1
+      }
+    },
+    {
+      "id": "rec_wood_wall",
+      "station": "hand",
+      "output_id": "mat_wood_wall",
+      "output_qty": 4,
+      "ingredients": {
+        "mat_wood": 2
+      }
+    },
+    {
+      "id": "rec_wood_floor",
+      "station": "hand",
+      "output_id": "place_wood_floor",
+      "output_qty": 4,
+      "ingredients": {
+        "mat_wood": 2
+      }
+    },
+    {
+      "id": "rec_furnace",
+      "station": "workbench",
+      "output_id": "place_furnace",
+      "output_qty": 1,
+      "ingredients": {
+        "mat_stone": 16,
+        "mat_wood": 4
+      }
+    },
+    {
+      "id": "rec_door",
+      "station": "workbench",
+      "output_id": "place_door",
+      "output_qty": 1,
+      "ingredients": {
+        "mat_wood": 6
+      }
+    },
+    {
+      "id": "rec_chest",
+      "station": "workbench",
+      "output_id": "place_chest",
+      "output_qty": 1,
+      "ingredients": {
+        "mat_wood": 10,
+        "bar_copper": 2
+      }
+    },
+    {
+      "id": "rec_bed",
+      "station": "workbench",
+      "output_id": "place_bed",
+      "output_qty": 1,
+      "ingredients": {
+        "mat_wood": 12,
+        "mat_gel": 3
+      }
+    },
+    {
+      "id": "rec_anvil",
+      "station": "workbench",
+      "output_id": "place_anvil",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_iron": 5
+      }
+    },
+    {
+      "id": "rec_cauldron",
+      "station": "workbench",
+      "output_id": "place_cauldron",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_iron": 4,
+        "mat_stone": 8
+      }
+    },
+    {
+      "id": "rec_hunter_bow",
+      "station": "workbench",
+      "output_id": "wpn_hunter_bow",
+      "output_qty": 1,
+      "ingredients": {
+        "mat_wood": 10,
+        "mat_gel": 2
+      }
+    },
+    {
+      "id": "rec_bar_copper",
+      "station": "furnace",
+      "output_id": "bar_copper",
+      "output_qty": 1,
+      "ingredients": {
+        "ore_copper": 3
+      }
+    },
+    {
+      "id": "rec_bar_iron",
+      "station": "furnace",
+      "output_id": "bar_iron",
+      "output_qty": 1,
+      "ingredients": {
+        "ore_iron": 3
+      }
+    },
+    {
+      "id": "rec_bar_gold",
+      "station": "furnace",
+      "output_id": "bar_gold",
+      "output_qty": 1,
+      "ingredients": {
+        "ore_gold": 3
+      }
+    },
+    {
+      "id": "rec_copper_pick",
+      "station": "anvil",
+      "output_id": "tool_copper_pick",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_copper": 6,
+        "mat_wood": 4
+      }
+    },
+    {
+      "id": "rec_copper_blade",
+      "station": "anvil",
+      "output_id": "wpn_copper_blade",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_copper": 6,
+        "mat_wood": 2
+      }
+    },
+    {
+      "id": "rec_copper_helm",
+      "station": "anvil",
+      "output_id": "arm_copper_helm",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_copper": 8
+      }
+    },
+    {
+      "id": "rec_iron_pick",
+      "station": "anvil",
+      "output_id": "tool_iron_pick",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_iron": 8,
+        "mat_wood": 4
+      }
+    },
+    {
+      "id": "rec_iron_axe",
+      "station": "anvil",
+      "output_id": "tool_iron_axe",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_iron": 6,
+        "mat_wood": 4
+      }
+    },
+    {
+      "id": "rec_iron_halberd",
+      "station": "anvil",
+      "output_id": "wpn_iron_halberd",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_iron": 8,
+        "mat_wood": 4
+      }
+    },
+    {
+      "id": "rec_iron_mail",
+      "station": "anvil",
+      "output_id": "arm_iron_mail",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_iron": 12
+      }
+    },
+    {
+      "id": "rec_frost_pick",
+      "station": "anvil",
+      "output_id": "tool_frost_pick",
+      "output_qty": 1,
+      "ingredients": {
+        "ore_frostglass": 10,
+        "bar_gold": 4
+      }
+    },
+    {
+      "id": "rec_frost_crossbow",
+      "station": "anvil",
+      "output_id": "wpn_frost_crossbow",
+      "output_qty": 1,
+      "ingredients": {
+        "ore_frostglass": 8,
+        "bar_iron": 6
+      }
+    },
+    {
+      "id": "rec_astral_staff",
+      "station": "anvil",
+      "output_id": "wpn_astral_staff",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_gold": 6,
+        "ore_frostglass": 6
+      }
+    },
+    {
+      "id": "rec_ember_pick",
+      "station": "anvil",
+      "output_id": "tool_ember_pick",
+      "output_qty": 1,
+      "ingredients": {
+        "ore_emberite": 12,
+        "mat_obsidian": 6
+      }
+    },
+    {
+      "id": "rec_ember_hammer",
+      "station": "anvil",
+      "output_id": "wpn_ember_hammer",
+      "output_qty": 1,
+      "ingredients": {
+        "ore_emberite": 12,
+        "mat_obsidian": 8
+      }
+    },
+    {
+      "id": "rec_hearth_tea",
+      "station": "cauldron",
+      "output_id": "pot_hearth_tea",
+      "output_qty": 2,
+      "ingredients": {
+        "herb_sunblossom": 2,
+        "mat_gel": 1
+      }
+    },
+    {
+      "id": "rec_sum_briar",
+      "station": "anvil",
+      "output_id": "sum_briar_stag",
+      "output_qty": 1,
+      "ingredients": {
+        "mat_wood": 12,
+        "bar_copper": 4
+      }
+    },
+    {
+      "id": "rec_sum_tide",
+      "station": "anvil",
+      "output_id": "sum_tide_automaton",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_iron": 6,
+        "mat_stone": 12
+      }
+    },
+    {
+      "id": "rec_sum_frost",
+      "station": "anvil",
+      "output_id": "sum_frost_archon",
+      "output_qty": 1,
+      "ingredients": {
+        "ore_frostglass": 8,
+        "bar_gold": 4
+      }
+    },
+    {
+      "id": "rec_sum_ember",
+      "station": "anvil",
+      "output_id": "sum_ember_titan",
+      "output_qty": 1,
+      "ingredients": {
+        "ore_emberite": 10,
+        "mat_obsidian": 6
+      }
+    },
+    {
+      "id": "rec_sum_wyrm",
+      "station": "anvil",
+      "output_id": "sum_astral_wyrm",
+      "output_qty": 1,
+      "ingredients": {
+        "ore_emberite": 8,
+        "ore_frostglass": 8,
+        "bar_gold": 6
+      }
+    }
+  ]
+}

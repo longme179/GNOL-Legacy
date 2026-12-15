@@ -1,0 +1,609 @@
+{
+  "schema_version": 4,
+  "items": [
+    {
+      "id": "tool_wood_pick",
+      "name": "Wood Pickaxe",
+      "type": "tool",
+      "tool_kind": "pick",
+      "power": 15,
+      "damage": 6,
+      "cooldown": 0.28,
+      "max_stack": 1,
+      "value": 10,
+      "icon": "res://assets/sprites/icons/ico_ui_build.png"
+    },
+    {
+      "id": "tool_copper_pick",
+      "name": "Copper Pickaxe",
+      "type": "tool",
+      "tool_kind": "pick",
+      "power": 30,
+      "damage": 9,
+      "cooldown": 0.24,
+      "max_stack": 1,
+      "value": 35,
+      "icon": "res://assets/sprites/icons/ico_ui_build.png"
+    },
+    {
+      "id": "tool_iron_pick",
+      "name": "Iron Pickaxe",
+      "type": "tool",
+      "tool_kind": "pick",
+      "power": 50,
+      "damage": 13,
+      "cooldown": 0.21,
+      "max_stack": 1,
+      "value": 80,
+      "icon": "res://assets/sprites/icons/ico_ui_build.png"
+    },
+    {
+      "id": "tool_frost_pick",
+      "name": "Frostglass Pickaxe",
+      "type": "tool",
+      "tool_kind": "pick",
+      "power": 75,
+      "damage": 18,
+      "cooldown": 0.18,
+      "max_stack": 1,
+      "value": 180,
+      "icon": "res://assets/sprites/icons/ico_gear_frostglass_halberd.png"
+    },
+    {
+      "id": "tool_ember_pick",
+      "name": "Emberite Molten Pick",
+      "type": "tool",
+      "tool_kind": "pick",
+      "power": 100,
+      "damage": 24,
+      "cooldown": 0.16,
+      "max_stack": 1,
+      "value": 360,
+      "icon": "res://assets/sprites/icons/ico_gear_emberforge_hammer.png"
+    },
+    {
+      "id": "tool_wood_axe",
+      "name": "Guild Wood Axe",
+      "type": "tool",
+      "tool_kind": "axe",
+      "power": 18,
+      "damage": 8,
+      "cooldown": 0.3,
+      "max_stack": 1,
+      "value": 15,
+      "icon": "res://assets/sprites/icons/ico_gear_emberforge_hammer.png"
+    },
+    {
+      "id": "tool_iron_axe",
+      "name": "Iron Broadaxe",
+      "type": "tool",
+      "tool_kind": "axe",
+      "power": 40,
+      "damage": 16,
+      "cooldown": 0.24,
+      "max_stack": 1,
+      "value": 70,
+      "icon": "res://assets/sprites/icons/ico_gear_frostglass_halberd.png"
+    },
+    {
+      "id": "tool_hoe",
+      "name": "Stardew Garden Hoe",
+      "type": "tool",
+      "tool_kind": "hoe",
+      "power": 10,
+      "damage": 5,
+      "cooldown": 0.25,
+      "max_stack": 1,
+      "value": 20,
+      "icon": "res://assets/sprites/icons/ico_ui_farm.png"
+    },
+    {
+      "id": "tool_watering_can",
+      "name": "Copper Watering Can",
+      "type": "tool",
+      "tool_kind": "water",
+      "power": 10,
+      "damage": 0,
+      "cooldown": 0.22,
+      "max_stack": 1,
+      "value": 25,
+      "icon": "res://assets/sprites/icons/ico_pot_frost_vial.png"
+    },
+    {
+      "id": "tool_fishing_rod",
+      "name": "Bamboo Fishing Rod",
+      "type": "tool",
+      "tool_kind": "rod",
+      "power": 15,
+      "damage": 0,
+      "cooldown": 0.35,
+      "max_stack": 1,
+      "value": 30,
+      "icon": "res://assets/sprites/icons/ico_ui_fish.png"
+    },
+    {
+      "id": "wpn_copper_blade",
+      "name": "Copper Broadsword",
+      "type": "weapon",
+      "weapon_class": "melee",
+      "damage": 14,
+      "knockback": 150.0,
+      "range": 30.0,
+      "cooldown": 0.28,
+      "max_stack": 1,
+      "value": 45,
+      "icon": "res://assets/sprites/icons/ico_gear_tidecaller_spear.png"
+    },
+    {
+      "id": "wpn_iron_halberd",
+      "name": "Iron Halberd",
+      "type": "weapon",
+      "weapon_class": "melee",
+      "damage": 24,
+      "knockback": 190.0,
+      "range": 38.0,
+      "cooldown": 0.3,
+      "max_stack": 1,
+      "value": 110,
+      "icon": "res://assets/sprites/icons/ico_gear_frostglass_halberd.png"
+    },
+    {
+      "id": "wpn_ember_hammer",
+      "name": "Emberforge Hammer",
+      "type": "weapon",
+      "weapon_class": "melee",
+      "damage": 42,
+      "knockback": 260.0,
+      "range": 40.0,
+      "cooldown": 0.36,
+      "max_stack": 1,
+      "value": 320,
+      "icon": "res://assets/sprites/icons/ico_gear_emberforge_hammer.png"
+    },
+    {
+      "id": "wpn_hunter_bow",
+      "name": "Heartwood Bow",
+      "type": "weapon",
+      "weapon_class": "ranged",
+      "damage": 15,
+      "knockback": 110.0,
+      "proj_speed": 260.0,
+      "cooldown": 0.32,
+      "max_stack": 1,
+      "value": 55,
+      "icon": "res://assets/sprites/icons/ico_gear_tidecaller_spear.png"
+    },
+    {
+      "id": "wpn_frost_crossbow",
+      "name": "Frostglass Repeater",
+      "type": "weapon",
+      "weapon_class": "ranged",
+      "damage": 30,
+      "knockback": 140.0,
+      "proj_speed": 330.0,
+      "cooldown": 0.22,
+      "max_stack": 1,
+      "value": 210,
+      "icon": "res://assets/sprites/icons/ico_gear_frostglass_halberd.png"
+    },
+    {
+      "id": "wpn_astral_staff",
+      "name": "Astral Lantern Staff",
+      "type": "weapon",
+      "weapon_class": "magic",
+      "damage": 28,
+      "mana_cost": 6,
+      "knockback": 130.0,
+      "proj_speed": 240.0,
+      "cooldown": 0.28,
+      "max_stack": 1,
+      "value": 195,
+      "icon": "res://assets/sprites/icons/ico_gear_astral_lantern_staff.png"
+    },
+    {
+      "id": "wpn_wisp_tome",
+      "name": "Lantern Wisp Summon Rod",
+      "type": "weapon",
+      "weapon_class": "summon",
+      "damage": 16,
+      "mana_cost": 10,
+      "cooldown": 0.5,
+      "max_stack": 1,
+      "value": 150,
+      "icon": "res://assets/sprites/icons/ico_ui_lore.png"
+    },
+    {
+      "id": "arm_copper_helm",
+      "name": "Copper Guild Helm",
+      "type": "armor",
+      "armor_slot": "head",
+      "defense": 3,
+      "max_stack": 1,
+      "value": 45,
+      "cosmetic_id": "cosmetic_hat_starlit_hood",
+      "icon": "res://assets/sprites/icons/ico_gear_starlit_hood.png"
+    },
+    {
+      "id": "arm_iron_mail",
+      "name": "Iron Guild Mail",
+      "type": "armor",
+      "armor_slot": "body",
+      "defense": 6,
+      "max_stack": 1,
+      "value": 95,
+      "icon": "res://assets/sprites/icons/ico_gear_first_keeper_mantle.png"
+    },
+    {
+      "id": "arm_frost_tiara",
+      "name": "Aurora Frost Tiara",
+      "type": "armor",
+      "armor_slot": "head",
+      "defense": 8,
+      "max_mana_bonus": 25,
+      "max_stack": 1,
+      "value": 220,
+      "cosmetic_id": "cosmetic_hat_bramble_crown",
+      "icon": "res://assets/sprites/icons/ico_gear_aurora_tiara.png"
+    },
+    {
+      "id": "arm_basalt_helm",
+      "name": "Basalt Horned Helm",
+      "type": "armor",
+      "armor_slot": "head",
+      "defense": 12,
+      "max_hp_bonus": 30,
+      "max_stack": 1,
+      "value": 360,
+      "icon": "res://assets/sprites/icons/ico_gear_basalt_horned_helm.png"
+    },
+    {
+      "id": "arm_keeper_mantle",
+      "name": "First Keeper's Mantle",
+      "type": "armor",
+      "armor_slot": "legs",
+      "defense": 9,
+      "speed_bonus": 22.0,
+      "max_stack": 1,
+      "value": 280,
+      "cosmetic_id": "cosmetic_cloak_first_keeper",
+      "icon": "res://assets/sprites/icons/ico_gear_first_keeper_mantle.png"
+    },
+    {
+      "id": "acc_sunforged_signet",
+      "name": "Sunforged Signet",
+      "type": "accessory",
+      "defense": 2,
+      "damage_bonus": 4,
+      "max_stack": 1,
+      "value": 140,
+      "icon": "res://assets/sprites/icons/ico_gear_sunforged_signet.png"
+    },
+    {
+      "id": "acc_chrono_compass",
+      "name": "Chrono-Brass Compass",
+      "type": "accessory",
+      "speed_bonus": 26.0,
+      "max_stack": 1,
+      "value": 150,
+      "icon": "res://assets/sprites/icons/ico_gear_chrono_compass.png"
+    },
+    {
+      "id": "acc_mist_cloak",
+      "name": "Aqueduct Mist Cloak",
+      "type": "accessory",
+      "defense": 4,
+      "max_hp_bonus": 25,
+      "max_stack": 1,
+      "value": 170,
+      "icon": "res://assets/sprites/icons/ico_gear_aqueduct_mist_cloak.png"
+    },
+    {
+      "id": "mat_wood",
+      "name": "Guild Oak Wood",
+      "type": "material",
+      "max_stack": 999,
+      "value": 2,
+      "icon": "res://assets/sprites/environment/node_heartwood_tree.png"
+    },
+    {
+      "id": "mat_stone",
+      "name": "Mossy Stone",
+      "type": "material",
+      "max_stack": 999,
+      "value": 2,
+      "icon": "res://assets/sprites/environment/env_mossy_obelisk.png"
+    },
+    {
+      "id": "mat_dirt_block",
+      "name": "Dirt Block",
+      "type": "placeable",
+      "place_layer": "wall",
+      "place_tile": 0,
+      "max_stack": 999,
+      "value": 1,
+      "icon": "res://assets/sprites/props/prop_conservatory_moss_mat.png"
+    },
+    {
+      "id": "mat_wood_wall",
+      "name": "Wood Wall Block",
+      "type": "placeable",
+      "place_layer": "wall",
+      "place_tile": 2,
+      "max_stack": 999,
+      "value": 3,
+      "icon": "res://assets/sprites/props/prop_oak_study_desk.png"
+    },
+    {
+      "id": "ore_copper",
+      "name": "Copper Ore",
+      "type": "material",
+      "max_stack": 999,
+      "value": 5,
+      "icon": "res://assets/sprites/icons/ico_ui_gold.png"
+    },
+    {
+      "id": "bar_copper",
+      "name": "Copper Bar",
+      "type": "material",
+      "max_stack": 999,
+      "value": 15,
+      "icon": "res://assets/sprites/icons/ico_ui_gold.png"
+    },
+    {
+      "id": "ore_iron",
+      "name": "Iron Ore",
+      "type": "material",
+      "max_stack": 999,
+      "value": 9,
+      "icon": "res://assets/sprites/environment/node_silt_iron.png"
+    },
+    {
+      "id": "bar_iron",
+      "name": "Iron Bar",
+      "type": "material",
+      "max_stack": 999,
+      "value": 26,
+      "icon": "res://assets/sprites/icons/ico_ui_shard.png"
+    },
+    {
+      "id": "ore_gold",
+      "name": "Gold Ore",
+      "type": "material",
+      "max_stack": 999,
+      "value": 16,
+      "icon": "res://assets/sprites/icons/ico_ui_gold.png"
+    },
+    {
+      "id": "bar_gold",
+      "name": "Gold Bar",
+      "type": "material",
+      "max_stack": 999,
+      "value": 45,
+      "icon": "res://assets/sprites/icons/ico_ui_gold.png"
+    },
+    {
+      "id": "ore_frostglass",
+      "name": "Frostglass Crystal",
+      "type": "material",
+      "max_stack": 999,
+      "value": 22,
+      "icon": "res://assets/sprites/environment/node_frost_crystal.png"
+    },
+    {
+      "id": "ore_emberite",
+      "name": "Emberite Ore",
+      "type": "material",
+      "max_stack": 999,
+      "value": 34,
+      "icon": "res://assets/sprites/environment/node_ember_ore.png"
+    },
+    {
+      "id": "mat_obsidian",
+      "name": "Obsidian Shard",
+      "type": "material",
+      "max_stack": 999,
+      "value": 28,
+      "icon": "res://assets/sprites/icons/ico_ui_rift.png"
+    },
+    {
+      "id": "mat_gel",
+      "name": "Slime Gel",
+      "type": "material",
+      "max_stack": 999,
+      "value": 4,
+      "icon": "res://assets/sprites/icons/ico_pot_oil_flask.png"
+    },
+    {
+      "id": "place_torch",
+      "name": "Standing Torch",
+      "type": "placeable",
+      "place_layer": "object",
+      "place_tile": 8,
+      "max_stack": 99,
+      "value": 4,
+      "icon": "res://assets/sprites/environment/env_lantern_post.png"
+    },
+    {
+      "id": "place_lantern",
+      "name": "Guild Lantern Post",
+      "type": "placeable",
+      "place_layer": "object",
+      "place_tile": 9,
+      "max_stack": 99,
+      "value": 18,
+      "icon": "res://assets/sprites/environment/env_lantern_post.png"
+    },
+    {
+      "id": "place_workbench",
+      "name": "Workbench",
+      "type": "placeable",
+      "place_layer": "object",
+      "place_tile": 2,
+      "max_stack": 20,
+      "value": 15,
+      "icon": "res://assets/sprites/environment/station_carpenter_bench.png"
+    },
+    {
+      "id": "place_furnace",
+      "name": "Stone Furnace",
+      "type": "placeable",
+      "place_layer": "object",
+      "place_tile": 3,
+      "max_stack": 20,
+      "value": 30,
+      "icon": "res://assets/sprites/icons/ico_pot_oil_flask.png"
+    },
+    {
+      "id": "place_anvil",
+      "name": "Iron Anvil",
+      "type": "placeable",
+      "place_layer": "object",
+      "place_tile": 4,
+      "max_stack": 20,
+      "value": 60,
+      "icon": "res://assets/sprites/environment/station_runesmith_anvil.png"
+    },
+    {
+      "id": "place_cauldron",
+      "name": "Alchemist Cauldron",
+      "type": "placeable",
+      "place_layer": "object",
+      "place_tile": 5,
+      "max_stack": 20,
+      "value": 55,
+      "icon": "res://assets/sprites/environment/station_alchemist_cauldron.png"
+    },
+    {
+      "id": "place_chest",
+      "name": "Wooden Chest",
+      "type": "placeable",
+      "place_layer": "object",
+      "place_tile": 6,
+      "max_stack": 20,
+      "value": 25,
+      "icon": "res://assets/sprites/icons/ico_ui_bundles.png"
+    },
+    {
+      "id": "place_bed",
+      "name": "Guild Bed",
+      "type": "placeable",
+      "place_layer": "object",
+      "place_tile": 7,
+      "max_stack": 10,
+      "value": 40,
+      "icon": "res://assets/sprites/props/prop_woven_guild_rug.png"
+    },
+    {
+      "id": "place_door",
+      "name": "Wooden Door",
+      "type": "placeable",
+      "place_layer": "wall",
+      "place_tile": 10,
+      "max_stack": 20,
+      "value": 12,
+      "icon": "res://assets/sprites/environment/env_ruin_portal.png"
+    },
+    {
+      "id": "place_wood_floor",
+      "name": "Wood Plank Floor",
+      "type": "placeable",
+      "place_layer": "ground",
+      "place_tile": 9,
+      "max_stack": 999,
+      "value": 2,
+      "icon": "res://assets/sprites/props/prop_hearthside_braided_rug.png"
+    },
+    {
+      "id": "seed_sunblossom",
+      "name": "Sunblossom Seeds",
+      "type": "seed",
+      "crop_id": "crop_sunblossom",
+      "max_stack": 99,
+      "value": 8,
+      "icon": "res://assets/sprites/icons/ico_ui_farm.png"
+    },
+    {
+      "id": "herb_sunblossom",
+      "name": "Sunblossom Herb",
+      "type": "consumable",
+      "heal_hp": 18,
+      "max_stack": 99,
+      "value": 15,
+      "icon": "res://assets/sprites/icons/ico_herb_sunblossom.png"
+    },
+    {
+      "id": "fish_guild_carp",
+      "name": "Guildstream Carp",
+      "type": "consumable",
+      "heal_hp": 25,
+      "max_stack": 99,
+      "value": 22,
+      "icon": "res://assets/sprites/icons/ico_fish_moss_carp.png"
+    },
+    {
+      "id": "fish_frost_trout",
+      "name": "Frostglass Trout",
+      "type": "consumable",
+      "heal_hp": 40,
+      "heal_mana": 20,
+      "max_stack": 99,
+      "value": 45,
+      "icon": "res://assets/sprites/icons/ico_fish_frost_trout.png"
+    },
+    {
+      "id": "pot_hearth_tea",
+      "name": "Hearth Blossom Tea",
+      "type": "consumable",
+      "heal_hp": 45,
+      "heal_mana": 25,
+      "max_stack": 30,
+      "value": 35,
+      "icon": "res://assets/sprites/icons/ico_pot_hearth_tea.png"
+    },
+    {
+      "id": "sum_briar_stag",
+      "name": "Briar Antler Totem",
+      "type": "summoner",
+      "boss_id": "boss_briar_stag",
+      "max_stack": 10,
+      "value": 60,
+      "icon": "res://assets/sprites/icons/ico_gear_bramble_stag_crown.png"
+    },
+    {
+      "id": "sum_tide_automaton",
+      "name": "Sunken Core Key",
+      "type": "summoner",
+      "boss_id": "boss_tide_automaton",
+      "max_stack": 10,
+      "value": 90,
+      "icon": "res://assets/sprites/icons/ico_boss_summoner.png"
+    },
+    {
+      "id": "sum_frost_archon",
+      "name": "Frostglass Prism",
+      "type": "summoner",
+      "boss_id": "boss_frost_archon",
+      "max_stack": 10,
+      "value": 130,
+      "icon": "res://assets/sprites/icons/ico_ui_shard.png"
+    },
+    {
+      "id": "sum_ember_titan",
+      "name": "Molten Basalt Heart",
+      "type": "summoner",
+      "boss_id": "boss_ember_titan",
+      "max_stack": 10,
+      "value": 180,
+      "icon": "res://assets/sprites/icons/ico_gear_emberforge_hammer.png"
+    },
+    {
+      "id": "sum_astral_wyrm",
+      "name": "Astral Archive Seal",
+      "type": "summoner",
+      "boss_id": "boss_astral_wyrm",
+      "max_stack": 10,
+      "value": 250,
+      "icon": "res://assets/sprites/icons/ico_gear_astral_lantern_staff.png"
+    }
+  ]
+}

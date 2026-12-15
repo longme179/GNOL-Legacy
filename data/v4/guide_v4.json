@@ -1,0 +1,45 @@
+{
+  "version": "4.0.0",
+  "chapters": [
+    {
+      "id": "controls",
+      "title": "1. Controls & Basics",
+      "body": "MOVEMENT & EXPLORATION\n- WASD / Arrow Keys: Move in 8 directions across the seamless 2D world.\n- Space / Shift: Dash with brief invulnerability frames (uses Stamina).\n- Left-Click: Use selected Tool, swing Weapon, fire Ranged/Magic, summon Minion, eat Potion, plant Seed, or place Block/Furniture.\n- Right-Click / E: Interact with Doors, Chests, Beds (sleep to next morning), Crops (harvest), Mine Ladders (descend/ascend), Boss Altars, or Guild NPCs.\n\nHOTKEYS & MENUS\n- 1-0 or Mouse Wheel: Select Hotbar slot.\n- I or Tab: Open Inventory, Equipment & Proximity Crafting.\n- H: Validate enclosed room for Guild NPC Housing.\n- F1: Open this Adventurer's Guide.\n- F2: Cycle Paper-Doll Dye Palette (31 palettes).\n- F5: Quick-Save World.\n- M: Toggle Audio Mute.\n- Esc: Pause Menu."
+    },
+    {
+      "id": "mining_biomes",
+      "title": "2. Mining & 4-Ring World",
+      "body": "THE SEAMLESS 4-RING OVERWORLD\nYou spawn at the Guild Clearing in the center of a 512x512 world divided into 4 concentric rings:\n1. Mossy Guildlands (Inner Ring): Oak Trees, Copper Ore, Moss Slimes, starter ponds.\n2. Sunken Aqueduct (Mid Ring): Iron & Gold Ore, Ancient Ruins, Clay & Sand, Aqueduct Sentinels.\n3. Frostglass Hollow (Outer Ring): Frost Pines, Frostglass Crystals, Frost Wraiths.\n4. Ember Basalt Caldera (Rim): Lava pools, Emberite & Obsidian Veins, Basalt Crawlers.\n\nPICKAXE POWER TIERS\n- Wood Pickaxe (Power 15): Mines Dirt, Stone & Copper.\n- Copper Pickaxe (Power 30): Mines Ancient Brick & Iron.\n- Iron Pickaxe (Power 50): Mines Gold & Frostglass.\n- Frostglass / Emberite Pickaxe (Power 75-100): Mines Emberite & Obsidian.\nUse Axes to chop Oak Trees & Frost Pines for Timber."
+    },
+    {
+      "id": "combat_classes",
+      "title": "3. Real-Time Combat & 4 Classes",
+      "body": "GNOL Legacy v4.0 features 4 distinct real-time Terraria-inspired combat styles:\n\n- MELEE (Swords): Wide sweeping arc in front of your cursor with strong knockback. Zero mana cost.\n- RANGED (Bows): Fires high-speed projectiles toward your cursor. Great for kiting bosses.\n- MAGIC (Staffs): Consumes Mana (regenerates automatically) to cast elemental piercing bolts.\n- SUMMON (Wisp Staffs): Summons an orbiting Lantern Wisp minion that autonomously tracks and fires at nearby enemies.\n\nEQUIPMENT & DEFENSE\nCraft and equip Armor (Head, Body, Legs) and up to 5 Accessories inside the [I] Inventory menu to boost Max HP, Max Mana, Defense, Damage, and Move Speed."
+    },
+    {
+      "id": "crafting_chests",
+      "title": "4. Proximity Crafting & Chests",
+      "body": "PROXIMITY CRAFTING\nPress [I] or [Tab] to open Inventory & Crafting. Available recipes update automatically based on which crafting stations are within 3 tiles of you:\n- Hand (anywhere): Workbench, Torches, Wood Walls, Wooden Door, Lanterns.\n- Workbench: Furnace, Anvil, Wooden Chest, Bed, Doors, Starter Gear.\n- Furnace: Smelt Copper, Iron, Gold, Frostglass, and Emberite Bars.\n- Anvil: Forge tiered Pickaxes, Swords, Bows, Staffs, Armor Sets, and Boss Summoners.\n- Alchemist Cauldron: Brew Healing Potions, Mana Tonics, and Combat Elixirs.\n\nSTORAGE CHESTS\nPlace Wooden Chests and Right-Click / [E] to store up to 20 stacks per chest. Your starter clearing already has a supply chest at (3, 2)!"
+    },
+    {
+      "id": "farming_fishing",
+      "title": "5. Stardew Farming & Fishing",
+      "body": "FARMING CROPS\n1. Use your Hoe (Left-Click) on Grass or Dirt to create Tilled Soil.\n2. Select Seeds (Sunblossom) and Left-Click tilled soil to plant.\n3. Use your Watering Can on planted tiles so they turn dark Watered Soil.\n4. Watered crops advance 1 growth stage each morning (at 06:00 or when sleeping in a Bed).\n5. Right-Click / [E] fully grown crops to harvest valuable produce & extra seeds!\n\nFISHING MINIGAME\nEquip your Fishing Rod and Left-Click any Water tile to cast. When the timing bar appears, press [Space] or [Click] while the white cursor is inside the gold catch zone to reel in biome-specific fish!"
+    },
+    {
+      "id": "housing_npcs",
+      "title": "6. NPC Housing & Guild Shops",
+      "body": "GUILD NPC HOUSING\nBuild cozy rooms to attract all 5 Guild NPCs (Lyra the Archivist, Borin the Runesmith, Pip the Merchant, Mira the Alchemist, Finn the Angler).\n\nVALID ROOM REQUIREMENTS (Press [H] inside a room to check):\n- Fully enclosed by solid walls (Wood Walls, Brick, or Stone).\n- At least 12 interior tiles (up to 120 tiles).\n- At least 1 Wooden Door.\n- At least 1 Light Source (Torch, Lantern Post, or Furnace).\n- At least 1 Furniture item (Bed, Workbench, or Chest).\n\nTRADING\nRight-Click / [E] any Guild NPC to open their shop, buy rare items/seeds/potions with Gold, or sell your currently selected Hotbar item."
+    },
+    {
+      "id": "mine_shafts",
+      "title": "7. Underground Mine Shafts (F1-20)",
+      "body": "STARDEW-STYLE MULTI-FLOOR MINES\nNear your Guild Clearing stands a Mine Ladder Down. Right-Click / [E] it to descend into Underground Mine Floor 1!\n\n- Floors 1-5: Rich Copper & Iron veins, low-tier slimes & bats.\n- Floors 6-12: Abundant Gold & Frostglass veins, tougher guardians.\n- Floors 13-20: Deep Emberite & Obsidian chambers with high-tier loot.\n\nEach floor has a Mine Ladder Up at the entrance (0, 0) to ascend back, and a Mine Ladder Down hidden deeper in the cavern. Bring Torches—underground floors are pitch dark without light!"
+    },
+    {
+      "id": "bosses_events",
+      "title": "8. 5 Bosses & Night Events",
+      "body": "5 MULTI-PHASE BOSSES\nCraft Boss Summoners at an Anvil (or interact with a Boss Altar in the wild) to challenge:\n1. Briar Stag Sovereign (Mossy Guildlands)\n2. Sunken Tide Automaton (Sunken Aqueduct)\n3. Frostglass Archon (Frostglass Hollow)\n4. Ember Basalt Titan (Ember Caldera)\n5. Astral Archive Wyrm (Final Boss — Night / Starfall)\n\nEach Boss enters Phase 2 below 55% HP with faster dashes and denser radial bullet patterns!\n\nDAY/NIGHT & WORLD EVENTS\nA full 24h day lasts 6 real minutes. Night falls at 20:00 with increased monster spawns. Rare nights trigger a BLOOD MOON (boosted enemy danger & loot) or STARFALL (mystical mana surge)."
+    }
+  ]
+}

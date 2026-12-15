@@ -1,32 +1,24 @@
 ; Engine configuration file.
-; GNOL Legacy — Cozy Fantasy Adventurer's Guild & Relic Archive (HD-2D Tactical Grid RPG).
-; Godot 4.3+ / GDScript 2.0 / gl_compatibility (itch.io HTML5 Single-Threaded + Desktop parity).
-;
-; Format:
-;   [section] ; section goes between []
-;   param=value ; assign values to parameters
+; GNOL Legacy v4.0 — Pure 2D Top-Down Terraria x Stardew Valley Action-Sandbox RPG.
+; Godot 4.3+ / GDScript 2.0 / gl_compatibility (Desktop + WebGL2).
 
 config_version=5
 
 [application]
 
 config/name="GNOL Legacy"
-config/description="Cozy Fantasy Adventurer's Guild & Relic Archive — keyboard-only HD-2D tactical roguelite sandbox."
-config/version="3.3.0"
+config/description="Pure 2D Top-Down Terraria x Stardew Valley Action-Sandbox RPG — Mine, Farm, Build NPC Villages, Craft & Fight Bosses."
+config/version="4.0.0"
 run/main_scene="res://scenes/main/main_menu.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 run/max_fps=60
-boot_splash/bg_color=Color(0.094, 0.078, 0.118, 1)
+boot_splash/bg_color=Color(0.08, 0.07, 0.11, 1)
 
 [autoload]
 
 EventBus="*res://scripts/autoload/event_bus.gd"
-GameState="*res://scripts/autoload/game_state.gd"
-InputManager="*res://scripts/autoload/input_manager.gd"
-TurnManager="*res://scripts/autoload/turn_manager.gd"
-SaveManager="*res://scripts/autoload/save_manager.gd"
-TranslationHelper="*res://scripts/autoload/translation_helper.gd"
-AsyncClient="*res://scripts/autoload/async_client.gd"
+GameData="*res://scripts/autoload/game_data.gd"
+WorldSave="*res://scripts/autoload/world_save.gd"
 AudioDirector="*res://scripts/autoload/audio_director.gd"
 
 [audio]
@@ -49,17 +41,11 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/energy_saving/keep_screen_on=false
 
 [gui]
 
-common/drop_mouse_on_gui_input_disabled=true
-theme/default_font_antialiasing=0
-
-[input_devices]
-
-pointing/emulate_touch_from_mouse=false
-pointing/emulate_mouse_from_touch=false
+theme/default_font_antialiasing=1
+theme/default_font_multichannel_signed_distance_field=true
 
 [internationalization]
 
@@ -70,8 +56,6 @@ locale/fallback="en"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=0
-textures/vram_compression/import_etc2_astc=true
-anti_aliasing/quality/msaa_3d=0
-lights_and_shadows/directional_shadow/size=2048
-lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1
-environment/defaults/default_clear_color=Color(0.094, 0.078, 0.118, 1)
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+environment/defaults/default_clear_color=Color(0.08, 0.07, 0.11, 1)

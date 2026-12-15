@@ -1,0 +1,119 @@
+class_name EnemyAI2D
+extends CharacterBody2D
+## EnemyAI2D — Real-time Terraria-style 2D enemy with chase/charge/ranged-kite AI, hit-flash & loot drops (v4.0).
+
+const HIT_SHADER_PATH: String = "res://assets/shaders/hit_flash_2d.gdshader"
+
+var enemy_id: String = "enemy_moss_slime"
+var max_hp: int = 32
+var hp: int = 32
+var damage: int = 8
+var move_speed: float = 46.0
+var behavior: String = "hop_chase"
+var drop_table: Array = []
+var _spawn_drop_cb: Callable = Callable()
+var _spawn_proj_cb: Callable = Callable()
+var _sprite: Sprite2D = null
+var _mat: ShaderMaterial = null
+var _knockback: Vector2 = Vector2.ZERO
+var _flash_t: float = 0.0
+var _ai_cd: float = 1.2
+var _contact_cd: float = 0.0
+
+
+func setup(def: Dictionary, world_pos: Vector2, spawn_drop: Callable, spawn_proj: Callable, scale_mult: float = 1.0) -> void:
+	enemy_id = str(def.get("id", "enemy_moss_slime"))
+	max_hp = maxi(10, int(float(def.get("hp", 32)) * scale_mult))
+	hp = max_hp
+	damage = maxi(4, int(float(def.get("damage", 8)) * scale_mult))
+	move_speed = float(def.get("speed", 46.0))
+	behavior = str(def.get("behavior", "hop_chase"))
+	drop_table = (def.get("drops", []) as Array).duplicate(true)
+	_spawn_drop_cb = spawn_drop
+	_spawn_proj_cb = spawn_proj
+	position = world_pos
+
+
+func _ready() -> void:
+	add_to_group("enemies")
+	var cs: CollisionShape2D = CollisionShape2D.new()
+	var c: CircleShape2D = CircleShape2D.new()
+	c.radius = 6.5
+	cs.shape = c
+	add_child(cs)
+
+	_sprite = Sprite2D.new()
+	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var gd: Node = get_node_or_null("/root/GameData")
+	var def: Dictionary = (gd.get("enemies_by_id") as Dictionary).get(enemy_id, {}) as Dictionary if gd != null else {}
+	var sp: String = str(def.get("sprite", "res://assets/sprites/icons/ico_ui_bestiary.png"))
+	if ResourceLoader.exists(sp):
+		var tex: Texture2D = load(sp) as Texture2D
+		_sprite.texture = tex
+		if tex != null and tex.get_width() >= 128:
+			_sprite.hframes = 4; _sprite.vframes = 4; _sprite.scale = Vector2(0.55, 0.55)
+		else:
+			_sprite.scale = Vector2(0.55, 0.55)
+	_mat = ShaderMaterial.new()
+	_mat.shader = load(HIT_SHADER_PATH) as Shader
+	_sprite.material = _mat
+	add_child(_sprite)
+
+
+func _physics_process(delta: float) -> void:
+	if _flash_t > 0.0:
+		_flash_t = maxf(0.0, _flash_t - delta)
+		if _mat != null: _mat.set_shader_parameter("hit_flash", 1.0 if _flash_t > 0.0 else 0.0)
+	if _contact_cd > 0.0: _contact_cd -= delta
+	if _ai_cd > 0.0: _ai_cd -= delta
+
+	var players: Array[Node] = get_tree().get_nodes_in_group("player")
+	if players.is_empty():
+		return
+	var player: Node2D = players[0] as Node2D
+	var diff: Vector2 = player.global_position - global_position
+	var dist: float = diff.length()
+	if dist > 420.0:
+		queue_free()
+		return
+
+	var dir: Vector2 = diff.normalized() if dist > 1.0 else Vector2.ZERO
+	if behavior == "ranged_kite":
+		var desired: Vector2 = dir if dist > 95.0 else (-dir if dist < 60.0 else Vector2.ZERO)
+		velocity = desired * move_speed + _knockback
+		if _ai_cd <= 0.0 and dist < 170.0 and _spawn_proj_cb.is_valid():
+			_spawn_proj_cb.call(global_position, dir, 145.0, damage, 90.0, false, Color(0.55, 0.85, 1.0))
+			_ai_cd = 1.9
+	else:
+		var spd: float = move_speed * (1.45 if (behavior == "charge" and _ai_cd <= 0.4) else 1.0)
+		velocity = dir * spd + _knockback
+		if _ai_cd <= 0.0: _ai_cd = 1.6
+
+	_knockback = _knockback.move_toward(Vector2.ZERO, 420.0 * delta)
+	move_and_slide()
+	if _sprite != null and absf(dir.x) > 0.1:
+		_sprite.flip_h = dir.x < 0.0
+
+	if dist < 13.0 and _contact_cd <= 0.0 and player.has_method("take_damage"):
+		player.call("take_damage", damage, dir * 130.0)
+		_contact_cd = 0.75
+
+
+func take_damage(amount: int, kb: Vector2 = Vector2.ZERO) -> void:
+	hp -= maxi(1, amount)
+	_knockback = kb
+	_flash_t = 0.12
+	var ad: Node = get_node_or_null("/root/AudioDirector")
+	if ad != null: ad.call("play_hit")
+	if hp <= 0:
+		_die()
+
+
+func _die() -> void:
+	if _spawn_drop_cb.is_valid():
+		for d_v: Variant in drop_table:
+			var d: Dictionary = d_v as Dictionary
+			if randf() <= float(d.get("chance", 0.5)):
+				var q: int = randi_range(int(d.get("min", 1)), int(d.get("max", 1)))
+				_spawn_drop_cb.call(global_position, str(d.get("id", "mat_gel")), q)
+	queue_free()

@@ -272,6 +272,8 @@ def run_audit() -> Tuple[List[str], Dict[str, int]]:
 
     for gd_rel in ("scripts/hd2d/arena_wave_builder.gd", "scripts/world/chunk_streamer_3d.gd"):
         gd_p = REPO_ROOT / gd_rel
+        if not gd_p.is_file():
+            continue
         extracted = _extract_gd_tile_paths(gd_p)
         if not extracted:
             errors.append(f"[Check 1] Could not parse TILE_TEXTURE_PATHS in {gd_rel}")
