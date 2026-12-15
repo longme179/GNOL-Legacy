@@ -40,6 +40,7 @@ static func build_ui(host: CanvasLayer) -> Dictionary:
 	hp_row.add_theme_constant_override("separation", 6)
 	v_box.add_child(hp_row)
 
+	UiIconHelper.add_icon(hp_row, "hp", 16.0)
 	var hp_bar: ProgressBar = ProgressBar.new()
 	hp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hp_bar.show_percentage = false
@@ -60,6 +61,7 @@ static func build_ui(host: CanvasLayer) -> Dictionary:
 	sub_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sub_row.add_theme_constant_override("separation", 8)
 	v_box.add_child(sub_row)
+	UiIconHelper.add_icon(sub_row, "move", 14.0)
 	var lbl_move: Label = make_lbl(sub_row, 11, Color(0.56, 0.95, 0.72), HORIZONTAL_ALIGNMENT_LEFT)
 	lbl_move.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var lbl_wave: Label = make_lbl(sub_row, 11, Color(0.98, 0.88, 0.60), HORIZONTAL_ALIGNMENT_RIGHT)

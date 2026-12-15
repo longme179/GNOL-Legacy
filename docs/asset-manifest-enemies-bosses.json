@@ -671,6 +671,174 @@
       "dimensions": "32x32",
       "anchor": "center",
       "technical_checks_passed": true
+    },
+    {
+      "id": "ico_ui_craft",
+      "path": "assets/sprites/icons/ico_ui_craft.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_ui_bundles",
+      "path": "assets/sprites/icons/ico_ui_bundles.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_ui_farm",
+      "path": "assets/sprites/icons/ico_ui_farm.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_ui_fish",
+      "path": "assets/sprites/icons/ico_ui_fish.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_ui_npcs",
+      "path": "assets/sprites/icons/ico_ui_npcs.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_ui_lore",
+      "path": "assets/sprites/icons/ico_ui_lore.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_ui_bestiary",
+      "path": "assets/sprites/icons/ico_ui_bestiary.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_ui_build",
+      "path": "assets/sprites/icons/ico_ui_build.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_ui_world",
+      "path": "assets/sprites/icons/ico_ui_world.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_ui_rift",
+      "path": "assets/sprites/icons/ico_ui_rift.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_ui_settings",
+      "path": "assets/sprites/icons/ico_ui_settings.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_ui_guide",
+      "path": "assets/sprites/icons/ico_ui_guide.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_ui_hp",
+      "path": "assets/sprites/icons/ico_ui_hp.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_ui_gold",
+      "path": "assets/sprites/icons/ico_ui_gold.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_ui_shard",
+      "path": "assets/sprites/icons/ico_ui_shard.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_ui_move",
+      "path": "assets/sprites/icons/ico_ui_move.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_gear_astral_lantern_staff",
+      "path": "assets/sprites/icons/ico_gear_astral_lantern_staff.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_gear_frostglass_halberd",
+      "path": "assets/sprites/icons/ico_gear_frostglass_halberd.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_gear_emberforge_hammer",
+      "path": "assets/sprites/icons/ico_gear_emberforge_hammer.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_gear_tidecaller_spear",
+      "path": "assets/sprites/icons/ico_gear_tidecaller_spear.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_gear_starlit_hood",
+      "path": "assets/sprites/icons/ico_gear_starlit_hood.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_gear_bramble_stag_crown",
+      "path": "assets/sprites/icons/ico_gear_bramble_stag_crown.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_gear_basalt_horned_helm",
+      "path": "assets/sprites/icons/ico_gear_basalt_horned_helm.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_gear_aurora_tiara",
+      "path": "assets/sprites/icons/ico_gear_aurora_tiara.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_gear_first_keeper_mantle",
+      "path": "assets/sprites/icons/ico_gear_first_keeper_mantle.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_gear_aqueduct_mist_cloak",
+      "path": "assets/sprites/icons/ico_gear_aqueduct_mist_cloak.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_gear_sunforged_signet",
+      "path": "assets/sprites/icons/ico_gear_sunforged_signet.png",
+      "size": "32x32",
+      "version": "3.3.0"
+    },
+    {
+      "id": "ico_gear_chrono_compass",
+      "path": "assets/sprites/icons/ico_gear_chrono_compass.png",
+      "size": "32x32",
+      "version": "3.3.0"
     }
   ]
 }

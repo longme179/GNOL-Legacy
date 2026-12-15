@@ -16,12 +16,12 @@ var _focused_actor_id: StringName = &""
 var _last_readout: Dictionary = {}
 var _cursor_mesh: MeshInstance3D = null
 
-
 func _ready() -> void:
 	_ensure_cursor_mesh()
 
-
 func _unhandled_input(event: InputEvent) -> void:
+	var gs_tc: Node = get_node_or_null("/root/GameState") if is_inside_tree() else null
+	if gs_tc != null and (bool(gs_tc.call("is_paused")) or bool(gs_tc.call("has_open_modals"))): return
 	if locked_intents.is_empty():
 		return
 	if InputMap.has_action(&"target_next") and event.is_action_pressed(&"target_next", false):
@@ -34,7 +34,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		if key_ev.pressed and not key_ev.echo and key_ev.keycode == KEY_TAB:
 			cycle_target(-1 if key_ev.shift_pressed else 1)
 			_mark_input_handled()
-
 
 func bind_context(
 	p_grid: TacticalGrid,
@@ -60,7 +59,6 @@ func bind_context(
 	if _cursor_mesh != null:
 		_cursor_mesh.visible = false
 
-
 func cycle_target(step: int = 1) -> Dictionary:
 	var ordered: Array[Dictionary] = _get_ordered_living_intents()
 	if ordered.is_empty():
@@ -72,7 +70,6 @@ func cycle_target(step: int = 1) -> Dictionary:
 		_focused_index = posmod(_focused_index + step, ordered.size())
 	return _apply_focus(ordered[_focused_index], _focused_index + 1, ordered.size())
 
-
 func focus_index(index_zero_based: int) -> Dictionary:
 	var ordered: Array[Dictionary] = _get_ordered_living_intents()
 	if ordered.is_empty() or index_zero_based < 0 or index_zero_based >= ordered.size():
@@ -80,7 +77,6 @@ func focus_index(index_zero_based: int) -> Dictionary:
 		return {}
 	_focused_index = index_zero_based
 	return _apply_focus(ordered[_focused_index], _focused_index + 1, ordered.size())
-
 
 func clear_focus() -> void:
 	_focused_index = -1
@@ -94,14 +90,11 @@ func clear_focus() -> void:
 		readout_bar.clear_readout()
 	_emit_target_changed(&"", {})
 
-
 func get_focused_actor_id() -> StringName:
 	return _focused_actor_id
 
-
 func get_current_readout() -> Dictionary:
 	return _last_readout.duplicate(true)
-
 
 func build_readout_data(intent: Dictionary, index_one_based: int, total_count: int) -> Dictionary:
 	var actor_id: StringName = StringName(str(intent.get("actor_id", "")))
@@ -130,7 +123,6 @@ func build_readout_data(intent: Dictionary, index_one_based: int, total_count: i
 		"target_cells": target_cells,
 	}
 
-
 func _apply_focus(intent: Dictionary, index_one_based: int, total_count: int) -> Dictionary:
 	var actor_id: StringName = StringName(str(intent.get("actor_id", "")))
 	_focused_actor_id = actor_id
@@ -147,7 +139,6 @@ func _apply_focus(intent: Dictionary, index_one_based: int, total_count: int) ->
 	_emit_target_changed(actor_id, _last_readout)
 	return _last_readout
 
-
 func _get_ordered_living_intents() -> Array[Dictionary]:
 	var ordered: Array[Dictionary] = []
 	for item: Dictionary in locked_intents:
@@ -160,7 +151,6 @@ func _get_ordered_living_intents() -> Array[Dictionary]:
 		return oa < ob if oa != ob else str(a.get("actor_id", "")) < str(b.get("actor_id", ""))
 	)
 	return ordered
-
 
 func _predict_slam_risk(actor: CombatActorState, intent: Dictionary, target_cells: Array[Vector2i]) -> Dictionary:
 	if grid == null or actor == null or not actor.alive:
@@ -190,7 +180,6 @@ func _predict_slam_risk(actor: CombatActorState, intent: Dictionary, target_cell
 				return res
 	return {"slam_risk": false, "slam_cell": Vector2i.ZERO}
 
-
 func _check_push_slam(origin_cell: Vector2i, push_dir: Vector2i, dist: int) -> Dictionary:
 	for s: int in range(1, dist + 1):
 		var c_next: Vector2i = origin_cell + push_dir * s
@@ -200,7 +189,6 @@ func _check_push_slam(origin_cell: Vector2i, push_dir: Vector2i, dist: int) -> D
 		if t == null or TileState.BLOCKING_TERRAINS.has(t.base_terrain) or t.is_hazard_pit() or grid.get_occupant(c_next) != &"":
 			return {"slam_risk": true, "slam_cell": c_next}
 	return {"slam_risk": false, "slam_cell": Vector2i.ZERO}
-
 
 func _lookup_enemy_def(actor: CombatActorState, def_id: String) -> Dictionary:
 	if enemy_defs.has(def_id):
@@ -214,7 +202,6 @@ func _lookup_enemy_def(actor: CombatActorState, def_id: String) -> Dictionary:
 			return enemy_defs[key] as Dictionary
 	return {}
 
-
 func _emit_target_changed(actor_id: StringName, readout: Dictionary) -> void:
 	if not is_inside_tree():
 		return
@@ -225,11 +212,9 @@ func _emit_target_changed(actor_id: StringName, readout: Dictionary) -> void:
 	if bus != null and bus.has_signal("tactical_target_changed"):
 		bus.emit_signal("tactical_target_changed", actor_id, readout)
 
-
 func _mark_input_handled() -> void:
 	if is_inside_tree() and get_viewport() != null:
 		get_viewport().set_input_as_handled()
-
 
 func _ensure_cursor_mesh() -> void:
 	if _cursor_mesh != null:

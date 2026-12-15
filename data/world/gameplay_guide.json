@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "chapters": [
+    {
+      "id": "guide_controls",
+      "icon": "settings",
+      "title": "1. Controls & Keyboard Navigation",
+      "subtitle": "100% Keyboard-Only — Zero Mouse Required",
+      "sections": [
+        "MOVEMENT: Use WASD or Arrow Keys (or toggle VIM HJKL in Settings). Every menu, modal, and combat grid is 100% keyboard-navigable.",
+        "GLOBAL SHORTCUTS: [Esc] Pause & Settings Menu  |  [F1] Guide Book  |  [I] Inventory & Gear  |  [F12] Photo Mode  |  [F5] Quick Save  |  [F2] Cycle Dye Palette  |  [F3] Toggle WASD/HJKL  |  [M] Mute Audio.",
+        "GUILD HIDEOUT HUB: [Z] Crafting  |  [O] Archive Bundles  |  [E] Herb Farm  |  [F] Fishing  |  [Y] Talk to Guild NPCs  |  [Q] Lore Codex  |  [N] Bestiary  |  [U] Wardrobe  |  [B] Build Mode  |  [G] Overworld Frontier  |  [R] Archive Rift.",
+        "OVERWORLD FRONTIER: [Enter] Interact with nearby Chests, Shrines, Guardians, Resource Nodes, Lore Stones, Mystery Events & Rift Portals  |  [F] Fish  |  [Q] Lore Codex  |  [H] / [X] Return to Hideout.",
+        {
+          "heading": "Instant Guide & VIM_HJKL Safety",
+          "bullets": [
+            "[F1]: Open or close this Adventurer's Guide Book from anywhere (or via [Esc] Pause/Settings).",
+            "[H] or [X] / [Backspace] in Overworld: Return safely to your Personal Hideout (use [X] in VIM_HJKL mode since [H] steps West).",
+            "All Guild Modals ([Z] Craft, [O] Bundles, [Y] NPCs, [N] Bestiary, [Q] Lore, [F1] Guide) support both WASD/Arrows and VIM HJKL navigation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guide_combat",
+      "icon": "move",
+      "title": "2. Tactical Grid Combat & Telegraphs",
+      "subtitle": "Read Enemy Intent, Reposition, and Strike",
+      "sections": [
+        "FREE REPOSITION + SKILL COMBO: Each turn you get 1 FREE move step (Move: Ready -> Move: Used) so you can reposition before casting a skill [1-6] or waiting [Space].",
+        "CONTINUOUS STEPPING: Already used your free step? Pressing WASD/Arrows again smoothly commits a full roguelike turn move — you never get stuck!",
+        "ENEMY TELEGRAPHS: Enemies lock their next attack onto glowing floor tiles BEFORE you act. Press [Tab] / [Shift+Tab] to inspect enemy intents and plan dodges or interruptions.",
+        "TACTICAL POTIONS: Brew potions at the Alchemist Cauldron [Z] and drink them mid-battle with [Q] without losing momentum."
+      ]
+    },
+    {
+      "id": "guide_skills",
+      "icon": "hp",
+      "title": "3. The 6-Skill Kit & Displacement Physics",
+      "subtitle": "Positioning & Collisions Deal Massive Bonus Damage",
+      "sections": [
+        "[1] PUSH STAFF: Shoves a target away. Slamming enemies into walls, pillars, or other enemies deals bonus collision damage and Staggers them!",
+        "[2] STORM CONDUIT BOLT: Fires lightning that chains across connected Shallow Water tiles to shock entire groups.",
+        "[3] VAULT LEAP: Vault over an adjacent obstacle or enemy to escape corners and flip the board.",
+        "[4] CHRONICLE GRAPPLE HOOK: Pulls distant enemies into hazards, oil slicks, or chasm pits.",
+        "[5] FROSTGLASS SEED: Freezes tiles into Sheet Ice and chills foes — displaced enemies slide uncontrollably across ice!",
+        "[6] TRANSPOSITION SWAP: Instantly trade places with a target, dropping them directly into their own ally's telegraphed attack."
+      ]
+    },
+    {
+      "id": "guide_elements",
+      "icon": "shard",
+      "title": "4. Elemental Chain Reactions & Hazards",
+      "subtitle": "Turn the Arena Terrain Into Your Strongest Weapon",
+      "sections": [
+        "OIL + FIRE (INFERNO): Igniting Oil Slicks triggers a roaring flame cascade across all adjacent oil tiles.",
+        "WATER + LIGHTNING (CONDUCT): Lightning hits on Shallow Water arc across every connected water cell.",
+        "SHEET ICE (SLIDE): Pushing or pulling actors onto Sheet Ice launches them sliding until they slam into a wall, pillar, or another unit.",
+        "CHASM PITS & RUIN PILLARS: Knocking non-flying foes into Chasm Pits defeats them instantly; slamming foes into crumbling pillars triggers domino collapses."
+      ]
+    },
+    {
+      "id": "guide_overworld",
+      "icon": "world",
+      "title": "5. Overworld Frontier & 3x3 World Gen",
+      "subtitle": "Seamless Multi-Chunk Exploration Across 4 Biomes",
+      "sections": [
+        "SEAMLESS 3x3 STREAMING: The Overworld renders 9 connected chunks (96x96 tiles) simultaneously with ancient stone causeways and bridges linking every region.",
+        "4 DISTINCT BIOMES: Mossy Guildlands, Sunken Aqueducts, Ember Basalt Ruins, and Frostglass Conservatory — each with painted panoramic skies, unique hazards, and biome resources.",
+        "POINTS OF INTEREST ([Enter]): Loot Relic Chests (+Gear & Gold), activate Relic Shrines (+Archive Shards & Fame), challenge Wandering Guardians, harvest Biome Resource Nodes, read glowing Ancient Lore Stones, and trigger RPG Maker Mystery Events.",
+        "ARCHIVE RIFT PORTALS: Step beside any glowing purple Ruin Portal and press [Enter] to descend straight into Tactical Rift Floor 1."
+      ]
+    },
+    {
+      "id": "guide_rift",
+      "icon": "rift",
+      "title": "6. Endless Archive Rift, Branches & Bosses",
+      "subtitle": "Risk-Reward Floors, Boss Summoners & Pity Drops",
+      "sections": [
+        "BRANCHING PATHS: After clearing a standard floor, choose your next route: [1] Standard Floor, [2] Treasure Vault (+35 Guild Gold), or [3] Elite Bounty (+12 Archive Shards).",
+        "ARCHIVE WAYPOINTS: Every 3rd floor offers a Waypoint choice — Extract to safely bank all pending loot, or Descend deeper for higher Loot Tiers and Mythic affixes.",
+        "BIOME BOSSES & PITY DROPS: Every biome harbors a signature Boss with unique rare/conditional drops and a guaranteed Pity Counter so bad luck never blocks collection.",
+        "SECRET BOSS: Craft the Hollow Archivist Summoner at the Crafting Table [Z] to force-summon the forbidden Secret Boss on your next Rift floor!"
+      ]
+    },
+    {
+      "id": "guide_hideout",
+      "icon": "craft",
+      "title": "7. Living Guild Hideout & Sandbox Systems",
+      "subtitle": "Craft, Farm, Fish, Decorate & Complete Bundles",
+      "sections": [
+        "ATOMIC CRAFTING [Z]: Switch tabs across Runesmith Anvil (Tools, Gear, Boss Summoners), Alchemist Cauldron (Tactical Potions), Carpenter Bench (Furniture & Cosmetics), and Loadout (Accessories & Boss Summoners).",
+        "EXPEDITION-SYNCED FARMING [E]: Plant seeds in your Guild Planters — every Overworld chunk or Rift floor cleared advances crop growth automatically!",
+        "1-BUTTON FISHING [F]: Cast your line in Hideout or any Overworld biome and press [Space]/[Enter] inside the glowing catch zone for biome-specific fish and rare treasures.",
+        "ARCHIVE BUNDLES [O] & GUILD NPCs [Y]: Donate materials, fish, and relics to restore the Guild Archives for permanent rewards, and talk with the 4 Guild NPCs for quests and lore.",
+        "BUILD MODE [B]: Place 30+ furniture pieces and warm lanterns to raise your Hideout Fame and expand your hall from 12x12 up to 24x24.",
+        {
+          "heading": "All 10 Passive Accessories & 6 Tactical Potions (v3.3)",
+          "bullets": [
+            "Accessories (Equip in [Z] -> LOADOUT): Guild Magnet Charm (+15g & +2 Shards/clear), Explorer's Compass (+10g & +1 Shard/clear), Frost-Glider Skates (+1 Armor on clear), Ember-Glass Lantern (+2 Shards/clear), Runic Grappling Hook (+10g/clear), Mirror-Ward Brooch (+2 HP on clear), Sunforged Signet (+20g & +2 Fame), Chrono Compass (+3 Shards/clear), First Keeper's Mantle (+15g & +2 Shards & +2 Fame), Aqueduct Mist Cloak (+2 HP & +1 Armor on clear).",
+            "Tactical Potions (Brew at Cauldron [Z], drink in Rift with [Q]): Hearth Blossom Tea (+4 HP + cleanse), Ironbark Guard Brew (+2 Armor), Archive Lantern Flare (resets all skill cooldowns), Frostglass Vial (+1 Armor & +2 HP), Alchemist Oil Flask (+3 HP & +1 Armor), Phase-Blink Tonic (+2 HP & resets Vault/Swap cooldowns)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guide_cosmetics",
+      "icon": "lore",
+      "title": "8. Gear, Cosmetics, Bestiary & Lore Codex",
+      "subtitle": "Anti-Stat-Bloat Buildcraft & Collection Mastery",
+      "sections": [
+        "GEAR & ACCESSORIES [I]: Equip Weapons, Armor, and Tactical Accessories. GNOL Legacy uses Anti-Stat-Bloat design — gear unlocks clever tactical affixes rather than endless +1% spreadsheets.",
+        "WARDROBE [U] & DYE PALETTES [F2]: Customize your HD-2D Paper-Doll with Hats, Crowns, Cloaks, Staves, Companion Pets, Title Frames, and 31 shader-driven Dye Palettes (Matte, Metallic, Glow, Celestial).",
+        "MONSTER BESTIARY [N]: Track every enemy and boss encountered, inspect their HP, threat tier, and conditional/pity drop rates.",
+        "GUILD LORE CODEX [Q]: Transcribe all 12 Guild Chronicles by discovering glowing Lore Stones in the Overworld and clearing Rift biomes. Unlock 6+ chronicles to reveal the final Epilogue!"
+      ]
+    }
+  ]
+}

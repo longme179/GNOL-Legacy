@@ -52,7 +52,7 @@ func _ready() -> void:
 	var gs: Node = get_node_or_null("/root/GameState")
 	if gs != null and follow_global_events:
 		if gs.get("meta_progression") is Dictionary and (gs.get("meta_progression") as Dictionary).has("transmog_profile"):
-			TransmogProfile.apply_to_rig(self, gs, _cached_registry)
+			TransmogProfile.apply_to_rig(self, gs, _get_registry(null))
 		else:
 			apply_palette_by_id(gs.call("get_active_dye_id") as StringName)
 		apply_facing(gs.get("player_facing") as Vector2i)
@@ -63,7 +63,7 @@ func _ready() -> void:
 
 func apply_palette_by_id(palette_id: StringName, registry: ResourceRegistry = null) -> void:
 	_ensure_initialized()
-	var reg: ResourceRegistry = registry if registry != null else _cached_registry
+	var reg: ResourceRegistry = _get_registry(registry)
 	if reg != null:
 		var rec: Dictionary = reg.get_dye_palette(String(palette_id))
 		if rec.is_empty():
@@ -211,8 +211,15 @@ func _get_registry(explicit: ResourceRegistry) -> ResourceRegistry:
 	return _cached_registry
 
 
-func _on_dye_palette_changed(_palette_index: int, palette_id: StringName) -> void: apply_palette_by_id(palette_id)
-func _on_transmog_changed(showcase: Dictionary) -> void: TransmogProfile.apply_showcase_to_rig(self, showcase, _cached_registry)
+func _exit_tree() -> void:
+	var bus: Node = get_node_or_null("/root/EventBus")
+	if bus == null: return
+	for sig_cb: Array in [[&"dye_palette_changed", _on_dye_palette_changed], [&"actor_moved", _on_actor_moved], [&"transmog_changed", _on_transmog_changed]]:
+		if bus.is_connected(sig_cb[0], sig_cb[1]): bus.disconnect(sig_cb[0], sig_cb[1])
+
+func _on_dye_palette_changed(_palette_index: int, palette_id: StringName) -> void:
+	if is_inside_tree(): apply_palette_by_id(palette_id, _get_registry(null))
+func _on_transmog_changed(showcase: Dictionary) -> void:
+	if is_inside_tree(): TransmogProfile.apply_showcase_to_rig(self, showcase, _get_registry(null))
 func _on_actor_moved(actor_id: StringName, _from_cell: Vector2i, _to_cell: Vector2i, facing: Vector2i) -> void:
-	if actor_id == PLAYER_ACTOR_ID:
-		apply_facing(facing)
+	if is_inside_tree() and actor_id == PLAYER_ACTOR_ID: apply_facing(facing)

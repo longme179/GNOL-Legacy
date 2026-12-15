@@ -1,6 +1,20 @@
 class_name HideoutHubBuilder
 extends RefCounted
-## HideoutHubBuilder — spawns the v2/v3.1 Guild Hub Archive Portal & quickbar (keeps personal_hideout.gd <= 250 lines).
+## HideoutHubBuilder — spawns the Guild Hub Archive Portal & icon-enhanced quickbar (v3.3).
+
+const QUICKBAR_ENTRIES: Array[Array] = [
+	["craft", "[Z] Craft"],
+	["farm", "[E] Farm"],
+	["fish", "[F] Fish"],
+	["bundles", "[O] Bundles"],
+	["npcs", "[Y] NPCs"],
+	["bestiary", "[N] Bestiary"],
+	["lore", "[Q] Lore"],
+	["build", "[B] Build"],
+	["world", "[G] World"],
+	["rift", "[R] Rift"],
+	["guide", "[F1] Guide"],
+]
 
 
 static func ensure_archive_portal(props_root: Node3D, room_width: int) -> void:
@@ -36,19 +50,20 @@ static func build_hub_quickbar(parent: Node) -> CanvasLayer:
 	panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	panel.offset_bottom = -12.0
+	panel.offset_bottom = -10.0
 	var st: StyleBoxFlat = StyleBoxFlat.new()
-	st.bg_color = Color(0.08, 0.07, 0.12, 0.80)
-	st.border_color = Color(0.76, 0.62, 0.38, 0.68)
+	st.bg_color = Color(0.08, 0.07, 0.12, 0.84)
+	st.border_color = Color(0.76, 0.62, 0.38, 0.72)
 	st.set_border_width_all(1)
 	st.set_corner_radius_all(6)
-	st.content_margin_left = 12.0; st.content_margin_right = 12.0; st.content_margin_top = 6.0; st.content_margin_bottom = 6.0
+	st.content_margin_left = 10.0; st.content_margin_right = 10.0
+	st.content_margin_top = 5.0; st.content_margin_bottom = 5.0
 	panel.add_theme_stylebox_override("panel", st)
 	bar.add_child(panel)
-	var lbl: Label = Label.new()
-	lbl.text = "[Z] Craft · [E] Farm · [F] Fish · [O] Bundles · [Y] NPCs · [N] Bestiary · [Q] Lore · [U] Wardrobe · [B] Build · [G] World · [R] Rift"
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", 11)
-	lbl.add_theme_color_override("font_color", Color(0.95, 0.88, 0.68))
-	panel.add_child(lbl)
+	var row: HBoxContainer = HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 10)
+	panel.add_child(row)
+	for entry: Array in QUICKBAR_ENTRIES:
+		UiIconHelper.make_icon_badge(row, StringName(str(entry[0])), str(entry[1]), 11, Color(0.95, 0.88, 0.68), 16.0)
 	return bar

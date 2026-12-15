@@ -209,3 +209,9 @@ func _resolve_camera() -> void:
 func _resolve_target() -> void:
 	if not target_path.is_empty():
 		_target = get_node_or_null(target_path) as Node3D
+
+func _exit_tree() -> void:
+	var bus: Node = get_node_or_null("/root/EventBus")
+	if bus == null: return
+	if bus.is_connected(&"settings_changed", _on_settings_changed): bus.disconnect(&"settings_changed", _on_settings_changed)
+	if bus.is_connected(&"combat_turn_resolved", _on_combat_turn_resolved): bus.disconnect(&"combat_turn_resolved", _on_combat_turn_resolved)

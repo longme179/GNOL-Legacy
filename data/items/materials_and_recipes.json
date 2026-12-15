@@ -144,6 +144,30 @@
       "name": "Aegis Mirror Brooch",
       "desc": "Blocks the first knockback or hazard collision each Rift floor.",
       "icon": "res://assets/sprites/props/prop_frostglass_mirror.png"
+    },
+    {
+      "id": "acc_sunforged_signet",
+      "name": "Sunforged Signet",
+      "desc": "Grants +20 Guild Gold and +2 Hideout Fame on every Rift floor clear.",
+      "icon": "res://assets/sprites/icons/ico_gear_sunforged_signet.png"
+    },
+    {
+      "id": "acc_chrono_compass",
+      "name": "Chrono-Brass Compass",
+      "desc": "Grants +3 Archive Shards on every Rift floor clear.",
+      "icon": "res://assets/sprites/icons/ico_gear_chrono_compass.png"
+    },
+    {
+      "id": "acc_first_keeper_mantle",
+      "name": "First Keeper's Mantle",
+      "desc": "Grants +15 Gold, +2 Shards, and +2 Fame on every Rift floor clear.",
+      "icon": "res://assets/sprites/icons/ico_gear_first_keeper_mantle.png"
+    },
+    {
+      "id": "acc_aqueduct_mist_cloak",
+      "name": "Aqueduct Mist Cloak",
+      "desc": "Restores +2 HP and +1 Armor on every Rift floor clear.",
+      "icon": "res://assets/sprites/icons/ico_gear_aqueduct_mist_cloak.png"
     }
   ],
   "boss_summoners": [
@@ -446,6 +470,54 @@
       "ingredients": {
         "mat_heartwood": 3,
         "mat_ember_ore": 1
+      }
+    },
+    {
+      "id": "rec_acc_sunforged_signet",
+      "station": "ANVIL",
+      "category": "ACCESSORY",
+      "name": "Sunforged Signet",
+      "output_id": "acc_sunforged_signet",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_ember_ore": 2,
+        "mat_obsidian_shard": 1
+      }
+    },
+    {
+      "id": "rec_acc_chrono_compass",
+      "station": "WORKBENCH",
+      "category": "ACCESSORY",
+      "name": "Chrono-Brass Compass",
+      "output_id": "acc_chrono_compass",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_silt_iron": 2,
+        "mat_frostglass": 2
+      }
+    },
+    {
+      "id": "rec_acc_first_keeper_mantle",
+      "station": "WORKBENCH",
+      "category": "ACCESSORY",
+      "name": "First Keeper's Mantle",
+      "output_id": "acc_first_keeper_mantle",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_heartwood": 2,
+        "mat_starlight_dust": 2
+      }
+    },
+    {
+      "id": "rec_acc_aqueduct_mist_cloak",
+      "station": "CAULDRON",
+      "category": "ACCESSORY",
+      "name": "Aqueduct Mist Cloak",
+      "output_id": "acc_aqueduct_mist_cloak",
+      "output_amount": 1,
+      "ingredients": {
+        "mat_silt_iron": 2,
+        "mat_aqua_pearl": 1
       }
     }
   ]

@@ -2,6 +2,20 @@
 
 All notable changes to **GNOL Legacy** are documented in this file.
 
+## [3.3.0] - 2026-12-15
+
+### Complete GUI Icon System, 8-Chapter Adventurer's Guide Book, Endgame Gear Expansion & QA Polish
+- **34 New Lossless Pixel-Art Assets (`168/168` PNGs PASS `audit_sprite_contract.py`)**:
+  - Added 16 dedicated `32x32` GUI icons (`ico_ui_*.png`) via `UiIconHelper` across Hideout hotbar, Pause/Settings, Crafting, and Guide Book.
+  - Added 12 `32x32` endgame gear icons (`ico_gear_*.png`), 2 ornate `128x32` title frames (`frame_astral_lantern.png`, `frame_ember_basalt.png`), and 4 full `256x256` 4×4 HD-2D Paper-Doll sheets (`spr_cloak_first_keeper.png`, `spr_hat_bramble_crown.png`, `spr_hat_starlit_hood.png`, `spr_weapon_astral_staff.png`).
+- **In-Game Adventurer's Guide & Tutorial Book (`[F1]` & `[Esc]` Pause Menu)**:
+  - Added 8-chapter keyboard-navigable `GameplayGuideModal` backed by `data/world/gameplay_guide.json` covering Controls, Combat, 6-Skill Physics, Elemental Chains, Overworld, Archive Rift, Living Guild Sandbox, and Gear/Cosmetics/Lore, with scrollable cards and structured section/bullet rendering.
+- **Expanded Endgame Catalogs & Balance (`0` Anti-Stat-Bloat Violations across `16,174` Combos)**:
+  - Expanded to `48` items (including 6 new biome-pooled weapons/cloaks/signets), `52` cosmetics, `31` dye palettes, `10` passive accessories (`+4` new endgame accessories), `27` crafting recipes, and `1,338` i18n keys.
+- **v3.3 QA & Visual Polish Fixes**:
+  - Wired all 6 new v3.3 items into `data/items/drop_tables.json` biome pools and guarded `TacticalCursorController._unhandled_input` with `is_inside_tree()`.
+  - Fixed North-facing `spr_hair_*.png` back-view shading/strands (removing harsh charcoal vertical lines that rendered like bars when dyed), added crisp gear/station icons + scroll safety to `CraftingModal`, fixed Rift HUD displaying `Floor X` instead of `Wave: 15/3`, synced all Guide Book hotkeys to v3.2/v3.3 bindings, removed duplicate `Turn` text from Overworld save pill, anchored Rift corner lanterns onto the arena rim, and narrowed `LootCelebrationBanner` to prevent narrow-window overlap.
+
 ## [3.2.0] - 2026-12-15
 
 ### Indie-Grade Minimal UI/UX Overhaul & P0/P1 Playtest Bugfix Pass

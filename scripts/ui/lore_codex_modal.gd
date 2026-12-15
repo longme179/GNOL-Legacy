@@ -18,6 +18,8 @@ var _is_open: bool = false
 
 func _ready() -> void:
 	layer = 42
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group("gnol_modals")
 	_build_ui()
 	_root.visible = false
 

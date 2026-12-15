@@ -166,6 +166,8 @@ static func sync_preview(modal: Node, gs: Node, reg: ResourceRegistry, ui: Dicti
 		else:
 			(preview_preset["cosmetics"] as Dictionary)[String(tab)] = rid
 		(ui["lbl_detail"] as Label).text = format_detail(modal, tab, rec)
+	else:
+		(ui["lbl_detail"] as Label).text = "No cosmetics unlocked in this category yet."
 	var rig: PaperDollRig = ui.get("preview_rig", null) as PaperDollRig
 	if rig != null:
 		TransmogProfile.apply_preset_to_rig(rig, preview_preset, reg)

@@ -39,12 +39,16 @@ static func build_ui(modal: CanvasLayer, tab_count: int) -> Dictionary:
 		tab_labels.append(make_label(top_bar, 14, Color(0.75, 0.78, 0.86)))
 	var lbl_filter: Label = make_label(top_bar, 13, Color(0.68, 0.92, 0.82))
 	var lbl_rune_pouch: Label = make_label(main_vbox, 12, Color(0.88, 0.78, 0.98))
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(760.0, 210.0)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	main_vbox.add_child(scroll)
 	var grid_container: GridContainer = GridContainer.new()
 	grid_container.columns = 3
 	grid_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	grid_container.add_theme_constant_override("h_separation", 8)
 	grid_container.add_theme_constant_override("v_separation", 8)
-	main_vbox.add_child(grid_container)
+	scroll.add_child(grid_container)
 	var empty_btn: Button = create_slot_button("", true)
 	empty_btn.visible = false
 	var compare_card: ItemCompareCard = ItemCompareCard.new()

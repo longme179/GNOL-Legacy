@@ -1018,6 +1018,144 @@
       "accent_hex": "#F4A261",
       "supports_dye": false,
       "unlock_source": "DAILY_SEED_HALL_OF_FAME"
+    },
+    {
+      "id": "cosmetic_hat_starlit_hood",
+      "slot": "hat",
+      "name_key": "COSMETIC_HAT_STARLIT_HOOD_NAME",
+      "desc_key": "COSMETIC_HAT_STARLIT_HOOD_DESC",
+      "rarity": "EPIC",
+      "sprite_path": "res://assets/sprites/sheets/spr_hat_starlit_hood.png",
+      "frame_size_px": [
+        64,
+        64
+      ],
+      "sheet_grid": [
+        4,
+        4
+      ],
+      "pivot_offset_px": [
+        0,
+        32
+      ],
+      "z_layer_offset": 0.006,
+      "supports_dye": true,
+      "unlock_source": "DEFAULT_STARTER"
+    },
+    {
+      "id": "cosmetic_hat_bramble_crown",
+      "slot": "hat",
+      "name_key": "COSMETIC_HAT_BRAMBLE_CROWN_NAME",
+      "desc_key": "COSMETIC_HAT_BRAMBLE_CROWN_DESC",
+      "rarity": "LEGENDARY",
+      "sprite_path": "res://assets/sprites/sheets/spr_hat_bramble_crown.png",
+      "frame_size_px": [
+        64,
+        64
+      ],
+      "sheet_grid": [
+        4,
+        4
+      ],
+      "pivot_offset_px": [
+        0,
+        32
+      ],
+      "z_layer_offset": 0.006,
+      "supports_dye": true,
+      "unlock_source": "ARCHIVE_SHARDS_25"
+    },
+    {
+      "id": "cosmetic_cloak_first_keeper",
+      "slot": "cloak_wings",
+      "name_key": "COSMETIC_CLOAK_FIRST_KEEPER_NAME",
+      "desc_key": "COSMETIC_CLOAK_FIRST_KEEPER_DESC",
+      "rarity": "LEGENDARY",
+      "sprite_path": "res://assets/sprites/sheets/spr_cloak_first_keeper.png",
+      "frame_size_px": [
+        64,
+        64
+      ],
+      "sheet_grid": [
+        4,
+        4
+      ],
+      "pivot_offset_px": [
+        0,
+        32
+      ],
+      "z_layer_offset": -0.006,
+      "supports_dye": true,
+      "unlock_source": "DEFAULT_STARTER"
+    },
+    {
+      "id": "cosmetic_weapon_astral_staff",
+      "slot": "weapon",
+      "name_key": "COSMETIC_WEAPON_ASTRAL_STAFF_NAME",
+      "desc_key": "COSMETIC_WEAPON_ASTRAL_STAFF_DESC",
+      "rarity": "EPIC",
+      "sprite_path": "res://assets/sprites/sheets/spr_weapon_astral_staff.png",
+      "frame_size_px": [
+        64,
+        64
+      ],
+      "sheet_grid": [
+        4,
+        4
+      ],
+      "pivot_offset_px": [
+        0,
+        32
+      ],
+      "z_layer_offset": 0.008,
+      "supports_dye": true,
+      "unlock_source": "ARCHIVE_SHARDS_20"
+    },
+    {
+      "id": "cosmetic_frame_astral_lantern",
+      "slot": "title_frame",
+      "name_key": "COSMETIC_FRAME_ASTRAL_LANTERN_NAME",
+      "desc_key": "COSMETIC_FRAME_ASTRAL_LANTERN_DESC",
+      "rarity": "EPIC",
+      "sprite_path": "res://assets/sprites/frames/frame_astral_lantern.png",
+      "frame_size_px": [
+        32,
+        32
+      ],
+      "sheet_grid": [
+        1,
+        1
+      ],
+      "pivot_offset_px": [
+        0,
+        0
+      ],
+      "z_layer_offset": 0.0,
+      "supports_dye": false,
+      "unlock_source": "DEFAULT_STARTER"
+    },
+    {
+      "id": "cosmetic_frame_ember_basalt",
+      "slot": "title_frame",
+      "name_key": "COSMETIC_FRAME_EMBER_BASALT_NAME",
+      "desc_key": "COSMETIC_FRAME_EMBER_BASALT_DESC",
+      "rarity": "LEGENDARY",
+      "sprite_path": "res://assets/sprites/frames/frame_ember_basalt.png",
+      "frame_size_px": [
+        32,
+        32
+      ],
+      "sheet_grid": [
+        1,
+        1
+      ],
+      "pivot_offset_px": [
+        0,
+        0
+      ],
+      "z_layer_offset": 0.0,
+      "supports_dye": false,
+      "unlock_source": "ARCHIVE_SHARDS_30"
     }
   ]
 }

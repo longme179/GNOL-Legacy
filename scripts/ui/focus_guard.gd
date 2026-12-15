@@ -186,3 +186,7 @@ func _find_first_focusable(node: Node) -> Control:
 		if found != null:
 			return found
 	return null
+
+func _exit_tree() -> void:
+	var vp: Viewport = get_viewport()
+	if vp != null and vp.gui_focus_changed.is_connected(_on_gui_focus_changed): vp.gui_focus_changed.disconnect(_on_gui_focus_changed)

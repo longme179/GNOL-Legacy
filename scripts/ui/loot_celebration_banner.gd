@@ -44,10 +44,10 @@ func _build_ui() -> void:
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_panel.offset_left = -220.0
-	_panel.offset_right = 220.0
-	_panel.offset_top = 60.0
-	_panel.custom_minimum_size = Vector2(440.0, 0.0)
+	_panel.offset_left = -190.0
+	_panel.offset_right = 190.0
+	_panel.offset_top = 48.0
+	_panel.custom_minimum_size = Vector2(380.0, 0.0)
 	_panel.visible = false
 
 	_style = StyleBoxFlat.new()

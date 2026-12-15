@@ -1,6 +1,6 @@
 class_name PauseModalView
 extends RefCounted
-## PauseModalView — shared StyleBox and widget builders for PauseModal (P4-T3).
+## PauseModalView — shared StyleBox and icon-enhanced widget builders for PauseModal (v3.3).
 
 
 static func make_modal_style() -> StyleBoxFlat:
@@ -26,12 +26,32 @@ static func make_header_label(parent: Container, font_size: int, color: Color) -
 	return lbl
 
 
-static func make_action_button(parent: Container, label_key: StringName, callback: Callable) -> Button:
+static func make_icon_header(parent: Container, icon_key: String, font_size: int, color: Color) -> Label:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 8)
+	parent.add_child(row)
+	UiIconHelper.add_icon(row, icon_key, 24.0)
+	var lbl: Label = Label.new()
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.add_theme_font_size_override("font_size", font_size)
+	lbl.add_theme_color_override("font_color", color)
+	row.add_child(lbl)
+	return lbl
+
+
+static func make_action_button(parent: Container, label_key: StringName, callback: Callable, icon_key: String = "") -> Button:
 	var btn: Button = Button.new()
-	btn.custom_minimum_size = Vector2(0.0, 34.0)
+	btn.custom_minimum_size = Vector2(0.0, 32.0)
 	btn.focus_mode = Control.FOCUS_ALL
 	btn.text = TranslationHelper.t(label_key)
-	btn.add_theme_font_size_override("font_size", 15)
+	btn.add_theme_font_size_override("font_size", 14)
+	if not icon_key.is_empty():
+		var tex: Texture2D = UiIconHelper.get_icon(icon_key)
+		if tex != null:
+			btn.icon = tex
+			btn.expand_icon = true
+			btn.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
 
 	var normal_box: StyleBoxFlat = StyleBoxFlat.new()
 	normal_box.bg_color = Color(0.18, 0.17, 0.25, 1.0)

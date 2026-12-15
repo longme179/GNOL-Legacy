@@ -16,6 +16,8 @@ var is_open: bool = false
 
 func _ready() -> void:
 	layer = 28
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group("gnol_modals")
 	_runner = DialogueGraphRunner.new()
 	_build_ui()
 

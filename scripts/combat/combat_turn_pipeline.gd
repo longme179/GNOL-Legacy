@@ -92,9 +92,9 @@ func execute_turn(turn_index: int, player_action: Dictionary = {}) -> Dictionary
 	# Step 2: Player action & affix hooks (on_cast / on_hit)
 	var step2_res: Dictionary = CombatPipelineHelper.execute_player_step2(grid, actors, player_action, events)
 	var action_tag: String = str(step2_res.get("action_tag", "wait"))
-	var step2_collisions: Array[CollisionEvent] = step2_res.get("collisions", []) as Array[CollisionEvent]
-	var pending_disps: Array[Dictionary] = step2_res.get("displacements", []) as Array[Dictionary]
-	var element_triggers: Array[Dictionary] = step2_res.get("element_triggers", []) as Array[Dictionary]
+	var step2_collisions: Array[CollisionEvent] = []; if step2_res.get("collisions", null) is Array: step2_collisions.assign(step2_res["collisions"])
+	var pending_disps: Array[Dictionary] = []; if step2_res.get("displacements", null) is Array: pending_disps.assign(step2_res["displacements"])
+	var element_triggers: Array[Dictionary] = []; if step2_res.get("element_triggers", null) is Array: element_triggers.assign(step2_res["element_triggers"])
 	AffixHookDispatcher.apply_displacement_modifiers(active_affixes, pending_disps, events)
 
 	# Step 3: DisplacementSolver verbs produced by Step 2

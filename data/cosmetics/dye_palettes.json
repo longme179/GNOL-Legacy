@@ -378,6 +378,62 @@
       "roughness": 0.22,
       "glow_strength": 0.86,
       "unlock_source": "PRESTIGE_HEAT_10"
+    },
+    {
+      "id": "dye_astral_lantern",
+      "enum_key": "DYE_ASTRAL_LANTERN",
+      "name_key": "DYE_ASTRAL_LANTERN",
+      "desc_key": "DYE_ASTRAL_LANTERN_DESC",
+      "primary_hex": "#2B468B",
+      "secondary_hex": "#F0CF7B",
+      "accent_hex": "#7AE6FF",
+      "material_finish": "celestial",
+      "metallic": 0.35,
+      "roughness": 0.32,
+      "glow_strength": 0.7,
+      "unlock_source": "DEFAULT_STARTER"
+    },
+    {
+      "id": "dye_ember_basalt",
+      "enum_key": "DYE_EMBER_BASALT",
+      "name_key": "DYE_EMBER_BASALT",
+      "desc_key": "DYE_EMBER_BASALT_DESC",
+      "primary_hex": "#45333A",
+      "secondary_hex": "#D98A3D",
+      "accent_hex": "#FF5B2E",
+      "material_finish": "metallic",
+      "metallic": 0.72,
+      "roughness": 0.36,
+      "glow_strength": 0.25,
+      "unlock_source": "DEFAULT_STARTER"
+    },
+    {
+      "id": "dye_aurora_frost",
+      "enum_key": "DYE_AURORA_FROST",
+      "name_key": "DYE_AURORA_FROST",
+      "desc_key": "DYE_AURORA_FROST_DESC",
+      "primary_hex": "#2B6A7A",
+      "secondary_hex": "#B5F2F0",
+      "accent_hex": "#9C7DFF",
+      "material_finish": "glow",
+      "metallic": 0.22,
+      "roughness": 0.42,
+      "glow_strength": 0.48,
+      "unlock_source": "ARCHIVE_SHARDS_15"
+    },
+    {
+      "id": "dye_bramble_heart",
+      "enum_key": "DYE_BRAMBLE_HEART",
+      "name_key": "DYE_BRAMBLE_HEART",
+      "desc_key": "DYE_BRAMBLE_HEART_DESC",
+      "primary_hex": "#3E6B47",
+      "secondary_hex": "#C8A464",
+      "accent_hex": "#E05A6D",
+      "material_finish": "matte",
+      "metallic": 0.08,
+      "roughness": 0.84,
+      "glow_strength": 0.0,
+      "unlock_source": "DEFAULT_STARTER"
     }
   ]
 }

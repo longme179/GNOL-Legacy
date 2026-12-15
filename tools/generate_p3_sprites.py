@@ -248,9 +248,10 @@ def draw_hair_cell(variant: str, row: int, col: int) -> ArtCanvas:
 
     if row == 3:
         bot: float = 40.0 if variant in ("silver_cascade", "twin_ribbons") else 33.0
-        c.shaded_polygon([(cx - 8.5, 16 + dy), (cx + 8.5, 16 + dy), (cx + 9.5 + sway * 0.5, bot + dy), (cx - 9.5 + sway * 0.5, bot + dy)], MASK_G4)
-        for sx in range(-6, 7, 3):
-            c.line(int(cx) + sx, 19 + dy, int(cx) + sx + sway // 2, int(bot) - 2 + dy, OUTLINE_SOFT)
+        back_ramp = (MASK_G4[1], MASK_G4[2], MASK_G4[2], MASK_G4[3])
+        c.shaded_polygon([(cx - 8.5, 16 + dy), (cx + 8.5, 16 + dy), (cx + 9.2 + sway * 0.5, bot + dy), (cx - 9.2 + sway * 0.5, bot + dy)], back_ramp)
+        for sx in range(-5, 6, 4):
+            c.line(int(cx) + sx, 20 + dy, int(cx) + sx + sway // 2, int(bot) - 3 + dy, MASK_G4[3])
     else:
         if row != 2:
             c.shaded_capsule(cx - 8.0, 18 + dy, cx - 8.5 + sway * 0.4, 31 + dy, 2.3, MASK_G4, r_end=1.4)

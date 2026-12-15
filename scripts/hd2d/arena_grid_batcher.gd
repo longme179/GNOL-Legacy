@@ -141,10 +141,10 @@ static func _spawn_arena_border_props(tiles_root: Node3D, grid: TacticalGrid, te
 		host.remove_child(old_deco)
 		old_deco.queue_free()
 	var corners: Array[Dictionary] = [
-		{"cell": Vector2i(-1, -1), "tex": "res://assets/sprites/environment/env_lantern_post.png", "light": true},
-		{"cell": Vector2i(grid.width, -1), "tex": "res://assets/sprites/environment/env_lantern_post.png", "light": true},
-		{"cell": Vector2i(-1, grid.height), "tex": "res://assets/sprites/environment/env_mossy_obelisk.png", "light": false},
-		{"cell": Vector2i(grid.width, grid.height), "tex": "res://assets/sprites/environment/env_mossy_obelisk.png", "light": false},
+		{"pos": GridCoords.cell_to_world(Vector2i(0, 0), 0.0) + Vector3(-0.42, 0.0, -0.42), "tex": "res://assets/sprites/environment/env_lantern_post.png", "light": true},
+		{"pos": GridCoords.cell_to_world(Vector2i(grid.width - 1, 0), 0.0) + Vector3(0.42, 0.0, -0.42), "tex": "res://assets/sprites/environment/env_lantern_post.png", "light": true},
+		{"pos": GridCoords.cell_to_world(Vector2i(0, grid.height - 1), 0.0) + Vector3(-0.42, 0.0, 0.42), "tex": "res://assets/sprites/environment/env_mossy_obelisk.png", "light": false},
+		{"pos": GridCoords.cell_to_world(Vector2i(grid.width - 1, grid.height - 1), 0.0) + Vector3(0.42, 0.0, 0.42), "tex": "res://assets/sprites/environment/env_mossy_obelisk.png", "light": false},
 	]
 	var deco_root: Node3D = Node3D.new()
 	deco_root.name = "ArenaBorderProps"
@@ -167,7 +167,7 @@ static func _spawn_arena_border_props(tiles_root: Node3D, grid: TacticalGrid, te
 		spr.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 		spr.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 		spr.shaded = true
-		spr.position = GridCoords.cell_to_world(cfg["cell"] as Vector2i, 0.0)
+		spr.position = cfg["pos"] as Vector3
 		deco_root.add_child(spr)
 		if bool(cfg["light"]):
 			var lamp: OmniLight3D = OmniLight3D.new()

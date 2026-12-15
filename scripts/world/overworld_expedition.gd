@@ -28,6 +28,7 @@ var _res_nodes: OverworldResourceNodes = null
 var _fishing: FishingMinigameModal = null
 var _dialogue: RpgDialogueModal = null
 var _lore_modal: LoreCodexModal = null
+var _active_biome_id: StringName = &""
 
 
 func _ready() -> void:
@@ -80,12 +81,10 @@ func reset_expedition(seed_text: String = "", preserve_state: bool = false) -> v
 			gs.set("player_cell", _player_world_cell)
 			gs.set("player_facing", _player_facing)
 
+	_active_biome_id = &""
 	if _streamer != null:
 		_streamer.configure(use_seed, _registry)
-		var chunk_data: Dictionary = _streamer.stream_around_world_cell(_player_world_cell)
-		BiomeLightingDirector.apply_biome_palette(_world_env, _dir_light, _fill_light, chunk_data.get("biome_def", {}) as Dictionary, _dust_motes)
-		if _poi_interactor != null: _poi_interactor.sync_for_chunk(use_seed, chunk_data, gs)
-		if _res_nodes != null: _res_nodes.sync_for_chunk(use_seed, chunk_data, gs)
+		_streamer.stream_around_world_cell(_player_world_cell)
 
 	if _player_actor != null: _player_actor.position = GridCoords.cell_to_world(_player_world_cell, 0.0)
 	if _fill_light != null: _fill_light.position = GridCoords.cell_to_world(_player_world_cell, 2.4)
@@ -118,7 +117,7 @@ func step_direction(step: Vector2i) -> bool:
 	var chunk_data: Dictionary = _streamer.stream_around_world_cell(_player_world_cell)
 	_animate_player_step(prev_cell, target_cell)
 	_commit_world_turn(&"move", target_cell, step)
-	BiomeLightingDirector.apply_biome_palette(_world_env, _dir_light, _fill_light, chunk_data.get("biome_def", {}) as Dictionary, _dust_motes)
+	_apply_biome_if_changed(chunk_data)
 	_refresh_banner("")
 	return true
 
@@ -145,9 +144,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_fishing.open_fishing(String(get_active_biome_id())); ArenaSessionBridge.mark_handled(self); return
 		if (kc == KEY_Q or kc == KEY_L) and _lore_modal != null:
 			_lore_modal.open_modal(); ArenaSessionBridge.mark_handled(self); return
-		if kc == KEY_H:
-			ArenaSessionBridge.mark_handled(self)
-			if is_inside_tree() and DisplayServer.get_name() != "headless": get_tree().change_scene_to_file("res://scenes/main/personal_hideout.tscn")
+		if kc == KEY_H or kc == KEY_X or kc == KEY_BACKSPACE:
+			ArenaSessionBridge.mark_handled(self); ArenaSessionBridge.reset_scene_input_state(self)
+			if is_inside_tree() and DisplayServer.get_name() != "headless": get_tree().call_deferred("change_scene_to_file", "res://scenes/main/personal_hideout.tscn")
 			return
 
 
@@ -170,10 +169,16 @@ func _animate_player_step(from_cell: Vector2i, to_cell: Vector2i) -> void:
 	if _dust_motes != null: _dust_motes.position = Vector3(to_world.x, 1.5, to_world.z)
 
 
+func _apply_biome_if_changed(chunk_data: Dictionary) -> void:
+	var bid: StringName = chunk_data.get("biome_id", &"mossy_guildlands") as StringName
+	if bid != _active_biome_id:
+		_active_biome_id = bid
+		BiomeLightingDirector.apply_biome_palette(_world_env, _dir_light, _fill_light, chunk_data.get("biome_def", {}) as Dictionary, _dust_motes)
+
 func _on_chunk_loaded(_chunk_coord: Vector2i, _biome_id: StringName) -> void:
 	if _streamer != null:
 		var chunk_data: Dictionary = _streamer.get_active_chunk_data()
-		BiomeLightingDirector.apply_biome_palette(_world_env, _dir_light, _fill_light, chunk_data.get("biome_def", {}) as Dictionary, _dust_motes)
+		_apply_biome_if_changed(chunk_data)
 		if _poi_interactor != null: _poi_interactor.sync_for_chunk(_streamer.run_seed, chunk_data, ArenaSessionBridge.al(self, "GameState"))
 		if _res_nodes != null: _res_nodes.sync_for_chunk(_streamer.run_seed, chunk_data, ArenaSessionBridge.al(self, "GameState"))
 

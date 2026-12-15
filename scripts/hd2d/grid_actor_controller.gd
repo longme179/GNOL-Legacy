@@ -41,7 +41,6 @@ const WATER_CELLS: Array[Vector2i] = [
 var _move_tween: Tween = null
 var _cursor_mesh: MeshInstance3D = null
 
-
 static func classify_arena_cell(cell: Vector2i) -> TileKind:
 	if PILLAR_CELLS.has(cell):
 		return TileKind.RUIN_PILLAR
@@ -52,7 +51,6 @@ static func classify_arena_cell(cell: Vector2i) -> TileKind:
 	if is_border or moss_hash == 0:
 		return TileKind.MOSS_GRASS
 	return TileKind.STONE_FLOOR
-
 
 static func get_tile_i18n_key_for_cell(cell: Vector2i) -> StringName:
 	match classify_arena_cell(cell):
@@ -65,7 +63,6 @@ static func get_tile_i18n_key_for_cell(cell: Vector2i) -> StringName:
 		_:
 			return &"TILE_STONE_FLOOR"
 
-
 func _ready() -> void:
 	_load_fallback_textures()
 	_build_arena_visuals()
@@ -75,7 +72,6 @@ func _ready() -> void:
 	global_position = GridCoords.cell_to_world(start_cell, 0.0)
 	_update_cursor_position(start_cell)
 	EventBus.actor_moved.connect(_on_actor_moved)
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	if GameState.is_paused() or GameState.has_open_modals():
@@ -118,12 +114,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		_play_blocked_bump(step)
 
-
 func is_cell_walkable(cell: Vector2i) -> bool:
 	if not GridCoords.is_within_bounds(cell, grid_size):
 		return false
 	return classify_arena_cell(cell) != TileKind.RUIN_PILLAR
-
 
 func _load_fallback_textures() -> void:
 	if tex_stone_floor == null:
@@ -134,7 +128,6 @@ func _load_fallback_textures() -> void:
 		tex_shallow_water = load("res://assets/sprites/placeholders/tile_shallow_water.png") as Texture2D
 	if tex_ruin_pillar == null:
 		tex_ruin_pillar = load("res://assets/sprites/placeholders/tile_ruin_pillar.png") as Texture2D
-
 
 func _build_arena_visuals() -> void:
 	var arena_root: Node3D = get_node_or_null(arena_root_path) as Node3D
@@ -176,7 +169,6 @@ func _build_arena_visuals() -> void:
 	_cursor_mesh = _create_tactical_cursor()
 	arena_root.add_child(_cursor_mesh)
 
-
 func _make_pixel_material(tex: Texture2D, roughness_val: float, metallic_val: float) -> StandardMaterial3D:
 	var mat: StandardMaterial3D = StandardMaterial3D.new()
 	mat.albedo_texture = tex
@@ -184,7 +176,6 @@ func _make_pixel_material(tex: Texture2D, roughness_val: float, metallic_val: fl
 	mat.roughness = roughness_val
 	mat.metallic = metallic_val
 	return mat
-
 
 func _create_tactical_cursor() -> MeshInstance3D:
 	var plane: PlaneMesh = PlaneMesh.new()
@@ -200,11 +191,9 @@ func _create_tactical_cursor() -> MeshInstance3D:
 	inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return inst
 
-
 func _update_cursor_position(cell: Vector2i) -> void:
 	if _cursor_mesh != null:
 		_cursor_mesh.position = GridCoords.cell_to_world(cell, 0.008)
-
 
 func _on_actor_moved(actor_id: StringName, _from_cell: Vector2i, to_cell: Vector2i, _facing: Vector2i) -> void:
 	if actor_id != GameState.PLAYER_ACTOR_ID:
@@ -218,8 +207,8 @@ func _on_actor_moved(actor_id: StringName, _from_cell: Vector2i, to_cell: Vector
 	_move_tween.tween_property(self, "global_position", mid, HOP_DURATION * 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_move_tween.tween_property(self, "global_position", dest, HOP_DURATION * 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
-
 func _play_blocked_bump(step: Vector2i) -> void:
+	if not is_inside_tree(): return
 	var origin: Vector3 = GridCoords.cell_to_world(GameState.player_cell, 0.0)
 	var nudge: Vector3 = origin + Vector3(float(step.x), 0.0, float(step.y)) * BUMP_DISTANCE
 	var rig: PaperDollRig = get_node_or_null("PaperDollRig") as PaperDollRig
@@ -230,3 +219,7 @@ func _play_blocked_bump(step: Vector2i) -> void:
 	_move_tween = create_tween()
 	_move_tween.tween_property(self, "global_position", nudge, 0.045)
 	_move_tween.tween_property(self, "global_position", origin, 0.055)
+
+func _exit_tree() -> void:
+	var bus: Node = get_node_or_null("/root/EventBus")
+	if bus != null and bus.is_connected(&"actor_moved", _on_actor_moved): bus.disconnect(&"actor_moved", _on_actor_moved)

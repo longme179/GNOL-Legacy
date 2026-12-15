@@ -24,7 +24,6 @@ var _lbl_toast_body: Label = null
 var _toast_timer: float = 0.0
 var _last_toast_text: String = ""
 
-
 func _ready() -> void:
 	layer = 10
 	_build_hud_tree()
@@ -39,7 +38,6 @@ func _ready() -> void:
 	EventBus.settings_changed.connect(_on_mute_state_changed)
 	refresh_all()
 
-
 func _process(delta: float) -> void:
 	if _toast_timer > 0.0:
 		_toast_timer -= delta
@@ -50,8 +48,13 @@ func _process(delta: float) -> void:
 		if _autosave_fade_timer <= 0.0 and _lbl_autosave != null:
 			_lbl_autosave.visible = false
 
-
+func _exit_tree() -> void:
+	var b: Node = get_node_or_null("/root/EventBus")
+	if b == null: return
+	for p: Array in [[&"turn_ended", _on_turn_ended], [&"actor_moved", _on_actor_moved], [&"input_preset_changed", _on_input_preset_changed], [&"dye_palette_changed", _on_dye_palette_changed], [&"autosave_completed", _on_autosave_completed], [&"unlock_toast_requested", _on_unlock_toast_requested], [&"game_mode_changed", _on_game_mode_changed], [&"mute_toggled", _on_mute_state_changed], [&"settings_changed", _on_mute_state_changed]]:
+		if b.is_connected(p[0], p[1]): b.disconnect(p[0], p[1])
 func refresh_all() -> void:
+	if not is_inside_tree(): return
 	_lbl_title.text = TranslationHelper.t(&"GAME_TITLE")
 	_refresh_mode_and_hint()
 	_refresh_turn_and_cell()
@@ -64,7 +67,6 @@ func refresh_all() -> void:
 		_lbl_autosave.text = TranslationHelper.t(&"HUD_AUTOSAVE_READY")
 		_lbl_autosave.visible = false
 	_refresh_mute()
-
 
 func _refresh_mode_and_hint() -> void:
 	var pname: String = get_parent().name if get_parent() != null else ""
@@ -81,7 +83,6 @@ func _refresh_mode_and_hint() -> void:
 	if _bottom_card != null:
 		_bottom_card.visible = not dedicated_bar
 
-
 func _refresh_turn_and_cell() -> void:
 	_refresh_mode_and_hint()
 	var gold: int = int((GameState.meta_progression as Dictionary).get("guild_gold", 0)) if GameState.meta_progression is Dictionary else 0
@@ -93,7 +94,6 @@ func _refresh_turn_and_cell() -> void:
 	var tile_key: StringName = _resolve_standing_tile_key(cell)
 	_lbl_tile.text = TranslationHelper.t(tile_key)
 
-
 func _resolve_standing_tile_key(cell: Vector2i) -> StringName:
 	if TurnManager.active_pipeline != null and TurnManager.active_pipeline.grid != null:
 		var tile: TileState = TurnManager.active_pipeline.grid.get_tile(cell)
@@ -104,16 +104,13 @@ func _resolve_standing_tile_key(cell: Vector2i) -> StringName:
 				return candidate
 	return GridActorController.get_tile_i18n_key_for_cell(cell)
 
-
 func _refresh_preset() -> void:
 	var preset_name: String = TranslationHelper.t(InputManager.get_preset_title_key())
 	_lbl_preset.text = TranslationHelper.t(&"HUD_PRESET_LABEL", {"preset": preset_name})
 
-
 func _refresh_dye() -> void:
 	var palette_name: String = TranslationHelper.t(GameState.get_active_dye_id())
 	_lbl_dye.text = TranslationHelper.t(&"HUD_DYE_LABEL", {"palette": palette_name})
-
 
 func _build_hud_tree() -> void:
 	var root: Control = Control.new()
@@ -154,7 +151,6 @@ func _build_hud_tree() -> void:
 	_lbl_toast_body = _make_label(toast_vbox, 13, Color(0.86, 0.96, 0.88))
 	_lbl_toast_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
-
 func _make_card(parent: Control, pos_offset: Vector2, anchor_preset: Control.LayoutPreset) -> PanelContainer:
 	var panel: PanelContainer = PanelContainer.new()
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -176,14 +172,12 @@ func _make_card(parent: Control, pos_offset: Vector2, anchor_preset: Control.Lay
 	panel.offset_bottom += pos_offset.y
 	return panel
 
-
 func _make_vbox(parent: Container) -> VBoxContainer:
 	var vbox: VBoxContainer = VBoxContainer.new()
 	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vbox.add_theme_constant_override("separation", 4)
 	parent.add_child(vbox)
 	return vbox
-
 
 func _make_label(parent: Container, font_size: int, font_color: Color) -> Label:
 	var lbl: Label = Label.new()
@@ -193,29 +187,23 @@ func _make_label(parent: Container, font_size: int, font_color: Color) -> Label:
 	parent.add_child(lbl)
 	return lbl
 
-
 func _on_turn_ended(_turn_index: int) -> void:
 	_refresh_turn_and_cell()
-
 
 func _on_actor_moved(actor_id: StringName, _from: Vector2i, _to: Vector2i, _facing: Vector2i) -> void:
 	if actor_id == GameState.PLAYER_ACTOR_ID:
 		_refresh_turn_and_cell()
 
-
 func _on_input_preset_changed(_preset_id: StringName) -> void:
 	_refresh_preset()
 
-
 func _on_dye_palette_changed(_palette_index: int, _palette_id: StringName) -> void:
 	_refresh_dye()
-
 
 func _on_autosave_completed(turn_index: int, iso_time: String) -> void:
 	_lbl_autosave.text = UiTextFormatter.format_save_label(turn_index, iso_time)
 	_lbl_autosave.visible = true
 	_autosave_fade_timer = 2.0
-
 
 func show_unlock_toast(title_text: String, body_text: String, duration: float = 4.0) -> void:
 	if _toast_panel == null:
@@ -225,7 +213,6 @@ func show_unlock_toast(title_text: String, body_text: String, duration: float = 
 	_last_toast_text = "%s — %s" % [title_text, body_text]
 	_toast_panel.visible = true
 	_toast_timer = maxf(0.5, duration)
-
 
 func is_toast_visible() -> bool: return _toast_panel != null and _toast_panel.visible
 func get_last_toast_text() -> String: return _last_toast_text

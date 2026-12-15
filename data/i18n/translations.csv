@@ -15,9 +15,9 @@ DYE_EMBER_GOLD,Ember & Gold
 DYE_CELESTIAL_MINT,Celestial Mint
 DYE_TWILIGHT_ARCHIVE,Twilight Archive
 DYE_GUILD_CLASSIC_DESC,"Standard-issue cobalt wool, brass trim, and crimson wax-seal accents worn by Guild Archivists."
-DYE_EMBER_GOLD_DESC,"Hearthfire crimson interwoven with burnished metallic gold leaf and warm amber highlights."
-DYE_CELESTIAL_MINT_DESC,"Luminous seafoam dye infused with relic spirit dust that emits a soft starlight glow."
-DYE_TWILIGHT_ARCHIVE_DESC,"Deep astral amethyst and nebula silver finish reserved for curators of the Twilight Vault."
+DYE_EMBER_GOLD_DESC,Hearthfire crimson interwoven with burnished metallic gold leaf and warm amber highlights.
+DYE_CELESTIAL_MINT_DESC,Luminous seafoam dye infused with relic spirit dust that emits a soft starlight glow.
+DYE_TWILIGHT_ARCHIVE_DESC,Deep astral amethyst and nebula silver finish reserved for curators of the Twilight Vault.
 PAUSE_TITLE,PAUSED — SAFE TO STEP AWAY
 PAUSE_SUBTITLE,Progress is automatically saved at the end of every turn.
 PAUSE_BTN_RESUME,Resume Expedition [Enter / Esc]
@@ -71,27 +71,27 @@ TILE_OIL_SLICKED_WATER_DESC,Conductive shallow pool coated in volatile oil that 
 ITEM_OAK_PUSH_STAFF_NAME,Apprentice Gust Staff
 ITEM_OAK_PUSH_STAFF_DESC,"Deals 1 Wind damage to an adjacent target and pushes them 1 cell away, triggering +1 collision damage against walls or pillars."
 ITEM_STORM_CONDUIT_ROD_NAME,Conduit Diviner Rod
-ITEM_STORM_CONDUIT_ROD_DESC,"Strikes a cell within 3 tiles for 2 Lightning damage and floods connected Conductive Shallow Water cells."
+ITEM_STORM_CONDUIT_ROD_DESC,Strikes a cell within 3 tiles for 2 Lightning damage and floods connected Conductive Shallow Water cells.
 ITEM_CHRONICLE_HOOKBLADE_NAME,Archivist's Phase Hookblade
 ITEM_CHRONICLE_HOOKBLADE_DESC,"Launches a spectral tether up to 4 cells in a cardinal line for 2 Arcane damage, pulling the target or swapping positions."
 AFFIX_HEAVY_KNOCKBACK_NAME,Weighted Gale Ferrule
-AFFIX_HEAVY_KNOCKBACK_DESC,"Increases Push and Pull displacement distance by +1 cell and adds +1 bonus Stagger damage on Cracked Ruin Pillar impact."
+AFFIX_HEAVY_KNOCKBACK_DESC,Increases Push and Pull displacement distance by +1 cell and adds +1 bonus Stagger damage on Cracked Ruin Pillar impact.
 AFFIX_WET_LIGHTNING_ARC_NAME,Galvanic Filament
-AFFIX_WET_LIGHTNING_ARC_DESC,"Hits on targets standing in or adjacent to Shallow Water arc 1 Lightning damage across up to 6 connected wet cells."
+AFFIX_WET_LIGHTNING_ARC_DESC,Hits on targets standing in or adjacent to Shallow Water arc 1 Lightning damage across up to 6 connected wet cells.
 AFFIX_ICE_SLIDE_TRAIL_NAME,Rime-Etched Wake
 AFFIX_ICE_SLIDE_TRAIL_DESC,"Displaced units freeze traversed floor or water cells into Sheet Ice for 2 turns, causing momentum sliding until obstacle impact."
 AFFIX_SWAP_ON_HIT_NAME,Phase-Shift Anchor
 AFFIX_SWAP_ON_HIT_DESC,"After resolving primary strike damage, swaps grid coordinates ({x}, {z}) between the wielder and the struck target."
 ENEMY_RUIN_BEETLE_NAME,Carapace Ruin Beetle
-ENEMY_RUIN_BEETLE_DESC,"Territorial archive scavenger that telegraphs linear horn charges across cardinal corridors and staggers itself if baited into pillars."
+ENEMY_RUIN_BEETLE_DESC,Territorial archive scavenger that telegraphs linear horn charges across cardinal corridors and staggers itself if baited into pillars.
 ENEMY_CONDUIT_WISP_NAME,Conduit Spark Wisp
-ENEMY_CONDUIT_WISP_DESC,"Floating mana anomaly that hovers above floor hazards and electrifies entire pools of Conductive Shallow Water."
+ENEMY_CONDUIT_WISP_DESC,Floating mana anomaly that hovers above floor hazards and electrifies entire pools of Conductive Shallow Water.
 ENEMY_ARCHIVE_GOLEM_NAME,Basalt Archive Golem
-ENEMY_ARCHIVE_GOLEM_DESC,"Heavy sentinel guardian capable of toppling Cracked Ruin Pillars with seismic slams and raising directional shields."
+ENEMY_ARCHIVE_GOLEM_DESC,Heavy sentinel guardian capable of toppling Cracked Ruin Pillars with seismic slams and raising directional shields.
 INTENT_BEETLE_HORN_CHARGE_NAME,Linear Horn Charge
 INTENT_BEETLE_HORN_CHARGE_DESC,"Rushes up to 4 cells along a cardinal line, dealing 2 Physical damage and pushing the first struck unit 1 cell."
 INTENT_BEETLE_MANDIBLE_NIP_NAME,Mandible Shove
-INTENT_BEETLE_MANDIBLE_NIP_DESC,"Snaps at an adjacent cell for 1 Physical damage and pushes the target 1 cell backward."
+INTENT_BEETLE_MANDIBLE_NIP_DESC,Snaps at an adjacent cell for 1 Physical damage and pushes the target 1 cell backward.
 INTENT_WISP_HYDRO_DISCHARGE_NAME,Hydro-Grid Discharge
 INTENT_WISP_HYDRO_DISCHARGE_DESC,"Seeds or zaps a water cell within 3 tiles for 2 Lightning damage, flooding up to 8 connected Shallow Water cells."
 INTENT_WISP_STATIC_SPARK_NAME,Static Repulse Pulse
@@ -99,27 +99,27 @@ INTENT_WISP_STATIC_SPARK_DESC,"Emits an arcing shock ring around adjacent cardin
 INTENT_GOLEM_SEISMIC_SLAM_NAME,Pillar-Breaker Slam
 INTENT_GOLEM_SEISMIC_SLAM_DESC,"Cleaves 3 front cells for 3 Physical damage with Push 2, toppling any struck Cracked Ruin Pillar across 2 cells behind it."
 INTENT_GOLEM_MAGNETIC_GRAPPLE_NAME,Lodestone Grapple
-INTENT_GOLEM_MAGNETIC_GRAPPLE_DESC,"Fires a runic chain up to 4 cells in a cardinal line for 1 Force damage and pulls the target 2 cells toward the Golem."
+INTENT_GOLEM_MAGNETIC_GRAPPLE_DESC,Fires a runic chain up to 4 cells in a cardinal line for 1 Force damage and pulls the target 2 cells toward the Golem.
 INTENT_GOLEM_BULWARK_STANCE_NAME,Runic Bulwark Stance
 INTENT_GOLEM_BULWARK_STANCE_DESC,"Raises a directional stone shield on its facing edge, negating frontal damage and countering with 1 Physical damage and Push 2."
 ENEMY_MORTAR_SENTINEL_NAME,Brazier Mortar Sentinel
-ENEMY_MORTAR_SENTINEL_DESC,"Armored artillery construct that locks explosive ember shells onto fixed ground coordinates regardless of displacement."
+ENEMY_MORTAR_SENTINEL_DESC,Armored artillery construct that locks explosive ember shells onto fixed ground coordinates regardless of displacement.
 INTENT_SENTINEL_EMBER_MORTAR_NAME,Locked Ember Mortar
-INTENT_SENTINEL_EMBER_MORTAR_DESC,"Lobs a high-arc ember shell onto a fixed ground cell for 2 Fire damage and ignites tile reactions."
+INTENT_SENTINEL_EMBER_MORTAR_DESC,Lobs a high-arc ember shell onto a fixed ground cell for 2 Fire damage and ignites tile reactions.
 INTENT_SENTINEL_IRON_BASH_NAME,Sentinel Iron Bash
-INTENT_SENTINEL_IRON_BASH_DESC,"Strikes an adjacent cell for 1 Physical damage and pushes the unit 1 cell backward."
+INTENT_SENTINEL_IRON_BASH_DESC,Strikes an adjacent cell for 1 Physical damage and pushes the unit 1 cell backward.
 ENEMY_TETHER_HOOKER_NAME,Archive Tether Hooker
-ENEMY_TETHER_HOOKER_DESC,"Agile skirmisher armed with a cardinal grappling winch and volatile oil flasks for setting terrain traps."
+ENEMY_TETHER_HOOKER_DESC,Agile skirmisher armed with a cardinal grappling winch and volatile oil flasks for setting terrain traps.
 INTENT_HOOKER_CHAIN_PULL_NAME,Cardinal Winch Pull
-INTENT_HOOKER_CHAIN_PULL_DESC,"Launches a grappling hook up to 5 cells along its facing ray for 1 Force damage and pulls the struck unit 2 cells inward."
+INTENT_HOOKER_CHAIN_PULL_DESC,Launches a grappling hook up to 5 cells along its facing ray for 1 Force damage and pulls the struck unit 2 cells inward.
 INTENT_HOOKER_OIL_FLASK_NAME,Volatile Oil Flask
 INTENT_HOOKER_OIL_FLASK_DESC,"Coats a target ground cell in Oil Slick for 1 damage, priming chain-ignition reactions."
 ENEMY_RUNE_CANTOR_NAME,Archive Rune Cantor
-ENEMY_RUNE_CANTOR_DESC,"Mystic anchor weaver who channels stationary summon circles unless pushed off their anchor cell or staggered."
+ENEMY_RUNE_CANTOR_DESC,Mystic anchor weaver who channels stationary summon circles unless pushed off their anchor cell or staggered.
 INTENT_CANTOR_SUMMON_OBELISK_NAME,Anchor Obelisk Summon
 INTENT_CANTOR_SUMMON_OBELISK_DESC,"Channels a stationary summon anchor at a target cell to raise a 2 HP construct; cancels if staggered, displaced, or spawn-blocked."
 INTENT_CANTOR_FROST_SEED_NAME,Glacier Seed Sigil
-INTENT_CANTOR_FROST_SEED_DESC,"Seeds a target cell with frictionless Sheet Ice for 1 Frost damage."
+INTENT_CANTOR_FROST_SEED_DESC,Seeds a target cell with frictionless Sheet Ice for 1 Frost damage.
 TELEGRAPH_ORDER_BADGE,[{order}]
 TELEGRAPH_STAGGERED_CANCELLED,[STAGGERED — INTENT CANCELLED]
 TELEGRAPH_ANCHOR_BROKEN,[ANCHOR BROKEN — SUMMON CANCELLED]
@@ -150,19 +150,19 @@ FURNITURE_RELIC_PEDESTAL_DESC,Illuminated stone plinth showcasing a recovered hi
 FURNITURE_TROPHY_MANNEQUIN_NAME,Articulated Outfit Stand
 FURNITURE_TROPHY_MANNEQUIN_DESC,Cedar mannequin displaying a complete Paper-Doll cosmetic outfit and custom 3-channel Dye Palette.
 QUEST_ARCHIVE_CONDUCTOR_NAME,Master of Conductive Currents
-QUEST_ARCHIVE_CONDUCTOR_DESC,"Trigger multi-target Lightning flood chains across Conductive Shallow Water to unlock Celestial Mint dye and the Storm Archivist title."
+QUEST_ARCHIVE_CONDUCTOR_DESC,Trigger multi-target Lightning flood chains across Conductive Shallow Water to unlock Celestial Mint dye and the Storm Archivist title.
 QUEST_PILLAR_BREAKER_NAME,Architectural Improvisation
-QUEST_PILLAR_BREAKER_DESC,"Eliminate or stagger enemies by slamming them into Cracked Ruin Pillars across expeditions."
+QUEST_PILLAR_BREAKER_DESC,Eliminate or stagger enemies by slamming them into Cracked Ruin Pillars across expeditions.
 QUEST_RELIC_CURATOR_NAME,Curator of the Sunken Wing
-QUEST_RELIC_CURATOR_DESC,"Catalog unique Tier 4+ tactical relics into the Guild Archive and display them in your Personal Corner."
+QUEST_RELIC_CURATOR_DESC,Catalog unique Tier 4+ tactical relics into the Guild Archive and display them in your Personal Corner.
 QUEST_TITLE_STORM_ARCHIVIST,Storm-Conducting Archivist
 QUEST_TITLE_PILLAR_SOVEREIGN,Sovereign of Toppled Pillars
 ARCHIVE_SUNKEN_CONDUIT_NAME,Treatise on Conductive Masonry
 ARCHIVE_SUNKEN_CONDUIT_LORE,"Ancient guild builders lined subterranean drainage channels with copper-veined flagstone, turning shallow pools into tactical lightning networks."
 HUD_MODE_TACTICAL_COMBAT,Tactical Combat (Keyboard-Only)
 READOUT_EMPTY,Press [Tab] to inspect enemy telegraphs
-READOUT_HEADER,"[#{index}/{total}] {enemy} (HP: {hp}/{max_hp}) | {family} ({lock_mode})"
-READOUT_INTENT_DETAIL,"Intent: {intent} | {damage} DMG | Push: {push} | Dir: {dir}"
+READOUT_HEADER,[#{index}/{total}] {enemy} (HP: {hp}/{max_hp}) | {family} ({lock_mode})
+READOUT_INTENT_DETAIL,Intent: {intent} | {damage} DMG | Push: {push} | Dir: {dir}
 READOUT_SLAM_RISK,"Collision Risk: Impact at ({x}, {z})!"
 READOUT_NO_SLAM,Collision Risk: Clear path (no wall/unit slam)
 READOUT_STAGGERED,STAGGERED — Intent will not execute this turn
@@ -186,31 +186,31 @@ TELEGRAPH_LOCK_WORLD_CELL_LOCKED,Locked Ground Cell
 TELEGRAPH_LOCK_ACTOR_RING,Surrounding Ring
 TELEGRAPH_LOCK_ACTOR_FACING_EDGE,Shielded Front Edge
 SKILL_1_NAME,Push Staff
-SKILL_1_DESC,"Strikes an adjacent cell for 1 Physical damage and pushes the target 2 cells away."
+SKILL_1_DESC,Strikes an adjacent cell for 1 Physical damage and pushes the target 2 cells away.
 SKILL_2_NAME,Storm Conduit Bolt
 SKILL_2_DESC,"Fires a line-of-sight Lightning bolt up to 4 cells for 1 damage, chaining across connected water."
 SKILL_3_NAME,Vault Leap
-SKILL_3_DESC,"Leaps over an adjacent unit or low obstacle to land 2 cells ahead."
+SKILL_3_DESC,Leaps over an adjacent unit or low obstacle to land 2 cells ahead.
 SKILL_4_NAME,Chronicle Grapple Hook
-SKILL_4_DESC,"Launches a cardinal line-of-sight hook up to 4 cells for 1 damage and pulls the target 2 cells closer."
+SKILL_4_DESC,Launches a cardinal line-of-sight hook up to 4 cells for 1 damage and pulls the target 2 cells closer.
 SKILL_5_NAME,Frostglass Seed
 SKILL_5_DESC,"Seeds a 3-cell Sheet Ice strip within 3 cells, freezing water and priming momentum slides."
 SKILL_6_NAME,Transposition Swap
-SKILL_6_DESC,"Atomically swaps grid positions with any movable actor within 4 cells."
-SKILL_SLOT_LABEL,"[{slot}] {name}"
-SKILL_SLOT_CD,"[{slot}] {name} (CD:{cd})"
+SKILL_6_DESC,Atomically swaps grid positions with any movable actor within 4 cells.
+SKILL_SLOT_LABEL,[{slot}] {name}
+SKILL_SLOT_CD,[{slot}] {name} (CD:{cd})
 SKILL_AIM_PROMPT,"Aim {skill}: WASD/HJKL target ({x}, {z}) | Enter/Key cast | Esc cancel"
 SKILL_INVALID_TARGET,"Cannot cast {skill} on ({x}, {z})"
-WAVE_COUNTER,"Wave: {wave}/{total}"
-WAVE_CLEARED_SPAWN,"Wave {wave} spawned!"
-ARENA_HP_LABEL,"HP: {hp}/{max_hp} | Move: {move_status}"
+WAVE_COUNTER,Wave: {wave}/{total}
+WAVE_CLEARED_SPAWN,Wave {wave} spawned!
+ARENA_HP_LABEL,HP: {hp}/{max_hp} | Move: {move_status}
 ARENA_MOVE_READY,Ready
 ARENA_MOVE_USED,Used
-ARENA_CHECKSUM_LABEL,"Checksum: {checksum}"
+ARENA_CHECKSUM_LABEL,Checksum: {checksum}
 ARENA_CONTROLS_HINT,[Move] WASD/HJKL | [Skills] 1-6 / JKL | [Wait] Space | [Inspect] Tab | [Pause] Esc
-ARENA_VICTORY,"VICTORY! All 3 Waves Cleared on Turn {turn}"
-ARENA_DEFEAT,"DEFEAT — Archive Tactical Fall on Turn {turn}"
-ARENA_RESTORED,"Restored Wave {wave} at Turn {turn}"
+ARENA_VICTORY,VICTORY! All 3 Waves Cleared on Turn {turn}
+ARENA_DEFEAT,DEFEAT — Archive Tactical Fall on Turn {turn}
+ARENA_RESTORED,Restored Wave {wave} at Turn {turn}
 ITEM_ASHWOOD_GALE_STAFF_NAME,Ashwood Gale Staff
 ITEM_ASHWOOD_GALE_STAFF_DESC,"Fires a wind gust along a cardinal line up to 2 cells for 1 Wind damage, pushing 2 cells and clearing smoke."
 ITEM_EMBER_PYRE_STAFF_NAME,Ember Pyre Staff
@@ -218,97 +218,97 @@ ITEM_EMBER_PYRE_STAFF_DESC,"Strikes within 3 cells for 2 Fire damage, pushing 1 
 ITEM_GLACIER_WARD_STAFF_NAME,Glacier Ward Staff
 ITEM_GLACIER_WARD_STAFF_DESC,"Chills a 3-cell strip within 3 cells for 2 Frost damage, freezing water into Sheet Ice."
 ITEM_COPPER_ARC_ROD_NAME,Copper Arc Rod
-ITEM_COPPER_ARC_ROD_DESC,"Zaps along a cardinal ray up to 3 cells for 1 Lightning damage and conducts through Shallow Water."
+ITEM_COPPER_ARC_ROD_DESC,Zaps along a cardinal ray up to 3 cells for 1 Lightning damage and conducts through Shallow Water.
 ITEM_ASTRAL_PRISM_ROD_NAME,Astral Prism Rod
 ITEM_ASTRAL_PRISM_ROD_DESC,"Channels an Arcane beam up to 4 cells for 2 damage, pushing 1 cell and overcharging Resonance Runes."
 ITEM_IRON_TETHER_HOOK_NAME,Iron Tether Hook
-ITEM_IRON_TETHER_HOOK_DESC,"Launches a cardinal grapple up to 4 cells for 1 Physical damage and pulls the struck unit 2 cells inward."
+ITEM_IRON_TETHER_HOOK_DESC,Launches a cardinal grapple up to 4 cells for 1 Physical damage and pulls the struck unit 2 cells inward.
 ITEM_PHASE_REAVER_HOOK_NAME,Phase Reaver Hook
-ITEM_PHASE_REAVER_HOOK_DESC,"Targets any movable actor within 4 cells to atomically swap grid positions for 2 Force damage."
+ITEM_PHASE_REAVER_HOOK_DESC,Targets any movable actor within 4 cells to atomically swap grid positions for 2 Force damage.
 ITEM_QUARRY_MAUL_NAME,Quarry Breaker Maul
-ITEM_QUARRY_MAUL_DESC,"Heavy masonry hammer dealing 3 Physical damage adjacent with Push 2 and +2 Pillar Slam damage."
+ITEM_QUARRY_MAUL_DESC,Heavy masonry hammer dealing 3 Physical damage adjacent with Push 2 and +2 Pillar Slam damage.
 ITEM_PILLAR_BREAKER_HAMMER_NAME,Tectonic Knock Maul
-ITEM_PILLAR_BREAKER_HAMMER_DESC,"Heavy seismic maul dealing 3 Force damage adjacent and knocking targets sideways 2 cells."
+ITEM_PILLAR_BREAKER_HAMMER_DESC,Heavy seismic maul dealing 3 Force damage adjacent and knocking targets sideways 2 cells.
 ITEM_GUILD_BUCKLER_NAME,Guild Iron Buckler
-ITEM_GUILD_BUCKLER_DESC,"Lightweight offhand shield that shoves adjacent enemies 1 cell back."
+ITEM_GUILD_BUCKLER_DESC,Lightweight offhand shield that shoves adjacent enemies 1 cell back.
 ITEM_BULWARK_AEGIS_NAME,Basalt Bulwark Aegis
-ITEM_BULWARK_AEGIS_DESC,"Heavy defensive shield dealing 1 Force damage and pushing adjacent attackers 2 cells back."
+ITEM_BULWARK_AEGIS_DESC,Heavy defensive shield dealing 1 Force damage and pushing adjacent attackers 2 cells back.
 ITEM_MIRROR_SLATE_SHIELD_NAME,Mirror Slate Buckler
-ITEM_MIRROR_SLATE_SHIELD_DESC,"Arcane slate shield that deflects adjacent foes 1 cell with wall slam stagger."
+ITEM_MIRROR_SLATE_SHIELD_DESC,Arcane slate shield that deflects adjacent foes 1 cell with wall slam stagger.
 ITEM_BRASS_ARCHIVE_LANTERN_NAME,Brass Archive Lantern
-ITEM_BRASS_ARCHIVE_LANTERN_DESC,"Focused expedition lantern illuminating cells up to 3 tiles away and dispersing smoke."
+ITEM_BRASS_ARCHIVE_LANTERN_DESC,Focused expedition lantern illuminating cells up to 3 tiles away and dispersing smoke.
 ITEM_VOLTAIC_BEACON_NAME,Voltaic Beacon Lantern
-ITEM_VOLTAIC_BEACON_DESC,"Storm-glass lantern dealing 1 Lightning damage within 3 cells and energizing Shallow Water."
+ITEM_VOLTAIC_BEACON_DESC,Storm-glass lantern dealing 1 Lightning damage within 3 cells and energizing Shallow Water.
 ITEM_HEARTHFIRE_CENSER_NAME,Hearthfire Censer
-ITEM_HEARTHFIRE_CENSER_DESC,"Warm brass censer dealing 1 Fire damage within 2 cells and seeding Burning Ember."
+ITEM_HEARTHFIRE_CENSER_DESC,Warm brass censer dealing 1 Fire damage within 2 cells and seeding Burning Ember.
 ITEM_TRAVELER_MANTLE_NAME,Wayfarer Mantle
-ITEM_TRAVELER_MANTLE_DESC,"Agile expedition cloak enabling a 2-cell Vault leap over adjacent units or low rubble."
+ITEM_TRAVELER_MANTLE_DESC,Agile expedition cloak enabling a 2-cell Vault leap over adjacent units or low rubble.
 ITEM_ZEPHYR_WING_CLOAK_NAME,Zephyr Wing Cloak
-ITEM_ZEPHYR_WING_CLOAK_DESC,"Wind-woven cloak empowering Vault leaps with trailing gust momentum."
+ITEM_ZEPHYR_WING_CLOAK_DESC,Wind-woven cloak empowering Vault leaps with trailing gust momentum.
 ITEM_RIME_SPUN_SHAWL_NAME,Rime-Spun Shawl
-ITEM_RIME_SPUN_SHAWL_DESC,"Frost-threaded shawl that primes Sheet Ice along short tactical steps."
+ITEM_RIME_SPUN_SHAWL_DESC,Frost-threaded shawl that primes Sheet Ice along short tactical steps.
 ITEM_OILSKIN_DRAPE_NAME,Oilskin Trench Drape
-ITEM_OILSKIN_DRAPE_DESC,"Tar-treated cloak coating vacated tiles in volatile Oil Slick."
+ITEM_OILSKIN_DRAPE_DESC,Tar-treated cloak coating vacated tiles in volatile Oil Slick.
 ITEM_PHASE_VEIL_CAPE_NAME,Phase-Veil Cape
-ITEM_PHASE_VEIL_CAPE_DESC,"Astral silk cloak permitting phase Vault leaps over solid masonry pillars."
+ITEM_PHASE_VEIL_CAPE_DESC,Astral silk cloak permitting phase Vault leaps over solid masonry pillars.
 ITEM_SURVEYOR_COMPASS_NAME,Surveyor Brass Compass
-ITEM_SURVEYOR_COMPASS_DESC,"Precision field compass marking tactical cells up to 3 tiles away."
+ITEM_SURVEYOR_COMPASS_DESC,Precision field compass marking tactical cells up to 3 tiles away.
 ITEM_KINETIC_PENDULUM_NAME,Kinetic Brass Pendulum
-ITEM_KINETIC_PENDULUM_DESC,"Weighted charm enabling 1-cell lateral Knock-Aside shoves with wall slam synergy."
+ITEM_KINETIC_PENDULUM_DESC,Weighted charm enabling 1-cell lateral Knock-Aside shoves with wall slam synergy.
 ITEM_COPPER_GROUND_CHARM_NAME,Copper Grounding Charm
-ITEM_COPPER_GROUND_CHARM_DESC,"Conductive charm seeding Shallow Water onto target cells up to 3 tiles away."
+ITEM_COPPER_GROUND_CHARM_DESC,Conductive charm seeding Shallow Water onto target cells up to 3 tiles away.
 ITEM_OBSIDIAN_SPARK_SEAL_NAME,Obsidian Spark Seal
-ITEM_OBSIDIAN_SPARK_SEAL_DESC,"Ember-forged seal dealing 1 Fire damage and igniting target cells within 2 tiles."
+ITEM_OBSIDIAN_SPARK_SEAL_DESC,Ember-forged seal dealing 1 Fire damage and igniting target cells within 2 tiles.
 ITEM_ARCHIVIST_SIGNET_NAME,Grand Archivist Signet
-ITEM_ARCHIVIST_SIGNET_DESC,"Resonant seal charging ancient rune tiles up to 3 cells away."
+ITEM_ARCHIVIST_SIGNET_DESC,Resonant seal charging ancient rune tiles up to 3 cells away.
 AFFIX_KNOCKBACK_BOOST_NAME,Weighted Gale Ferrule
-AFFIX_KNOCKBACK_BOOST_DESC,"Increases Push and Pull distance by +1 cell and adds +1 bonus damage on Cracked Ruin Pillar slam."
+AFFIX_KNOCKBACK_BOOST_DESC,Increases Push and Pull distance by +1 cell and adds +1 bonus damage on Cracked Ruin Pillar slam.
 AFFIX_EXTENDED_PULL_NAME,Longline Winch Coil
-AFFIX_EXTENDED_PULL_DESC,"Extends Pull displacement range by +1 cell along cardinal lines."
+AFFIX_EXTENDED_PULL_DESC,Extends Pull displacement range by +1 cell along cardinal lines.
 AFFIX_WET_SPLASH_NAME,Tidepool Reservoir
-AFFIX_WET_SPLASH_DESC,"Applies Wet status and splashes Shallow Water onto struck target cells."
+AFFIX_WET_SPLASH_DESC,Applies Wet status and splashes Shallow Water onto struck target cells.
 AFFIX_OIL_COAT_NAME,Volatile Pitch Gland
-AFFIX_OIL_COAT_DESC,"Coats the target cell in Oil Slick for 3 turns after hit resolution."
+AFFIX_OIL_COAT_DESC,Coats the target cell in Oil Slick for 3 turns after hit resolution.
 AFFIX_OPENING_STRIDE_NAME,Nimble Footwork Stitch
-AFFIX_OPENING_STRIDE_DESC,"Grants a 1-cell free dash step along the movement or Vault path."
+AFFIX_OPENING_STRIDE_DESC,Grants a 1-cell free dash step along the movement or Vault path.
 AFFIX_SLIDE_ICE_TRAIL_NAME,Rime-Etched Wake
 AFFIX_SLIDE_ICE_TRAIL_DESC,"Displaced units freeze traversed floor or water cells into Sheet Ice for 2 turns, causing momentum sliding until obstacle impact."
 AFFIX_KNOCK_ASIDE_LEFT_NAME,Portside Deflector
-AFFIX_KNOCK_ASIDE_LEFT_DESC,"Redirects forward Push vectors 90 degrees left into lateral Knock-Aside shoves."
+AFFIX_KNOCK_ASIDE_LEFT_DESC,Redirects forward Push vectors 90 degrees left into lateral Knock-Aside shoves.
 AFFIX_KNOCK_ASIDE_RIGHT_NAME,Starboard Deflector
-AFFIX_KNOCK_ASIDE_RIGHT_DESC,"Redirects forward Push vectors 90 degrees right into lateral Knock-Aside shoves."
+AFFIX_KNOCK_ASIDE_RIGHT_DESC,Redirects forward Push vectors 90 degrees right into lateral Knock-Aside shoves.
 AFFIX_EMBER_TRAIL_NAME,Cinder-Woven Hem
-AFFIX_EMBER_TRAIL_DESC,"Leaves Burning Ember for 2 turns along traversed movement and slide cells."
+AFFIX_EMBER_TRAIL_DESC,Leaves Burning Ember for 2 turns along traversed movement and slide cells.
 AFFIX_SMOKE_SCREEN_NAME,Ashveil Vent
 AFFIX_SMOKE_SCREEN_DESC,"Releases a 2-turn Smoke Cloud on the struck cell, blocking ranged line of sight."
 AFFIX_WALL_REBOUND_NAME,Elastic Stone Sigil
-AFFIX_WALL_REBOUND_DESC,"Wall Slam targets rebound 1 cell backward and stagger orthogonally adjacent enemies."
+AFFIX_WALL_REBOUND_DESC,Wall Slam targets rebound 1 cell backward and stagger orthogonally adjacent enemies.
 AFFIX_FIRE_IGNITE_NAME,Hearthspark Igniter
 AFFIX_FIRE_IGNITE_DESC,"Infuses target strikes with Fire to ignite oil, moss, and ember reactions."
 AFFIX_FROST_CHILL_NAME,Permafrost Seal
-AFFIX_FROST_CHILL_DESC,"Infuses target strikes with Frost to freeze water into Sheet Ice."
+AFFIX_FROST_CHILL_DESC,Infuses target strikes with Frost to freeze water into Sheet Ice.
 AFFIX_WIND_CLEAR_SMOKE_NAME,Gale Dispersal Vane
-AFFIX_WIND_CLEAR_SMOKE_DESC,"Releases a Wind gust on hit that clears Smoke Cloud and Steam Mist."
+AFFIX_WIND_CLEAR_SMOKE_DESC,Releases a Wind gust on hit that clears Smoke Cloud and Steam Mist.
 AFFIX_SELF_PULL_TETHER_NAME,Grappler Reel Anchor
-AFFIX_SELF_PULL_TETHER_DESC,"Reels the wielder adjacent to the struck target after hit resolution."
+AFFIX_SELF_PULL_TETHER_DESC,Reels the wielder adjacent to the struck target after hit resolution.
 AFFIX_KINETIC_CHAIN_NAME,Billiard Momentum Core
-AFFIX_KINETIC_CHAIN_DESC,"Transfers remaining push force through unit-into-unit collisions for multi-target chains."
+AFFIX_KINETIC_CHAIN_DESC,Transfers remaining push force through unit-into-unit collisions for multi-target chains.
 AFFIX_PILLAR_RAISER_NAME,Masonry Shaper Stone
-AFFIX_PILLAR_RAISER_DESC,"Raises a 1-HP Cracked Ruin Pillar behind struck targets on open stone cells."
+AFFIX_PILLAR_RAISER_DESC,Raises a 1-HP Cracked Ruin Pillar behind struck targets on open stone cells.
 AFFIX_RUNE_REFRACT_NAME,Prism Refraction Lens
-AFFIX_RUNE_REFRACT_DESC,"Pulses Arcane resonance into cardinal neighbor cells around struck targets."
+AFFIX_RUNE_REFRACT_DESC,Pulses Arcane resonance into cardinal neighbor cells around struck targets.
 AFFIX_ANCHOR_ROOT_NAME,Lodestone Anchor Spike
-AFFIX_ANCHOR_ROOT_DESC,"Roots and staggers struck targets in place for 1 turn instead of displacing them."
+AFFIX_ANCHOR_ROOT_DESC,Roots and staggers struck targets in place for 1 turn instead of displacing them.
 AFFIX_GALE_SKATE_BOOST_NAME,Tailwind Skate Fin
-AFFIX_GALE_SKATE_BOOST_DESC,"Extends momentum slides across Sheet Ice by +2 cells."
+AFFIX_GALE_SKATE_BOOST_DESC,Extends momentum slides across Sheet Ice by +2 cells.
 AFFIX_ECHO_CAST_NAME,Chronicle Echo Thread
-AFFIX_ECHO_CAST_DESC,"Echoes a 1-damage Arcane pulse onto the target cell after hit resolution."
+AFFIX_ECHO_CAST_DESC,Echoes a 1-damage Arcane pulse onto the target cell after hit resolution.
 AFFIX_PHASE_VAULT_BYPASS_NAME,Spectral Vault Thread
-AFFIX_PHASE_VAULT_BYPASS_DESC,"Allows Vault leaps to pass cleanly over solid pillars without breaking them."
+AFFIX_PHASE_VAULT_BYPASS_DESC,Allows Vault leaps to pass cleanly over solid pillars without breaking them.
 AFFIX_RESONANCE_CASCADE_NAME,Harmonic Surge Conduit
-AFFIX_RESONANCE_CASCADE_DESC,"Expands elemental BFS chain cell capacity by +4 cells."
+AFFIX_RESONANCE_CASCADE_DESC,Expands elemental BFS chain cell capacity by +4 cells.
 AFFIX_OVER_PULL_SLAM_NAME,Collision Winch Latch
-AFFIX_OVER_PULL_SLAM_DESC,"Allows Pull displacements reaching the wielder to trigger unit-into-unit collision slams."
+AFFIX_OVER_PULL_SLAM_DESC,Allows Pull displacements reaching the wielder to trigger unit-into-unit collision slams.
 INV_TITLE,EXPEDITION PACK & RESONANCE SOCKETS
 INV_CONTROLS_HINT,[Navigate] WASD/HJKL | [Tabs] Q/E | [Equip] Enter | [Rune] R | [Filter] F | [Drop] X/Bksp | [Close] Esc/I
 INV_TAB_ALL,All Gear
@@ -316,296 +316,296 @@ INV_TAB_WEAPON,Weapons
 INV_TAB_OFFHAND,Offhands
 INV_TAB_CLOAK,Cloaks
 INV_TAB_TRINKET,Trinkets
-INV_FILTER_LABEL,"Filter: {filter}"
+INV_FILTER_LABEL,Filter: {filter}
 INV_FILTER_ALL,All
 INV_FILTER_SOCKETABLE,Socketable (T3+)
 INV_FILTER_RELIC_MYTHIC,Relic & Mythic
-INV_EQUIPPED_BAR,"Equipped: {summary}"
+INV_EQUIPPED_BAR,Equipped: {summary}
 INV_SLOT_EMPTY,Empty
-INV_ITEM_CELL,"{name}\nT{tier} {rarity} ({slot}) [{filled}/{total}]"
+INV_ITEM_CELL,{name}\nT{tier} {rarity} ({slot}) [{filled}/{total}]
 INV_EMPTY_LIST,[Empty Slot — Press F to Reset Filter or Esc to Close]
-INV_RUNE_POUCH_LABEL,"Rune Pouch: {runes}"
+INV_RUNE_POUCH_LABEL,Rune Pouch: {runes}
 INV_RUNE_POUCH_EMPTY,None
 INV_STATUS_READY,Select gear with WASD/HJKL to inspect Spatial Verbs.
-INV_STATUS_EQUIPPED,"Equipped {item}."
-INV_STATUS_DROPPED,"Dropped {item}."
-INV_STATUS_FILTERED,"Filter set to: {filter}"
-INV_STATUS_SOCKETED,"Socketed {rune} into {item}."
-COMPARE_EQUIPPED_HEADER,"EQUIPPED: {name}"
-COMPARE_CANDIDATE_HEADER,"SELECTED: {name}"
+INV_STATUS_EQUIPPED,Equipped {item}.
+INV_STATUS_DROPPED,Dropped {item}.
+INV_STATUS_FILTERED,Filter set to: {filter}
+INV_STATUS_SOCKETED,Socketed {rune} into {item}.
+COMPARE_EQUIPPED_HEADER,EQUIPPED: {name}
+COMPARE_CANDIDATE_HEADER,SELECTED: {name}
 COMPARE_SLOT_EMPTY,Empty Slot
 COMPARE_NO_SELECTION,No item selected
-COMPARE_STATS_LINE,"T{tier} {rarity} | {dmg} DMG ({element}) | R:{rmin}-{rmax} | CD:{cd}"
-COMPARE_STATS_DELTA,"T{tier} {rarity} | {dmg} DMG ({dmg_delta}) ({element}) | R:{rmin}-{rmax} | CD:{cd}"
-COMPARE_ELEMENT_CHANGE,"Element Shift -> {element}"
-COMPARE_SOCKETS_LINE,"Rune Sockets: {filled}/{total}"
-COMPARE_AFFIXES_LINE,"Affixes: {affixes}"
+COMPARE_STATS_LINE,T{tier} {rarity} | {dmg} DMG ({element}) | R:{rmin}-{rmax} | CD:{cd}
+COMPARE_STATS_DELTA,T{tier} {rarity} | {dmg} DMG ({dmg_delta}) ({element}) | R:{rmin}-{rmax} | CD:{cd}
+COMPARE_ELEMENT_CHANGE,Element Shift -> {element}
+COMPARE_SOCKETS_LINE,Rune Sockets: {filled}/{total}
+COMPARE_AFFIXES_LINE,Affixes: {affixes}
 COMPARE_AFFIXES_NONE,Affixes: None
-COMPARE_RUNES_LINE,"Runes: {runes}"
+COMPARE_RUNES_LINE,Runes: {runes}
 COMPARE_RUNES_NONE,Runes: None
-COMPARE_VERBS_LINE,"Spatial Verbs: {verbs}"
-COMPARE_NEW_VERBS,"+ NEW SPATIAL VERBS UNLOCKED: {verbs}"
+COMPARE_VERBS_LINE,Spatial Verbs: {verbs}
+COMPARE_NEW_VERBS,+ NEW SPATIAL VERBS UNLOCKED: {verbs}
 COMPARE_NO_NEW_VERBS,No new Spatial Verbs unlocked
 RUNE_PICKER_TITLE,RESONANCE RUNE SOCKET
 RUNE_PICKER_HINT,W/S or J/K select | Enter socket | Esc cancel
-RUNE_OPTION_LABEL,"{name} [{verb}] (x{count})"
+RUNE_OPTION_LABEL,{name} [{verb}] (x{count})
 RUNE_ERR_NO_ITEM,No item selected to socket.
 RUNE_ERR_TIER_TOO_LOW,Tier 1-2 gear has no Resonance Rune sockets (requires T3+).
 RUNE_ERR_SOCKETS_FULL,All Resonance Rune sockets on this item are filled.
 RUNE_ERR_NONE_AVAILABLE,No Resonance Runes available in your pouch.
 RUNE_GALE_NAME,Gale Resonance Rune
-RUNE_GALE_DESC,"Grants +1 Push and Pull displacement reach (GALE_PUSH)."
+RUNE_GALE_DESC,Grants +1 Push and Pull displacement reach (GALE_PUSH).
 RUNE_EMBER_NAME,Ember Resonance Rune
-RUNE_EMBER_DESC,"Primes target cells with Burning Ember ignition (IGNITE_EMBER)."
+RUNE_EMBER_DESC,Primes target cells with Burning Ember ignition (IGNITE_EMBER).
 RUNE_FROST_NAME,Frostglass Resonance Rune
-RUNE_FROST_DESC,"Chills traversed cells into frictionless Sheet Ice (FREEZE_ICE)."
+RUNE_FROST_DESC,Chills traversed cells into frictionless Sheet Ice (FREEZE_ICE).
 RUNE_ARC_NAME,Galvanic Resonance Rune
-RUNE_ARC_DESC,"Conducts Lightning arcs across connected Shallow Water (CONDUCT_WATER)."
+RUNE_ARC_DESC,Conducts Lightning arcs across connected Shallow Water (CONDUCT_WATER).
 RUNE_PHASE_NAME,Chronicle Phase Rune
-RUNE_PHASE_DESC,"Enables atomic coordinate swapping on tactical strike (PHASE_SWAP)."
+RUNE_PHASE_DESC,Enables atomic coordinate swapping on tactical strike (PHASE_SWAP).
 BIOME_MOSSY_GUILDLANDS_NAME,Mossy Guildlands
-BIOME_MOSSY_GUILDLANDS_DESC,"Verdant stone ruins threaded with shallow streams and destructible pillars."
+BIOME_MOSSY_GUILDLANDS_DESC,Verdant stone ruins threaded with shallow streams and destructible pillars.
 BIOME_SUNKEN_AQUEDUCTS_NAME,Sunken Aqueducts
-BIOME_SUNKEN_AQUEDUCTS_DESC,"Flooded marble channels ideal for conductive Wet-Lightning chains."
+BIOME_SUNKEN_AQUEDUCTS_DESC,Flooded marble channels ideal for conductive Wet-Lightning chains.
 BIOME_EMBER_BASALT_RUINS_NAME,Ember Basalt Ruins
 BIOME_EMBER_BASALT_RUINS_DESC,"Scorched volcanic walkways laced with oil slicks, embers, and chasms."
 BIOME_FROSTGLASS_CONSERVATORY_NAME,Frostglass Conservatory
-BIOME_FROSTGLASS_CONSERVATORY_DESC,"Crystalline glacier halls covered in frictionless Sheet Ice."
+BIOME_FROSTGLASS_CONSERVATORY_DESC,Crystalline glacier halls covered in frictionless Sheet Ice.
 POI_MOSS_PILLAR_COURTYARD_NAME,Mossy Pillar Courtyard
-POI_MOSS_PILLAR_COURTYARD_DESC,"A weathered courtyard with shallow pools and brittle ruin pillars."
+POI_MOSS_PILLAR_COURTYARD_DESC,A weathered courtyard with shallow pools and brittle ruin pillars.
 POI_MOSS_OVERGROWN_ARCH_NAME,Overgrown Archway
-POI_MOSS_OVERGROWN_ARCH_DESC,"An ancient mossy arch guarding a narrow water-choked lane."
+POI_MOSS_OVERGROWN_ARCH_DESC,An ancient mossy arch guarding a narrow water-choked lane.
 POI_MOSS_SHRINE_BASIN_NAME,Shrine of the Shallow Basin
-POI_MOSS_SHRINE_BASIN_DESC,"A flooded shrine surrounding an active Resonance Rune."
+POI_MOSS_SHRINE_BASIN_DESC,A flooded shrine surrounding an active Resonance Rune.
 POI_MOSS_RANGER_CAUSEWAY_NAME,Ranger's Twin Causeway
-POI_MOSS_RANGER_CAUSEWAY_DESC,"Dual stone bridges suspended over twin mossy chasms."
+POI_MOSS_RANGER_CAUSEWAY_DESC,Dual stone bridges suspended over twin mossy chasms.
 POI_MOSS_LANTERN_GROVE_NAME,Lantern Oil Grove
-POI_MOSS_LANTERN_GROVE_DESC,"A torchlit grove where spilled lantern oil meets lingering embers."
+POI_MOSS_LANTERN_GROVE_DESC,A torchlit grove where spilled lantern oil meets lingering embers.
 POI_MOSS_WARDEN_CIRCLE_NAME,Warden's Pillar Ring
-POI_MOSS_WARDEN_CIRCLE_DESC,"A circular mossy arena anchored by a central Resonance Rune."
+POI_MOSS_WARDEN_CIRCLE_DESC,A circular mossy arena anchored by a central Resonance Rune.
 POI_AQUEDUCT_SLUICE_BRIDGE_NAME,Sluice Bridge Crossing
-POI_AQUEDUCT_SLUICE_BRIDGE_DESC,"Narrow aqueduct bridges spanning sunken pits and conductive pools."
+POI_AQUEDUCT_SLUICE_BRIDGE_DESC,Narrow aqueduct bridges spanning sunken pits and conductive pools.
 POI_AQUEDUCT_CISTERN_LOCK_NAME,Flooded Cistern Lock
-POI_AQUEDUCT_CISTERN_LOCK_DESC,"A waterlogged chamber framed by cracked masonry pillars."
+POI_AQUEDUCT_CISTERN_LOCK_DESC,A waterlogged chamber framed by cracked masonry pillars.
 POI_AQUEDUCT_TIDE_GALLERY_NAME,Tide & Frost Gallery
-POI_AQUEDUCT_TIDE_GALLERY_DESC,"Frozen ice pockets floating along the edges of a flooded gallery."
+POI_AQUEDUCT_TIDE_GALLERY_DESC,Frozen ice pockets floating along the edges of a flooded gallery.
 POI_AQUEDUCT_SPILLWAY_DROP_NAME,Spillway Chasm Gate
-POI_AQUEDUCT_SPILLWAY_DROP_DESC,"Rushing spillway channels flanking deep chasm drop-offs."
+POI_AQUEDUCT_SPILLWAY_DROP_DESC,Rushing spillway channels flanking deep chasm drop-offs.
 POI_AQUEDUCT_CANAL_CROSS_NAME,Four-Way Canal Junction
-POI_AQUEDUCT_CANAL_CROSS_DESC,"Intersecting stone causeways meeting at a central Resonance Rune."
+POI_AQUEDUCT_CANAL_CROSS_DESC,Intersecting stone causeways meeting at a central Resonance Rune.
 POI_AQUEDUCT_PUMP_VAULT_NAME,Sunken Pump Vault
-POI_AQUEDUCT_PUMP_VAULT_DESC,"An oily machine vault submerged beneath shallow aqueduct runoff."
+POI_AQUEDUCT_PUMP_VAULT_DESC,An oily machine vault submerged beneath shallow aqueduct runoff.
 POI_EMBER_FOUNDRY_KILN_NAME,Basalt Foundry Kiln
-POI_EMBER_FOUNDRY_KILN_DESC,"An active forge room brimming with ignited embers and oil trails."
+POI_EMBER_FOUNDRY_KILN_DESC,An active forge room brimming with ignited embers and oil trails.
 POI_EMBER_BASALT_CHASM_NAME,Basalt Chasm Overpass
-POI_EMBER_BASALT_CHASM_DESC,"Crossed stone spans suspended above volcanic chasms."
+POI_EMBER_BASALT_CHASM_DESC,Crossed stone spans suspended above volcanic chasms.
 POI_EMBER_OIL_TRENCH_NAME,Ignited Oil Trench
-POI_EMBER_OIL_TRENCH_DESC,"Twin oil trenches ready to erupt into chain-reaction fire."
+POI_EMBER_OIL_TRENCH_DESC,Twin oil trenches ready to erupt into chain-reaction fire.
 POI_EMBER_SLAG_CRUCIBLE_NAME,Slag Crucible Arena
 POI_EMBER_SLAG_CRUCIBLE_DESC,"A four-way crucible ringed by chasms, pillars, and volatile oil."
 POI_EMBER_ASH_COLONNADE_NAME,Ash-Choked Colonnade
 POI_EMBER_ASH_COLONNADE_DESC,"Alternating rows of pillars, embers, and slick basalt tiles."
 POI_EMBER_OBSIDIAN_SPAN_NAME,Obsidian Twin Span
-POI_EMBER_OBSIDIAN_SPAN_DESC,"A fortified basalt bridge flanked by deep volcanic pits."
+POI_EMBER_OBSIDIAN_SPAN_DESC,A fortified basalt bridge flanked by deep volcanic pits.
 POI_FROST_MIRROR_ATRIUM_NAME,Frostglass Mirror Atrium
-POI_FROST_MIRROR_ATRIUM_DESC,"Gleaming ice rings surrounding a sheltered rune sanctuary."
+POI_FROST_MIRROR_ATRIUM_DESC,Gleaming ice rings surrounding a sheltered rune sanctuary.
 POI_FROST_GLACIER_RINK_NAME,Glacier Slide Rink
-POI_FROST_GLACIER_RINK_DESC,"A frictionless ice rink bordered by treacherous chasm corners."
+POI_FROST_GLACIER_RINK_DESC,A frictionless ice rink bordered by treacherous chasm corners.
 POI_FROST_PRISM_VAULT_NAME,Cryo-Prism Vault
-POI_FROST_PRISM_VAULT_DESC,"A chilled vault blending meltwater channels with sheet ice."
+POI_FROST_PRISM_VAULT_DESC,A chilled vault blending meltwater channels with sheet ice.
 POI_FROST_SOLARIUM_RING_NAME,Frozen Solarium Ring
-POI_FROST_SOLARIUM_RING_DESC,"Concentric ice corridors leading toward twin Resonance Runes."
+POI_FROST_SOLARIUM_RING_DESC,Concentric ice corridors leading toward twin Resonance Runes.
 POI_FROST_SHATTER_BRIDGE_NAME,Shattered Ice Span
-POI_FROST_SHATTER_BRIDGE_DESC,"Twin frozen causeways suspended over crystalline chasms."
+POI_FROST_SHATTER_BRIDGE_DESC,Twin frozen causeways suspended over crystalline chasms.
 POI_FROST_BOTANICAL_DOME_NAME,Conservatory Glass Dome
-POI_FROST_BOTANICAL_DOME_DESC,"Frost-rimed garden beds preserved beneath intact crystal walls."
+POI_FROST_BOTANICAL_DOME_DESC,Frost-rimed garden beds preserved beneath intact crystal walls.
 WORLD_EXPEDITION_TITLE,OVERWORLD EXPEDITION
-WORLD_BIOME_LABEL,"Biome: {biome} (Tier {tier})"
+WORLD_BIOME_LABEL,Biome: {biome} (Tier {tier})
 WORLD_CHUNK_POS,"Chunk ({cx}, {cz}) | World ({wx}, {wz})"
-WORLD_POI_LABEL,"Nearby POI: {poi}"
+WORLD_POI_LABEL,Nearby POI: {poi}
 WORLD_POI_NONE,Open Wilds
 WORLD_CONTROLS_HINT,[Move] WASD/HJKL | [Wait] Space | [Preset] F3 | [Dye] F2 | [Save] F5 | [Pause] Esc
-WORLD_BLOCKED_HINT,"Blocked by {tile}."
+WORLD_BLOCKED_HINT,Blocked by {tile}.
 THREAT_TIER_1_NAME,Outer Threshold (T1-T2)
-THREAT_TIER_1_DESC,"Entry rift depths with balanced hazards and small skirmish pairs."
+THREAT_TIER_1_DESC,Entry rift depths with balanced hazards and small skirmish pairs.
 THREAT_TIER_2_NAME,Conduit Galleries (T3-T4)
-THREAT_TIER_2_DESC,"Conductive aqueduct rooms with grappler-zapper enemy pairings."
+THREAT_TIER_2_DESC,Conductive aqueduct rooms with grappler-zapper enemy pairings.
 THREAT_TIER_3_NAME,Sunken Catacombs (T5-T6)
-THREAT_TIER_3_DESC,"Dense elemental terrain favoring Elite multi-role ambushes."
+THREAT_TIER_3_DESC,Dense elemental terrain favoring Elite multi-role ambushes.
 THREAT_TIER_4_NAME,Lost Archive Vaults (T7-T8)
-THREAT_TIER_4_DESC,"High-density puzzle chambers guarded by fortified Elite squads."
+THREAT_TIER_4_DESC,High-density puzzle chambers guarded by fortified Elite squads.
 THREAT_TIER_5_NAME,Endless Core Fracture (T9-T10)
-THREAT_TIER_5_DESC,"Apex spatial rifts combining multi-hazard terrain and Elite conclaves."
+THREAT_TIER_5_DESC,Apex spatial rifts combining multi-hazard terrain and Elite conclaves.
 COMBO_DOMINO_COLONNADE_NAME,Domino Pillar Colonnade
-COMBO_DOMINO_COLONNADE_DESC,"Mossy corridors laced with cracked pillars and shallow streams."
+COMBO_DOMINO_COLONNADE_DESC,Mossy corridors laced with cracked pillars and shallow streams.
 COMBO_CONDUCTIVE_AQUEDUCT_NAME,Conductive Aqueduct
-COMBO_CONDUCTIVE_AQUEDUCT_DESC,"Connected shallow water pools primed for Flood Lightning chains."
+COMBO_CONDUCTIVE_AQUEDUCT_DESC,Connected shallow water pools primed for Flood Lightning chains.
 COMBO_FLASHPOINT_OIL_NAME,Flashpoint Oil Basin
-COMBO_FLASHPOINT_OIL_DESC,"Volatile oil slicks and burning embers flanking volcanic chasms."
+COMBO_FLASHPOINT_OIL_DESC,Volatile oil slicks and burning embers flanking volcanic chasms.
 COMBO_GLACIAL_SLALOM_NAME,Glacial Momentum Slalom
-COMBO_GLACIAL_SLALOM_DESC,"Frictionless Sheet Ice lanes bordering pillars and bottomless pits."
+COMBO_GLACIAL_SLALOM_DESC,Frictionless Sheet Ice lanes bordering pillars and bottomless pits.
 COMBO_CHASM_CROSSWIND_NAME,Chasm Crosswind Span
-COMBO_CHASM_CROSSWIND_DESC,"Narrow stone bridges suspended above perilous chasm drop-offs."
+COMBO_CHASM_CROSSWIND_DESC,Narrow stone bridges suspended above perilous chasm drop-offs.
 COMBO_STEAM_AMBUSH_NAME,Steam & Ember Lock
-COMBO_STEAM_AMBUSH_DESC,"Flooded chambers laced with embers and oil for steam occlusion."
+COMBO_STEAM_AMBUSH_DESC,Flooded chambers laced with embers and oil for steam occlusion.
 COMBO_RUNE_OVERCHARGE_NAME,Resonance Rune Nexus
-COMBO_RUNE_OVERCHARGE_DESC,"Ancient rune tiles amplified by Sheet Ice and shallow pools."
+COMBO_RUNE_OVERCHARGE_DESC,Ancient rune tiles amplified by Sheet Ice and shallow pools.
 COMBO_CRUCIBLE_ABYSS_NAME,Abyssal Oil Crucible
 COMBO_CRUCIBLE_ABYSS_DESC,"Dense volcanic pits, cracked pillars, and cascading oil hazards."
 SQUAD_SKIRMISH_PAIR_NAME,Vanguard Skirmishers
-SQUAD_SKIRMISH_PAIR_DESC,"A charging Ruin Beetle paired with a conductive Conduit Wisp."
+SQUAD_SKIRMISH_PAIR_DESC,A charging Ruin Beetle paired with a conductive Conduit Wisp.
 SQUAD_HOOK_AND_CHARGE_NAME,Snare & Charge Pair
-SQUAD_HOOK_AND_CHARGE_DESC,"Tether Hooker drags prey straight into a Ruin Beetle charge lane."
+SQUAD_HOOK_AND_CHARGE_DESC,Tether Hooker drags prey straight into a Ruin Beetle charge lane.
 SQUAD_STORM_SNARE_NAME,Elite Storm-Snare Trio
 SQUAD_STORM_SNARE_DESC,"Conduit Wisp, Tether Hooker, and Mortar Sentinel coordinate water-lightning traps."
 SQUAD_EMBER_BARRAGE_NAME,Elite Ember Barrage
-SQUAD_EMBER_BARRAGE_DESC,"Mortar Sentinel shelling backed by Tether Hooker pulls and Beetle charges."
+SQUAD_EMBER_BARRAGE_DESC,Mortar Sentinel shelling backed by Tether Hooker pulls and Beetle charges.
 SQUAD_BASTION_ANCHOR_NAME,Elite Bastion & Anchor
-SQUAD_BASTION_ANCHOR_DESC,"Archive Golem pillar-slams fortified by a Rune Cantor's summoning anchor."
+SQUAD_BASTION_ANCHOR_DESC,Archive Golem pillar-slams fortified by a Rune Cantor's summoning anchor.
 SQUAD_GLACIAL_PHALANX_NAME,Elite Glacial Phalanx
-SQUAD_GLACIAL_PHALANX_DESC,"Rune Cantor ice-seeding combined with Golem slams and Tether pulls."
+SQUAD_GLACIAL_PHALANX_DESC,Rune Cantor ice-seeding combined with Golem slams and Tether pulls.
 SQUAD_ARCHIVE_CONCLAVE_NAME,Elite Archive Conclave
 SQUAD_ARCHIVE_CONCLAVE_DESC,"Four-role Elite conclave combining lightning, mortar fire, anchors, and heavy slams."
-RIFT_FLOOR_BANNER,"Archive Rift — Floor {floor} | Loot Tier T{tier} | Threat {budget} | Pending: {pending} | Banked: {banked}"
-RIFT_MODIFIERS_BANNER,"Biome: {biome} | Hazard: {hazard} | Squad: {squad}"
-RIFT_CONTROLS_HINT,"[Move/Aim] WASD/HJKL | [Skills] 1-6 | [Inspect] Tab | [Pack] I | [Pause] Esc"
-RIFT_FLOOR_CLEARED_DESCEND,"Floor {floor} cleared! Press Enter or Space to descend to Floor {next_floor}."
-WAYPOINT_FLOOR_HINT,"Archive Waypoint Floor {floor} — Clear the room to Extract & Bank Loot or Descend Deeper!"
-WAYPOINT_MODAL_TITLE,"ARCHIVE WAYPOINT — FLOOR {floor}"
+RIFT_FLOOR_BANNER,Archive Rift — Floor {floor} | Loot Tier T{tier} | Threat {budget} | Pending: {pending} | Banked: {banked}
+RIFT_MODIFIERS_BANNER,Biome: {biome} | Hazard: {hazard} | Squad: {squad}
+RIFT_CONTROLS_HINT,[Move/Aim] WASD/HJKL | [Skills] 1-6 | [Inspect] Tab | [Pack] I | [Pause] Esc
+RIFT_FLOOR_CLEARED_DESCEND,Floor {floor} cleared! Press Enter or Space to descend to Floor {next_floor}.
+WAYPOINT_FLOOR_HINT,Archive Waypoint Floor {floor} — Clear the room to Extract & Bank Loot or Descend Deeper!
+WAYPOINT_MODAL_TITLE,ARCHIVE WAYPOINT — FLOOR {floor}
 WAYPOINT_MODAL_DESC,"You reached an Archive Waypoint on Floor {floor}. Bank {pending} pending run item(s) safely into your Guild stash, or descend to Floor {next_floor} for Tier T{next_tier} loot."
-WAYPOINT_BTN_EXTRACT,"Extract & Bank Loot (Safe Autosave)"
-WAYPOINT_BTN_DESCEND,"Descend Deeper -> Floor {next_floor} (Tier T{next_tier})"
-WAYPOINT_EXTRACTED_STATUS,"Extracted at Floor {floor}! Banked {banked} item(s) ({total} total in stash) & autosaved."
+WAYPOINT_BTN_EXTRACT,Extract & Bank Loot (Safe Autosave)
+WAYPOINT_BTN_DESCEND,Descend Deeper -> Floor {next_floor} (Tier T{next_tier})
+WAYPOINT_EXTRACTED_STATUS,Extracted at Floor {floor}! Banked {banked} item(s) ({total} total in stash) & autosaved.
 RELIC_OAK_PUSH_STAFF_NAME,First Guild Gust-Staff
-RELIC_OAK_PUSH_STAFF_DESC,"Donated starter oak push-staff cataloged in the Relic Wing."
-RELIC_OAK_PUSH_STAFF_LORE,"Carved by early guild surveyors to clear fallen masonry without damaging ancient flagstone."
+RELIC_OAK_PUSH_STAFF_DESC,Donated starter oak push-staff cataloged in the Relic Wing.
+RELIC_OAK_PUSH_STAFF_LORE,Carved by early guild surveyors to clear fallen masonry without damaging ancient flagstone.
 RELIC_STORM_CONDUIT_NAME,Sunken Aqueduct Conduit Rod
-RELIC_STORM_CONDUIT_DESC,"Copper-wound rod recovered from flooded aqueduct channels."
+RELIC_STORM_CONDUIT_DESC,Copper-wound rod recovered from flooded aqueduct channels.
 RELIC_CHRONICLE_HOOKBLADE_NAME,Chronicle Phase Hookblade
-RELIC_CHRONICLE_HOOKBLADE_DESC,"Relic hookblade capable of swapping spatial coordinates across rifts."
-RELIC_CHRONICLE_HOOKBLADE_LORE,"Forged by cartographers who mapped impossible corridors by exchanging places with stone sentinels."
+RELIC_CHRONICLE_HOOKBLADE_DESC,Relic hookblade capable of swapping spatial coordinates across rifts.
+RELIC_CHRONICLE_HOOKBLADE_LORE,Forged by cartographers who mapped impossible corridors by exchanging places with stone sentinels.
 RELIC_PILLAR_BREAKER_HAMMER_NAME,Quarry Pillar-Breaker Maul
-RELIC_PILLAR_BREAKER_HAMMER_DESC,"Balanced basalt hammer tuned to topple cracked archive columns."
-RELIC_PILLAR_BREAKER_HAMMER_LORE,"Masons engraved fracture lines into this maul so one strike brings down a crumbling arch."
+RELIC_PILLAR_BREAKER_HAMMER_DESC,Balanced basalt hammer tuned to topple cracked archive columns.
+RELIC_PILLAR_BREAKER_HAMMER_LORE,Masons engraved fracture lines into this maul so one strike brings down a crumbling arch.
 RELIC_GLACIER_WARD_STAFF_NAME,Conservatory Glacier Staff
-RELIC_GLACIER_WARD_STAFF_DESC,"Frostglass focus staff preserving sub-zero botanical chambers."
-RELIC_GLACIER_WARD_STAFF_LORE,"Cooled by perpetual rime crystals harvested beneath the Conservatory dome."
+RELIC_GLACIER_WARD_STAFF_DESC,Frostglass focus staff preserving sub-zero botanical chambers.
+RELIC_GLACIER_WARD_STAFF_LORE,Cooled by perpetual rime crystals harvested beneath the Conservatory dome.
 RELIC_EMBER_PYRE_STAFF_NAME,Basalt Pyre Staff
-RELIC_EMBER_PYRE_STAFF_DESC,"Obsidian-tipped staff channeling ember heat and kinetic gusts."
-RELIC_EMBER_PYRE_STAFF_LORE,"Used by furnace wardens to ignite volatile oil slicks from safe distance."
+RELIC_EMBER_PYRE_STAFF_DESC,Obsidian-tipped staff channeling ember heat and kinetic gusts.
+RELIC_EMBER_PYRE_STAFF_LORE,Used by furnace wardens to ignite volatile oil slicks from safe distance.
 RELIC_BRASS_ARCHIVE_LANTERN_NAME,Surveyor's Brass Lantern
-RELIC_BRASS_ARCHIVE_LANTERN_DESC,"Focused expedition lantern illuminating obscured vault halls."
-RELIC_BRASS_ARCHIVE_LANTERN_LORE,"Its shuttered lens cuts cleanly through alchemical steam and battle smoke."
+RELIC_BRASS_ARCHIVE_LANTERN_DESC,Focused expedition lantern illuminating obscured vault halls.
+RELIC_BRASS_ARCHIVE_LANTERN_LORE,Its shuttered lens cuts cleanly through alchemical steam and battle smoke.
 RELIC_VOLTAIC_BEACON_NAME,Voltaic Flood Beacon
-RELIC_VOLTAIC_BEACON_DESC,"Resonant storm lantern that amplifies conductive water traps."
-RELIC_VOLTAIC_BEACON_LORE,"Hung at aqueduct sluice gates to warn travelers of charged floodwaters."
+RELIC_VOLTAIC_BEACON_DESC,Resonant storm lantern that amplifies conductive water traps.
+RELIC_VOLTAIC_BEACON_LORE,Hung at aqueduct sluice gates to warn travelers of charged floodwaters.
 RELIC_PHASE_VEIL_CAPE_NAME,Archivist Phase-Veil Mantle
-RELIC_PHASE_VEIL_CAPE_DESC,"Woven shimmer cloak allowing safe passage over low rubble."
-RELIC_PHASE_VEIL_CAPE_LORE,"Threaded with silver filament recovered from the Conservatory's mirror vault."
+RELIC_PHASE_VEIL_CAPE_DESC,Woven shimmer cloak allowing safe passage over low rubble.
+RELIC_PHASE_VEIL_CAPE_LORE,Threaded with silver filament recovered from the Conservatory's mirror vault.
 RELIC_BULWARK_AEGIS_NAME,Sentinels' Bulwark Aegis
-RELIC_BULWARK_AEGIS_DESC,"Heavy basalt kite shield anchored against charge corridors."
-RELIC_BULWARK_AEGIS_LORE,"Bears the chisel marks of three Archive Golems deflected in a single turn."
+RELIC_BULWARK_AEGIS_DESC,Heavy basalt kite shield anchored against charge corridors.
+RELIC_BULWARK_AEGIS_LORE,Bears the chisel marks of three Archive Golems deflected in a single turn.
 RELIC_KINETIC_PENDULUM_NAME,Surveyor Kinetic Pendulum
-RELIC_KINETIC_PENDULUM_DESC,"Weighted brass charm redirecting impact vectors sideways."
-RELIC_KINETIC_PENDULUM_LORE,"Calibrated to deflect hallway charges into nearby chasm drop-offs."
+RELIC_KINETIC_PENDULUM_DESC,Weighted brass charm redirecting impact vectors sideways.
+RELIC_KINETIC_PENDULUM_LORE,Calibrated to deflect hallway charges into nearby chasm drop-offs.
 RELIC_ARCHIVIST_SIGNET_NAME,Grand Archivist Signet
-RELIC_ARCHIVIST_SIGNET_DESC,"Mythic seal harmonizing ancient resonance runes across biomes."
-RELIC_ARCHIVIST_SIGNET_LORE,"Only curators who chart all four archive wings may press this seal into the Guild Ledger."
+RELIC_ARCHIVIST_SIGNET_DESC,Mythic seal harmonizing ancient resonance runes across biomes.
+RELIC_ARCHIVIST_SIGNET_LORE,Only curators who chart all four archive wings may press this seal into the Guild Ledger.
 MASTERY_CHASM_TACTICIAN_NAME,Abyssal Ring-Out Tactician
 MASTERY_CHASM_TACTICIAN_DESC,"Knock enemies into bottomless chasm pits using Push, Pull, or Knock-Aside."
 MASTERY_BEETLE_HUNTER_NAME,Ruin Beetle Ecology
-MASTERY_BEETLE_HUNTER_DESC,"Defeat charging Ruin Beetles across expeditions and archive rifts."
+MASTERY_BEETLE_HUNTER_DESC,Defeat charging Ruin Beetles across expeditions and archive rifts.
 MASTERY_WISP_HUNTER_NAME,Conduit Wisp Ecology
-MASTERY_WISP_HUNTER_DESC,"Defeat conductive Conduit Wisps before they flood the arena."
+MASTERY_WISP_HUNTER_DESC,Defeat conductive Conduit Wisps before they flood the arena.
 MASTERY_GOLEM_BREAKER_NAME,Archive Golem Ecology
-MASTERY_GOLEM_BREAKER_DESC,"Dismantle armored Basalt Archive Golems with environmental combos."
+MASTERY_GOLEM_BREAKER_DESC,Dismantle armored Basalt Archive Golems with environmental combos.
 MASTERY_BIOME_GUILDLANDS_NAME,Mossy Guildlands Cartographer
-MASTERY_BIOME_GUILDLANDS_DESC,"Clear tactical encounters inside the Mossy Guildlands biome."
+MASTERY_BIOME_GUILDLANDS_DESC,Clear tactical encounters inside the Mossy Guildlands biome.
 MASTERY_BIOME_AQUEDUCTS_NAME,Sunken Aqueducts Cartographer
-MASTERY_BIOME_AQUEDUCTS_DESC,"Clear tactical encounters inside the Sunken Aqueducts biome."
+MASTERY_BIOME_AQUEDUCTS_DESC,Clear tactical encounters inside the Sunken Aqueducts biome.
 MASTERY_BIOME_BASALT_NAME,Ember Basalt Cartographer
-MASTERY_BIOME_BASALT_DESC,"Clear tactical encounters inside the Ember Basalt Ruins biome."
+MASTERY_BIOME_BASALT_DESC,Clear tactical encounters inside the Ember Basalt Ruins biome.
 MASTERY_BIOME_FROSTGLASS_NAME,Frostglass Conservatory Cartographer
-MASTERY_BIOME_FROSTGLASS_DESC,"Clear tactical encounters inside the Frostglass Conservatory biome."
+MASTERY_BIOME_FROSTGLASS_DESC,Clear tactical encounters inside the Frostglass Conservatory biome.
 ARCHIVE_CODEX_TITLE,GUILD ARCHIVE & MASTERY CODEX
 ARCHIVE_TAB_RELICS,Relic Catalog
 ARCHIVE_TAB_MASTERY,Mastery Quests
-ARCHIVE_META_SUMMARY,"Fame: {fame} | Relics: {donated}/{total_relics} | Cosmetics: {cosmetics} | Dyes: {dyes}"
-ARCHIVE_CONTROLS_HINT,"[Nav] WASD/HJKL | [Tab] Q/E | [Donate Relic] Enter/Space | [Close] Esc / C"
-ARCHIVE_RELIC_ROW_DONATED,"[DONATED] {name} ({biome})"
-ARCHIVE_RELIC_ROW_READY,"[READY TO DONATE] {name} ({biome})"
-ARCHIVE_RELIC_ROW_LOCKED,"[UNDISCOVERED] {name} ({biome})"
-ARCHIVE_RELIC_DETAIL,"{desc}\nLore: {lore}\nLinked Item: {item} | Biome: {biome}\nRewards: +{fame} Fame | Cosmetic: {cosmetic} | Dye: {dye} | Expansion: {expansion}"
-ARCHIVE_RELIC_STATUS_DONATED,"Status: Cataloged permanently in the Guild Archive."
-ARCHIVE_RELIC_STATUS_READY,"Status: Matching item found in {source} — Press Enter/Space to donate!"
-ARCHIVE_RELIC_STATUS_MISSING,"Status: Find {item} in an expedition or rift to donate."
-ARCHIVE_MASTERY_ROW,"[{claimed}/{total_ms}] {name} ({count}/{next_target})"
-ARCHIVE_MASTERY_DETAIL,"{desc}\nCategory: {category} | Progress: {count}\nMilestones:\n{milestones}"
-ARCHIVE_MILESTONE_LINE_DONE,"  [UNLOCKED] Tier {tier}: {count}/{target} -> {reward} (+{fame} Fame)"
-ARCHIVE_MILESTONE_LINE_TODO,"  [LOCKED] Tier {tier}: {count}/{target} -> {reward} (+{fame} Fame)"
+ARCHIVE_META_SUMMARY,Fame: {fame} | Relics: {donated}/{total_relics} | Cosmetics: {cosmetics} | Dyes: {dyes}
+ARCHIVE_CONTROLS_HINT,[Nav] WASD/HJKL | [Tab] Q/E | [Donate Relic] Enter/Space | [Close] Esc / C
+ARCHIVE_RELIC_ROW_DONATED,[DONATED] {name} ({biome})
+ARCHIVE_RELIC_ROW_READY,[READY TO DONATE] {name} ({biome})
+ARCHIVE_RELIC_ROW_LOCKED,[UNDISCOVERED] {name} ({biome})
+ARCHIVE_RELIC_DETAIL,{desc}\nLore: {lore}\nLinked Item: {item} | Biome: {biome}\nRewards: +{fame} Fame | Cosmetic: {cosmetic} | Dye: {dye} | Expansion: {expansion}
+ARCHIVE_RELIC_STATUS_DONATED,Status: Cataloged permanently in the Guild Archive.
+ARCHIVE_RELIC_STATUS_READY,Status: Matching item found in {source} — Press Enter/Space to donate!
+ARCHIVE_RELIC_STATUS_MISSING,Status: Find {item} in an expedition or rift to donate.
+ARCHIVE_MASTERY_ROW,[{claimed}/{total_ms}] {name} ({count}/{next_target})
+ARCHIVE_MASTERY_DETAIL,{desc}\nCategory: {category} | Progress: {count}\nMilestones:\n{milestones}
+ARCHIVE_MILESTONE_LINE_DONE,  [UNLOCKED] Tier {tier}: {count}/{target} -> {reward} (+{fame} Fame)
+ARCHIVE_MILESTONE_LINE_TODO,  [LOCKED] Tier {tier}: {count}/{target} -> {reward} (+{fame} Fame)
 ARCHIVE_EMPTY_LIST,No entries available in this section.
 ARCHIVE_REWARD_NONE,None
 ARCHIVE_SOURCE_INVENTORY,Inventory
 ARCHIVE_SOURCE_STASH,Banked Stash
 ARCHIVE_STATUS_READY,Select a relic to inspect or press Enter/Space to donate a matching item.
-ARCHIVE_STATUS_DONATE_OK,"Donated {relic}! Permanent rewards unlocked (+{fame} Fame)."
-ARCHIVE_STATUS_DONATE_ALREADY,"{relic} is already cataloged in the Guild Archive."
-ARCHIVE_STATUS_DONATE_MISSING,"No matching {item} found in Inventory or Banked Stash."
+ARCHIVE_STATUS_DONATE_OK,Donated {relic}! Permanent rewards unlocked (+{fame} Fame).
+ARCHIVE_STATUS_DONATE_ALREADY,{relic} is already cataloged in the Guild Archive.
+ARCHIVE_STATUS_DONATE_MISSING,No matching {item} found in Inventory or Banked Stash.
 TOAST_RELIC_DONATED_TITLE,Relic Cataloged!
 TOAST_RELIC_DONATED_BODY,"{relic} donated (+{fame} Fame, {reward})"
 TOAST_MASTERY_UNLOCKED_TITLE,Mastery Unlocked!
-TOAST_MASTERY_UNLOCKED_BODY,"{quest} Tier {tier} ({reward})"
-TOAST_FAME_ONLY,"+{fame} Hideout Fame"
+TOAST_MASTERY_UNLOCKED_BODY,{quest} Tier {tier} ({reward})
+TOAST_FAME_ONLY,+{fame} Hideout Fame
 HIDEOUT_EXP_HIDEOUT_TIER_2_16X16,Hideout Expansion: 16x16 Atelier
 HIDEOUT_EXP_HIDEOUT_TIER_3_20X20,Hideout Expansion: 20x20 Wing
 HIDEOUT_EXP_HIDEOUT_TIER_4_24X24,Hideout Expansion: 24x24 Grand Hall
 HIDEOUT_EXP_HIDEOUT_PEDESTAL_ALCOVE,Hideout Alcove: Relic Pedestal Bay
 HIDEOUT_EXP_HIDEOUT_CONSERVATORY_HEARTH,Hideout Hearth: Frostglass Alcove
 GUILD_STATION_ASTROLABE_NAME,Cartographer's Astrolabe
-GUILD_STATION_ASTROLABE_DESC,"Forecasts dominant Overworld chunk biomes and hazard regions ahead of departure."
+GUILD_STATION_ASTROLABE_DESC,Forecasts dominant Overworld chunk biomes and hazard regions ahead of departure.
 GUILD_STATION_RUNESMITH_NAME,Runesmith Workbench
-GUILD_STATION_RUNESMITH_DESC,"Extracts TacticalAffixes from old gear and reduces Archive Shard transfer costs."
+GUILD_STATION_RUNESMITH_DESC,Extracts TacticalAffixes from old gear and reduces Archive Shard transfer costs.
 GUILD_STATION_QUARTERMASTER_NAME,Quartermaster's Rack
-GUILD_STATION_QUARTERMASTER_DESC,"Unlocks additional starting spatial-verb weapons on the Guild preparation rack."
+GUILD_STATION_QUARTERMASTER_DESC,Unlocks additional starting spatial-verb weapons on the Guild preparation rack.
 GUILD_ERR_UNKNOWN_STATION,Unknown Guild Hall station.
 GUILD_ERR_MAX_LEVEL,This Guild Hall station is already at maximum level.
 GUILD_ERR_NEED_SHARDS,Not enough Archive Shards for this upgrade.
 GUILD_ERR_NEED_GOLD,Not enough Guild Gold for this upgrade.
 GUILD_ERR_NEED_FAME,Requires higher Hideout Fame to unlock this tier.
 TOAST_GUILD_UPGRADE_TITLE,Guild Station Upgraded!
-TOAST_GUILD_UPGRADE_BODY,"{station} reached Level {level}"
-GUILD_SUMMARY_BAR,"Archive Shards: {shards} | Guild Gold: {gold} | Hideout Fame: {fame}"
+TOAST_GUILD_UPGRADE_BODY,{station} reached Level {level}
+GUILD_SUMMARY_BAR,Archive Shards: {shards} | Guild Gold: {gold} | Hideout Fame: {fame}
 GUILD_STEP_STATIONS,Guild Hall Stations
-GUILD_STATION_ROW,"{name} [Lv {level}/{max}]"
-GUILD_ASTROLABE_PREVIEW,"Chunk Forecast: {forecast}"
+GUILD_STATION_ROW,{name} [Lv {level}/{max}]
+GUILD_ASTROLABE_PREVIEW,Chunk Forecast: {forecast}
 GUILD_PREVIEW_LOCKED,Locked (Upgrade to Level 1 to forecast)
-GUILD_RUNESMITH_PREVIEW,"Affix Transfer Cost: {cost} Shards | Salvage Bonus: +{bonus} Shards"
-GUILD_QUARTERMASTER_PREVIEW,"Unlocked Rack Starters: {items}"
+GUILD_RUNESMITH_PREVIEW,Affix Transfer Cost: {cost} Shards | Salvage Bonus: +{bonus} Shards
+GUILD_QUARTERMASTER_PREVIEW,Unlocked Rack Starters: {items}
 GUILD_STATION_MAXED,Status: Maximum Upgrade Tier Reached
-GUILD_STATION_COST,"Next Lv {next_lvl} Cost: {shards} Shards | {gold} Gold | {fame} Fame"
-GUILD_STATUS_UPGRADE_OK,"Upgraded {station} to Level {level}!"
+GUILD_STATION_COST,Next Lv {next_lvl} Cost: {shards} Shards | {gold} Gold | {fame} Fame
+GUILD_STATUS_UPGRADE_OK,Upgraded {station} to Level {level}!
 RUNESMITH_TITLE,RUNESMITH WORKBENCH & GUILD HALL
-RUNESMITH_CONTROLS_HINT,"[Nav] WASD/HJKL | [Tab] Q/E | [Confirm] Enter/Space | [Salvage] X | [Back/Close] Esc / G"
+RUNESMITH_CONTROLS_HINT,[Nav] WASD/HJKL | [Tab] Q/E | [Confirm] Enter/Space | [Salvage] X | [Back/Close] Esc / G
 RUNESMITH_TAB_TRANSFER,Runesmith Transfer
 RUNESMITH_TAB_UPGRADES,Guild Upgrades
 RUNESMITH_STATUS_READY,Select a donor item with TacticalAffixes or switch tabs with Q/E.
-RUNESMITH_STATUS_PICK_AFFIX,"Selected donor {item}. Choose 1 TacticalAffix to extract."
+RUNESMITH_STATUS_PICK_AFFIX,Selected donor {item}. Choose 1 TacticalAffix to extract.
 RUNESMITH_STATUS_PICK_TARGET,Choose a compatible target item to engrave the extracted TacticalAffix.
-RUNESMITH_STATUS_TRANSFER_OK,"Engraved TacticalAffix onto {target} (-{shards} Shards)!"
-RUNESMITH_STATUS_SALVAGED,"Salvaged item for +{shards} Archive Shards and +{gold} Guild Gold."
+RUNESMITH_STATUS_TRANSFER_OK,Engraved TacticalAffix onto {target} (-{shards} Shards)!
+RUNESMITH_STATUS_SALVAGED,Salvaged item for +{shards} Archive Shards and +{gold} Guild Gold.
 RUNESMITH_STEP_DONOR,Step 1/3: Donor Item
 RUNESMITH_STEP_AFFIX,Step 2/3: Extract Affix
 RUNESMITH_STEP_TARGET,Step 3/3: Target Item
 RUNESMITH_EMPTY_LIST,No eligible entries available.
-RUNESMITH_ITEM_ROW,"{name} (T{tier} {slot} | {affixes}/3) [{source}]"
-RUNESMITH_AFFIX_ROW,"{name} [Pool {pool}]"
-RUNESMITH_TARGET_ROW,"[{tag}] {name} (T{tier} {slot} | {affixes}/3)"
+RUNESMITH_ITEM_ROW,{name} (T{tier} {slot} | {affixes}/3) [{source}]
+RUNESMITH_AFFIX_ROW,{name} [Pool {pool}]
+RUNESMITH_TARGET_ROW,[{tag}] {name} (T{tier} {slot} | {affixes}/3)
 RUNESMITH_TAG_COMPATIBLE,COMPATIBLE
 RUNESMITH_TAG_BLOCKED,BLOCKED
-RUNESMITH_TRANSFER_COST,"Transfer Cost: {shards} Archive Shards"
-RUNESMITH_ITEM_DETAIL,"T{tier} {rarity} | {slot} ({cat}) | {dmg} DMG | Affixes ({count}/3): {affixes}"
+RUNESMITH_TRANSFER_COST,Transfer Cost: {shards} Archive Shards
+RUNESMITH_ITEM_DETAIL,T{tier} {rarity} | {slot} ({cat}) | {dmg} DMG | Affixes ({count}/3): {affixes}
 RUNESMITH_SALVAGE_HINT,"Enter: Inspect Affixes | X/Backspace: Salvage (+{shards} Shards, +{gold} Gold)"
-RUNESMITH_COMPAT_OK,"Compatible target! Press Enter/Space to transfer (-{shards} Shards)."
+RUNESMITH_COMPAT_OK,Compatible target! Press Enter/Space to transfer (-{shards} Shards).
 RUNESMITH_ERR_NO_ITEM,No item selected.
 RUNESMITH_ERR_EQUIPPED_SALVAGE,Unequip this item before salvaging it.
 RUNESMITH_ERR_INVALID_PAIR,Donor and target must be two distinct items.
@@ -618,131 +618,131 @@ RUNESMITH_ERR_TAG_CONFLICT,Elemental or spatial tag conflict with target item's 
 RUNESMITH_ERR_AFFIX_CONFLICT,Incompatible with an existing TacticalAffix on the target item.
 RUNESMITH_ERR_NEED_SHARDS,Not enough Archive Shards to perform this Runesmith transfer.
 COSMETIC_BODY_SCHOLAR_ROBE_NAME,Velvet Scholar Tunic
-COSMETIC_BODY_SCHOLAR_ROBE_DESC,"Deep plum apprentice vestments woven for long nights cataloging archive scrolls."
+COSMETIC_BODY_SCHOLAR_ROBE_DESC,Deep plum apprentice vestments woven for long nights cataloging archive scrolls.
 COSMETIC_BODY_RANGER_GARB_NAME,Wayfarer Field Garb
-COSMETIC_BODY_RANGER_GARB_DESC,"Moss-dyed expedition trousers and waxed leather boots built for overgrown ruins."
+COSMETIC_BODY_RANGER_GARB_DESC,Moss-dyed expedition trousers and waxed leather boots built for overgrown ruins.
 COSMETIC_BODY_LANTERN_KEEPER_NAME,Lantern-Keeper Habit
-COSMETIC_BODY_LANTERN_KEEPER_DESC,"Ochre linen traveling tunic favored by aqueduct watchmen and beacon tenders."
+COSMETIC_BODY_LANTERN_KEEPER_DESC,Ochre linen traveling tunic favored by aqueduct watchmen and beacon tenders.
 COSMETIC_BODY_ASTRAL_NOVICE_NAME,Astral Observatory Robe
-COSMETIC_BODY_ASTRAL_NOVICE_DESC,"Midnight-blue conservatory tunic stitched with subtle silver astrolabe thread."
+COSMETIC_BODY_ASTRAL_NOVICE_DESC,Midnight-blue conservatory tunic stitched with subtle silver astrolabe thread.
 COSMETIC_ARMOR_BASTION_PLATE_NAME,Basalt Bastion Cuirass
-COSMETIC_ARMOR_BASTION_PLATE_DESC,"Riveted iron breastplate and broad pauldrons built to weather charging Ruin Beetles."
+COSMETIC_ARMOR_BASTION_PLATE_DESC,Riveted iron breastplate and broad pauldrons built to weather charging Ruin Beetles.
 COSMETIC_ARMOR_AQUEDUCT_COAT_NAME,Aqueduct Conduit Coat
-COSMETIC_ARMOR_AQUEDUCT_COAT_DESC,"Copper-braided longcoat tailored to channel static sparks safely across wet stonework."
+COSMETIC_ARMOR_AQUEDUCT_COAT_DESC,Copper-braided longcoat tailored to channel static sparks safely across wet stonework.
 COSMETIC_ARMOR_FROSTGLASS_MAIL_NAME,Frostglass Mirror Brigandine
-COSMETIC_ARMOR_FROSTGLASS_MAIL_DESC,"Prism-plated coat recovered from the Conservatory's mirrored ice galleries."
+COSMETIC_ARMOR_FROSTGLASS_MAIL_DESC,Prism-plated coat recovered from the Conservatory's mirrored ice galleries.
 COSMETIC_ARMOR_STARLIGHT_MANTLE_NAME,Twilight Curator Vestments
-COSMETIC_ARMOR_STARLIGHT_MANTLE_DESC,"Ceremonial Guild surcoat embroidered with starlight sigils for Hall of Fame champions."
+COSMETIC_ARMOR_STARLIGHT_MANTLE_DESC,Ceremonial Guild surcoat embroidered with starlight sigils for Hall of Fame champions.
 COSMETIC_HAIR_BRAIDED_CROWN_NAME,Braided Guild Crown
-COSMETIC_HAIR_BRAIDED_CROWN_DESC,"Tidy coronet braid bound with a gilded clasp that catches your active dye accent."
+COSMETIC_HAIR_BRAIDED_CROWN_DESC,Tidy coronet braid bound with a gilded clasp that catches your active dye accent.
 COSMETIC_HAIR_WINDSWEPT_CROP_NAME,Windswept Courier Crop
-COSMETIC_HAIR_WINDSWEPT_CROP_DESC,"Short tousled expedition cut shaped by high mountain drafts and rapid Vault leaps."
+COSMETIC_HAIR_WINDSWEPT_CROP_DESC,Short tousled expedition cut shaped by high mountain drafts and rapid Vault leaps.
 COSMETIC_HAIR_TWIN_RIBBONS_NAME,Twin-Ribbon Conservatory Locks
-COSMETIC_HAIR_TWIN_RIBBONS_DESC,"Paired scholar tails tied with luminous archive ribbons on each shoulder."
+COSMETIC_HAIR_TWIN_RIBBONS_DESC,Paired scholar tails tied with luminous archive ribbons on each shoulder.
 COSMETIC_HAIR_SILVER_CASCADE_NAME,Archmage Cascade
-COSMETIC_HAIR_SILVER_CASCADE_DESC,"Long flowing locks crowned with an etched relic hairpin."
+COSMETIC_HAIR_SILVER_CASCADE_DESC,Long flowing locks crowned with an etched relic hairpin.
 COSMETIC_HAT_WITCH_BRIM_NAME,Starlight Pointed Brim
-COSMETIC_HAT_WITCH_BRIM_DESC,"Wide-brimmed felt hat crowned with a crooked spire and resonant band gem."
+COSMETIC_HAT_WITCH_BRIM_DESC,Wide-brimmed felt hat crowned with a crooked spire and resonant band gem.
 COSMETIC_HAT_BRASS_GOGGLES_NAME,Cartographer Brass Goggles
-COSMETIC_HAT_BRASS_GOGGLES_DESC,"Tinted crystal surveyor lenses mounted on a strapped leather headband."
+COSMETIC_HAT_BRASS_GOGGLES_DESC,Tinted crystal surveyor lenses mounted on a strapped leather headband.
 COSMETIC_HAT_LAUREL_CIRCLET_NAME,Conservatory Laurel Circlet
-COSMETIC_HAT_LAUREL_CIRCLET_DESC,"Woven botanical wreath set with a central gemstone for Mossy Guildlands stewards."
+COSMETIC_HAT_LAUREL_CIRCLET_DESC,Woven botanical wreath set with a central gemstone for Mossy Guildlands stewards.
 COSMETIC_HAT_LANTERN_HOOD_NAME,Cinder-Watch Cowl
-COSMETIC_HAT_LANTERN_HOOD_DESC,"Ash-resistant expedition hood fitted with an ember-glass brow lamp."
+COSMETIC_HAT_LANTERN_HOOD_DESC,Ash-resistant expedition hood fitted with an ember-glass brow lamp.
 COSMETIC_HAT_ARCHIVIST_CROWN_NAME,Grand Archivist Diadem
-COSMETIC_HAT_ARCHIVIST_CROWN_DESC,"Three-spired ceremonial crown awarded to Daily Seed Hall of Fame luminaries."
+COSMETIC_HAT_ARCHIVIST_CROWN_DESC,Three-spired ceremonial crown awarded to Daily Seed Hall of Fame luminaries.
 COSMETIC_CLOAK_PHASE_VEIL_NAME,Archivist Phase-Veil Mantle
-COSMETIC_CLOAK_PHASE_VEIL_DESC,"Shimmering silver-hemmed cloak that ripples cleanly across all four facing angles."
+COSMETIC_CLOAK_PHASE_VEIL_DESC,Shimmering silver-hemmed cloak that ripples cleanly across all four facing angles.
 COSMETIC_CLOAK_EMBER_SHAWL_NAME,Hearth-Ember Half-Cape
-COSMETIC_CLOAK_EMBER_SHAWL_DESC,"Cozy cropped shoulder shawl trimmed in warm hearthfire braid."
+COSMETIC_CLOAK_EMBER_SHAWL_DESC,Cozy cropped shoulder shawl trimmed in warm hearthfire braid.
 COSMETIC_CLOAK_WISP_WINGS_NAME,Conduit Wisp Pinions
-COSMETIC_CLOAK_WISP_WINGS_DESC,"Translucent geometric spirit wings that flare behind your back when facing North."
+COSMETIC_CLOAK_WISP_WINGS_DESC,Translucent geometric spirit wings that flare behind your back when facing North.
 COSMETIC_CLOAK_STAR_CAPE_NAME,Astral Observatory Cloak
-COSMETIC_CLOAK_STAR_CAPE_DESC,"Floor-sweeping nebula mantle speckled with glowing starlight constellations."
+COSMETIC_CLOAK_STAR_CAPE_DESC,Floor-sweeping nebula mantle speckled with glowing starlight constellations.
 COSMETIC_WEAPON_GUST_WAND_NAME,Gale-Winged Gust Staff
-COSMETIC_WEAPON_GUST_WAND_DESC,"Light ashwood wand tipped with a carved wind-crystal for crisp displacement strikes."
+COSMETIC_WEAPON_GUST_WAND_DESC,Light ashwood wand tipped with a carved wind-crystal for crisp displacement strikes.
 COSMETIC_WEAPON_CHRONICLE_HOOK_NAME,Chronicle Tether Hookblade
-COSMETIC_WEAPON_CHRONICLE_HOOK_DESC,"Curved steel tether glaive forged for long-range enemy pulls and swaps."
+COSMETIC_WEAPON_CHRONICLE_HOOK_DESC,Curved steel tether glaive forged for long-range enemy pulls and swaps.
 COSMETIC_WEAPON_STORM_ROD_NAME,Sunken Conduit Rod
-COSMETIC_WEAPON_STORM_ROD_DESC,"Copper-wound storm focus crowned with a humming voltaic prism."
+COSMETIC_WEAPON_STORM_ROD_DESC,Copper-wound storm focus crowned with a humming voltaic prism.
 COSMETIC_WEAPON_QUARRY_MAUL_NAME,Pillar-Breaker Quarry Maul
-COSMETIC_WEAPON_QUARRY_MAUL_DESC,"Heavy mason's warhammer built to shatter Cracked Ruin Pillars in one blow."
+COSMETIC_WEAPON_QUARRY_MAUL_DESC,Heavy mason's warhammer built to shatter Cracked Ruin Pillars in one blow.
 COSMETIC_AURA_FIREFLIES_NAME,Hearthside Rune Fireflies
-COSMETIC_AURA_FIREFLIES_DESC,"Gentle drifting motes of archive light orbiting quietly around your Paper-Doll."
+COSMETIC_AURA_FIREFLIES_DESC,Gentle drifting motes of archive light orbiting quietly around your Paper-Doll.
 COSMETIC_AURA_STORM_SPARKS_NAME,Voltaic Conduit Sparks
-COSMETIC_AURA_STORM_SPARKS_DESC,"Crackling arcs of teal lightning dancing around your shoulders and staff."
+COSMETIC_AURA_STORM_SPARKS_DESC,Crackling arcs of teal lightning dancing around your shoulders and staff.
 COSMETIC_AURA_FROST_HALO_NAME,Frostglass Prism Halo
-COSMETIC_AURA_FROST_HALO_DESC,"Eight geometric ice crystals suspended in slow harmonic orbit."
+COSMETIC_AURA_FROST_HALO_DESC,Eight geometric ice crystals suspended in slow harmonic orbit.
 COSMETIC_AURA_EMBER_RING_NAME,Basalt Cinder Orbit
-COSMETIC_AURA_EMBER_RING_DESC,"Rising hearth-sparks circling your boots like a portable forge."
+COSMETIC_AURA_EMBER_RING_DESC,Rising hearth-sparks circling your boots like a portable forge.
 COSMETIC_AURA_ASTRAL_SIGIL_NAME,Twilight Archive Orbitals
-COSMETIC_AURA_ASTRAL_SIGIL_DESC,"Celestial glyphs shimmering in sync with your active dye emission."
+COSMETIC_AURA_ASTRAL_SIGIL_DESC,Celestial glyphs shimmering in sync with your active dye emission.
 COSMETIC_PET_WISP_NAME,Pocket Lantern Wisp
-COSMETIC_PET_WISP_DESC,"Cheerful little bottled spirit that hops faithfully behind your footsteps."
+COSMETIC_PET_WISP_DESC,Cheerful little bottled spirit that hops faithfully behind your footsteps.
 COSMETIC_PET_BEETLE_NAME,Mossback Archive Beetle
-COSMETIC_PET_BEETLE_DESC,"Friendly miniature scarab carrying a tiny moss-covered pebble."
+COSMETIC_PET_BEETLE_DESC,Friendly miniature scarab carrying a tiny moss-covered pebble.
 COSMETIC_PET_FOX_NAME,Hearth-Spark Fox Kit
-COSMETIC_PET_FOX_DESC,"Warm-tailed guild fox pup that curls up out of sight during combat."
+COSMETIC_PET_FOX_DESC,Warm-tailed guild fox pup that curls up out of sight during combat.
 COSMETIC_PET_OWL_NAME,Frostglass Tome Owlet
-COSMETIC_PET_OWL_DESC,"Bright-eyed snow owlet trained to perch near archive waypoints."
+COSMETIC_PET_OWL_DESC,Bright-eyed snow owlet trained to perch near archive waypoints.
 COSMETIC_PET_CAT_NAME,Inkwell Starlight Cat
-COSMETIC_PET_CAT_DESC,"Sleek observatory familiar whose tail glows softly in twilight halls."
+COSMETIC_PET_CAT_DESC,Sleek observatory familiar whose tail glows softly in twilight halls.
 COSMETIC_FRAME_GUILD_OAK_NAME,Guild Oak Nameplate
-COSMETIC_FRAME_GUILD_OAK_DESC,"Carved oak and brass border framing your Archivist title on banners and plaques."
+COSMETIC_FRAME_GUILD_OAK_DESC,Carved oak and brass border framing your Archivist title on banners and plaques.
 COSMETIC_FRAME_BRASS_ASTROLABE_NAME,Brass Astrolabe Crest
-COSMETIC_FRAME_BRASS_ASTROLABE_DESC,"Engraved surveyor bezel inlaid with seafoam compass gems."
+COSMETIC_FRAME_BRASS_ASTROLABE_DESC,Engraved surveyor bezel inlaid with seafoam compass gems.
 COSMETIC_FRAME_STORM_CREST_NAME,Storm Conduit Seal
-COSMETIC_FRAME_STORM_CREST_DESC,"Electrum nameplate crackling with conductive aqueduct motifs."
+COSMETIC_FRAME_STORM_CREST_DESC,Electrum nameplate crackling with conductive aqueduct motifs.
 COSMETIC_FRAME_FROSTGLASS_NAME,Frostglass Mirror Border
-COSMETIC_FRAME_FROSTGLASS_DESC,"Faceted crystal plaque echoing the Conservatory's mirrored vaults."
+COSMETIC_FRAME_FROSTGLASS_DESC,Faceted crystal plaque echoing the Conservatory's mirrored vaults.
 COSMETIC_FRAME_TWILIGHT_CROWN_NAME,Twilight Sovereign Plaque
-COSMETIC_FRAME_TWILIGHT_CROWN_DESC,"Regal amethyst and gold nameplate awarded to Hall of Fame legends."
+COSMETIC_FRAME_TWILIGHT_CROWN_DESC,Regal amethyst and gold nameplate awarded to Hall of Fame legends.
 TITLE_FRAME_DEFAULT_TITLE,Guild Archivist
 UI_UNKNOWN_ARCHIVIST,Archivist
 HUD_MODE_HIDEOUT_BUILD,Hideout Build Mode (Keyboard-Only)
 DYE_MOSS_LINEN,Moss & Linen
-DYE_MOSS_LINEN_DESC,"Soft forest moss wool paired with natural unbleached linen and warm ochre trim."
+DYE_MOSS_LINEN_DESC,Soft forest moss wool paired with natural unbleached linen and warm ochre trim.
 DYE_SLATE_VELVET,Slate Archive Velvet
-DYE_SLATE_VELVET_DESC,"Muted flagstone slate cloth finished with silver-blue piping and copper clasps."
+DYE_SLATE_VELVET_DESC,Muted flagstone slate cloth finished with silver-blue piping and copper clasps.
 DYE_TERRACOTTA_CLOAK,Terracotta Kiln
-DYE_TERRACOTTA_CLOAK_DESC,"Sun-baked clay wool accented by desert sandstone and verdigris patina."
+DYE_TERRACOTTA_CLOAK_DESC,Sun-baked clay wool accented by desert sandstone and verdigris patina.
 DYE_PARCHMENT_INK,Parchment & Inkwell
-DYE_PARCHMENT_INK_DESC,"Crisp vellum cream robes contrasted against deep charcoal ink and wax-seal crimson."
+DYE_PARCHMENT_INK_DESC,Crisp vellum cream robes contrasted against deep charcoal ink and wax-seal crimson.
 DYE_CONSERVATORY_SAGE,Conservatory Sage
-DYE_CONSERVATORY_SAGE_DESC,"Botanical sage twill woven with dry reed trim and pale seafoam thread."
+DYE_CONSERVATORY_SAGE_DESC,Botanical sage twill woven with dry reed trim and pale seafoam thread.
 DYE_BRASS_ASTROLABE,Brass Astrolabe
-DYE_BRASS_ASTROLABE_DESC,"Deep surveyor navy paired with burnished brass plating and cyan lens accents."
+DYE_BRASS_ASTROLABE_DESC,Deep surveyor navy paired with burnished brass plating and cyan lens accents.
 DYE_SILVER_BASTION,Silver Bastion
-DYE_SILVER_BASTION_DESC,"Polished steel-gray mail trimmed in frost white and guild heraldic rose."
+DYE_SILVER_BASTION_DESC,Polished steel-gray mail trimmed in frost white and guild heraldic rose.
 DYE_COPPER_AQUEDUCT,Copper Aqueduct
-DYE_COPPER_AQUEDUCT_DESC,"Burnished copper-plate sheen offset by patina teal trim and storm-amber rivets."
+DYE_COPPER_AQUEDUCT_DESC,Burnished copper-plate sheen offset by patina teal trim and storm-amber rivets.
 DYE_OBSIDIAN_GILT,Obsidian & Gilt
-DYE_OBSIDIAN_GILT_DESC,"Smoked basalt armor chased with gleaming gold leaf and hearth-ember gems."
+DYE_OBSIDIAN_GILT_DESC,Smoked basalt armor chased with gleaming gold leaf and hearth-ember gems.
 DYE_ROSE_BRONZE,Rose Bronze
-DYE_ROSE_BRONZE_DESC,"Warm plum-bronze alloy accented with rose-gold filigree and ivory clasps."
+DYE_ROSE_BRONZE_DESC,Warm plum-bronze alloy accented with rose-gold filigree and ivory clasps.
 DYE_HEARTH_LANTERN,Hearth Lantern
-DYE_HEARTH_LANTERN_DESC,"Cozy hearthwood russet woven with glowing amber-glass lantern filaments."
+DYE_HEARTH_LANTERN_DESC,Cozy hearthwood russet woven with glowing amber-glass lantern filaments.
 DYE_JADE_LANTERN,Jade Lantern
-DYE_JADE_LANTERN_DESC,"Deep pine silk illuminated by pale jade thread and sunlit firefly accents."
+DYE_JADE_LANTERN_DESC,Deep pine silk illuminated by pale jade thread and sunlit firefly accents.
 DYE_STORM_ARC,Voltaic Storm Arc
-DYE_STORM_ARC_DESC,"Stormcloud indigo cloth crackling with luminous cyan aqueduct conduits."
+DYE_STORM_ARC_DESC,Stormcloud indigo cloth crackling with luminous cyan aqueduct conduits.
 DYE_FROSTGLASS_PRISM,Frostglass Prism
-DYE_FROSTGLASS_PRISM_DESC,"Glacial sky-blue weave shimmering with pale frostlight facets."
+DYE_FROSTGLASS_PRISM_DESC,Glacial sky-blue weave shimmering with pale frostlight facets.
 DYE_AMBER_SPORE,Amber Sporeglow
-DYE_AMBER_SPORE_DESC,"Woodland bark cloth dusted with bioluminescent moss spores and golden pollen."
+DYE_AMBER_SPORE_DESC,Woodland bark cloth dusted with bioluminescent moss spores and golden pollen.
 DYE_ASTRAL_INDIGO,Astral Indigo
-DYE_ASTRAL_INDIGO_DESC,"Deep night-sky indigo infused with shimmering celestial star-thread."
+DYE_ASTRAL_INDIGO_DESC,Deep night-sky indigo infused with shimmering celestial star-thread.
 DYE_AURORA_VEIL,Aurora Veil
-DYE_AURORA_VEIL_DESC,"Polar teal silk laced with dancing emerald shimmer and warm starlight gold."
+DYE_AURORA_VEIL_DESC,Polar teal silk laced with dancing emerald shimmer and warm starlight gold.
 DYE_SOLAR_ZENITH,Solar Zenith
-DYE_SOLAR_ZENITH_DESC,"Dusk-plum velvet ablaze with radiant solar-gold constellations."
+DYE_SOLAR_ZENITH_DESC,Dusk-plum velvet ablaze with radiant solar-gold constellations.
 DYE_NEBULA_ROSE,Nebula Rose
-DYE_NEBULA_ROSE_DESC,"Twilight rose-violet mantle dusted with crystalline nebula luminescence."
+DYE_NEBULA_ROSE_DESC,Twilight rose-violet mantle dusted with crystalline nebula luminescence.
 DYE_STARLIGHT_SOVEREIGN,Starlight Sovereign
-DYE_STARLIGHT_SOVEREIGN_DESC,"Midnight observatory silk crowned with pulsing starlight gold sigils."
+DYE_STARLIGHT_SOVEREIGN_DESC,Midnight observatory silk crowned with pulsing starlight gold sigils.
 WARDROBE_TITLE,ARCHIVIST WARDROBE & DYE STUDIO
-WARDROBE_CONTROLS_HINT,"[1-5] Presets | [Q/E] Slot / Dye Studio | [W/S/J/K] Browse | [F] Finish Filter | [A/D] Dye Target | [R] Rotate 3D | [Enter/Space] Apply | [X] Clear | [Esc/U] Close"
-WARDROBE_PRESET_BAR,"Outfit Preset {active}/5  |  Global Dye: {dye}  |  Slot Overrides: {overrides}"
+WARDROBE_CONTROLS_HINT,[1-5] Presets | [Q/E] Slot / Dye Studio | [W/S/J/K] Browse | [F] Finish Filter | [A/D] Dye Target | [R] Rotate 3D | [Enter/Space] Apply | [X] Clear | [Esc/U] Close
+WARDROBE_PRESET_BAR,Outfit Preset {active}/5  |  Global Dye: {dye}  |  Slot Overrides: {overrides}
 WARDROBE_SLOT_BODY,Body
 WARDROBE_SLOT_HAIR,Hair
 WARDROBE_SLOT_HAT,Hat
@@ -754,103 +754,103 @@ WARDROBE_SLOT_PET,Pet
 WARDROBE_SLOT_TITLE_FRAME,Title Frame
 WARDROBE_SLOT_DYE_STUDIO,Dye Studio
 WARDROBE_DYE_TARGET_FULL,Target: Full Body (All Slots)
-WARDROBE_DYE_TARGET_SLOT,"Target: {slot} Override"
+WARDROBE_DYE_TARGET_SLOT,Target: {slot} Override
 WARDROBE_FINISH_ALL,All Finishes
 WARDROBE_FINISH_MATTE,Matte
 WARDROBE_FINISH_METALLIC,Metallic
 WARDROBE_FINISH_GLOW,Glow
 WARDROBE_FINISH_CELESTIAL,Celestial
-WARDROBE_PREVIEW_FACING,"3D Preview Facing: {dir} [R to Rotate]"
-WARDROBE_ENTRY_COSMETIC,"[{tag}] {name} ({rarity})"
-WARDROBE_ENTRY_DYE,"[{tag}] {name} [{finish}]"
+WARDROBE_PREVIEW_FACING,3D Preview Facing: {dir} [R to Rotate]
+WARDROBE_ENTRY_COSMETIC,[{tag}] {name} ({rarity})
+WARDROBE_ENTRY_DYE,[{tag}] {name} [{finish}]
 WARDROBE_EMPTY_LIST,No cosmetics or dye palettes match this filter.
 WARDROBE_TAG_EQUIPPED,EQUIPPED
 WARDROBE_TAG_ACTIVE,ACTIVE
 WARDROBE_TAG_UNLOCKED,UNLOCKED
 WARDROBE_TAG_LOCKED,LOCKED
 WARDROBE_STATUS_READY,Select an unlocked cosmetic or press Q/E for Dye Studio. Gear stats never overwrite your Wardrobe!
-WARDROBE_STATUS_PRESET,"Switched to Outfit Preset {preset}."
-WARDROBE_STATUS_EQUIPPED,"Equipped {name} into {slot} (saved to profile)."
-WARDROBE_STATUS_CLEARED,"Cleared {slot} slot (saved to profile)."
-WARDROBE_STATUS_DYE_GLOBAL,"Applied {dye} across all dyeable slots (saved to profile)."
-WARDROBE_STATUS_DYE_SLOT,"Applied {dye} override to {slot} (saved to profile)."
-WARDROBE_STATUS_DYE_SLOT_CLEARED,"Cleared per-slot dye override for {slot}; reverted to global dye."
-WARDROBE_ERR_LOCKED,"Locked: unlock via {source}."
-WARDROBE_ERR_NOT_DYEABLE,"This slot does not support palette dyes."
-WARDROBE_DETAIL_COSMETIC,"{name}\nSlot: {slot} | Rarity: {rarity} | Unlock: {source}\n{desc}"
-WARDROBE_DETAIL_DYE,"{name} ({finish})\nMetallic: {metallic} | Roughness: {roughness} | Glow: {glow} | Unlock: {source}\n{desc}"
+WARDROBE_STATUS_PRESET,Switched to Outfit Preset {preset}.
+WARDROBE_STATUS_EQUIPPED,Equipped {name} into {slot} (saved to profile).
+WARDROBE_STATUS_CLEARED,Cleared {slot} slot (saved to profile).
+WARDROBE_STATUS_DYE_GLOBAL,Applied {dye} across all dyeable slots (saved to profile).
+WARDROBE_STATUS_DYE_SLOT,Applied {dye} override to {slot} (saved to profile).
+WARDROBE_STATUS_DYE_SLOT_CLEARED,Cleared per-slot dye override for {slot}; reverted to global dye.
+WARDROBE_ERR_LOCKED,Locked: unlock via {source}.
+WARDROBE_ERR_NOT_DYEABLE,This slot does not support palette dyes.
+WARDROBE_DETAIL_COSMETIC,{name}\nSlot: {slot} | Rarity: {rarity} | Unlock: {source}\n{desc}
+WARDROBE_DETAIL_DYE,{name} ({finish})\nMetallic: {metallic} | Roughness: {roughness} | Glow: {glow} | Unlock: {source}\n{desc}
 FURNITURE_ARCHIVE_RUG_CRIMSON_NAME,Crimson Archive Runner
-FURNITURE_ARCHIVE_RUG_CRIMSON_DESC,"Plush scarlet carpet trimmed with gold fringe for grand library aisles."
+FURNITURE_ARCHIVE_RUG_CRIMSON_DESC,Plush scarlet carpet trimmed with gold fringe for grand library aisles.
 FURNITURE_CONSERVATORY_MOSS_MAT_NAME,Conservatory Moss Mat
-FURNITURE_CONSERVATORY_MOSS_MAT_DESC,"Woven botanical rush mat scented with dried cedar and sage."
+FURNITURE_CONSERVATORY_MOSS_MAT_DESC,Woven botanical rush mat scented with dried cedar and sage.
 FURNITURE_ASTRAL_RUNNER_INDIGO_NAME,Astral Indigo Runner
-FURNITURE_ASTRAL_RUNNER_INDIGO_DESC,"Deep twilight hallway runner stitched with gilded constellation thread."
+FURNITURE_ASTRAL_RUNNER_INDIGO_DESC,Deep twilight hallway runner stitched with gilded constellation thread.
 FURNITURE_HEARTHSIDE_BRAIDED_RUG_NAME,Hearthside Braided Rug
-FURNITURE_HEARTHSIDE_BRAIDED_RUG_DESC,"Warm spiral-braided wool rug woven for cozy fireside reading."
+FURNITURE_HEARTHSIDE_BRAIDED_RUG_DESC,Warm spiral-braided wool rug woven for cozy fireside reading.
 FURNITURE_FROSTGLASS_WEAVE_CARPET_NAME,Frostglass Weave Carpet
-FURNITURE_FROSTGLASS_WEAVE_CARPET_DESC,"Cool glacial-blue tapestry carpet patterned after crystal aqueducts."
+FURNITURE_FROSTGLASS_WEAVE_CARPET_DESC,Cool glacial-blue tapestry carpet patterned after crystal aqueducts.
 FURNITURE_SURVEYOR_COMPASS_MAT_NAME,Surveyor's Compass Mat
-FURNITURE_SURVEYOR_COMPASS_MAT_DESC,"Draftsman's woven floor mat marked with cardinal compass points."
+FURNITURE_SURVEYOR_COMPASS_MAT_DESC,Draftsman's woven floor mat marked with cardinal compass points.
 FURNITURE_VELVET_READING_RUNNER_NAME,Velvet Reading Runner
-FURNITURE_VELVET_READING_RUNNER_DESC,"Soft plum-velvet hearth mat sized to tuck beneath desks or benches."
+FURNITURE_VELVET_READING_RUNNER_DESC,Soft plum-velvet hearth mat sized to tuck beneath desks or benches.
 FURNITURE_GUILD_OAK_CHAIR_NAME,Guild Oak Chair
-FURNITURE_GUILD_OAK_CHAIR_DESC,"Sturdy carved oak study chair with a cushioned crimson seat."
+FURNITURE_GUILD_OAK_CHAIR_DESC,Sturdy carved oak study chair with a cushioned crimson seat.
 FURNITURE_CARTOGRAPHER_TABLE_NAME,Cartographer's Survey Table
-FURNITURE_CARTOGRAPHER_TABLE_DESC,"Broad drafting table pinned with Rift charts and brass compasses."
+FURNITURE_CARTOGRAPHER_TABLE_DESC,Broad drafting table pinned with Rift charts and brass compasses.
 FURNITURE_TEA_SIDE_TABLE_NAME,Archivist's Tea Table
-FURNITURE_TEA_SIDE_TABLE_DESC,"Compact round parlor table holding a ceramic teapot and field journal."
+FURNITURE_TEA_SIDE_TABLE_DESC,Compact round parlor table holding a ceramic teapot and field journal.
 FURNITURE_SCROLL_CUBBY_RACK_NAME,Scroll Cubby Rack
-FURNITURE_SCROLL_CUBBY_RACK_DESC,"Pigeonhole timber cabinet organizing dozens of rolled expedition scrolls."
+FURNITURE_SCROLL_CUBBY_RACK_DESC,Pigeonhole timber cabinet organizing dozens of rolled expedition scrolls.
 FURNITURE_ALCHEMIST_APOTHECARY_NAME,Apothecary Tonic Cabinet
-FURNITURE_ALCHEMIST_APOTHECARY_DESC,"Vial-lined oak shelf stocked with glowing moss and frostglass tonics."
+FURNITURE_ALCHEMIST_APOTHECARY_DESC,Vial-lined oak shelf stocked with glowing moss and frostglass tonics.
 FURNITURE_PADDED_READING_BENCH_NAME,Padded Reading Bench
-FURNITURE_PADDED_READING_BENCH_DESC,"Two-seat cushioned bench built for late-night archive study."
+FURNITURE_PADDED_READING_BENCH_DESC,Two-seat cushioned bench built for late-night archive study.
 FURNITURE_POTTED_FERN_PLANTER_NAME,Potted Conservatory Fern
-FURNITURE_POTTED_FERN_PLANTER_DESC,"Lush terracotta planter thriving beside warm brazier light."
+FURNITURE_POTTED_FERN_PLANTER_DESC,Lush terracotta planter thriving beside warm brazier light.
 FURNITURE_ARCHIVE_SUPPLY_CHEST_NAME,Brass-Bound Supply Chest
-FURNITURE_ARCHIVE_SUPPLY_CHEST_DESC,"Iron-banded oak chest keeping spare lanterns and field ink dry."
+FURNITURE_ARCHIVE_SUPPLY_CHEST_DESC,Iron-banded oak chest keeping spare lanterns and field ink dry.
 FURNITURE_GUILD_CREST_BANNER_NAME,Guild Crest Wall Banner
-FURNITURE_GUILD_CREST_BANNER_DESC,"Crimson pennant displaying the Golden Astrolabe seal of the Guild."
+FURNITURE_GUILD_CREST_BANNER_DESC,Crimson pennant displaying the Golden Astrolabe seal of the Guild.
 FURNITURE_FRAMED_RIFT_MAP_NAME,Framed Rift Survey Map
-FURNITURE_FRAMED_RIFT_MAP_DESC,"Glass-mounted parchment chart tracing the Endless Archive strata."
+FURNITURE_FRAMED_RIFT_MAP_DESC,Glass-mounted parchment chart tracing the Endless Archive strata.
 FURNITURE_BOTANICAL_HERB_RACK_NAME,Pressed Herb Wall Rack
-FURNITURE_BOTANICAL_HERB_RACK_DESC,"Cedar wall frame displaying dried Guildlands flora and labels."
+FURNITURE_BOTANICAL_HERB_RACK_DESC,Cedar wall frame displaying dried Guildlands flora and labels.
 FURNITURE_ASTROLABE_WALL_CLOCK_NAME,Astrolabe Wall Clock
-FURNITURE_ASTROLABE_WALL_CLOCK_DESC,"Quiet ticking brass timepiece synchronized with the Guild belltower."
+FURNITURE_ASTROLABE_WALL_CLOCK_DESC,Quiet ticking brass timepiece synchronized with the Guild belltower.
 FURNITURE_FROSTGLASS_MIRROR_NAME,Frostglass Wall Mirror
-FURNITURE_FROSTGLASS_MIRROR_DESC,"Beveled crystal mirror catching warm candlelight across the room."
+FURNITURE_FROSTGLASS_MIRROR_DESC,Beveled crystal mirror catching warm candlelight across the room.
 FURNITURE_PRESSED_LEAF_FRAME_NAME,Botanical Specimen Frame
-FURNITURE_PRESSED_LEAF_FRAME_DESC,"Small mounted specimen plate gifted by Conservatory botanists."
+FURNITURE_PRESSED_LEAF_FRAME_DESC,Small mounted specimen plate gifted by Conservatory botanists.
 FURNITURE_CHRONICLE_TAPESTRY_NAME,Chronicle Wall Tapestry
-FURNITURE_CHRONICLE_TAPESTRY_DESC,"Woven indigo wall hanging depicting the founding of the Archive."
+FURNITURE_CHRONICLE_TAPESTRY_DESC,Woven indigo wall hanging depicting the founding of the Archive.
 FURNITURE_BRASS_WALL_LANTERN_NAME,Brass Wall Lantern
-FURNITURE_BRASS_WALL_LANTERN_DESC,"Warm amber wall sconce casting cozy golden light across your corner."
+FURNITURE_BRASS_WALL_LANTERN_DESC,Warm amber wall sconce casting cozy golden light across your corner.
 FURNITURE_CONSERVATORY_LAMP_NAME,Conservatory Glow Lamp
-FURNITURE_CONSERVATORY_LAMP_DESC,"Teal-glass botanical standing lamp humming with gentle sporelight."
+FURNITURE_CONSERVATORY_LAMP_DESC,Teal-glass botanical standing lamp humming with gentle sporelight.
 FURNITURE_AMBER_CANDELABRA_NAME,Amber Standing Candelabra
-FURNITURE_AMBER_CANDELABRA_DESC,"Three-branched wrought brass candelabra warming nearby bookshelves."
+FURNITURE_AMBER_CANDELABRA_DESC,Three-branched wrought brass candelabra warming nearby bookshelves.
 FURNITURE_STARLIGHT_ORRERY_ORB_NAME,Starlight Orrery Lamp
-FURNITURE_STARLIGHT_ORRERY_ORB_DESC,"Floating celestial glass orb casting cool indigo starlight."
+FURNITURE_STARLIGHT_ORRERY_ORB_DESC,Floating celestial glass orb casting cool indigo starlight.
 FURNITURE_COPPER_DESK_CANDLE_NAME,Copper Pillar Candle
-FURNITURE_COPPER_DESK_CANDLE_DESC,"Compact beeswax lantern stand emitting a soft fireside glow."
+FURNITURE_COPPER_DESK_CANDLE_DESC,Compact beeswax lantern stand emitting a soft fireside glow.
 FURNITURE_HEARTH_STONE_FIREPLACE_NAME,Corner Stone Hearth
-FURNITURE_HEARTH_STONE_FIREPLACE_DESC,"Crackling masonry fireplace anchoring a 24x24 Archivist sanctuary."
-HIDEOUT_TITLE,"PERSONAL CORNER HIDEOUT ({w}x{h})"
-HIDEOUT_BUILD_HINT,"[WASD/HJKL] Move Cursor | [Q/E] Layer | [[ / ]] Item | [R] Rotate 90° | [Enter/Space] Place/Move | [X/Bksp] Stow | [B/Esc] Save & Exit"
-HIDEOUT_EXPLORE_HINT,"[WASD/HJKL] Walk | [B] Build Mode | [U] Wardrobe | [T] Daily | [P] Prestige | [F2] Dye | [F3] Keys | [Esc] Pause"
+FURNITURE_HEARTH_STONE_FIREPLACE_DESC,Crackling masonry fireplace anchoring a 24x24 Archivist sanctuary.
+HIDEOUT_TITLE,PERSONAL CORNER HIDEOUT ({w}x{h})
+HIDEOUT_BUILD_HINT,[WASD/HJKL] Move Cursor | [Q/E] Layer | [[ / ]] Item | [R] Rotate 90° | [Enter/Space] Place/Move | [X/Bksp] Stow | [B/Esc] Save & Exit
+HIDEOUT_EXPLORE_HINT,[WASD/HJKL] Walk | [B] Build Mode | [U] Wardrobe | [T] Daily | [P] Prestige | [F2] Dye | [F3] Keys | [Esc] Pause
 HIDEOUT_LAYER_FLOOR_RUG,Floor Rug
 HIDEOUT_LAYER_SOLID_FURNITURE,Solid Furniture
 HIDEOUT_LAYER_WALL_DECOR,Wall Decor
 HIDEOUT_LAYER_WARM_LIGHT,Warm Light
-HIDEOUT_CATALOG_ITEM_LINE,"[{index}/{total}] {name}  |  {desc}"
-HIDEOUT_CATALOG_FOOTPRINT_LINE,"Layer: {layer}  |  Footprint: {w}x{d}  |  Rot: {rot}°"
+HIDEOUT_CATALOG_ITEM_LINE,[{index}/{total}] {name}  |  {desc}
+HIDEOUT_CATALOG_FOOTPRINT_LINE,Layer: {layer}  |  Footprint: {w}x{d}  |  Rot: {rot}°
 HIDEOUT_STATUS_VALID,Valid placement — press Enter/Space to place.
 HIDEOUT_STATUS_PLACED,"Placed {name} at ({x}, {z})."
-HIDEOUT_STATUS_STOWED,"Stowed {name} back to storage."
+HIDEOUT_STATUS_STOWED,Stowed {name} back to storage.
 HIDEOUT_STATUS_PICKED_UP,"Picked up {name} — move cursor and press Enter to place, R to rotate, X to stow."
 HIDEOUT_STATUS_MOVED,"Moved {name} to ({x}, {z}) [{rot}°]."
 HIDEOUT_STATUS_SAVED,Hideout layout saved atomically to user://saves/hideout.json.
-HIDEOUT_STATUS_ROTATED,"Rotated cursor to {rot}°."
+HIDEOUT_STATUS_ROTATED,Rotated cursor to {rot}°.
 HIDEOUT_ERR_OUT_OF_BOUNDS,Cannot place: footprint extends outside hideout bounds.
 HIDEOUT_ERR_RUG_OVERLAP,Cannot place: another floor rug already occupies those cells.
 HIDEOUT_ERR_SOLID_OVERLAP,Cannot place: cell is occupied by solid furniture or display stand.
@@ -861,33 +861,33 @@ HIDEOUT_ERR_DOORWAY_BLOCKED,Cannot place: must keep doorway and 4-directional pa
 HIDEOUT_ERR_UNKNOWN_ITEM,Unknown furniture catalog item.
 HIDEOUT_ERR_NOTHING_TO_STOW,No placed furniture at cursor to stow.
 PEDESTAL_EMPTY_INSPECT,"Velvet Relic Pedestal (Empty)\nDonate a tactical relic in the Archive Codex, then press F in Build Mode to showcase it here."
-PEDESTAL_INSPECT_HEADER,"{name} — Tier {tier} {rarity}"
-PEDESTAL_INSPECT_AFFIXES,"Tactical Affixes: {affixes}"
+PEDESTAL_INSPECT_HEADER,{name} — Tier {tier} {rarity}
+PEDESTAL_INSPECT_AFFIXES,Tactical Affixes: {affixes}
 PEDESTAL_INSPECT_NO_AFFIXES,Tactical Affixes: None
-PEDESTAL_INSPECT_BODY,"{header}\n{affixes}\n{lore}"
+PEDESTAL_INSPECT_BODY,{header}\n{affixes}\n{lore}
 MANNEQUIN_DEFAULT_LABEL,Trophy Outfit Stand
-MANNEQUIN_PRESET_LABEL,"Outfit Preset {index}"
-MANNEQUIN_INSPECT_HEADER,"{label} (Facing {dir})"
-MANNEQUIN_INSPECT_DYE,"Active Dye: {dye}"
-MANNEQUIN_INSPECT_SLOTS,"Equipped Cosmetics ({count}/9): {slots}"
-MANNEQUIN_INSPECT_BODY,"{header}\n{dye}\n{slots}"
+MANNEQUIN_PRESET_LABEL,Outfit Preset {index}
+MANNEQUIN_INSPECT_HEADER,{label} (Facing {dir})
+MANNEQUIN_INSPECT_DYE,Active Dye: {dye}
+MANNEQUIN_INSPECT_SLOTS,Equipped Cosmetics ({count}/9): {slots}
+MANNEQUIN_INSPECT_BODY,{header}\n{dye}\n{slots}
 HIDEOUT_INSPECT_CLOSE_HINT,[Enter / Esc] Close Inspection
 HIDEOUT_STATUS_PEDESTAL_PLACED,"Placed Relic Pedestal at ({x}, {z})."
 HIDEOUT_STATUS_MANNEQUIN_PLACED,"Placed Trophy Mannequin at ({x}, {z})."
-HIDEOUT_STATUS_FIXTURE_CYCLED,"Updated {name} showcase."
-HIDEOUT_STATUS_FIXTURE_STOWED,"Stowed {name} back to storage."
-HIDEOUT_ERR_MAX_PEDESTALS,"Cannot place: maximum of {max} Relic Pedestals reached."
-HIDEOUT_ERR_MAX_MANNEQUINS,"Cannot place: maximum of {max} Trophy Mannequins reached."
+HIDEOUT_STATUS_FIXTURE_CYCLED,Updated {name} showcase.
+HIDEOUT_STATUS_FIXTURE_STOWED,Stowed {name} back to storage.
+HIDEOUT_ERR_MAX_PEDESTALS,Cannot place: maximum of {max} Relic Pedestals reached.
+HIDEOUT_ERR_MAX_MANNEQUINS,Cannot place: maximum of {max} Trophy Mannequins reached.
 HIDEOUT_ERR_NO_DONATED_RELICS,No donated relics in Archive yet — pedestal set to empty.
 DAILY_TERMINAL_TITLE,DAILY ARCHIVE TERMINAL
 DAILY_TERMINAL_CONTROLS_HINT,[Up/Down / W/S] Select | [Enter/Space] Activate | [Esc / T] Close
 DAILY_TERMINAL_EDIT_HINT,Type Recovery Code (REC-...) | [Enter] Claim | [Esc] Cancel
 DAILY_NET_ONLINE,Network: Connected ({url})
 DAILY_NET_OFFLINE,Network: Offline Fallback (Local UTC Seed)
-DAILY_SEED_DATE_LINE,"UTC Date: {date}  |  Ruleset: {version}  |  Target: {floors} Floors"
+DAILY_SEED_DATE_LINE,UTC Date: {date}  |  Ruleset: {version}  |  Target: {floors} Floors
 DAILY_SEED_STRING_LINE,Daily Seed: {seed}
 DAILY_MODIFIERS_LINE,Daily Modifiers: {modifiers}
-DAILY_IDENTITY_LINE,"Archivist ID: {player_id}  |  Recovery Code: {recovery_code}"
+DAILY_IDENTITY_LINE,Archivist ID: {player_id}  |  Recovery Code: {recovery_code}
 DAILY_RECOVERY_UNSET,Unregistered (Sync to generate)
 DAILY_RECOVERY_PLACEHOLDER,REC-XXXXXXXXXXXXXXXX
 DAILY_QUEUE_STATUS,Offline Submission Queue: {count} pending
@@ -899,13 +899,13 @@ DAILY_BTN_CLOSE,Close Terminal
 DAILY_STATUS_READY,Daily Archive Terminal ready. Same UTC seed across Desktop & HTML5.
 DAILY_STATUS_FETCHING,Requesting today's UTC Daily Seed from Guild Archive...
 DAILY_STATUS_SEED_ONLINE,Loaded live Daily Seed for {date}.
-DAILY_STATUS_SEED_OFFLINE,"Offline mode: using deterministic local UTC seed for {date}."
+DAILY_STATUS_SEED_OFFLINE,Offline mode: using deterministic local UTC seed for {date}.
 DAILY_STATUS_REGISTER_OK,Profile synced! Recovery Code: {code}
 DAILY_STATUS_RECOVER_OK,Account recovered! Device token rotated securely.
 DAILY_STATUS_REGISTER_ERR,Profile sync failed: {error}
 DAILY_STATUS_RECOVERY_EMPTY,Enter a valid REC-... recovery code before claiming.
 DAILY_STATUS_RECOVERY_OFFLINE,Recovery claim requires an active network connection.
-DAILY_STATUS_QUEUE_FLUSHED,"Flushed {flushed} queued payload(s); {remaining} remaining."
+DAILY_STATUS_QUEUE_FLUSHED,Flushed {flushed} queued payload(s); {remaining} remaining.
 DAILY_STATUS_RUN_LAUNCHING,Launching Daily Seeded Run ({seed})...
 DAILY_RUN_VICTORY_BANNER,DAILY VICTORY! Score: {score} | Floors: {floors}/{target} | Turns: {turns} | Env Kills: {kills}
 DAILY_RUN_DEFEAT_BANNER,DAILY RUN ENDED (Defeated) | Score: {score} | Floors: {floors} | Turns: {turns}
@@ -925,17 +925,17 @@ MODIFIER_SWIFT_CURRENTS,Swift Currents
 PAUSE_BTN_HALL_OF_FAME,Hall of Fame Gallery (V)
 HUD_MODE_HIDEOUT_VISIT,Hideout Visit Mode (Read-Only)
 HOF_MODAL_TITLE,GUILD HALL OF FAME & LEADERBOARDS
-HOF_MODAL_CONTROLS_HINT,"[Q/E] Category | [W/S/J/K] Select | [R] Rotate 3D | [Enter] Visit Hideout | [F/C] Enter Code | [Esc/V] Close"
+HOF_MODAL_CONTROLS_HINT,[Q/E] Category | [W/S/J/K] Select | [R] Rotate 3D | [Enter] Visit Hideout | [F/C] Enter Code | [Esc/V] Close
 HOF_TAB_DAILY_SEED,Daily Seed
 HOF_TAB_ENDLESS_RIFT,Endless Rift
 HOF_TAB_RELIC_MASTERY,Relic Mastery
-HOF_ROW_ENTRY,"#{rank}  {name}  |  Score {score}  |  F{floors}  |  {turns}T{badge}"
-HOF_ROW_SHARE_BADGE," [{code}]"
-HOF_DETAIL_HEADER,"#{rank} {name} — {outcome}"
-HOF_DETAIL_STATS,"Score: {score}  |  Floors: {floors}  |  Turns: {turns}  |  Env Kills: {kills}"
-HOF_DETAIL_HIDEOUT,"Published Hideout: {code} (Press Enter to Visit)"
+HOF_ROW_ENTRY,#{rank}  {name}  |  Score {score}  |  F{floors}  |  {turns}T{badge}
+HOF_ROW_SHARE_BADGE, [{code}]
+HOF_DETAIL_HEADER,#{rank} {name} — {outcome}
+HOF_DETAIL_STATS,Score: {score}  |  Floors: {floors}  |  Turns: {turns}  |  Env Kills: {kills}
+HOF_DETAIL_HIDEOUT,Published Hideout: {code} (Press Enter to Visit)
 HOF_DETAIL_NO_HIDEOUT,Published Hideout: None yet
-HOF_PREVIEW_FACING,"3D Champion Preview: {dir} [R to Rotate]"
+HOF_PREVIEW_FACING,3D Champion Preview: {dir} [R to Rotate]
 HOF_BTN_VISIT,Visit Selected Hideout
 HOF_BTN_ENTER_CODE,Visit by Share Code (F/C)
 HOF_BTN_PUBLISH,Publish My Hideout (D1)
@@ -945,31 +945,31 @@ HOF_BTN_CLOSE,Close Hall of Fame
 HOF_CODE_INPUT_HINT,Enter Share Code (GNOL-XXXXXX or GNOL-ARCH-0001) | [Enter] Visit | [Esc] Cancel
 HOF_CODE_PLACEHOLDER,GNOL-XXXXXX
 HOF_EMPTY_LIST,No verified runs recorded for this category yet.
-HOF_NET_ONLINE,"Guild Archive Connected ({url})"
+HOF_NET_ONLINE,Guild Archive Connected ({url})
 HOF_NET_OFFLINE,Offline Archive Mode (showing local champion showcase)
-HOF_STATUS_LOADING,"Fetching {category} rankings from Guild Archive..."
-HOF_STATUS_LOADED,"Loaded {count} verified champion(s) for {category}."
-HOF_STATUS_EMPTY,"No verified runs recorded for {category} yet."
-HOF_STATUS_OFFLINE,"Offline mode: showing local/sample champion archive (connect Worker for live rankings)."
+HOF_STATUS_LOADING,Fetching {category} rankings from Guild Archive...
+HOF_STATUS_LOADED,Loaded {count} verified champion(s) for {category}.
+HOF_STATUS_EMPTY,No verified runs recorded for {category} yet.
+HOF_STATUS_OFFLINE,Offline mode: showing local/sample champion archive (connect Worker for live rankings).
 HOF_STATUS_PUBLISHING,Publishing your Hideout snapshot to Guild Archive...
 HALL_GALLERY_TITLE,GUILD HALL OF FAME GALLERY
-HALL_GALLERY_HINT,"[WASD/HJKL] Walk | [1-3] Statue | [Enter] Inspect/Visit | [V] Leaderboard | [C] Share Code | [G/Bksp] Hideout"
+HALL_GALLERY_HINT,[WASD/HJKL] Walk | [1-3] Statue | [Enter] Inspect/Visit | [V] Leaderboard | [C] Share Code | [G/Bksp] Hideout
 HALL_GALLERY_BANNER_ROW,"Plinths: {slots}  |  Doorway (6,9): Return to Personal Hideout"
-HALL_STATUE_PLINTH_LABEL,"#{slot} {name}"
+HALL_STATUE_PLINTH_LABEL,#{slot} {name}
 HALL_STATUE_EMPTY_TITLE,Unclaimed Champion Plinth #{slot}
-HALL_STATUE_EMPTY_DESC,"Complete today's Daily Seeded Run and sync to claim Hall of Fame Plinth #{slot}."
-HALL_STATUE_INSPECT,"Rank #{slot} Champion: {name}\nTitle: {title}\nScore: {score} | Floors: {floors} | Turns: {turns} | Env Kills: {kills}\nHideout: {hideout_hint}"
+HALL_STATUE_EMPTY_DESC,Complete today's Daily Seeded Run and sync to claim Hall of Fame Plinth #{slot}.
+HALL_STATUE_INSPECT,Rank #{slot} Champion: {name}\nTitle: {title}\nScore: {score} | Floors: {floors} | Turns: {turns} | Env Kills: {kills}\nHideout: {hideout_hint}
 HALL_STATUE_VISIT_HINT,Press Enter again or V to open Hall of Fame & visit {code}.
 HALL_STATUE_NO_HIDEOUT_HINT,This champion has not published a Hideout snapshot yet.
 HALL_PORTAL_SAMPLE_LABEL,Visit Founder's Corner (GNOL-ARCH-0001)
-VISIT_HUD_BANNER,"VISITING: {hideout} — Host: {host} [{code}] ({w}x{h})"
-VISIT_HUD_COMMEND_COUNT,"Cozy Commendations: {count} ({mode})"
+VISIT_HUD_BANNER,VISITING: {hideout} — Host: {host} [{code}] ({w}x{h})
+VISIT_HUD_COMMEND_COUNT,Cozy Commendations: {count} ({mode})
 VISIT_MODE_LIVE,Live D1
 VISIT_MODE_OFFLINE,Offline Sample
-VISIT_HUD_CONTROLS_HINT,"[WASD/HJKL] Walk | [Enter] Inspect Pedestal/Mannequin | [1-4] Emote | [C] Commend Picker | [Bksp] Leave"
-VISIT_HUD_EMOTE_BAR,"Active Emote [{index}/4]: {emote}  |  [1-4] Switch  |  [C] Commend (1/day)"
+VISIT_HUD_CONTROLS_HINT,[WASD/HJKL] Walk | [Enter] Inspect Pedestal/Mannequin | [1-4] Emote | [C] Commend Picker | [Bksp] Leave
+VISIT_HUD_EMOTE_BAR,Active Emote [{index}/4]: {emote}  |  [1-4] Switch  |  [C] Commend (1/day)
 VISIT_PICKER_TITLE,COZY COMMENDATION (1/DAY PER HIDEOUT)
-VISIT_PICKER_HINT,"[W/S/J/K/1-4] Choose | [Enter/C] Send Salute | [Esc] Close"
+VISIT_PICKER_HINT,[W/S/J/K/1-4] Choose | [Enter/C] Send Salute | [Esc] Close
 VISIT_BTN_LEAVE,Leave Hideout & Return
 VISIT_EMOTE_COZY_TEA,Cozy Tea
 VISIT_EMOTE_COZY_TEA_DESC,Share a warm cup of archive tea.
@@ -979,23 +979,23 @@ VISIT_EMOTE_FASHION_ICON,Fashion Icon
 VISIT_EMOTE_FASHION_ICON_DESC,Praise an inspiring 9-slot Paper-Doll ensemble.
 VISIT_EMOTE_RELIC_CURATOR,Relic Curator
 VISIT_EMOTE_RELIC_CURATOR_DESC,Honor a legendary Relic Pedestal collection.
-VISIT_STATUS_LOADING,"Loading Hideout {code}..."
-VISIT_STATUS_LIVE_LOADED,"Arrived at {hideout} ({code})!"
-VISIT_STATUS_OFFLINE_SAMPLE,"Offline Archive Mode: visiting Founder's Corner ({code})."
-VISIT_STATUS_COMMEND_OK,"Sent '{emote}' to {code}! Total Commendations: {count}."
-VISIT_STATUS_COMMEND_QUEUED,"Offline: '{emote}' queued for {code} (1/day limit active)."
+VISIT_STATUS_LOADING,Loading Hideout {code}...
+VISIT_STATUS_LIVE_LOADED,Arrived at {hideout} ({code})!
+VISIT_STATUS_OFFLINE_SAMPLE,Offline Archive Mode: visiting Founder's Corner ({code}).
+VISIT_STATUS_COMMEND_OK,Sent '{emote}' to {code}! Total Commendations: {count}.
+VISIT_STATUS_COMMEND_QUEUED,Offline: '{emote}' queued for {code} (1/day limit active).
 VISIT_ERR_BUILD_BLOCKED,Read-only Visit Mode: Build Mode (B) is disabled in another Archivist's Hideout.
 VISIT_ERR_SAVE_BLOCKED,Read-only Visit Mode: Quick Save (F5) will not overwrite your own Hideout while visiting.
-VISIT_ERR_INVALID_CODE,"Invalid share code '{code}'. Expected format: GNOL-XXXXXX."
-VISIT_ERR_NOT_FOUND,"No published Hideout found for share code '{code}'."
-VISIT_ERR_OFFLINE,"Cannot reach Guild Archive while offline (using sample code GNOL-ARCH-0001)."
+VISIT_ERR_INVALID_CODE,Invalid share code '{code}'. Expected format: GNOL-XXXXXX.
+VISIT_ERR_NOT_FOUND,No published Hideout found for share code '{code}'.
+VISIT_ERR_OFFLINE,Cannot reach Guild Archive while offline (using sample code GNOL-ARCH-0001).
 VISIT_ERR_NO_PUBLISHED_HIDEOUT,Selected champion has not published a Hideout yet.
 VISIT_ERR_OWN_HIDEOUT,You cannot commend your own Hideout!
 VISIT_ERR_COMMEND_ALREADY_TODAY,Polite limit (1/day): you already commended this Hideout today.
 VISIT_ERR_RATE_LIMITED,Guild Archive is busy — please wait a moment before trying again.
 VISIT_ERR_NETWORK,Network error communicating with Guild Archive ({error}).
 HIDEOUT_PUBLISH_BTN,Publish Hideout Snapshot (D1)
-HIDEOUT_STATUS_PUBLISHED,"Published Hideout! Share Code: {code}"
+HIDEOUT_STATUS_PUBLISHED,Published Hideout! Share Code: {code}
 HIDEOUT_STATUS_PUBLISH_QUEUED,Offline: Hideout snapshot queued for upload.
 HIDEOUT_ERR_PUBLISH_FAILED,Failed to publish Hideout snapshot ({error}).
 PAUSE_BTN_SHAKE_ON,Screen Shake: ON
@@ -1004,174 +1004,174 @@ HUD_MUTED_BADGE,[Muted] Audio Off [M]
 PAUSE_BTN_MUTE_ON,Audio: [Muted] [M]
 PAUSE_BTN_MUTE_OFF,Audio: ON [M]
 PRESTIGE_HEAT_0_NAME,Heat 0 — Baseline Archive
-PRESTIGE_HEAT_0_DESC,"Standard Endless Archive Rift ruleset with no added Resonance Depth modifiers."
+PRESTIGE_HEAT_0_DESC,Standard Endless Archive Rift ruleset with no added Resonance Depth modifiers.
 PRESTIGE_HEAT_1_NAME,Heat 1 — Elevated Threat
-PRESTIGE_HEAT_1_DESC,"Raises floor threat budget by +2 for denser tactical squads. Enemies keep small-integer HP."
+PRESTIGE_HEAT_1_DESC,Raises floor threat budget by +2 for denser tactical squads. Enemies keep small-integer HP.
 PRESTIGE_HEAT_2_NAME,Heat 2 — Seismic Instability
 PRESTIGE_HEAT_2_DESC,"Every 3 turns, a Cracked Ruin Pillar rises onto an empty floor tile (friendly fire applies)."
 PRESTIGE_HEAT_3_NAME,Heat 3 — Fragile Perimeter
-PRESTIGE_HEAT_3_DESC,"Four outer perimeter flagstones collapse into bottomless Chasm Pits at floor generation."
+PRESTIGE_HEAT_3_DESC,Four outer perimeter flagstones collapse into bottomless Chasm Pits at floor generation.
 PRESTIGE_HEAT_4_NAME,Heat 4 — Synchronized Wardens
-PRESTIGE_HEAT_4_DESC,"Increases Elite squad synergy frequency (+25 roll weight) with coordinated role combos."
+PRESTIGE_HEAT_4_DESC,Increases Elite squad synergy frequency (+25 roll weight) with coordinated role combos.
 PRESTIGE_HEAT_5_NAME,Heat 5 — Aqueduct Surge
 PRESTIGE_HEAT_5_DESC,"Floods 3 interior flagstones into Shallow Water pools, amplifying conductive chains."
 PRESTIGE_HEAT_6_NAME,Heat 6 — Volatile Oil Seep
-PRESTIGE_HEAT_6_DESC,"Coats 3 interior tiles with persistent Oil Slicks ready to ignite for both sides."
+PRESTIGE_HEAT_6_DESC,Coats 3 interior tiles with persistent Oil Slicks ready to ignite for both sides.
 PRESTIGE_HEAT_7_NAME,Heat 7 — Glacial Drift
-PRESTIGE_HEAT_7_DESC,"Freezes 3 interior flagstones into Sheet Ice lanes that trigger sliding collisions."
+PRESTIGE_HEAT_7_DESC,Freezes 3 interior flagstones into Sheet Ice lanes that trigger sliding collisions.
 PRESTIGE_HEAT_8_NAME,Heat 8 — Ember Venting
 PRESTIGE_HEAT_8_DESC,"Every 4 turns, an empty floor tile ignites into Burning Ember for 2 turns."
 PRESTIGE_HEAT_9_NAME,Heat 9 — Rune Flux
 PRESTIGE_HEAT_9_DESC,"Carves 2 extra Resonance Runes into the arena floor, amplifying arcane chain pulses."
 PRESTIGE_HEAT_10_NAME,Heat 10 — Archive Conclave
-PRESTIGE_HEAT_10_DESC,"Adds +2 threat budget and unlocks full 6-unit tactical conclaves (zero HP sponges)."
+PRESTIGE_HEAT_10_DESC,Adds +2 threat budget and unlocks full 6-unit tactical conclaves (zero HP sponges).
 PRESTIGE_TITLE_INITIATE,Resonance Initiate
 PRESTIGE_TITLE_WARDEN,Archive Warden
 PRESTIGE_TITLE_APEX_ARCHIVIST,Apex Resonance Archivist
 DYE_RESONANCE_EMBER,Resonance Ember
-DYE_RESONANCE_EMBER_DESC,"Deep crimson obsidian robes glowing with molten hearth-amber celestial trim."
+DYE_RESONANCE_EMBER_DESC,Deep crimson obsidian robes glowing with molten hearth-amber celestial trim.
 DYE_RESONANCE_ECLIPSE,Resonance Eclipse
-DYE_RESONANCE_ECLIPSE_DESC,"Midnight observatory indigo illuminated by luminous cyan eclipse filaments."
+DYE_RESONANCE_ECLIPSE_DESC,Midnight observatory indigo illuminated by luminous cyan eclipse filaments.
 DYE_RESONANCE_SOVEREIGN,Resonance Sovereign
-DYE_RESONANCE_SOVEREIGN_DESC,"Regal twilight plum silk crowned with radiant sovereign starlight gold."
+DYE_RESONANCE_SOVEREIGN_DESC,Regal twilight plum silk crowned with radiant sovereign starlight gold.
 PRESTIGE_MODAL_TITLE,ARCHIVE RESONANCE PRESTIGE (HEAT 0..10)
-PRESTIGE_MODAL_CONTROLS_HINT,"[W/S/J/K] Browse Heat | [[ / ]] Step | [Enter/Space] Apply Heat | [Esc / P] Close"
-PRESTIGE_ACTIVE_SUMMARY,"Active: Heat {active}  |  Unlocked: Heat {unlocked}/10  |  Best Clear: Heat {cleared}  |  Mythic Bonus: +{mythic}"
-PRESTIGE_ROW_FMT,"[{tag}] Heat {heat}: {name}"
+PRESTIGE_MODAL_CONTROLS_HINT,[W/S/J/K] Browse Heat | [[ / ]] Step | [Enter/Space] Apply Heat | [Esc / P] Close
+PRESTIGE_ACTIVE_SUMMARY,Active: Heat {active}  |  Unlocked: Heat {unlocked}/10  |  Best Clear: Heat {cleared}  |  Mythic Bonus: +{mythic}
+PRESTIGE_ROW_FMT,[{tag}] Heat {heat}: {name}
 PRESTIGE_TAG_ACTIVE,ACTIVE
 PRESTIGE_TAG_CLEARED,CLEARED
 PRESTIGE_TAG_UNLOCKED,OPEN
 PRESTIGE_TAG_LOCKED,LOCKED
-PRESTIGE_DETAIL_HEADER,"Heat {heat} — {name} (Mythic Drop Weight +{mythic})"
-PRESTIGE_DETAIL_MODIFIERS,"Cumulative Resonance Rules (Heat 1..{heat}):\n{rules}"
-PRESTIGE_DETAIL_REWARD,"Clear Reward: {reward}"
+PRESTIGE_DETAIL_HEADER,Heat {heat} — {name} (Mythic Drop Weight +{mythic})
+PRESTIGE_DETAIL_MODIFIERS,Cumulative Resonance Rules (Heat 1..{heat}):\n{rules}
+PRESTIGE_DETAIL_REWARD,Clear Reward: {reward}
 PRESTIGE_DETAIL_REWARD_NONE,None (Baseline Archive Rift)
-PRESTIGE_STATUS_READY,"Select an unlocked Heat (0..10) and press Enter/Space to arm your next Rift."
-PRESTIGE_STATUS_APPLIED,"Armed Archive Resonance Heat {heat} (saved to profile)."
-PRESTIGE_STATUS_LOCKED,"Heat {heat} is locked — clear Heat {req} in an Archive Rift to unlock it."
+PRESTIGE_STATUS_READY,Select an unlocked Heat (0..10) and press Enter/Space to arm your next Rift.
+PRESTIGE_STATUS_APPLIED,Armed Archive Resonance Heat {heat} (saved to profile).
+PRESTIGE_STATUS_LOCKED,Heat {heat} is locked — clear Heat {req} in an Archive Rift to unlock it.
 PRESTIGE_BTN_APPLY,Apply Selected Heat
 PRESTIGE_BTN_CLOSE,Close Prestige Menu
 PRESTIGE_TOAST_TITLE,Prestige Heat Cleared!
-PRESTIGE_TOAST_BODY,"Heat {heat} cleared — unlocked {reward}"
-RIFT_HEAT_BADGE," | Heat {heat} (+{mythic} Mythic)"
+PRESTIGE_TOAST_BODY,Heat {heat} cleared — unlocked {reward}
+RIFT_HEAT_BADGE, | Heat {heat} (+{mythic} Mythic)
 MENU_TITLE,GNOL LEGACY
 MENU_SUBTITLE,Cozy Fantasy Adventurer's Guild & Relic Archive
 MENU_BTN_CONTINUE,Continue Saved Run
-MENU_BTN_CONTINUE_INFO,"Continue ({info})"
+MENU_BTN_CONTINUE_INFO,Continue ({info})
 MENU_BTN_NEW_EXPEDITION,New Expedition
 MENU_BTN_HIDEOUT,Personal Hideout
 MENU_BTN_ARCHIVE_RIFT,Archive Rift
 MENU_BTN_SETTINGS,Settings
 MENU_BTN_QUIT,Quit
-MENU_CONTROLS_HINT,"[W/S / J/K / Arrows] Navigate  |  [Enter/Space] Select  |  [F3] Input Preset  |  [M] Mute"
+MENU_CONTROLS_HINT,[W/S / J/K / Arrows] Navigate  |  [Enter/Space] Select  |  [F3] Input Preset  |  [M] Mute
 MENU_STATUS_NO_SAVE,No active run autosave found — start a New Expedition or visit your Hideout.
 MENU_SETTINGS_TITLE,GUILD ARCHIVE SETTINGS
 MENU_SET_MUTE_ON,Audio Master: [Muted] (Enter/Left/Right)
 MENU_SET_MUTE_OFF,Audio Master: ON (Enter/Left/Right)
-MENU_SET_BGM_FMT,"BGM Volume: {pct}% (Left/Right/Enter)"
-MENU_SET_SFX_FMT,"SFX Volume: {pct}% (Left/Right/Enter)"
+MENU_SET_BGM_FMT,BGM Volume: {pct}% (Left/Right/Enter)
+MENU_SET_SFX_FMT,SFX Volume: {pct}% (Left/Right/Enter)
 MENU_SET_SHAKE_ON,Screen Shake: ON (Enter/Left/Right)
 MENU_SET_SHAKE_OFF,Screen Shake: OFF (Enter/Left/Right)
-MENU_SET_PRESET_FMT,"Controls: {preset} (Enter/Left/Right)"
+MENU_SET_PRESET_FMT,Controls: {preset} (Enter/Left/Right)
 MENU_SET_BACK,Back to Main Menu [Esc]
 PAUSE_BTN_PHOTO_MODE,Photo Mode [F12]
 PAUSE_BTN_MAIN_MENU,Return to Main Menu
 PHOTO_MODE_BADGE,PHOTO MODE
-PHOTO_HINT_BAR,"[WASD/HJKL/Arrows] Pan  |  [Q/E / [/]] Zoom  |  [1-4] Angle  |  [R] Reset  |  [Tab/F] UI  |  [Enter/Space] Save PNG  |  [F12/Esc] Exit"
-PHOTO_PRESET_LABEL,"Angle: {preset}  |  Zoom: {zoom}x"
+PHOTO_HINT_BAR,[WASD/HJKL/Arrows] Pan  |  [Q/E / [/]] Zoom  |  [1-4] Angle  |  [R] Reset  |  [Tab/F] UI  |  [Enter/Space] Save PNG  |  [F12/Esc] Exit
+PHOTO_PRESET_LABEL,Angle: {preset}  |  Zoom: {zoom}x
 PHOTO_ANGLE_1,Standard HD-2D
 PHOTO_ANGLE_2,Heroic Low
 PHOTO_ANGLE_3,Diorama Top
 PHOTO_ANGLE_4,Portrait 3/4
 PHOTO_SAVED_TITLE,Photo Captured!
-PHOTO_SAVED_BODY,"Saved screenshot to {path}"
+PHOTO_SAVED_BODY,Saved screenshot to {path}
 PHOTO_SAVE_FAILED,Could not save screenshot PNG.
 ITEM_BRIAR_THORN_ROD_NAME,Briar Thorn Rod
-ITEM_BRIAR_THORN_ROD_DESC,"Living guildwood rod that hooks targets 1 tile closer with Wind currents."
+ITEM_BRIAR_THORN_ROD_DESC,Living guildwood rod that hooks targets 1 tile closer with Wind currents.
 ITEM_BASALT_CLEAVER_MAUL_NAME,Basalt Cleaver Maul
-ITEM_BASALT_CLEAVER_MAUL_DESC,"Heavy volcanic maul that ignites the target tile and drives foes back 1 space."
+ITEM_BASALT_CLEAVER_MAUL_DESC,Heavy volcanic maul that ignites the target tile and drives foes back 1 space.
 ITEM_FROSTGLASS_LANCE_HOOK_NAME,Frostglass Lance Hook
-ITEM_FROSTGLASS_LANCE_HOOK_DESC,"Crystalline hookblade that reels foes 2 tiles across fresh Sheet Ice."
+ITEM_FROSTGLASS_LANCE_HOOK_DESC,Crystalline hookblade that reels foes 2 tiles across fresh Sheet Ice.
 ITEM_MOSSWEAVE_PAVISE_NAME,Mossweave Pavise
-ITEM_MOSSWEAVE_PAVISE_DESC,"Woven timber shield that braces your front arc and shoves adjacent foes 1 tile."
+ITEM_MOSSWEAVE_PAVISE_DESC,Woven timber shield that braces your front arc and shoves adjacent foes 1 tile.
 ITEM_TIDEWALL_LANTERN_NAME,Tidewall Lantern
-ITEM_TIDEWALL_LANTERN_DESC,"Pressurized copper lantern that knocks foes 1 tile and floods a Shallow Water pool."
+ITEM_TIDEWALL_LANTERN_DESC,Pressurized copper lantern that knocks foes 1 tile and floods a Shallow Water pool.
 ITEM_CRYO_AEGIS_PLATE_NAME,Cryo Aegis Plate
-ITEM_CRYO_AEGIS_PLATE_DESC,"Frosted tower shield that chills attackers and freezes adjacent flagstones."
+ITEM_CRYO_AEGIS_PLATE_DESC,Frosted tower shield that chills attackers and freezes adjacent flagstones.
 ITEM_CANOPY_GLIDER_CAPE_NAME,Canopy Glider Cape
-ITEM_CANOPY_GLIDER_CAPE_DESC,"Feather-ribbed ranger mantle enabling brisk 2-tile vaults over guild debris."
+ITEM_CANOPY_GLIDER_CAPE_DESC,Feather-ribbed ranger mantle enabling brisk 2-tile vaults over guild debris.
 ITEM_AQUEDUCT_MIST_SHROUD_NAME,Aqueduct Mist Shroud
-ITEM_AQUEDUCT_MIST_SHROUD_DESC,"Hydro-weave cloak that steps 1 tile while seeding conductive Shallow Water."
+ITEM_AQUEDUCT_MIST_SHROUD_DESC,Hydro-weave cloak that steps 1 tile while seeding conductive Shallow Water.
 ITEM_CINDERFORGE_MANTLE_NAME,Cinderforge Mantle
-ITEM_CINDERFORGE_MANTLE_DESC,"Ashen smith cloak that dashes 1 tile and leaves Burning Embers in its wake."
+ITEM_CINDERFORGE_MANTLE_DESC,Ashen smith cloak that dashes 1 tile and leaves Burning Embers in its wake.
 ITEM_MOSSBOUND_ASTROLABE_NAME,Mossbound Astrolabe
-ITEM_MOSSBOUND_ASTROLABE_DESC,"Pocket brass compass that shifts a ranged target 1 tile and clears lingering gas."
+ITEM_MOSSBOUND_ASTROLABE_DESC,Pocket brass compass that shifts a ranged target 1 tile and clears lingering gas.
 ITEM_PRISM_REFRACTION_CHARM_NAME,Prism Refraction Charm
-ITEM_PRISM_REFRACTION_CHARM_DESC,"Faceted focus charm that channels an Arcane echo onto distant Resonance Runes."
+ITEM_PRISM_REFRACTION_CHARM_DESC,Faceted focus charm that channels an Arcane echo onto distant Resonance Runes.
 ITEM_GLACIAL_FOCUS_SEAL_NAME,Glacial Focus Seal
-ITEM_GLACIAL_FOCUS_SEAL_DESC,"Rime-etched archive seal that freezes distant tiles and chills lone defenders."
+ITEM_GLACIAL_FOCUS_SEAL_DESC,Rime-etched archive seal that freezes distant tiles and chills lone defenders.
 ENEMY_BRIAR_CHARGER_NAME,Briar-Horn Charger
-ENEMY_BRIAR_CHARGER_DESC,"Territorial mossland beast that locks onto cardinal lanes for horn charges."
+ENEMY_BRIAR_CHARGER_DESC,Territorial mossland beast that locks onto cardinal lanes for horn charges.
 ENEMY_GALE_HAWKER_NAME,Gale Hawker
-ENEMY_GALE_HAWKER_DESC,"Agile winged predator that snatches targets 2 tiles inward across chasms."
+ENEMY_GALE_HAWKER_DESC,Agile winged predator that snatches targets 2 tiles inward across chasms.
 ENEMY_SLUICE_DRIFTER_NAME,Sluice Drifter
-ENEMY_SLUICE_DRIFTER_DESC,"Conductive aqueduct elemental that seeds Shallow Water before arcing lightning."
+ENEMY_SLUICE_DRIFTER_DESC,Conductive aqueduct elemental that seeds Shallow Water before arcing lightning.
 ENEMY_SLAG_ARTILLERIST_NAME,Slag Artillerist
-ENEMY_SLAG_ARTILLERIST_DESC,"Armored crucible mortar unit lobbing incendiary shells and coating floors in oil."
+ENEMY_SLAG_ARTILLERIST_DESC,Armored crucible mortar unit lobbing incendiary shells and coating floors in oil.
 ENEMY_CINDER_RAM_NAME,Cinder Ram
-ENEMY_CINDER_RAM_DESC,"Superheated bronze construct charging down basalt corridors with blazing impact."
+ENEMY_CINDER_RAM_DESC,Superheated bronze construct charging down basalt corridors with blazing impact.
 ENEMY_FROSTGLASS_WARDEN_NAME,Frostglass Warden
-ENEMY_FROSTGLASS_WARDEN_DESC,"Heavily armored conservatory sentinel able to topple pillars and hold directional wards."
+ENEMY_FROSTGLASS_WARDEN_DESC,Heavily armored conservatory sentinel able to topple pillars and hold directional wards.
 INTENT_BRIAR_THORN_RUSH_NAME,Thorn Rush
 INTENT_BRIAR_THORN_RUSH_DESC,"Charges down the locked lane, knocking targets 1 tile back on contact."
 INTENT_BRIAR_ANTLER_SHOVE_NAME,Antler Shove
-INTENT_BRIAR_ANTLER_SHOVE_DESC,"Strikes an adjacent tile for 1 Physical damage and 1 push."
+INTENT_BRIAR_ANTLER_SHOVE_DESC,Strikes an adjacent tile for 1 Physical damage and 1 push.
 INTENT_HAWKER_GALE_SNATCH_NAME,Gale Snatch
-INTENT_HAWKER_GALE_SNATCH_DESC,"Pulls a cardinally aligned target 2 tiles inward with wind force."
+INTENT_HAWKER_GALE_SNATCH_DESC,Pulls a cardinally aligned target 2 tiles inward with wind force.
 INTENT_HAWKER_WING_BUFFET_NAME,Wing Buffet
-INTENT_HAWKER_WING_BUFFET_DESC,"Lashes adjacent foes with a gust pushing them 1 tile away."
+INTENT_HAWKER_WING_BUFFET_DESC,Lashes adjacent foes with a gust pushing them 1 tile away.
 INTENT_DRIFTER_TIDAL_ARC_NAME,Tidal Arc
-INTENT_DRIFTER_TIDAL_ARC_DESC,"Seeds Shallow Water and discharges 2 Lightning damage across connected pools."
+INTENT_DRIFTER_TIDAL_ARC_DESC,Seeds Shallow Water and discharges 2 Lightning damage across connected pools.
 INTENT_DRIFTER_SURGE_SLAP_NAME,Surge Slap
-INTENT_DRIFTER_SURGE_SLAP_DESC,"Close-range strike dealing 1 Physical damage with 1 tile knockback."
+INTENT_DRIFTER_SURGE_SLAP_DESC,Close-range strike dealing 1 Physical damage with 1 tile knockback.
 INTENT_SLAG_CINDER_LOB_NAME,Cinder Lob
-INTENT_SLAG_CINDER_LOB_DESC,"Lobs a locked mortar shell dealing 3 Fire damage and igniting oil."
+INTENT_SLAG_CINDER_LOB_DESC,Lobs a locked mortar shell dealing 3 Fire damage and igniting oil.
 INTENT_SLAG_OIL_PITCH_NAME,Oil Pitch
 INTENT_SLAG_OIL_PITCH_DESC,"Flings alchemical oil onto a locked cell, priming it for ignition."
 INTENT_CINDER_BLAZING_RAM_NAME,Blazing Ram
 INTENT_CINDER_BLAZING_RAM_DESC,"Charges down the lane with Fire impact, pushing targets 1 tile."
 INTENT_CINDER_ANVIL_BUTT_NAME,Anvil Butt
-INTENT_CINDER_ANVIL_BUTT_DESC,"Delivers a heated close strike for 2 Fire damage and 1 push."
+INTENT_CINDER_ANVIL_BUTT_DESC,Delivers a heated close strike for 2 Fire damage and 1 push.
 INTENT_FROSTGLASS_GLACIAL_SLAM_NAME,Glacial Slam
 INTENT_FROSTGLASS_GLACIAL_SLAM_DESC,"Sweeps 3 frontal tiles with Frost force, toppling cracked pillars and pushing 2 tiles."
 INTENT_FROSTGLASS_PRISM_WARD_NAME,Prism Ward
-INTENT_FROSTGLASS_PRISM_WARD_DESC,"Raises a directional Frost ward that counters frontal blows with 2 push."
+INTENT_FROSTGLASS_PRISM_WARD_DESC,Raises a directional Frost ward that counters frontal blows with 2 push.
 SQUAD_GUILDLANDS_BRIAR_PACK_NAME,Guildlands Briar Pack
-SQUAD_GUILDLANDS_BRIAR_PACK_DESC,"Briar-Horn Chargers and Gale Hawkers coordinating pulls into lane charges."
+SQUAD_GUILDLANDS_BRIAR_PACK_DESC,Briar-Horn Chargers and Gale Hawkers coordinating pulls into lane charges.
 SQUAD_AQUEDUCT_SURGE_TEAM_NAME,Aqueduct Surge Team
-SQUAD_AQUEDUCT_SURGE_TEAM_DESC,"Sluice Drifters and Conduit Wisps saturating flagstones with conductive water."
+SQUAD_AQUEDUCT_SURGE_TEAM_DESC,Sluice Drifters and Conduit Wisps saturating flagstones with conductive water.
 SQUAD_BASALT_CRUCIBLE_BATTERY_NAME,Crucible Slag Battery
-SQUAD_BASALT_CRUCIBLE_BATTERY_DESC,"Slag Artillerists priming oil zones while Cinder Rams drive units into flames."
+SQUAD_BASALT_CRUCIBLE_BATTERY_DESC,Slag Artillerists priming oil zones while Cinder Rams drive units into flames.
 SQUAD_FROSTGLASS_BASTION_GUARD_NAME,Frostglass Bastion Guard
-SQUAD_FROSTGLASS_BASTION_GUARD_DESC,"Frostglass Wardens and Rune Cantors anchoring slippery ice choke points."
+SQUAD_FROSTGLASS_BASTION_GUARD_DESC,Frostglass Wardens and Rune Cantors anchoring slippery ice choke points.
 QUEST_BRIAR_TAMER_NAME,Briar-Horn Stalker
-QUEST_BRIAR_TAMER_DESC,"Defeat Briar-Horn Chargers in the Mossy Guildlands to earn Moss Linen dye and the Briar Warden title."
+QUEST_BRIAR_TAMER_DESC,Defeat Briar-Horn Chargers in the Mossy Guildlands to earn Moss Linen dye and the Briar Warden title.
 QUEST_SLAG_BREAKER_NAME,Crucible Battery Breaker
-QUEST_SLAG_BREAKER_DESC,"Defeat Slag Artillerists in the Ember Basalt Ruins to unlock Obsidian Gilt dye and the Lantern Hood."
+QUEST_SLAG_BREAKER_DESC,Defeat Slag Artillerists in the Ember Basalt Ruins to unlock Obsidian Gilt dye and the Lantern Hood.
 QUEST_FROST_SENTINEL_NAME,Glass Sentinel Challenger
-QUEST_FROST_SENTINEL_DESC,"Defeat Frostglass Wardens in the Conservatory to claim Frostglass Prism armor and title."
+QUEST_FROST_SENTINEL_DESC,Defeat Frostglass Wardens in the Conservatory to claim Frostglass Prism armor and title.
 QUEST_FLASHPOINT_ALCHEMIST_NAME,Flashpoint Alchemist
-QUEST_FLASHPOINT_ALCHEMIST_DESC,"Trigger Oil Ignition chains in tactical combat to unlock Resonance Ember dye and Ember Shawl."
+QUEST_FLASHPOINT_ALCHEMIST_DESC,Trigger Oil Ignition chains in tactical combat to unlock Resonance Ember dye and Ember Shawl.
 QUEST_GLACIAL_SKATER_NAME,Glacial Momentum Tactician
-QUEST_GLACIAL_SKATER_DESC,"Trigger Sheet Ice slides in combat to unlock Celestial Mint dye and the Frost Halo aura."
+QUEST_GLACIAL_SKATER_DESC,Trigger Sheet Ice slides in combat to unlock Celestial Mint dye and the Frost Halo aura.
 QUEST_STORY_GUILD_CHARTER_NAME,Chronicle I: Guild Charter
-QUEST_STORY_GUILD_CHARTER_DESC,"Clear Archive Rift floors to expand your Hideout and earn the Charter Scribe title."
+QUEST_STORY_GUILD_CHARTER_DESC,Clear Archive Rift floors to expand your Hideout and earn the Charter Scribe title.
 QUEST_STORY_AQUEDUCT_CHRONICLE_NAME,Chronicle II: Aqueduct Survey
-QUEST_STORY_AQUEDUCT_CHRONICLE_DESC,"Defeat enemies across all Rift strata to unlock Copper Aqueduct dye and Storm Rod cosmetic."
+QUEST_STORY_AQUEDUCT_CHRONICLE_DESC,Defeat enemies across all Rift strata to unlock Copper Aqueduct dye and Storm Rod cosmetic.
 QUEST_STORY_DESCENT_DEEP_NAME,Chronicle III: Deep Archive Descent
-QUEST_STORY_DESCENT_DEEP_DESC,"Reach deeper Endless Rift floors to unlock the 20x20 Hideout tier and Deep Wayfarer title."
+QUEST_STORY_DESCENT_DEEP_DESC,Reach deeper Endless Rift floors to unlock the 20x20 Hideout tier and Deep Wayfarer title.
 QUEST_STORY_RESONANCE_TRIAL_NAME,Chronicle IV: Resonance Trial
-QUEST_STORY_RESONANCE_TRIAL_DESC,"Clear Rift floors with Prestige Heat 1 or higher active to earn Starlight Sovereign rewards."
+QUEST_STORY_RESONANCE_TRIAL_DESC,Clear Rift floors with Prestige Heat 1 or higher active to earn Starlight Sovereign rewards.
 QUEST_TITLE_BRIAR_WARDEN,Briar-Horn Warden
 QUEST_TITLE_CRUCIBLE_BREAKER,Crucible Siege-Breaker
 QUEST_TITLE_GLASS_SENTINEL,Frostglass Sentinel
@@ -1182,53 +1182,53 @@ QUEST_TITLE_AQUEDUCT_CHRONICLER,Aqueduct Chronicler
 QUEST_TITLE_DEEP_WAYFARER,Deep Rift Wayfarer
 QUEST_TITLE_RESONANCE_KEEPER,Keeper of Resonance
 RELIC_BRIAR_THORN_ROD_NAME,Living Briar Rod
-RELIC_BRIAR_THORN_ROD_DESC,"Root-bound wind rod carried by early Guildland pathfinders."
-RELIC_BRIAR_THORN_ROD_LORE,"Its knotted briar spiral still hums whenever crosswinds sweep through cracked colonnades."
+RELIC_BRIAR_THORN_ROD_DESC,Root-bound wind rod carried by early Guildland pathfinders.
+RELIC_BRIAR_THORN_ROD_LORE,Its knotted briar spiral still hums whenever crosswinds sweep through cracked colonnades.
 RELIC_TIDEWALL_LANTERN_NAME,Tidewall Sluice Lantern
-RELIC_TIDEWALL_LANTERN_DESC,"Sealed brass sluice lantern used to regulate aqueduct reservoirs."
-RELIC_TIDEWALL_LANTERN_LORE,"Aqueduct engineers signaled floodgate releases by flashing its blue-green storm lens."
+RELIC_TIDEWALL_LANTERN_DESC,Sealed brass sluice lantern used to regulate aqueduct reservoirs.
+RELIC_TIDEWALL_LANTERN_LORE,Aqueduct engineers signaled floodgate releases by flashing its blue-green storm lens.
 RELIC_BASALT_CLEAVER_MAUL_NAME,Crucible Cleaver Maul
-RELIC_BASALT_CLEAVER_MAUL_DESC,"Basalt-forged hammer tempered in volcanic foundry vents."
+RELIC_BASALT_CLEAVER_MAUL_DESC,Basalt-forged hammer tempered in volcanic foundry vents.
 RELIC_BASALT_CLEAVER_MAUL_LORE,"A single strike sends sparks across spilled oil, turning foundry lanes into tactical infernos."
 RELIC_FROSTGLASS_LANCE_HOOK_NAME,Conservatory Lance Hook
-RELIC_FROSTGLASS_LANCE_HOOK_DESC,"Precision crystal grapple forged for icy conservatory catwalks."
-RELIC_FROSTGLASS_LANCE_HOOK_LORE,"Archivists anchored themselves to frostglass pillars while reeling runaway constructs across ice."
+RELIC_FROSTGLASS_LANCE_HOOK_DESC,Precision crystal grapple forged for icy conservatory catwalks.
+RELIC_FROSTGLASS_LANCE_HOOK_LORE,Archivists anchored themselves to frostglass pillars while reeling runaway constructs across ice.
 LORE_GUILDLANDS_CHARTER_NAME,Charter of the Mossy Guildlands
-LORE_GUILDLANDS_CHARTER_DESC,"Founding accord of the first surface expeditions."
+LORE_GUILDLANDS_CHARTER_DESC,Founding accord of the first surface expeditions.
 LORE_GUILDLANDS_CHARTER_BODY,"Before the Endless Rift opened beneath the capital, junior archivists mapped the overgrown Guildlands with oak push staves and brass lanterns, valuing clever positioning over brute force."
 LORE_GUILDLANDS_PILLARS_NAME,Masonry of Toppling Pillars
-LORE_GUILDLANDS_PILLARS_DESC,"Structural field notes on weathered Guildland colonnades."
-LORE_GUILDLANDS_PILLARS_BODY,"Every mossy pillar hides hairline fractures along its base. A well-placed shove or shield brace turns ancient masonry into a domino sweep across an entire enemy squad."
+LORE_GUILDLANDS_PILLARS_DESC,Structural field notes on weathered Guildland colonnades.
+LORE_GUILDLANDS_PILLARS_BODY,Every mossy pillar hides hairline fractures along its base. A well-placed shove or shield brace turns ancient masonry into a domino sweep across an entire enemy squad.
 LORE_GUILDLANDS_BRIARS_NAME,Ecology of Briar Beasts & Hawkers
-LORE_GUILDLANDS_BRIARS_DESC,"Field observations of surface Rift fauna."
-LORE_GUILDLANDS_BRIARS_BODY,"Gale Hawkers drag lone travelers into open sightlines so Briar-Horn Chargers can lock a clean cardinal lane. Sidestepping the lane often forces the charger into its own allies."
+LORE_GUILDLANDS_BRIARS_DESC,Field observations of surface Rift fauna.
+LORE_GUILDLANDS_BRIARS_BODY,Gale Hawkers drag lone travelers into open sightlines so Briar-Horn Chargers can lock a clean cardinal lane. Sidestepping the lane often forces the charger into its own allies.
 LORE_AQUEDUCTS_SLUICE_NAME,Copper-Veined Sluiceways
-LORE_AQUEDUCTS_SLUICE_DESC,"Engineering records from the Sunken Aqueducts."
-LORE_AQUEDUCTS_SLUICE_BODY,"Beneath the mosslands lie flooded cisterns inlaid with copper seams. Stepping into Shallow Water links friend and foe alike to a shared conductive grid."
+LORE_AQUEDUCTS_SLUICE_DESC,Engineering records from the Sunken Aqueducts.
+LORE_AQUEDUCTS_SLUICE_BODY,Beneath the mosslands lie flooded cisterns inlaid with copper seams. Stepping into Shallow Water links friend and foe alike to a shared conductive grid.
 LORE_AQUEDUCTS_CONDUITS_NAME,Doctrine of Friendly-Fire Arcs
-LORE_AQUEDUCTS_CONDUITS_DESC,"Tactical treatise on Wet-Lightning chains."
+LORE_AQUEDUCTS_CONDUITS_DESC,Tactical treatise on Wet-Lightning chains.
 LORE_AQUEDUCTS_CONDUITS_BODY,"Lightning cares nothing for banners. Skilled archivists step onto dry stone bridges before unleashing a Storm Conduit Rod, chaining voltage through every soaked enemy below."
 LORE_AQUEDUCTS_WISPS_NAME,Drifters & Storm Wisps
-LORE_AQUEDUCTS_WISPS_DESC,"Bestiary survey of aqueduct elementals."
-LORE_AQUEDUCTS_WISPS_BODY,"Sluice Drifters flood dry flagstones right before discharging their arc. Pushing a Drifter onto dry stone breaks its chain before the spark resolves."
+LORE_AQUEDUCTS_WISPS_DESC,Bestiary survey of aqueduct elementals.
+LORE_AQUEDUCTS_WISPS_BODY,Sluice Drifters flood dry flagstones right before discharging their arc. Pushing a Drifter onto dry stone breaks its chain before the spark resolves.
 LORE_BASALT_CRUCIBLE_NAME,Foundries of the Basalt Ruins
-LORE_BASALT_CRUCIBLE_DESC,"Historical survey of the third Rift stratum."
+LORE_BASALT_CRUCIBLE_DESC,Historical survey of the third Rift stratum.
 LORE_BASALT_CRUCIBLE_BODY,"Ancient runesmiths powered their hammers beside basalt vents. Cinder Rams still patrol these chambers, charging straight through ember pools."
 LORE_BASALT_OIL_NAME,Alchemical Oil & Flashpoints
-LORE_BASALT_OIL_DESC,"Hazard manual for Ember Basalt expeditions."
+LORE_BASALT_OIL_DESC,Hazard manual for Ember Basalt expeditions.
 LORE_BASALT_OIL_BODY,"Spilled Oil Slicks look harmless until a single Fire pulse or Burning Ember touches the pool, detonating the entire connected slick in a 2-damage flashpoint."
 LORE_BASALT_ARTILLERY_NAME,Counter-Battery Tactics
-LORE_BASALT_ARTILLERY_DESC,"Notes on Slag Artillerists and locked mortars."
-LORE_BASALT_ARTILLERY_BODY,"Artillery constructs lock world coordinates rather than tracking your boots. Pulling an enemy onto a Slag Artillerist's locked cell turns its mortar into free damage."
+LORE_BASALT_ARTILLERY_DESC,Notes on Slag Artillerists and locked mortars.
+LORE_BASALT_ARTILLERY_BODY,Artillery constructs lock world coordinates rather than tracking your boots. Pulling an enemy onto a Slag Artillerist's locked cell turns its mortar into free damage.
 LORE_FROSTGLASS_DOME_NAME,The Frostglass Conservatory
-LORE_FROSTGLASS_DOME_DESC,"Architectural log of the deepest crystal vault."
+LORE_FROSTGLASS_DOME_DESC,Architectural log of the deepest crystal vault.
 LORE_FROSTGLASS_DOME_BODY,"Grown from living ice-quartz over centuries, the Conservatory reflects arcane pulses across mirror tiles while preserving ancient relics untouched by rust."
 LORE_FROSTGLASS_SLIDES_NAME,Laws of Glacial Momentum
-LORE_FROSTGLASS_SLIDES_DESC,"Kinetic treatise on Sheet Ice corridors."
+LORE_FROSTGLASS_SLIDES_DESC,Kinetic treatise on Sheet Ice corridors.
 LORE_FROSTGLASS_SLIDES_BODY,"Any grounded unit shoved onto Sheet Ice glides effortlessly until striking a wall, pillar, or another combatant, turning a 1-tile nudge into a full-room collision."
 LORE_FROSTGLASS_WARDENS_NAME,The Silent Wardens
-LORE_FROSTGLASS_WARDENS_DESC,"Bestiary dossier on Frostglass Wardens."
-LORE_FROSTGLASS_WARDENS_BODY,"Heavy wardens raise frontal Prism Wards that punish careless head-on strikes. Flank their exposed sides or break their stance with stagger before engaging."
+LORE_FROSTGLASS_WARDENS_DESC,Bestiary dossier on Frostglass Wardens.
+LORE_FROSTGLASS_WARDENS_BODY,Heavy wardens raise frontal Prism Wards that punish careless head-on strikes. Flank their exposed sides or break their stance with stagger before engaging.
 DROP_POOL_MOSSY_GUILDLANDS_NAME,Mossy Guildlands Drop Pool
 DROP_POOL_MOSSY_GUILDLANDS_DESC,"Early-tier staves, pavises, wind cloaks, and pathfinder charms favored in Floors 1-5."
 DROP_POOL_SUNKEN_AQUEDUCTS_NAME,Sunken Aqueducts Drop Pool
@@ -1238,64 +1238,101 @@ DROP_POOL_EMBER_BASALT_RUINS_DESC,"Heavy mauls, incendiary censers, cinder cloak
 DROP_POOL_FROSTGLASS_CONSERVATORY_NAME,Frostglass Conservatory Drop Pool
 DROP_POOL_FROSTGLASS_CONSERVATORY_DESC,"Crystal hookblades, cryo shields, phase capes, and arcane seals favored in Floors 31+."
 DROP_BAND_T1_T2_NAME,Threshold Strata (Tier 1-2)
-DROP_BAND_T1_T2_DESC,"Entry Rift floors yielding foundational tactical gear with clean displacement verbs."
+DROP_BAND_T1_T2_DESC,Entry Rift floors yielding foundational tactical gear with clean displacement verbs.
 DROP_BAND_T3_T4_NAME,Aqueduct Strata (Tier 3-4)
-DROP_BAND_T3_T4_DESC,"Unlocks 1 Rune Socket per item and boosts Uncommon/Rare affix drops."
+DROP_BAND_T3_T4_DESC,Unlocks 1 Rune Socket per item and boosts Uncommon/Rare affix drops.
 DROP_BAND_T5_T6_NAME,Crucible Strata (Tier 5-6)
-DROP_BAND_T5_T6_DESC,"High-synergy Rare drops with early Relic and Mythic chances."
+DROP_BAND_T5_T6_DESC,High-synergy Rare drops with early Relic and Mythic chances.
 DROP_BAND_T7_T8_NAME,Conservatory Strata (Tier 7-8)
-DROP_BAND_T7_T8_DESC,"Unlocks 2 Rune Sockets per item with strong Relic and Mythic weighting."
+DROP_BAND_T7_T8_DESC,Unlocks 2 Rune Sockets per item with strong Relic and Mythic weighting.
 DROP_BAND_T9_T10_NAME,Apex Archive Strata (Tier 9-10)
-DROP_BAND_T9_T10_DESC,"Peak horizontal mastery with Mythic Keystones and Prestige Heat bonus weights."
+DROP_BAND_T9_T10_DESC,Peak horizontal mastery with Mythic Keystones and Prestige Heat bonus weights.
 ARCHIVE_TAB_LORE,Lore Chronicles
 ARCHIVE_TAB_DROPS,Drop Tables
-ARCHIVE_LORE_ROW,"[Ch.{chapter}] {name} ({biome})"
-ARCHIVE_LORE_DETAIL,"{desc}\n\n{lore}\n\nBiome: {biome} | Linked Item: {item} | Linked Foe: {enemy}"
-ARCHIVE_LORE_STATUS,"Archive Chronicle Chapter {chapter} — Permanent Lore Record"
-ARCHIVE_DROP_ROW,"{name} (T{min_t}-T{max_t})"
-ARCHIVE_DROP_BAND_ROW,"[F{fmin}-F{fmax}] {name} (T{tmin}-T{tmax})"
-ARCHIVE_DROP_POOL_DETAIL,"{desc}\nTier Band: T{min_t}-T{max_t} | Tags: {tags}\nFeatured Relics: {relics}\nWeighted Drops:\n{items}"
-ARCHIVE_DROP_BAND_DETAIL,"{desc}\nFloors: {fmin}-{fmax} | Loot Tier: T{tmin}-T{tmax} | Min Rarity: {rarity}\nBiomes: {biomes}"
-ARCHIVE_DROP_STATUS_POOL,"Biome Drop Pool — Weighted by Rift Tier & Equip Slot"
-ARCHIVE_DROP_STATUS_BAND,"Rift Tier Band — Deterministic Loot Scaling"
-BOSS_BRIAR_STAG_NAME,"Briar Stag Warden"
-BOSS_BRIAR_STAG_DESC,"Ancient woodland guardian whose lantern-hung antlers charge across the guildlands."
-INTENT_STAG_ANTLER_STAMPEDE_NAME,"Antler Stampede"
-INTENT_STAG_ANTLER_STAMPEDE_DESC,"Charges in a straight line and shatters pillars on impact."
-INTENT_STAG_LANTERN_CLEAVE_NAME,"Lantern Sweep"
-INTENT_STAG_LANTERN_CLEAVE_DESC,"Sweeps adjacent tiles in a cardinal cross and knocks foes back."
-BOSS_TIDE_AUTOMATON_NAME,"Tide-Gate Automaton"
-BOSS_TIDE_AUTOMATON_DESC,"Bronze hydraulic colossus that electrifies shallow aqueduct waters."
-INTENT_TIDE_ARC_SURGE_NAME,"Conduit Arc Surge"
-INTENT_TIDE_ARC_SURGE_DESC,"Unleashes lightning across a cross zone that chains through water."
-INTENT_TIDE_TRIDENT_THRUST_NAME,"Sluice Trident Thrust"
-INTENT_TIDE_TRIDENT_THRUST_DESC,"Pierces 2 tiles ahead with a pressurized water knockback."
-BOSS_CINDER_COLOSSUS_NAME,"Cinder Foundry Colossus"
-BOSS_CINDER_COLOSSUS_DESC,"Basalt forge titan that ignites oil slicks with molten slag barrages."
-INTENT_CINDER_SLAG_BARRAGE_NAME,"Molten Slag Barrage"
-INTENT_CINDER_SLAG_BARRAGE_DESC,"Lobs fiery slag in a plus-shaped blast zone."
-INTENT_CINDER_FORGE_SLAM_NAME,"Forge Hammer Slam"
-INTENT_CINDER_FORGE_SLAM_DESC,"Crushes an adjacent tile with heavy fire damage and knockback."
-BOSS_CLOCKWORK_WARDEN_NAME,"Clockwork Archive Warden"
-BOSS_CLOCKWORK_WARDEN_DESC,"Frostglass conservatory sentinel wielding an astrolabe lantern-halberd."
-INTENT_WARDEN_ASTROLABE_SWEEP_NAME,"Astrolabe Frost Sweep"
-INTENT_WARDEN_ASTROLABE_SWEEP_DESC,"Freezes and knocks back all cardinal neighbors."
-INTENT_WARDEN_HALBERD_LUNGE_NAME,"Chrono Halberd Lunge"
+ARCHIVE_LORE_ROW,[Ch.{chapter}] {name} ({biome})
+ARCHIVE_LORE_DETAIL,{desc}\n\n{lore}\n\nBiome: {biome} | Linked Item: {item} | Linked Foe: {enemy}
+ARCHIVE_LORE_STATUS,Archive Chronicle Chapter {chapter} — Permanent Lore Record
+ARCHIVE_DROP_ROW,{name} (T{min_t}-T{max_t})
+ARCHIVE_DROP_BAND_ROW,[F{fmin}-F{fmax}] {name} (T{tmin}-T{tmax})
+ARCHIVE_DROP_POOL_DETAIL,{desc}\nTier Band: T{min_t}-T{max_t} | Tags: {tags}\nFeatured Relics: {relics}\nWeighted Drops:\n{items}
+ARCHIVE_DROP_BAND_DETAIL,{desc}\nFloors: {fmin}-{fmax} | Loot Tier: T{tmin}-T{tmax} | Min Rarity: {rarity}\nBiomes: {biomes}
+ARCHIVE_DROP_STATUS_POOL,Biome Drop Pool — Weighted by Rift Tier & Equip Slot
+ARCHIVE_DROP_STATUS_BAND,Rift Tier Band — Deterministic Loot Scaling
+BOSS_BRIAR_STAG_NAME,Briar Stag Warden
+BOSS_BRIAR_STAG_DESC,Ancient woodland guardian whose lantern-hung antlers charge across the guildlands.
+INTENT_STAG_ANTLER_STAMPEDE_NAME,Antler Stampede
+INTENT_STAG_ANTLER_STAMPEDE_DESC,Charges in a straight line and shatters pillars on impact.
+INTENT_STAG_LANTERN_CLEAVE_NAME,Lantern Sweep
+INTENT_STAG_LANTERN_CLEAVE_DESC,Sweeps adjacent tiles in a cardinal cross and knocks foes back.
+BOSS_TIDE_AUTOMATON_NAME,Tide-Gate Automaton
+BOSS_TIDE_AUTOMATON_DESC,Bronze hydraulic colossus that electrifies shallow aqueduct waters.
+INTENT_TIDE_ARC_SURGE_NAME,Conduit Arc Surge
+INTENT_TIDE_ARC_SURGE_DESC,Unleashes lightning across a cross zone that chains through water.
+INTENT_TIDE_TRIDENT_THRUST_NAME,Sluice Trident Thrust
+INTENT_TIDE_TRIDENT_THRUST_DESC,Pierces 2 tiles ahead with a pressurized water knockback.
+BOSS_CINDER_COLOSSUS_NAME,Cinder Foundry Colossus
+BOSS_CINDER_COLOSSUS_DESC,Basalt forge titan that ignites oil slicks with molten slag barrages.
+INTENT_CINDER_SLAG_BARRAGE_NAME,Molten Slag Barrage
+INTENT_CINDER_SLAG_BARRAGE_DESC,Lobs fiery slag in a plus-shaped blast zone.
+INTENT_CINDER_FORGE_SLAM_NAME,Forge Hammer Slam
+INTENT_CINDER_FORGE_SLAM_DESC,Crushes an adjacent tile with heavy fire damage and knockback.
+BOSS_CLOCKWORK_WARDEN_NAME,Clockwork Archive Warden
+BOSS_CLOCKWORK_WARDEN_DESC,Frostglass conservatory sentinel wielding an astrolabe lantern-halberd.
+INTENT_WARDEN_ASTROLABE_SWEEP_NAME,Astrolabe Frost Sweep
+INTENT_WARDEN_ASTROLABE_SWEEP_DESC,Freezes and knocks back all cardinal neighbors.
+INTENT_WARDEN_HALBERD_LUNGE_NAME,Chrono Halberd Lunge
 INTENT_WARDEN_HALBERD_LUNGE_DESC,"Lunges up to 4 tiles in a line, pushing targets into walls."
-COND_DROP_WALL_SLAM_HINT,"Defeat an enemy via wall slam collision."
-COND_DROP_PIT_DROP_HINT,"Knock an enemy into a chasm pit."
-COND_DROP_CHAIN_REACTION_HINT,"Defeat an enemy with an elemental chain reaction."
-HUB_QUICKBAR_HINT,"GUILD HUB: [B] Bestiary & Drops | [G] Overworld Expedition | [R] Archive Rift"
-BESTIARY_TITLE,"Guild Archive Bestiary"
-OVERWORLD_CHEST_PROMPT,"[Enter] Open Relic Chest"
-OVERWORLD_SHRINE_PROMPT,"[Enter] Activate Relic Shrine"
-OVERWORLD_PORTAL_PROMPT,"[Enter] Enter Archive Rift Portal"
-OVERWORLD_GUARDIAN_PROMPT,"[Enter] Challenge Wandering Guardian"
-RIFT_BRANCH_PROMPT,"Branch: [1] Standard | [2] Treasure Vault (+35g) | [3] Elite Bounty (+12 Shards)"
-BOSS_HOLLOW_ARCHIVIST_NAME,"The Hollow Archivist"
+COND_DROP_WALL_SLAM_HINT,Defeat an enemy via wall slam collision.
+COND_DROP_PIT_DROP_HINT,Knock an enemy into a chasm pit.
+COND_DROP_CHAIN_REACTION_HINT,Defeat an enemy with an elemental chain reaction.
+HUB_QUICKBAR_HINT,GUILD HUB: [B] Bestiary & Drops | [G] Overworld Expedition | [R] Archive Rift
+BESTIARY_TITLE,Guild Archive Bestiary
+OVERWORLD_CHEST_PROMPT,[Enter] Open Relic Chest
+OVERWORLD_SHRINE_PROMPT,[Enter] Activate Relic Shrine
+OVERWORLD_PORTAL_PROMPT,[Enter] Enter Archive Rift Portal
+OVERWORLD_GUARDIAN_PROMPT,[Enter] Challenge Wandering Guardian
+RIFT_BRANCH_PROMPT,Branch: [1] Standard | [2] Treasure Vault (+35g) | [3] Elite Bounty (+12 Shards)
+BOSS_HOLLOW_ARCHIVIST_NAME,The Hollow Archivist
 BOSS_HOLLOW_ARCHIVIST_DESC,"Secret endgame guardian of forgotten Guild chronicles, orbiting with arcane astrolabes."
-INTENT_HOLLOW_ASTROLABE_NAME,"Astrolabe Resonance Ring"
-INTENT_HOLLOW_ASTROLABE_DESC,"Unleashes an expanding ring of arcane force that pushes foes back."
-INTENT_HOLLOW_TOME_BEAM_NAME,"Chronicle Beam"
-INTENT_HOLLOW_TOME_BEAM_DESC,"Fires a piercing lightning beam across 4 tiles."
-V3_HUB_HINT,"HUB: [C] Craft | [U] Bundles | [M] Farm | [F] Fish | [T] NPCs | [N] Bestiary | [G] World | [R] Rift"
+INTENT_HOLLOW_ASTROLABE_NAME,Astrolabe Resonance Ring
+INTENT_HOLLOW_ASTROLABE_DESC,Unleashes an expanding ring of arcane force that pushes foes back.
+INTENT_HOLLOW_TOME_BEAM_NAME,Chronicle Beam
+INTENT_HOLLOW_TOME_BEAM_DESC,Fires a piercing lightning beam across 4 tiles.
+V3_HUB_HINT,HUB: [C] Craft | [U] Bundles | [M] Farm | [F] Fish | [T] NPCs | [N] Bestiary | [G] World | [R] Rift
+PAUSE_BTN_GUIDE,Adventurer's Guide & Tutorials [F1]
+COSMETIC_HAT_STARLIT_HOOD_NAME,Starlit Archivist Hood
+COSMETIC_HAT_STARLIT_HOOD_DESC,A pointed indigo hood stitched with celestial archive stars.
+COSMETIC_HAT_BRAMBLE_CROWN_NAME,Bramble Stag Crown
+COSMETIC_HAT_BRAMBLE_CROWN_DESC,Twin woodland antlers crowned with an emerald archive gem.
+COSMETIC_CLOAK_FIRST_KEEPER_NAME,First Keeper's Mantle
+COSMETIC_CLOAK_FIRST_KEEPER_DESC,Ceremonial sweeping cloak of the Guild's founding archivist.
+COSMETIC_WEAPON_ASTRAL_STAFF_NAME,Astral Lantern Staff
+COSMETIC_WEAPON_ASTRAL_STAFF_DESC,A crescent brass lantern staff glowing with condensed starlight.
+COSMETIC_FRAME_ASTRAL_LANTERN_NAME,Astral Lantern Frame
+COSMETIC_FRAME_ASTRAL_LANTERN_DESC,Starlit gilded title border worn by Rift navigators.
+COSMETIC_FRAME_EMBER_BASALT_NAME,Ember Basalt Frame
+COSMETIC_FRAME_EMBER_BASALT_DESC,Molten forge-iron title border tempered in the Basalt Caldera.
+DYE_ASTRAL_LANTERN,Astral Lantern
+DYE_ASTRAL_LANTERN_DESC,"Deep cobalt robes, warm gold trim, and luminous cyan starlight."
+DYE_EMBER_BASALT,Ember Basalt
+DYE_EMBER_BASALT_DESC,Forged basalt slate with burnished bronze and ember glow.
+DYE_AURORA_FROST,Aurora Frost
+DYE_AURORA_FROST_DESC,Glacial teal accented with shimmering northern violet light.
+DYE_BRAMBLE_HEART,Bramble Heart
+DYE_BRAMBLE_HEART_DESC,"Mossy guild green, warm oak trim, and wild briar crimson."
+ITEM_ASTRAL_LANTERN_STAFF_NAME,Astral Lantern Staff
+ITEM_ASTRAL_LANTERN_STAFF_DESC,Channels arcane light to swap places across tactical hazards.
+ITEM_FROSTGLASS_HALBERD_NAME,Frostglass Halberd
+ITEM_FROSTGLASS_HALBERD_DESC,Long-reach crystalline polearm that pushes foes onto frozen ice.
+ITEM_EMBERFORGE_HAMMER_NAME,Emberforge Hammer
+ITEM_EMBERFORGE_HAMMER_DESC,Heavy volcanic maul built for devastating wall-slam impacts.
+ITEM_TIDECALLER_SPEAR_NAME,Tidecaller Spear
+ITEM_TIDECALLER_SPEAR_DESC,Conductive bronze spear that reels enemies into electrified water.
+ITEM_FIRST_KEEPER_MANTLE_NAME,First Keeper's Mantle
+ITEM_FIRST_KEEPER_MANTLE_DESC,Woven archive cloak granting clean tactical position swaps.
+ITEM_AQUEDUCT_MIST_CLOAK_NAME,Aqueduct Mist Cloak
+ITEM_AQUEDUCT_MIST_CLOAK_DESC,Light mist-spun cape ideal for vaulting over frontline blockers.
+ITEM_SUNFORGED_SIGNET_NAME,Sunforged Signet
+ITEM_SUNFORGED_SIGNET_DESC,Blazing guild ring that ignites foes on short-range pushes.
+ITEM_CHRONO_COMPASS_NAME,Chrono-Brass Compass
+ITEM_CHRONO_COMPASS_DESC,Precision offhand astrolabe that tethers and pulls distant foes.

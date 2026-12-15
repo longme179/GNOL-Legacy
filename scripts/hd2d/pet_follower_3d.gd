@@ -25,6 +25,7 @@ var _sprite: Sprite3D = null
 var _material: ShaderMaterial = null
 var _hop_tween: Tween = null
 var _cached_registry: ResourceRegistry = null
+var _pet_supports_dye: bool = true
 
 
 func _ready() -> void:
@@ -74,7 +75,8 @@ func apply_pet(new_pet_id: String, registry: ResourceRegistry = null) -> void:
 			_sprite.vframes = 1
 		if _material != null:
 			_material.set_shader_parameter("albedo_texture", tex)
-			_material.set_shader_parameter("enable_dye", bool(cdef.get("supports_dye", true)))
+			_pet_supports_dye = bool(cdef.get("supports_dye", true))
+			_material.set_shader_parameter("enable_dye", _pet_supports_dye)
 	_sync_frame(0)
 	_sync_visibility()
 
@@ -97,7 +99,7 @@ func apply_palette_by_id(palette_id: StringName, registry: ResourceRegistry = nu
 
 func apply_palette_dict(palette: Dictionary) -> void:
 	_ensure_sprite()
-	ResourceRegistryCosmetics.apply_palette_uniforms(_material, true, palette)
+	ResourceRegistryCosmetics.apply_palette_uniforms(_material, _pet_supports_dye, palette)
 
 
 func sync_mode(mode_value: int) -> void:
@@ -184,7 +186,7 @@ func _get_registry(explicit: ResourceRegistry) -> ResourceRegistry:
 
 
 func _on_actor_moved(actor_id: StringName, from_cell: Vector2i, to_cell: Vector2i, new_facing: Vector2i) -> void:
-	if actor_id != PLAYER_ACTOR_ID:
+	if not is_inside_tree() or actor_id != PLAYER_ACTOR_ID:
 		return
 	_sync_visibility()
 	owner_cell = to_cell
@@ -201,12 +203,21 @@ func _on_actor_moved(actor_id: StringName, from_cell: Vector2i, to_cell: Vector2
 		_move_to_trail_cell(false)
 
 
-func _on_game_mode_changed(new_mode: int) -> void: sync_mode(new_mode)
-func _on_dye_palette_changed(_palette_index: int, palette_id: StringName) -> void: apply_palette_by_id(palette_id)
+func _on_game_mode_changed(new_mode: int) -> void:
+	if is_inside_tree(): sync_mode(new_mode)
+func _on_dye_palette_changed(_palette_index: int, palette_id: StringName) -> void:
+	if is_inside_tree(): apply_palette_by_id(palette_id, _get_registry(null))
+func _exit_tree() -> void:
+	var bus: Node = get_node_or_null("/root/EventBus")
+	if bus == null: return
+	for sig_cb: Array in [[&"actor_moved", _on_actor_moved], [&"game_mode_changed", _on_game_mode_changed], [&"dye_palette_changed", _on_dye_palette_changed], [&"transmog_changed", _on_transmog_changed]]:
+		if bus.is_connected(sig_cb[0], sig_cb[1]): bus.disconnect(sig_cb[0], sig_cb[1])
+
 func _on_transmog_changed(showcase: Dictionary) -> void:
+	if not is_inside_tree(): return
 	var eq: Variant = showcase.get("equipped_cosmetics", {})
-	if eq is Dictionary and (eq as Dictionary).has("pet"):
-		apply_pet(str((eq as Dictionary).get("pet", "")), _cached_registry)
+	if eq is Dictionary:
+		apply_pet(str((eq as Dictionary).get("pet", "")), _get_registry(null))
 	var sd: Variant = showcase.get("slot_dyes", {})
 	var gdye: String = str(showcase.get("active_dye_palette_id", "dye_guild_classic"))
 	var pdye: String = str((sd as Dictionary).get("pet", gdye)) if sd is Dictionary else gdye

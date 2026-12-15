@@ -27,7 +27,7 @@ func setup(registry: ResourceRegistry) -> void:
 
 
 func _ready() -> void:
-	layer = 25
+	layer = 25; process_mode = Node.PROCESS_MODE_ALWAYS; add_to_group("gnol_modals")
 	_build_ui()
 	if _registry == null:
 		_registry = ResourceRegistry.new()

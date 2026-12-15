@@ -44,9 +44,9 @@ static func humanize_id(raw: String) -> String:
 static func format_save_label(turn_num: int, raw_time: String) -> String:
 	var clean_t: String = raw_time.strip_edges()
 	if clean_t.contains("T") and clean_t.length() >= 16:
-		return "Turn %d · %s" % [turn_num, clean_t.substr(11, 5)]
+		return "Saved · %s" % clean_t.substr(11, 5)
 	if turn_num > 0:
-		return "Saved · Turn %d" % turn_num
+		return "Saved · T%d" % turn_num
 	return "Auto-Save Ready"
 
 

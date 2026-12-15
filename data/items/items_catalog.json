@@ -24,7 +24,10 @@
         "tile_effect": "NONE"
       },
       "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
-      "tags": ["displacement_push", "element_wind"]
+      "tags": [
+        "displacement_push",
+        "element_wind"
+      ]
     },
     {
       "id": "item_ashwood_gale_staff",
@@ -49,7 +52,10 @@
         "tile_effect": "CLEAR_GAS"
       },
       "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
-      "tags": ["displacement_push", "element_wind"]
+      "tags": [
+        "displacement_push",
+        "element_wind"
+      ]
     },
     {
       "id": "item_ember_pyre_staff",
@@ -74,7 +80,10 @@
         "tile_effect": "IGNITE_EMBER"
       },
       "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
-      "tags": ["element_fire", "displacement_push"]
+      "tags": [
+        "element_fire",
+        "displacement_push"
+      ]
     },
     {
       "id": "item_glacier_ward_staff",
@@ -99,7 +108,9 @@
         "tile_effect": "FREEZE_SHEET_ICE"
       },
       "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
-      "tags": ["element_frost"]
+      "tags": [
+        "element_frost"
+      ]
     },
     {
       "id": "item_storm_conduit_rod",
@@ -124,7 +135,9 @@
         "tile_effect": "CONDUCT_SHALLOW_WATER"
       },
       "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
-      "tags": ["element_lightning"]
+      "tags": [
+        "element_lightning"
+      ]
     },
     {
       "id": "item_copper_arc_rod",
@@ -149,7 +162,9 @@
         "tile_effect": "CONDUCT_SHALLOW_WATER"
       },
       "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
-      "tags": ["element_lightning"]
+      "tags": [
+        "element_lightning"
+      ]
     },
     {
       "id": "item_astral_prism_rod",
@@ -174,7 +189,9 @@
         "tile_effect": "OVERCHARGE_RUNE"
       },
       "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
-      "tags": ["element_arcane"]
+      "tags": [
+        "element_arcane"
+      ]
     },
     {
       "id": "item_chronicle_hookblade",
@@ -199,7 +216,10 @@
         "tile_effect": "PHASE_TETHER"
       },
       "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
-      "tags": ["displacement_pull", "displacement_swap"]
+      "tags": [
+        "displacement_pull",
+        "displacement_swap"
+      ]
     },
     {
       "id": "item_iron_tether_hook",
@@ -224,7 +244,9 @@
         "tile_effect": "NONE"
       },
       "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
-      "tags": ["displacement_pull"]
+      "tags": [
+        "displacement_pull"
+      ]
     },
     {
       "id": "item_phase_reaver_hook",
@@ -249,7 +271,9 @@
         "tile_effect": "NONE"
       },
       "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
-      "tags": ["displacement_swap"]
+      "tags": [
+        "displacement_swap"
+      ]
     },
     {
       "id": "item_quarry_maul",
@@ -274,7 +298,10 @@
         "tile_effect": "SHATTER_PILLAR"
       },
       "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
-      "tags": ["displacement_push", "slam_synergy"]
+      "tags": [
+        "displacement_push",
+        "slam_synergy"
+      ]
     },
     {
       "id": "item_pillar_breaker_hammer",
@@ -299,7 +326,10 @@
         "tile_effect": "TOPPLE_PILLAR"
       },
       "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
-      "tags": ["displacement_lateral", "slam_synergy"]
+      "tags": [
+        "displacement_lateral",
+        "slam_synergy"
+      ]
     },
     {
       "id": "item_guild_buckler",
@@ -324,7 +354,9 @@
         "tile_effect": "NONE"
       },
       "cosmetic_visual_id": "cosmetic_armor_guild",
-      "tags": ["displacement_push"]
+      "tags": [
+        "displacement_push"
+      ]
     },
     {
       "id": "item_bulwark_aegis",
@@ -349,7 +381,10 @@
         "tile_effect": "FRONT_GUARD"
       },
       "cosmetic_visual_id": "cosmetic_armor_guild",
-      "tags": ["displacement_push", "slam_synergy"]
+      "tags": [
+        "displacement_push",
+        "slam_synergy"
+      ]
     },
     {
       "id": "item_mirror_slate_shield",
@@ -374,7 +409,10 @@
         "tile_effect": "ARCANE_REFLECT"
       },
       "cosmetic_visual_id": "cosmetic_armor_guild",
-      "tags": ["element_arcane", "displacement_rebound"]
+      "tags": [
+        "element_arcane",
+        "displacement_rebound"
+      ]
     },
     {
       "id": "item_brass_archive_lantern",
@@ -399,7 +437,9 @@
         "tile_effect": "ILLUMINATE_CELL"
       },
       "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
-      "tags": ["element_fire"]
+      "tags": [
+        "element_fire"
+      ]
     },
     {
       "id": "item_voltaic_beacon",
@@ -424,7 +464,9 @@
         "tile_effect": "CONDUCT_SHALLOW_WATER"
       },
       "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
-      "tags": ["element_lightning"]
+      "tags": [
+        "element_lightning"
+      ]
     },
     {
       "id": "item_hearthfire_censer",
@@ -449,7 +491,9 @@
         "tile_effect": "IGNITE_EMBER"
       },
       "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
-      "tags": ["element_fire"]
+      "tags": [
+        "element_fire"
+      ]
     },
     {
       "id": "item_traveler_mantle",
@@ -474,7 +518,9 @@
         "tile_effect": "NONE"
       },
       "cosmetic_visual_id": "cosmetic_cloak_traveler",
-      "tags": ["mobility_dash"]
+      "tags": [
+        "mobility_dash"
+      ]
     },
     {
       "id": "item_zephyr_wing_cloak",
@@ -499,7 +545,10 @@
         "tile_effect": "GUST_TRAIL"
       },
       "cosmetic_visual_id": "cosmetic_cloak_traveler",
-      "tags": ["element_wind", "mobility_dash"]
+      "tags": [
+        "element_wind",
+        "mobility_dash"
+      ]
     },
     {
       "id": "item_rime_spun_shawl",
@@ -524,7 +573,10 @@
         "tile_effect": "FREEZE_SHEET_ICE"
       },
       "cosmetic_visual_id": "cosmetic_cloak_traveler",
-      "tags": ["element_frost", "surface_ice"]
+      "tags": [
+        "element_frost",
+        "surface_ice"
+      ]
     },
     {
       "id": "item_oilskin_drape",
@@ -549,7 +601,9 @@
         "tile_effect": "COAT_OIL"
       },
       "cosmetic_visual_id": "cosmetic_cloak_traveler",
-      "tags": ["surface_oil"]
+      "tags": [
+        "surface_oil"
+      ]
     },
     {
       "id": "item_phase_veil_cape",
@@ -574,7 +628,10 @@
         "tile_effect": "PHASE_TETHER"
       },
       "cosmetic_visual_id": "cosmetic_cloak_traveler",
-      "tags": ["mobility_phase", "element_arcane"]
+      "tags": [
+        "mobility_phase",
+        "element_arcane"
+      ]
     },
     {
       "id": "item_surveyor_compass",
@@ -599,7 +656,9 @@
         "tile_effect": "NONE"
       },
       "cosmetic_visual_id": "cosmetic_hat_beret",
-      "tags": ["los_clear"]
+      "tags": [
+        "los_clear"
+      ]
     },
     {
       "id": "item_kinetic_pendulum",
@@ -624,7 +683,9 @@
         "tile_effect": "NONE"
       },
       "cosmetic_visual_id": "cosmetic_hat_beret",
-      "tags": ["momentum_chain"]
+      "tags": [
+        "momentum_chain"
+      ]
     },
     {
       "id": "item_copper_ground_charm",
@@ -649,7 +710,10 @@
         "tile_effect": "SEED_SHALLOW_WATER"
       },
       "cosmetic_visual_id": "cosmetic_hat_beret",
-      "tags": ["element_lightning", "conduit"]
+      "tags": [
+        "element_lightning",
+        "conduit"
+      ]
     },
     {
       "id": "item_obsidian_spark_seal",
@@ -674,7 +738,9 @@
         "tile_effect": "IGNITE_EMBER"
       },
       "cosmetic_visual_id": "cosmetic_hat_beret",
-      "tags": ["element_fire"]
+      "tags": [
+        "element_fire"
+      ]
     },
     {
       "id": "item_archivist_signet",
@@ -699,7 +765,10 @@
         "tile_effect": "CHARGE_RUNE"
       },
       "cosmetic_visual_id": "cosmetic_hat_beret",
-      "tags": ["element_arcane", "rune_synergy"]
+      "tags": [
+        "element_arcane",
+        "rune_synergy"
+      ]
     },
     {
       "id": "item_briar_thorn_rod",
@@ -724,7 +793,10 @@
         "tile_effect": "NONE"
       },
       "cosmetic_visual_id": "cosmetic_weapon_gust_wand",
-      "tags": ["displacement_pull", "element_wind"]
+      "tags": [
+        "displacement_pull",
+        "element_wind"
+      ]
     },
     {
       "id": "item_basalt_cleaver_maul",
@@ -749,7 +821,10 @@
         "tile_effect": "IGNITE_EMBER"
       },
       "cosmetic_visual_id": "cosmetic_weapon_quarry_maul",
-      "tags": ["displacement_push", "element_fire"]
+      "tags": [
+        "displacement_push",
+        "element_fire"
+      ]
     },
     {
       "id": "item_frostglass_lance_hook",
@@ -774,7 +849,10 @@
         "tile_effect": "FREEZE_SHEET_ICE"
       },
       "cosmetic_visual_id": "cosmetic_weapon_chronicle_hook",
-      "tags": ["displacement_pull", "element_frost"]
+      "tags": [
+        "displacement_pull",
+        "element_frost"
+      ]
     },
     {
       "id": "item_mossweave_pavise",
@@ -799,7 +877,9 @@
         "tile_effect": "FRONT_GUARD"
       },
       "cosmetic_visual_id": "cosmetic_armor_guild",
-      "tags": ["displacement_push"]
+      "tags": [
+        "displacement_push"
+      ]
     },
     {
       "id": "item_tidewall_lantern",
@@ -824,7 +904,10 @@
         "tile_effect": "SEED_SHALLOW_WATER"
       },
       "cosmetic_visual_id": "cosmetic_armor_aqueduct_coat",
-      "tags": ["displacement_push", "element_lightning"]
+      "tags": [
+        "displacement_push",
+        "element_lightning"
+      ]
     },
     {
       "id": "item_cryo_aegis_plate",
@@ -849,7 +932,10 @@
         "tile_effect": "FREEZE_SHEET_ICE"
       },
       "cosmetic_visual_id": "cosmetic_armor_frostglass_mail",
-      "tags": ["element_frost", "slam_synergy"]
+      "tags": [
+        "element_frost",
+        "slam_synergy"
+      ]
     },
     {
       "id": "item_canopy_glider_cape",
@@ -874,7 +960,10 @@
         "tile_effect": "NONE"
       },
       "cosmetic_visual_id": "cosmetic_cloak_traveler",
-      "tags": ["mobility_dash", "element_wind"]
+      "tags": [
+        "mobility_dash",
+        "element_wind"
+      ]
     },
     {
       "id": "item_aqueduct_mist_shroud",
@@ -899,7 +988,10 @@
         "tile_effect": "SEED_SHALLOW_WATER"
       },
       "cosmetic_visual_id": "cosmetic_cloak_wisp_wings",
-      "tags": ["mobility_dash", "surface_wet"]
+      "tags": [
+        "mobility_dash",
+        "surface_wet"
+      ]
     },
     {
       "id": "item_cinderforge_mantle",
@@ -924,7 +1016,10 @@
         "tile_effect": "IGNITE_EMBER"
       },
       "cosmetic_visual_id": "cosmetic_cloak_ember_shawl",
-      "tags": ["mobility_dash", "element_fire"]
+      "tags": [
+        "mobility_dash",
+        "element_fire"
+      ]
     },
     {
       "id": "item_mossbound_astrolabe",
@@ -949,7 +1044,10 @@
         "tile_effect": "CLEAR_GAS"
       },
       "cosmetic_visual_id": "cosmetic_hat_laurel_circlet",
-      "tags": ["los_clear", "element_wind"]
+      "tags": [
+        "los_clear",
+        "element_wind"
+      ]
     },
     {
       "id": "item_prism_refraction_charm",
@@ -974,7 +1072,10 @@
         "tile_effect": "CHARGE_RUNE"
       },
       "cosmetic_visual_id": "cosmetic_hat_brass_goggles",
-      "tags": ["element_arcane", "rune_synergy"]
+      "tags": [
+        "element_arcane",
+        "rune_synergy"
+      ]
     },
     {
       "id": "item_glacial_focus_seal",
@@ -999,7 +1100,233 @@
         "tile_effect": "FREEZE_SHEET_ICE"
       },
       "cosmetic_visual_id": "cosmetic_hat_archivist_crown",
-      "tags": ["element_frost"]
+      "tags": [
+        "element_frost"
+      ]
+    },
+    {
+      "id": "item_astral_lantern_staff",
+      "base_id": "astral_staff",
+      "name_key": "ITEM_ASTRAL_LANTERN_STAFF_NAME",
+      "desc_key": "ITEM_ASTRAL_LANTERN_STAFF_DESC",
+      "equip_slot": "weapon",
+      "category": "STAFF",
+      "min_tier": 2,
+      "max_tier": 10,
+      "base_damage": 2,
+      "element": "ARCANE",
+      "range_min": 1,
+      "range_max": 4,
+      "cooldown_turns": 1,
+      "tactical_action": {
+        "verb": "SWAP",
+        "target_shape": "LINE_OF_SIGHT",
+        "displacement_distance": 0,
+        "wall_slam_bonus_damage": 0,
+        "stagger_on_wall_slam": false,
+        "tile_effect": "NONE"
+      },
+      "cosmetic_visual_id": "cosmetic_weapon_astral_staff",
+      "tags": [
+        "displacement_swap",
+        "element_arcane"
+      ]
+    },
+    {
+      "id": "item_frostglass_halberd",
+      "base_id": "frost_halberd",
+      "name_key": "ITEM_FROSTGLASS_HALBERD_NAME",
+      "desc_key": "ITEM_FROSTGLASS_HALBERD_DESC",
+      "equip_slot": "weapon",
+      "category": "POLEARM",
+      "min_tier": 2,
+      "max_tier": 10,
+      "base_damage": 2,
+      "element": "ICE",
+      "range_min": 1,
+      "range_max": 2,
+      "cooldown_turns": 1,
+      "tactical_action": {
+        "verb": "PUSH",
+        "target_shape": "CARDINAL_CELL",
+        "displacement_distance": 2,
+        "wall_slam_bonus_damage": 1,
+        "stagger_on_wall_slam": true,
+        "tile_effect": "ICE_LINE"
+      },
+      "cosmetic_visual_id": "cosmetic_weapon_astral_staff",
+      "tags": [
+        "displacement_push",
+        "element_ice"
+      ]
+    },
+    {
+      "id": "item_emberforge_hammer",
+      "base_id": "ember_hammer",
+      "name_key": "ITEM_EMBERFORGE_HAMMER_NAME",
+      "desc_key": "ITEM_EMBERFORGE_HAMMER_DESC",
+      "equip_slot": "weapon",
+      "category": "HAMMER",
+      "min_tier": 3,
+      "max_tier": 10,
+      "base_damage": 3,
+      "element": "FIRE",
+      "range_min": 1,
+      "range_max": 1,
+      "cooldown_turns": 1,
+      "tactical_action": {
+        "verb": "PUSH",
+        "target_shape": "CARDINAL_CELL",
+        "displacement_distance": 2,
+        "wall_slam_bonus_damage": 2,
+        "stagger_on_wall_slam": true,
+        "tile_effect": "IGNITE"
+      },
+      "cosmetic_visual_id": "cosmetic_weapon_relic_staff",
+      "tags": [
+        "displacement_push",
+        "element_fire"
+      ]
+    },
+    {
+      "id": "item_tidecaller_spear",
+      "base_id": "tide_spear",
+      "name_key": "ITEM_TIDECALLER_SPEAR_NAME",
+      "desc_key": "ITEM_TIDECALLER_SPEAR_DESC",
+      "equip_slot": "weapon",
+      "category": "SPEAR",
+      "min_tier": 2,
+      "max_tier": 10,
+      "base_damage": 2,
+      "element": "LIGHTNING",
+      "range_min": 1,
+      "range_max": 3,
+      "cooldown_turns": 1,
+      "tactical_action": {
+        "verb": "PULL",
+        "target_shape": "CARDINAL_LINE",
+        "displacement_distance": 2,
+        "wall_slam_bonus_damage": 1,
+        "stagger_on_wall_slam": false,
+        "tile_effect": "WATER_CHAIN"
+      },
+      "cosmetic_visual_id": "cosmetic_weapon_astral_staff",
+      "tags": [
+        "displacement_pull",
+        "element_lightning"
+      ]
+    },
+    {
+      "id": "item_first_keeper_mantle",
+      "base_id": "keeper_mantle",
+      "name_key": "ITEM_FIRST_KEEPER_MANTLE_NAME",
+      "desc_key": "ITEM_FIRST_KEEPER_MANTLE_DESC",
+      "equip_slot": "cloak",
+      "category": "CLOAK",
+      "min_tier": 3,
+      "max_tier": 10,
+      "base_damage": 0,
+      "element": "ARCANE",
+      "range_min": 1,
+      "range_max": 3,
+      "cooldown_turns": 2,
+      "tactical_action": {
+        "verb": "SWAP",
+        "target_shape": "LINE_OF_SIGHT",
+        "displacement_distance": 0,
+        "wall_slam_bonus_damage": 0,
+        "stagger_on_wall_slam": false,
+        "tile_effect": "NONE"
+      },
+      "cosmetic_visual_id": "cosmetic_cloak_first_keeper",
+      "tags": [
+        "mobility_dash",
+        "element_arcane"
+      ]
+    },
+    {
+      "id": "item_aqueduct_mist_cloak",
+      "base_id": "mist_cloak",
+      "name_key": "ITEM_AQUEDUCT_MIST_CLOAK_NAME",
+      "desc_key": "ITEM_AQUEDUCT_MIST_CLOAK_DESC",
+      "equip_slot": "cloak",
+      "category": "CLOAK",
+      "min_tier": 1,
+      "max_tier": 10,
+      "base_damage": 0,
+      "element": "WATER",
+      "range_min": 1,
+      "range_max": 2,
+      "cooldown_turns": 1,
+      "tactical_action": {
+        "verb": "VAULT",
+        "target_shape": "CARDINAL_CELL",
+        "displacement_distance": 2,
+        "wall_slam_bonus_damage": 0,
+        "stagger_on_wall_slam": false,
+        "tile_effect": "NONE"
+      },
+      "cosmetic_visual_id": "cosmetic_cloak_first_keeper",
+      "tags": [
+        "mobility_dash",
+        "element_water"
+      ]
+    },
+    {
+      "id": "item_sunforged_signet",
+      "base_id": "sun_signet",
+      "name_key": "ITEM_SUNFORGED_SIGNET_NAME",
+      "desc_key": "ITEM_SUNFORGED_SIGNET_DESC",
+      "equip_slot": "trinket",
+      "category": "TRINKET",
+      "min_tier": 2,
+      "max_tier": 10,
+      "base_damage": 1,
+      "element": "FIRE",
+      "range_min": 1,
+      "range_max": 2,
+      "cooldown_turns": 1,
+      "tactical_action": {
+        "verb": "PUSH",
+        "target_shape": "CARDINAL_CELL",
+        "displacement_distance": 1,
+        "wall_slam_bonus_damage": 1,
+        "stagger_on_wall_slam": true,
+        "tile_effect": "IGNITE"
+      },
+      "cosmetic_visual_id": "cosmetic_hat_starlit_hood",
+      "tags": [
+        "displacement_push",
+        "element_fire"
+      ]
+    },
+    {
+      "id": "item_chrono_compass",
+      "base_id": "chrono_compass",
+      "name_key": "ITEM_CHRONO_COMPASS_NAME",
+      "desc_key": "ITEM_CHRONO_COMPASS_DESC",
+      "equip_slot": "offhand",
+      "category": "LANTERN",
+      "min_tier": 2,
+      "max_tier": 10,
+      "base_damage": 1,
+      "element": "LIGHTNING",
+      "range_min": 1,
+      "range_max": 4,
+      "cooldown_turns": 2,
+      "tactical_action": {
+        "verb": "PULL",
+        "target_shape": "CARDINAL_LINE",
+        "displacement_distance": 2,
+        "wall_slam_bonus_damage": 1,
+        "stagger_on_wall_slam": false,
+        "tile_effect": "NONE"
+      },
+      "cosmetic_visual_id": "cosmetic_hat_bramble_crown",
+      "tags": [
+        "displacement_pull",
+        "element_lightning"
+      ]
     }
   ]
 }

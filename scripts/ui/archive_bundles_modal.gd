@@ -16,6 +16,8 @@ var is_open: bool = false
 
 func _ready() -> void:
 	layer = 26
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group("gnol_modals")
 	_bundles = ArchiveBundleSystem.get_bundles()
 	_build_ui()
 

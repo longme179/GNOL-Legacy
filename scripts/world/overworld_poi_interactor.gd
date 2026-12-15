@@ -108,16 +108,15 @@ func interact_nearby(ctx: Node, player_cell: Vector2i, gs: Node, _registry: Reso
 		var tm: Node = ArenaSessionBridge.al(ctx, "TurnManager")
 		var sm: Node = ArenaSessionBridge.al(ctx, "SaveManager")
 		ArenaSessionBridge.reset_combat_session(gs, tm, sm)
+		ArenaSessionBridge.reset_scene_input_state(ctx)
 		if gs != null:
 			gs.set("current_turn", 0)
 			gs.set("rift_floor", 1)
 			gs.set("move_used_this_turn", false)
-			var modals: Variant = gs.get("open_modals")
-			if modals is Array: (modals as Array).clear()
 		if banner != null:
 			banner.show_loot_drop("Archive Rift Portal", "Descending into Tactical Rift Floor 1...", &"EPIC", ["[PORTAL]"])
 		if ctx != null and ctx.is_inside_tree() and DisplayServer.get_name() != "headless":
-			ctx.get_tree().change_scene_to_file(RIFT_SCENE_PATH)
+			ctx.get_tree().call_deferred("change_scene_to_file", RIFT_SCENE_PATH)
 		return {"handled": true, "kind": kind, "message": "Entered Archive Rift Portal!"}
 
 	if kind == &"RELIC_CHEST":

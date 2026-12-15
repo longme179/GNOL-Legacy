@@ -17,7 +17,8 @@ func refresh(pipe: CombatTurnPipeline, aim_skill: StringName, aim_cell: Vector2i
 	if pipe == null:
 		return
 	var player: CombatActorState = pipe.get_player()
-	(_ui["lbl_wave"] as Label).text = _t(&"WAVE_COUNTER", {"wave": pipe.wave_index, "total": ArenaWaveBuilder.MAX_WAVES})
+	var is_rift: bool = (get_parent() != null and get_parent().name.contains("Rift")) or pipe.wave_index > ArenaWaveBuilder.MAX_WAVES
+	(_ui["lbl_wave"] as Label).text = "Floor %d" % pipe.wave_index if is_rift else _t(&"WAVE_COUNTER", {"wave": pipe.wave_index, "total": ArenaWaveBuilder.MAX_WAVES})
 	var tm: Node = get_node_or_null("/root/TurnManager")
 	var is_move_used: bool = bool(tm.get("move_used_this_turn")) if tm != null else move_used
 	var lbl_move: Label = _ui["lbl_move"] as Label

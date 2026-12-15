@@ -6,10 +6,13 @@ const TABS: Array[String] = ["ANVIL", "CAULDRON", "WORKBENCH", "LOADOUT"]
 
 var _backdrop: ColorRect = null
 var _panel: PanelContainer = null
+var _ico_head: TextureRect = null
 var _lbl_head: Label = null
 var _list_box: VBoxContainer = null
+var _ico_detail: TextureRect = null
 var _lbl_detail: Label = null
 var _lbl_status: Label = null
+var _tex_cache: Dictionary = {}
 var _catalog: Dictionary = {}
 var _tab_idx: int = 0
 var _sel_idx: int = 0
@@ -19,6 +22,8 @@ var is_open: bool = false
 
 func _ready() -> void:
 	layer = 26
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group("gnol_modals")
 	_catalog = CraftingSystem.load_catalog()
 	_build_ui()
 
@@ -59,12 +64,16 @@ func _input(event: InputEvent) -> void:
 		close_modal(); get_viewport().set_input_as_handled(); return
 	if kev.keycode == KEY_TAB:
 		_tab_idx = (_tab_idx + 1) % TABS.size(); _sel_idx = 0; _refresh(""); get_viewport().set_input_as_handled(); return
-	if kev.keycode == KEY_UP or kev.keycode == KEY_W:
+	if kev.keycode == KEY_UP or kev.keycode == KEY_W or kev.keycode == KEY_K:
 		if not _rows.is_empty(): _sel_idx = posmod(_sel_idx - 1, _rows.size())
 		_refresh(""); get_viewport().set_input_as_handled(); return
-	if kev.keycode == KEY_DOWN or kev.keycode == KEY_S:
+	if kev.keycode == KEY_DOWN or kev.keycode == KEY_S or kev.keycode == KEY_J:
 		if not _rows.is_empty(): _sel_idx = posmod(_sel_idx + 1, _rows.size())
 		_refresh(""); get_viewport().set_input_as_handled(); return
+	if kev.keycode == KEY_LEFT or kev.keycode == KEY_A or kev.keycode == KEY_H:
+		_tab_idx = posmod(_tab_idx - 1, TABS.size()); _sel_idx = 0; _refresh(""); get_viewport().set_input_as_handled(); return
+	if kev.keycode == KEY_RIGHT or kev.keycode == KEY_D or kev.keycode == KEY_L:
+		_tab_idx = posmod(_tab_idx + 1, TABS.size()); _sel_idx = 0; _refresh(""); get_viewport().set_input_as_handled(); return
 	if kev.keycode == KEY_ENTER or kev.keycode == KEY_KP_ENTER or kev.keycode == KEY_SPACE:
 		_activate_selected(); get_viewport().set_input_as_handled(); return
 
@@ -111,13 +120,21 @@ func _build_ui() -> void:
 	var v: VBoxContainer = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	_panel.add_child(v)
+	var head_row: HBoxContainer = HBoxContainer.new()
+	head_row.add_theme_constant_override("separation", 8)
+	_ico_head = UiIconHelper.make_icon_rect(&"craft", 22.0)
+	head_row.add_child(_ico_head)
 	_lbl_head = Label.new(); _lbl_head.add_theme_font_size_override("font_size", 17)
-	_lbl_head.add_theme_color_override("font_color", Color(0.98, 0.87, 0.58)); v.add_child(_lbl_head)
+	_lbl_head.add_theme_color_override("font_color", Color(0.98, 0.87, 0.58)); head_row.add_child(_lbl_head)
+	v.add_child(head_row)
 	var h: HBoxContainer = HBoxContainer.new(); h.size_flags_vertical = Control.SIZE_EXPAND_FILL; h.add_theme_constant_override("separation", 16); v.add_child(h)
-	_list_box = VBoxContainer.new(); _list_box.custom_minimum_size = Vector2(310.0, 0.0); _list_box.add_theme_constant_override("separation", 4); h.add_child(_list_box)
+	_list_box = VBoxContainer.new(); _list_box.custom_minimum_size = Vector2(315.0, 0.0); _list_box.add_theme_constant_override("separation", 4); h.add_child(_list_box)
+	var detail_v: VBoxContainer = VBoxContainer.new(); detail_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL; detail_v.size_flags_vertical = Control.SIZE_EXPAND_FILL; detail_v.add_theme_constant_override("separation", 8); h.add_child(detail_v)
+	_ico_detail = UiIconHelper.make_icon_rect(&"craft", 36.0); detail_v.add_child(_ico_detail)
+	var sc: ScrollContainer = ScrollContainer.new(); sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL; sc.size_flags_vertical = Control.SIZE_EXPAND_FILL; sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; detail_v.add_child(sc)
 	_lbl_detail = Label.new(); _lbl_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _lbl_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_lbl_detail.add_theme_font_size_override("font_size", 13); _lbl_detail.add_theme_color_override("font_color", Color(0.88, 0.92, 0.95)); h.add_child(_lbl_detail)
-	_lbl_status = Label.new(); _lbl_status.add_theme_font_size_override("font_size", 12)
+	_lbl_detail.add_theme_font_size_override("font_size", 13); _lbl_detail.add_theme_color_override("font_color", Color(0.88, 0.92, 0.95)); sc.add_child(_lbl_detail)
+	_lbl_status = Label.new(); _lbl_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _lbl_status.add_theme_font_size_override("font_size", 12)
 	_lbl_status.add_theme_color_override("font_color", Color(0.76, 0.92, 0.74)); v.add_child(_lbl_status)
 
 
@@ -126,7 +143,9 @@ func _refresh(status_msg: String) -> void:
 	var meta: Dictionary = gs.get("meta_progression") as Dictionary if gs != null else {}
 	if meta != null: GuildBagState.ensure_v3_defaults(meta)
 	var tab: String = TABS[_tab_idx]
-	_lbl_head.text = "GUILD CRAFTING & LOADOUT  [%s]  (Tool Tier %d | Equipped Acc: %d/2)" % [tab, int(meta.get("v3_tool_tier", 1)), (meta.get("v3_equipped_accessories", []) as Array).size()]
+	var tab_ico: StringName = &"hp" if tab == "CAULDRON" else (&"build" if tab == "WORKBENCH" else (&"shard" if tab == "LOADOUT" else &"craft"))
+	if _ico_head != null: _ico_head.texture = UiIconHelper.get_tex(tab_ico)
+	_lbl_head.text = "GUILD CRAFTING & LOADOUT  [%s]  (Tool T%d | Acc %d/2)" % [tab, int(meta.get("v3_tool_tier", 1)), (meta.get("v3_equipped_accessories", []) as Array).size()]
 	_rows.clear()
 	if tab == "LOADOUT":
 		for a_v: Variant in _catalog.get("accessories", []) as Array:
@@ -140,6 +159,11 @@ func _refresh(status_msg: String) -> void:
 	var start: int = maxi(0, _sel_idx - 5)
 	for i: int in range(start, mini(_rows.size(), start + 12)):
 		var r: Dictionary = _rows[i]
+		var row_h: HBoxContainer = HBoxContainer.new(); row_h.add_theme_constant_override("separation", 6)
+		var r_ico: TextureRect = UiIconHelper.make_icon_rect(tab_ico, 18.0)
+		var r_tex: Texture2D = _resolve_icon(r, tab_ico)
+		if r_tex != null: r_ico.texture = r_tex
+		row_h.add_child(r_ico)
 		var lbl: Label = Label.new()
 		var pre: String = "> " if i == _sel_idx else "  "
 		var tag: String = ""
@@ -153,10 +177,14 @@ func _refresh(status_msg: String) -> void:
 		lbl.text = "%s%s%s" % [pre, str(r.get("name", r.get("id", ""))), tag]
 		lbl.add_theme_font_size_override("font_size", 13)
 		lbl.add_theme_color_override("font_color", Color(1.0, 0.86, 0.42) if i == _sel_idx else Color(0.84, 0.88, 0.92))
-		_list_box.add_child(lbl)
+		row_h.add_child(lbl)
+		_list_box.add_child(row_h)
 
-	if not _rows.is_empty():
+	if _rows.is_empty():
+		if _lbl_detail != null: _lbl_detail.text = "No recipes or items in this tab yet."
+	else:
 		var cur: Dictionary = _rows[clampi(_sel_idx, 0, _rows.size() - 1)]
+		if _ico_detail != null: _ico_detail.texture = _resolve_icon(cur, tab_ico)
 		var lines: Array[String] = [str(cur.get("name", "")), ""]
 		if tab == "LOADOUT":
 			lines.append(str(cur.get("desc", "")))
@@ -195,3 +223,21 @@ func _describe_recipe(rec: Dictionary) -> String:
 				var d: String = str((item_v as Dictionary).get("desc", ""))
 				if not d.is_empty(): return d
 	return str(rec.get("desc", "Crafted Guild supply usable on Expeditions and Archive Rifts."))
+
+
+func _resolve_icon(rec: Dictionary, fallback_key: StringName) -> Texture2D:
+	var ipath: String = str(rec.get("icon", ""))
+	if ipath.is_empty():
+		var oid: String = str(rec.get("output_id", rec.get("id", "")))
+		if oid.begins_with("sum_"): ipath = "res://assets/sprites/icons/ico_boss_summoner.png"
+		else:
+			for sec: String in ["potions", "accessories", "boss_summoners"]:
+				for item_v: Variant in _catalog.get(sec, []) as Array:
+					if item_v is Dictionary and str((item_v as Dictionary).get("id", "")) == oid:
+						ipath = str((item_v as Dictionary).get("icon", ""))
+						break
+				if not ipath.is_empty(): break
+	if not ipath.is_empty() and ResourceLoader.exists(ipath):
+		if not _tex_cache.has(ipath): _tex_cache[ipath] = load(ipath) as Texture2D
+		return _tex_cache[ipath] as Texture2D
+	return UiIconHelper.get_tex(fallback_key)

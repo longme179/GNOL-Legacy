@@ -74,6 +74,14 @@
         {
           "item_id": "item_mossbound_astrolabe",
           "weight": 22
+        },
+        {
+          "item_id": "item_astral_lantern_staff",
+          "weight": 16
+        },
+        {
+          "item_id": "item_chrono_compass",
+          "weight": 16
         }
       ]
     },
@@ -146,6 +154,14 @@
         {
           "item_id": "item_archivist_signet",
           "weight": 12
+        },
+        {
+          "item_id": "item_tidecaller_spear",
+          "weight": 16
+        },
+        {
+          "item_id": "item_aqueduct_mist_cloak",
+          "weight": 16
         }
       ]
     },
@@ -214,6 +230,14 @@
         {
           "item_id": "item_prism_refraction_charm",
           "weight": 22
+        },
+        {
+          "item_id": "item_emberforge_hammer",
+          "weight": 16
+        },
+        {
+          "item_id": "item_sunforged_signet",
+          "weight": 16
         }
       ]
     },
@@ -282,6 +306,14 @@
         {
           "item_id": "item_glacial_focus_seal",
           "weight": 24
+        },
+        {
+          "item_id": "item_frostglass_halberd",
+          "weight": 16
+        },
+        {
+          "item_id": "item_first_keeper_mantle",
+          "weight": 16
         }
       ]
     }

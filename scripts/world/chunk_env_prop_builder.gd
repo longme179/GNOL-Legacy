@@ -11,7 +11,8 @@ static func spawn_environment_props(
 	base_wx: int,
 	base_wz: int,
 	prop_paths: Dictionary,
-	prop_pixel_size: float
+	prop_pixel_size: float,
+	allow_lights: bool = true
 ) -> void:
 	var prop_root: Node3D = Node3D.new()
 	prop_root.name = "EnvironmentProps"
@@ -52,7 +53,7 @@ static func spawn_environment_props(
 		spr.shaded = true
 		spr.position = GridCoords.cell_to_world(Vector2i(base_wx + lx, base_wz + lz), 0.02)
 		prop_root.add_child(spr)
-		if prop_key == &"lantern_post" and lights < 4:
+		if allow_lights and prop_key == &"lantern_post" and lights < 4:
 			var lamp: OmniLight3D = OmniLight3D.new()
 			lamp.light_color = Color(1.0, 0.80, 0.48)
 			lamp.light_energy = 1.15

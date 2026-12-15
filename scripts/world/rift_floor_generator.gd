@@ -21,10 +21,8 @@ var enemies_by_id: Dictionary = {}
 var _registry: ResourceRegistry = null
 var loaded: bool = false
 
-
 func _init(registry: ResourceRegistry = null) -> void:
 	load_catalogs(registry)
-
 
 func load_catalogs(registry: ResourceRegistry = null) -> bool:
 	var reg: ResourceRegistry = registry
@@ -40,14 +38,11 @@ func load_catalogs(registry: ResourceRegistry = null) -> bool:
 	loaded = not rift_modifiers.is_empty() and not enemies_by_id.is_empty()
 	return loaded
 
-
 static func is_waypoint_floor(floor_index: int) -> bool:
 	return floor_index > 0 and (floor_index % WAYPOINT_INTERVAL == 0)
 
-
 static func compute_loot_tier_for_floor(floor_index: int) -> int:
 	return RiftSquadPlanner.compute_loot_tier_for_floor(floor_index)
-
 
 func generate_floor(run_seed: String, floor_index: int, prestige_heat: int = 0) -> Dictionary:
 	var safe_seed: String = run_seed if not run_seed.is_empty() else DEFAULT_RUN_SEED
@@ -84,7 +79,9 @@ func generate_floor(run_seed: String, floor_index: int, prestige_heat: int = 0) 
 		floor_rng.combat_stream, PLAYER_START_CELL, wp_cell
 	)
 
-	var enemy_list: Array[Dictionary] = squad_plan.get("enemies", []) as Array[Dictionary]
+	var enemy_list: Array[Dictionary] = []
+	var raw_e: Variant = squad_plan.get("enemies", null)
+	if raw_e is Array: enemy_list.assign(raw_e)
 	BossEncounterRules.inject_biome_boss(enemy_list, biome_id, safe_floor, enemies_by_id)
 	var required_cells: Array[Vector2i] = []
 	if waypoint_floor:
@@ -126,7 +123,6 @@ func generate_floor(run_seed: String, floor_index: int, prestige_heat: int = 0) 
 		"checksum": checksum,
 	}
 
-
 func generate_floor_reward(floor_data: Dictionary, loot_gen: LootGenerator = null) -> ItemInstance:
 	var gen: LootGenerator = loot_gen if loot_gen != null else LootGenerator.new(true)
 	var seed_str: String = str(floor_data.get("run_seed", DEFAULT_RUN_SEED))
@@ -137,7 +133,6 @@ func generate_floor_reward(floor_data: Dictionary, loot_gen: LootGenerator = nul
 	var item: ItemInstance = gen.generate_item(loot_rng, tier, rarity, &"", &"", int(floor_data.get("prestige_heat", 0)), floor_data.get("biome_id", &"") as StringName)
 	item.instance_id = "rift_f%d_t%d_%s" % [f_idx, tier, item.instance_id]
 	return item
-
 
 func build_combat_pipeline(floor_data: Dictionary) -> CombatTurnPipeline:
 	var orig_grid: TacticalGrid = floor_data.get("grid", null) as TacticalGrid
@@ -177,7 +172,6 @@ func build_combat_pipeline(floor_data: Dictionary) -> CombatTurnPipeline:
 	pipe.plan_initial_intents()
 	return pipe
 
-
 func _populate_rift_tiles(
 	grid: TacticalGrid,
 	floor_index: int,
@@ -210,7 +204,6 @@ func _populate_rift_tiles(
 				grid.set_base_terrain(cell, &"stone_floor")
 				grid.set_surface(cell, s_name, 3 if s_name == &"burning_ember" else -1)
 
-
 func _prepare_anchor_tiles(grid: TacticalGrid, start_cell: Vector2i, wp_cell: Vector2i) -> void:
 	grid.set_base_terrain(start_cell, &"stone_floor")
 	grid.set_surface(start_cell, &"", -1)
@@ -223,14 +216,12 @@ func _prepare_anchor_tiles(grid: TacticalGrid, start_cell: Vector2i, wp_cell: Ve
 		grid.set_base_terrain(wp_cell, &"resonance_rune")
 		grid.set_surface(wp_cell, &"", -1)
 
-
 func _count_interactive_tiles(grid: TacticalGrid) -> int:
 	var count: int = 0
 	for tile: TileState in grid.cells:
 		if INTERACTIVE_SURFACES.has(tile.surface_state) or INTERACTIVE_BASE_TERRAINS.has(tile.base_terrain):
 			count += 1
 	return count
-
 
 func _compute_floor_checksum(
 	floor_index: int,

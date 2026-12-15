@@ -213,12 +213,19 @@ func _commit_turn(action_type: StringName, payload: Dictionary) -> void:
 	_local_turn = int(res["turn"]); _local_move_used = bool(res["move_used"])
 	if bool(res.get("resolved", false)): _on_combat_turn_resolved(res.get("report", {}) as Dictionary)
 	else: _refresh_ui()
+func _exit_tree() -> void:
+	var bus: Node = ArenaSessionBridge.al(self, "EventBus")
+	if bus != null:
+		if bus.is_connected("combat_turn_resolved", _on_combat_turn_resolved): bus.disconnect("combat_turn_resolved", _on_combat_turn_resolved)
+		if bus.is_connected("actor_moved", _on_actor_moved): bus.disconnect("actor_moved", _on_actor_moved)
 func _on_combat_turn_resolved(report: Dictionary) -> void:
+	if not is_inside_tree(): return
 	var pipe: CombatTurnPipeline = get_pipeline()
 	var outcome: String = RiftRunCombat.on_turn_resolved(self, pipe, report)
 	if outcome != "DEFEATED" and not _floor_cleared and pipe != null and ArenaWaveBuilder.count_living_enemies(pipe.actors) == 0: complete_current_floor(true)
 	_sync_all_visuals(true)
 func _on_actor_moved(actor_id: StringName, from_cell: Vector2i, to_cell: Vector2i, _facing: Vector2i) -> void:
+	if not is_inside_tree(): return
 	var player_node: Node3D = _nodes.get("player", null) as Node3D
 	var tween_dir: CombatTweenDirector = _nodes.get("tween", null) as CombatTweenDirector
 	if actor_id == &"player" and player_node != null and tween_dir != null:

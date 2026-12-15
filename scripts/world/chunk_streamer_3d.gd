@@ -169,7 +169,7 @@ func _rebuild_multimeshes_neighborhood(neighborhood: Array[Dictionary], center_c
 		if absi(cc.x - c_coord.x) + absi(cc.y - c_coord.y) <= 1:
 			var g: TacticalGrid = chunk_data.get("grid", null) as TacticalGrid
 			if g != null:
-				_spawn_environment_props(chunk_data, g, cc.x * OverworldGenerator.CHUNK_SIZE, cc.y * OverworldGenerator.CHUNK_SIZE)
+				_spawn_environment_props(chunk_data, g, cc.x * OverworldGenerator.CHUNK_SIZE, cc.y * OverworldGenerator.CHUNK_SIZE, cc == c_coord)
 func _spawn_multimesh(node_name: String, mesh: Mesh, mat: Material, positions: Array, cast_shadow: bool) -> void:
 	var mm: MultiMesh = MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -213,5 +213,5 @@ func _get_material(key: StringName) -> Material:
 		mat.albedo_color = Color(0.72, 0.72, 0.78, 1.0)
 	_mat_cache[key] = mat
 	return mat
-func _spawn_environment_props(chunk_data: Dictionary, grid: TacticalGrid, base_wx: int, base_wz: int) -> void:
-	ChunkEnvPropBuilder.spawn_environment_props(_render_root, run_seed, chunk_data, grid, base_wx, base_wz, ENV_PROP_TEXTURE_PATHS, ENV_PROP_PIXEL_SIZE)
+func _spawn_environment_props(chunk_data: Dictionary, grid: TacticalGrid, base_wx: int, base_wz: int, allow_lights: bool = true) -> void:
+	ChunkEnvPropBuilder.spawn_environment_props(_render_root, run_seed, chunk_data, grid, base_wx, base_wz, ENV_PROP_TEXTURE_PATHS, ENV_PROP_PIXEL_SIZE, allow_lights)

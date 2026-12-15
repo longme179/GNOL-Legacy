@@ -201,3 +201,7 @@ func _resolve_event_element(ev: Dictionary, ev_type: String) -> StringName:
 	if ev_type == "displacement_wall_slam" or ev_type == "displacement_unit_collision":
 		return &"FORCE"
 	return &"PHYSICAL"
+
+func _exit_tree() -> void:
+	var bus: Node = get_node_or_null("/root/EventBus")
+	if bus != null and bus.is_connected(&"combat_turn_resolved", _on_combat_turn_resolved): bus.disconnect(&"combat_turn_resolved", _on_combat_turn_resolved)

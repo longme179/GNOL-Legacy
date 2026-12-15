@@ -154,3 +154,7 @@ func _parse_xy(raw: Variant) -> Vector2i:
 		if arr.size() >= 2:
 			return Vector2i(int(arr[0]), int(arr[1]))
 	return Vector2i.ZERO
+
+func _exit_tree() -> void:
+	var bus: Node = get_node_or_null("/root/EventBus")
+	if bus != null and bus.is_connected(&"tactical_target_changed", _on_tactical_target_changed): bus.disconnect(&"tactical_target_changed", _on_tactical_target_changed)

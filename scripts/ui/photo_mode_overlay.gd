@@ -173,6 +173,7 @@ func capture_photo() -> void:
 		await get_tree().process_frame
 		if DisplayServer.get_name() != "headless":
 			await RenderingServer.frame_post_draw
+	if not is_inside_tree(): return
 	_capture_seq += 1
 	var res: Dictionary = PhotoModeView.capture_viewport_png(self, _capture_seq)
 	_is_capturing = false

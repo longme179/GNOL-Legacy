@@ -21,6 +21,8 @@ var last_catch: Dictionary = {}
 
 func _ready() -> void:
 	layer = 27
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group("gnol_modals")
 	_build_ui()
 
 
