@@ -10,10 +10,10 @@ const PRESETS: Dictionary = {
 	"aqueduct": [Color(0.72, 0.90, 1.0, 0.45), Color(0.60, 0.80, 0.95, 0.0), 24, 5.5, Vector2(-3.0, -5.0), 2.0, 6.0, 1.5, false],
 	"aqueduct_night": [Color(0.50, 0.88, 1.0, 0.95), Color(0.30, 0.60, 1.0, 0.0), 16, 5.0, Vector2(0.0, -4.0), 2.0, 6.0, 1.0, true],
 	"frost": [Color(0.96, 0.99, 1.0, 0.95), Color(0.82, 0.92, 1.0, 0.0), 70, 4.0, Vector2(-14.0, 30.0), 6.0, 16.0, 1.0, false],
-	"ember": [Color(1.0, 0.72, 0.30, 1.0), Color(1.0, 0.25, 0.10, 0.0), 40, 3.2, Vector2(5.0, -34.0), 6.0, 20.0, 1.0, true],
+	"ember": [Color(1.0, 0.76, 0.34, 1.0), Color(1.0, 0.28, 0.10, 0.0), 48, 3.2, Vector2(5.0, -34.0), 6.0, 20.0, 1.5, true],
 	"mine_dust": [Color(0.80, 0.76, 0.70, 0.5), Color(0.70, 0.66, 0.62, 0.0), 26, 6.0, Vector2(1.0, 2.0), 1.0, 4.0, 1.0, false],
-	"mine_frost": [Color(0.70, 0.96, 1.0, 1.0), Color(0.45, 0.80, 1.0, 0.0), 22, 3.0, Vector2(0.0, 3.0), 1.0, 4.0, 1.0, true],
-	"mine_ember": [Color(1.0, 0.62, 0.24, 1.0), Color(0.9, 0.18, 0.08, 0.0), 30, 3.0, Vector2(3.0, -22.0), 4.0, 12.0, 1.0, true],
+	"mine_frost": [Color(0.76, 0.98, 1.0, 1.0), Color(0.45, 0.80, 1.0, 0.0), 28, 3.2, Vector2(0.0, 3.0), 1.0, 4.0, 1.4, true],
+	"mine_ember": [Color(1.0, 0.66, 0.28, 1.0), Color(0.9, 0.18, 0.08, 0.0), 34, 3.0, Vector2(3.0, -22.0), 4.0, 12.0, 1.4, true],
 	"abyss": [Color(0.82, 0.58, 1.0, 1.0), Color(0.40, 0.25, 0.85, 0.0), 30, 5.0, Vector2(0.0, -10.0), 2.0, 8.0, 1.0, true],
 }
 
@@ -39,15 +39,13 @@ func setup(p_camera: Camera2D, p_chunk_mgr: Node2D) -> void:
 func _ready() -> void:
 	_base = _make_emitter()
 	add_child(_base)
-	var layer: CanvasLayer = CanvasLayer.new()
-	layer.layer = 1
-	layer.follow_viewport_enabled = true
-	add_child(layer)
 	_glow = _make_emitter()
+	_glow.z_index = 7 # 11 + 7 = 18: unshaded & glowing through night/mine darkness, still occluded under FogLightGrid2D (z=22)
 	var mat: CanvasItemMaterial = CanvasItemMaterial.new()
 	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	_glow.material = mat
-	layer.add_child(_glow)
+	add_child(_glow)
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null:
 		eb.connect(&"biome_changed", _on_biome)

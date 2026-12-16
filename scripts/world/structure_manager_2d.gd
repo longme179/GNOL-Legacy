@@ -27,6 +27,7 @@ var spawner: WorldSpawner2D = null
 var player: PlayerController2D = null
 var stamped_vaults: Dictionary = {}
 var cleared_shrines: Dictionary = {}
+var micro_pois: MicroPoiManager2D = null
 var _shrine_nodes: Dictionary = {}
 var _active_shrine_id: String = ""
 var _active_shrine_cell: Vector2i = Vector2i.ZERO
@@ -44,6 +45,9 @@ func setup(p_chunks: ChunkManager2D, p_chests: ChestStorage2D, p_spawner: WorldS
 	spawner = p_spawner
 	player = p_player
 	z_index = 2
+	micro_pois = MicroPoiManager2D.new()
+	micro_pois.setup(p_chunks, p_spawner, p_player)
+	add_child(micro_pois)
 
 
 func _ready() -> void:
@@ -73,6 +77,8 @@ func ensure_floor_structures(floor_idx: int) -> void:
 		if int(vdef["floor"]) == floor_idx and not stamped_vaults.has(str(vdef["id"])):
 			_stamp_vault(vdef)
 	_rebuild_shrine_visuals(floor_idx)
+	if micro_pois != null:
+		micro_pois.ensure_floor_pois(floor_idx)
 
 
 func _stamp_vault(vdef: Dictionary) -> void:
@@ -133,6 +139,8 @@ func _rebuild_shrine_visuals(floor_idx: int) -> void:
 
 
 func try_interact_shrine(target_cell: Vector2i, player_cell: Vector2i) -> bool:
+	if micro_pois != null and micro_pois.try_interact_poi(target_cell, player_cell):
+		return true
 	if chunk_mgr == null:
 		return false
 	for sdef: Dictionary in SHRINE_DEFS:
@@ -218,9 +226,11 @@ func _complete_active_shrine() -> void:
 
 
 func to_dict() -> Dictionary:
-	return {"stamped_vaults": stamped_vaults.duplicate(true), "cleared_shrines": cleared_shrines.duplicate(true)}
+	return {"stamped_vaults": stamped_vaults.duplicate(true), "cleared_shrines": cleared_shrines.duplicate(true), "micro_pois": micro_pois.to_dict() if micro_pois != null else {}}
 
 
 func apply_dict(d: Dictionary) -> void:
 	stamped_vaults = (d.get("stamped_vaults", {}) as Dictionary).duplicate(true)
 	cleared_shrines = (d.get("cleared_shrines", {}) as Dictionary).duplicate(true)
+	if micro_pois != null:
+		micro_pois.apply_dict(d.get("micro_pois", {}) as Dictionary)

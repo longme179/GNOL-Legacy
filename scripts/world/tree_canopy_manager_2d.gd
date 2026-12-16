@@ -7,6 +7,7 @@ var _chunk_mgr: ChunkManager2D = null
 var _player: PlayerController2D = null
 var _tex_oak: Texture2D = null
 var _tex_frost: Texture2D = null
+var _tex_ember: Texture2D = null
 var _canopies: Dictionary = {} # Vector2i -> Sprite2D
 
 
@@ -17,6 +18,7 @@ func setup(p_chunks: ChunkManager2D, p_player: PlayerController2D) -> void:
 	z_index = 0
 	_tex_oak = load("res://assets/v4_sprites/v4_tree_oak_tall.png") as Texture2D
 	_tex_frost = load("res://assets/v4_sprites/v4_tree_frost_tall.png") as Texture2D
+	_tex_ember = load("res://assets/v4_sprites/v4_tree_ember_tall.png") as Texture2D
 
 
 func clear_all() -> void:
@@ -38,7 +40,8 @@ func sync_tree_cell(cell: Vector2i, obj_tile_id: int) -> void:
 			sp.offset = Vector2(-24.0, -76.0)
 			add_child(sp)
 			_canopies[cell] = sp
-		sp.texture = _tex_frost if obj_tile_id == 1 else _tex_oak
+		var is_ember: bool = obj_tile_id == 1 and _chunk_mgr != null and _chunk_mgr.generator != null and str(_chunk_mgr.generator.get_biome_for_cell(cell, _chunk_mgr.active_floor).get("id", "")) == "ember_caldera"
+		sp.texture = _tex_ember if is_ember else (_tex_frost if obj_tile_id == 1 else _tex_oak)
 	else:
 		if _canopies.has(cell):
 			var old: Node = _canopies[cell] as Node

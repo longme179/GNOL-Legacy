@@ -136,7 +136,7 @@ func _load_chunk(chunk_coord: Vector2i) -> void:
 			var cell: Vector2i = Vector2i(bx + lx, by + ly); var c: Dictionary = get_cell_data(cell)
 			var gid: int = int(c.get("ground", 0)); var wid: int = int(c.get("wall", -1)); var oid: int = int(c.get("object", -1))
 			_paint_cell(ground_layer, cell, gid, 4)
-			if gid == 5 or gid == 6: _paint_shore_cell(cell)
+			if gid == 5 or gid == 6 or gid == 13: _paint_shore_cell(cell)
 			_paint_wall_cell(cell, wid); _paint_cell(object_layer, cell, oid, 1)
 			if (oid == 0 or oid == 1) and tree_canopy_mgr != null: tree_canopy_mgr.sync_tree_cell(cell, oid)
 			if wid == 13 or oid in [3, 8, 9, 15]: _sync_cell_light(cell)
@@ -155,18 +155,26 @@ func _paint_wall_cell(cell: Vector2i, wid: int) -> void:
 func _paint_shore_cell(cell: Vector2i) -> void:
 	if shore_layer == null: return
 	var gid: int = int(get_cell_data(cell).get("ground", 0))
-	if gid != 5 and gid != 6: shore_layer.erase_cell(cell); return
+	var is_water: bool = (gid == 5 or gid == 6)
+	var is_lava: bool = (gid == 13)
+	if not is_water and not is_lava: shore_layer.erase_cell(cell); return
 	var mask: int = 0
 	var gn: int = int(get_cell_data(cell + Vector2i(0, -1)).get("ground", 0))
 	var ge: int = int(get_cell_data(cell + Vector2i(1, 0)).get("ground", 0))
 	var gs: int = int(get_cell_data(cell + Vector2i(0, 1)).get("ground", 0))
 	var gw: int = int(get_cell_data(cell + Vector2i(-1, 0)).get("ground", 0))
-	if gn != 5 and gn != 6: mask |= 1
-	if ge != 5 and ge != 6: mask |= 2
-	if gs != 5 and gs != 6: mask |= 4
-	if gw != 5 and gw != 6: mask |= 8
+	if is_water:
+		if gn != 5 and gn != 6: mask |= 1
+		if ge != 5 and ge != 6: mask |= 2
+		if gs != 5 and gs != 6: mask |= 4
+		if gw != 5 and gw != 6: mask |= 8
+	else:
+		if gn != 13: mask |= 1
+		if ge != 13: mask |= 2
+		if gs != 13: mask |= 4
+		if gw != 13: mask |= 8
 	if mask == 0: shore_layer.erase_cell(cell)
-	else: shore_layer.set_cell(cell, 0, Vector2i(mask % 8, mask / 8))
+	else: shore_layer.set_cell(cell, 0, Vector2i(mask % 8, (mask / 8) + (2 if is_lava else 0)))
 
 
 func _paint_cell(layer: TileMapLayer, cell: Vector2i, tile_id: int, variants: int = 1) -> void:
@@ -205,7 +213,7 @@ func _ensure_layers() -> void:
 	ground_layer = TileMapLayer.new(); ground_layer.name = "GroundLayer"; ground_layer.z_index = -10; ground_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	ground_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_terrain.png", [5, 6, 13], 4, TILE_SIZE); add_child(ground_layer)
 	shore_layer = TileMapLayer.new(); shore_layer.name = "ShoreLayer"; shore_layer.z_index = -9; shore_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	shore_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_shores.png", [], 1, TILE_SIZE); add_child(shore_layer)
+	shore_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_shores.png", [], 2, TILE_SIZE); add_child(shore_layer)
 	wall_layer = TileMapLayer.new(); wall_layer.name = "WallLayer"; wall_layer.y_sort_enabled = true; wall_layer.scale = Vector2(0.5, 0.5); wall_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	wall_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_walls.png", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], 2, 32); add_child(wall_layer)
 	object_layer = TileMapLayer.new(); object_layer.name = "ObjectLayer"; object_layer.y_sort_enabled = true; object_layer.scale = Vector2(0.5, 0.5); object_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

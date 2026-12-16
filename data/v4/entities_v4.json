@@ -8,8 +8,11 @@
       "hp": 32,
       "damage": 8,
       "speed": 46.0,
+      "weight": 0.75,
+      "scale": 0.72,
+      "tint": "#ffffff",
       "behavior": "hop_chase",
-      "sprite": "res://assets/sprites/enemies/spr_enemy_archive_golem.png",
+      "sprite": "res://assets/v4_sprites/v4_enemy_moss_slime.png",
       "drops": [
         {
           "id": "mat_gel",
@@ -32,6 +35,9 @@
       "hp": 65,
       "damage": 14,
       "speed": 56.0,
+      "weight": 1.35,
+      "scale": 0.56,
+      "tint": "#ffffff",
       "behavior": "charge",
       "sprite": "res://assets/sprites/enemies/spr_enemy_ruin_beetle.png",
       "drops": [
@@ -56,6 +62,9 @@
       "hp": 85,
       "damage": 19,
       "speed": 64.0,
+      "weight": 0.80,
+      "scale": 0.52,
+      "tint": "#a8ecff",
       "behavior": "ranged_kite",
       "sprite": "res://assets/sprites/enemies/spr_enemy_conduit_wisp.png",
       "drops": [
@@ -74,6 +83,9 @@
       "hp": 145,
       "damage": 28,
       "speed": 48.0,
+      "weight": 2.20,
+      "scale": 0.62,
+      "tint": "#ffb492",
       "behavior": "charge",
       "sprite": "res://assets/sprites/enemies/spr_enemy_mortar_sentinel.png",
       "drops": [
@@ -98,8 +110,11 @@
       "hp": 26,
       "damage": 9,
       "speed": 70.0,
+      "weight": 0.55,
+      "scale": 0.68,
+      "tint": "#ffffff",
       "behavior": "hop_chase",
-      "sprite": "res://assets/sprites/enemies/spr_enemy_conduit_wisp.png",
+      "sprite": "res://assets/v4_sprites/v4_enemy_cave_bat.png",
       "drops": [
         {
           "id": "mat_gel",
@@ -122,8 +137,11 @@
       "hp": 54,
       "damage": 13,
       "speed": 52.0,
+      "weight": 0.85,
+      "scale": 0.74,
+      "tint": "#ffffff",
       "behavior": "ranged_kite",
-      "sprite": "res://assets/sprites/enemies/spr_enemy_archive_golem.png",
+      "sprite": "res://assets/v4_sprites/v4_enemy_mist_jelly.png",
       "drops": [
         {
           "id": "mat_gel",
@@ -146,6 +164,9 @@
       "hp": 105,
       "damage": 22,
       "speed": 74.0,
+      "weight": 1.45,
+      "scale": 0.58,
+      "tint": "#92e4ff",
       "behavior": "charge",
       "sprite": "res://assets/sprites/enemies/spr_enemy_ruin_beetle.png",
       "drops": [
@@ -170,6 +191,9 @@
       "hp": 120,
       "damage": 26,
       "speed": 68.0,
+      "weight": 0.85,
+      "scale": 0.54,
+      "tint": "#ff9058",
       "behavior": "ranged_kite",
       "sprite": "res://assets/sprites/enemies/spr_enemy_conduit_wisp.png",
       "drops": [

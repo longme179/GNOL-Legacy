@@ -51,17 +51,18 @@ func _ready() -> void:
 	collision_layer = 4; collision_mask = 1
 	var cs: CollisionShape2D = CollisionShape2D.new()
 	var c: CircleShape2D = CircleShape2D.new(); c.radius = 6.5; cs.shape = c; add_child(cs)
-	add_child(ActorShadow.make(14.0 * _base_scale / 0.55, 12.0 * _base_scale / 0.55))
 	_sprite = Sprite2D.new(); _sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var gd: Node = get_node_or_null("/root/GameData")
 	var def: Dictionary = (gd.get("enemies_by_id") as Dictionary).get(enemy_id, {}) as Dictionary if gd != null else {}
 	var sp: String = str(def.get("sprite", "res://assets/sprites/icons/ico_ui_bestiary.png"))
+	var is_sheet: bool = false
 	if ResourceLoader.exists(sp):
 		var tex: Texture2D = load(sp) as Texture2D
 		_sprite.texture = tex
 		if tex != null and tex.get_width() >= 128:
-			_sprite.hframes = 4; _sprite.vframes = 4
+			_sprite.hframes = 4; _sprite.vframes = 4; is_sheet = true
 		_sprite.scale = Vector2(_base_scale, _base_scale)
+	add_child(ActorShadow.make(14.0 if not is_sheet else 14.0 * _base_scale / 0.55, 9.0 if not is_sheet else 12.0 * _base_scale / 0.55))
 	_mat = ShaderMaterial.new(); _mat.shader = load(HIT_SHADER_PATH) as Shader
 	_sprite.material = _mat; add_child(_sprite)
 
