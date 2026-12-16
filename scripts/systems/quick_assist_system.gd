@@ -1,6 +1,6 @@
 class_name QuickAssistSystem
 extends RefCounted
-## QuickAssistSystem — Terraria [Q] Quick-Heal, [T] Quick-Torch, [K] Quick-Stack, Boss-Locked Block Swap & Proximity Chest Pool (v4.6).
+## QuickAssistSystem — Terraria [Q] Quick-Heal, [T] Quick-Torch, [K] Quick-Stack, Boss-Locked Block Swap & Linked Vault Pool (v4.7.0).
 
 static var _heal_cd_until_msec: int = 0
 
@@ -19,8 +19,7 @@ static func quick_heal(player: PlayerController2D) -> bool:
 		return false
 	var gd: Node = _gd()
 	if gd == null: return false
-	var best_idx: int = -1
-	var best_heal: int = 0
+	var best_idx: int = -1; var best_heal: int = 0
 	for i: int in range(player.inventory.slots.size()):
 		var iid: String = str(player.inventory.slots[i].get("id", ""))
 		if iid.is_empty(): continue
@@ -67,8 +66,7 @@ static func quick_stack_nearby(inv: InventoryComponent, cs: ChestStorage2D, floo
 		if not ck.begins_with(prefix): continue
 		var coords: PackedStringArray = ck.substr(prefix.length()).split(",")
 		if coords.size() != 2: continue
-		var cpos: Vector2i = Vector2i(int(coords[0]), int(coords[1]))
-		if Vector2(cpos).distance_to(Vector2(player_cell)) > float(radius): continue
+		if Vector2(int(coords[0]), int(coords[1])).distance_to(Vector2(player_cell)) > float(radius): continue
 		var cslots: Array = cs.chests[ck] as Array
 		var present: Dictionary = {}
 		for cs_v: Variant in cslots:
@@ -103,7 +101,7 @@ static func get_nearby_chest_slots(cs: ChestStorage2D, floor_idx: int, center: V
 	for ck_v: Variant in cs.chests.keys():
 		if out.size() >= max_chests: break
 		var ck: String = str(ck_v)
-		if not ck.begins_with(prefix): continue
+		if not ck.begins_with(prefix) or not cs.is_chest_linked(ck): continue
 		var coords: PackedStringArray = ck.substr(prefix.length()).split(",")
 		if coords.size() != 2: continue
 		if Vector2(int(coords[0]), int(coords[1])).distance_to(Vector2(center)) <= float(radius):
@@ -112,7 +110,6 @@ static func get_nearby_chest_slots(cs: ChestStorage2D, floor_idx: int, center: V
 
 
 static func try_block_swap(player: PlayerController2D, cm: ChunkManager2D, cell: Vector2i, item_def: Dictionary, spawn_drop: Callable, boss_active: bool) -> bool:
-	# Bridge #5: Swing-timed Block Swap, locked out during active Boss encounters.
 	if boss_active or player == null or cm == null: return false
 	if str(item_def.get("place_layer", "")) != "wall": return false
 	var new_tid: int = int(item_def.get("place_tile", -1))

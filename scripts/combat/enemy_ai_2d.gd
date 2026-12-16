@@ -1,6 +1,6 @@
 class_name EnemyAI2D
 extends CharacterBody2D
-## EnemyAI2D — Real-time Terraria-style 2D enemy with chase/charge/ranged-kite AI, hit-flash & loot drops (v4.0).
+## EnemyAI2D — Real-time Terraria-style 2D enemy with chase/charge/ranged-kite AI, Bridge #5 Ledge-Clamp Stagger & drops (v4.7.0).
 
 const HIT_SHADER_PATH: String = "res://assets/shaders/hit_flash_2d.gdshader"
 
@@ -11,12 +11,14 @@ var damage: int = 8
 var move_speed: float = 46.0
 var behavior: String = "hop_chase"
 var drop_table: Array = []
+var chunk_mgr: ChunkManager2D = null
 var _spawn_drop_cb: Callable = Callable()
 var _spawn_proj_cb: Callable = Callable()
 var _sprite: Sprite2D = null
 var _mat: ShaderMaterial = null
 var _knockback: Vector2 = Vector2.ZERO
 var _flash_t: float = 0.0
+var _stagger_timer: float = 0.0
 var _ai_cd: float = 1.2
 var _contact_cd: float = 0.0
 
@@ -37,13 +39,8 @@ func setup(def: Dictionary, world_pos: Vector2, spawn_drop: Callable, spawn_proj
 func _ready() -> void:
 	add_to_group("enemies")
 	var cs: CollisionShape2D = CollisionShape2D.new()
-	var c: CircleShape2D = CircleShape2D.new()
-	c.radius = 6.5
-	cs.shape = c
-	add_child(cs)
-
-	_sprite = Sprite2D.new()
-	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var c: CircleShape2D = CircleShape2D.new(); c.radius = 6.5; cs.shape = c; add_child(cs)
+	_sprite = Sprite2D.new(); _sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var gd: Node = get_node_or_null("/root/GameData")
 	var def: Dictionary = (gd.get("enemies_by_id") as Dictionary).get(enemy_id, {}) as Dictionary if gd != null else {}
 	var sp: String = str(def.get("sprite", "res://assets/sprites/icons/ico_ui_bestiary.png"))
@@ -51,31 +48,35 @@ func _ready() -> void:
 		var tex: Texture2D = load(sp) as Texture2D
 		_sprite.texture = tex
 		if tex != null and tex.get_width() >= 128:
-			_sprite.hframes = 4; _sprite.vframes = 4; _sprite.scale = Vector2(0.55, 0.55)
-		else:
-			_sprite.scale = Vector2(0.55, 0.55)
-	_mat = ShaderMaterial.new()
-	_mat.shader = load(HIT_SHADER_PATH) as Shader
-	_sprite.material = _mat
-	add_child(_sprite)
+			_sprite.hframes = 4; _sprite.vframes = 4
+		_sprite.scale = Vector2(0.55, 0.55)
+	_mat = ShaderMaterial.new(); _mat.shader = load(HIT_SHADER_PATH) as Shader
+	_sprite.material = _mat; add_child(_sprite)
 
 
 func _physics_process(delta: float) -> void:
 	if _flash_t > 0.0:
 		_flash_t = maxf(0.0, _flash_t - delta)
 		if _mat != null: _mat.set_shader_parameter("hit_flash", 1.0 if _flash_t > 0.0 else 0.0)
+	if _stagger_timer > 0.0:
+		_stagger_timer = maxf(0.0, _stagger_timer - delta)
+		velocity = _knockback
+		_knockback = _knockback.move_toward(Vector2.ZERO, 480.0 * delta)
+		move_and_slide()
+		if _sprite != null: _sprite.modulate = Color(1.0, 0.78, 0.48, 1.0)
+		return
+	elif _sprite != null:
+		_sprite.modulate = Color.WHITE
 	if _contact_cd > 0.0: _contact_cd -= delta
 	if _ai_cd > 0.0: _ai_cd -= delta
 
 	var players: Array[Node] = get_tree().get_nodes_in_group("player")
-	if players.is_empty():
-		return
+	if players.is_empty(): return
 	var player: Node2D = players[0] as Node2D
 	var diff: Vector2 = player.global_position - global_position
 	var dist: float = diff.length()
 	if dist > 420.0:
-		queue_free()
-		return
+		queue_free(); return
 
 	var dir: Vector2 = diff.normalized() if dist > 1.0 else Vector2.ZERO
 	if behavior == "ranged_kite":
@@ -89,27 +90,38 @@ func _physics_process(delta: float) -> void:
 		velocity = dir * spd + _knockback
 		if _ai_cd <= 0.0: _ai_cd = 1.6
 
+	# Bridge #5: Ledge-Clamp Stagger — if strong knockback pushes enemy into water/lava chasm, clamp & stun 1.0s!
+	if _knockback.length() > 75.0 and chunk_mgr != null:
+		var probe_cell: Vector2i = chunk_mgr.world_to_cell(global_position + _knockback.normalized() * 14.0)
+		if int(chunk_mgr.get_cell_data(probe_cell).get("ground", 0)) in [5, 6, 13]:
+			_knockback = Vector2.ZERO
+			_stagger_timer = 1.0
+			var eb_st: Node = get_node_or_null("/root/EventBus")
+			if eb_st != null:
+				eb_st.emit_signal(&"damage_number_requested", global_position, "STAGGER!", Color(1.0, 0.78, 0.36))
+
 	_knockback = _knockback.move_toward(Vector2.ZERO, 420.0 * delta)
 	move_and_slide()
 	if _sprite != null:
 		var wb: float = sin(float(Time.get_ticks_msec()) * 0.012) * (0.08 if velocity.length() > 6.0 else 0.03)
 		_sprite.scale = Vector2(0.55 * (1.0 + wb), 0.55 * (1.0 - wb))
-	if _sprite != null and absf(dir.x) > 0.1:
-		_sprite.flip_h = dir.x < 0.0
-
+		if absf(dir.x) > 0.1: _sprite.flip_h = dir.x < 0.0
 	if dist < 13.0 and _contact_cd <= 0.0 and player.has_method("take_damage"):
 		player.call("take_damage", damage, dir * 130.0)
 		_contact_cd = 0.75
 
 
 func take_damage(amount: int, kb: Vector2 = Vector2.ZERO) -> void:
-	hp -= maxi(1, amount)
+	var final_dmg: int = maxi(1, int(roundf(float(amount) * (1.25 if _stagger_timer > 0.0 else 1.0))))
+	hp -= final_dmg
 	_knockback = kb
 	_flash_t = 0.12
 	var ad: Node = get_node_or_null("/root/AudioDirector")
 	if ad != null: ad.call("play_hit")
 	var ebe: Node = get_node_or_null("/root/EventBus")
-	if ebe != null: ebe.emit_signal("damage_number_requested", global_position, str(amount), Color(1.0, 0.94, 0.65)); ebe.emit_signal("vfx_burst_requested", global_position, Color(1.0, 0.85, 0.45), 6, 60.0)
+	if ebe != null:
+		ebe.emit_signal(&"damage_number_requested", global_position, str(final_dmg), Color(1.0, 0.80, 0.40) if _stagger_timer > 0.0 else Color(1.0, 0.94, 0.65))
+		ebe.emit_signal(&"vfx_burst_requested", global_position, Color(1.0, 0.85, 0.45), 6, 60.0)
 	if hp <= 0:
 		_die()
 
@@ -119,8 +131,7 @@ func _die() -> void:
 		for d_v: Variant in drop_table:
 			var d: Dictionary = d_v as Dictionary
 			if randf() <= float(d.get("chance", 0.5)):
-				var q: int = randi_range(int(d.get("min", 1)), int(d.get("max", 1)))
-				_spawn_drop_cb.call(global_position, str(d.get("id", "mat_gel")), q)
+				_spawn_drop_cb.call(global_position, str(d.get("id", "mat_gel")), randi_range(int(d.get("min", 1)), int(d.get("max", 1))))
 	var ebd: Node = get_node_or_null("/root/EventBus")
 	if ebd != null:
 		ebd.emit_signal(&"vfx_burst_requested", global_position, Color(0.85, 0.80, 0.95), 12, 74.0)

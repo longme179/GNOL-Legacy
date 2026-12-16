@@ -90,10 +90,8 @@ func spawn_burst(world_pos: Vector2, col: Color, count: int = 8, speed: float = 
 	p.scale_amount_max = size_px * 1.25
 	p.color = col
 	p.emitting = true
+	p.finished.connect(p.queue_free)
 	add_child(p)
-	get_tree().create_timer(life + 0.15).timeout.connect(func() -> void:
-		if is_instance_valid(p): p.queue_free()
-	)
 
 
 func spawn_slash_arc(world_pos: Vector2, aim_dir: Vector2, col: Color = Color(1.0, 0.94, 0.68, 0.85)) -> void:
@@ -160,10 +158,8 @@ func _spawn_ambient_mote() -> void:
 	p.one_shot = true; p.amount = 1; p.lifetime = 1.6
 	p.gravity = grav; p.initial_velocity_min = 4.0; p.initial_velocity_max = 10.0
 	p.scale_amount_min = 1.8; p.scale_amount_max = 2.6; p.color = col; p.emitting = true
+	p.finished.connect(p.queue_free)
 	add_child(p)
-	get_tree().create_timer(1.8).timeout.connect(func() -> void:
-		if is_instance_valid(p): p.queue_free()
-	)
 
 
 func _on_biome_changed(bid: StringName, _bname: String) -> void: _active_biome = bid

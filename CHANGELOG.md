@@ -1,5 +1,36 @@
 # Changelog — GNOL Legacy
 
+## [4.7.0] - 2026-12-16 — Concentric Contraction, Subterranean Logistics & Painterly Art Wave 2
+
+### Added — Visual Overhaul Wave 2 & Playtest Fixes (All 9 Feedback Items)
+- **Day/Night Surface Monster Spawning (`scripts/world/world_spawner_2d.gd`)**: Surface overworld monsters retreat during Daylight (`DAWN` / `DAY`, near-zero spawn cap) so farming, building, and town organization feel peaceful; Dusk & Night restore full threats, while **Underground Mine Strata (F1–F30) preserve 100% spawn density at all hours**.
+- **Full Mouse Drag-and-Drop Inventory (`scripts/ui/inv_slot_button.gd`, `scripts/ui/inventory_craft_ui.gd`)**: Drag any item across all 40 Hotbar and Backpack slots to swap positions or merge identical stacks cleanly.
+- **Auto-Connected Vertical & Horizontal Walls (`scripts/world/chunk_manager_2d.gd`, `assets/tilesets/gnol_v4_walls.png`)**: Eliminated the "unconnected" look on vertical wall runs via south-neighbor auto-tiling (`v=1` continuous roof/top when a solid wall sits south; `v=0` exposed 3D front face only when south is open) with automatic north-neighbor repainting on placement/mining.
+- **Upgraded Painterly Tools, Weapons, Stone, Ground & Hero (`tools/generate_v4_painterly_art.py`)**: Redesigned all 18 tool/weapon icons + 5 new v4.7 icons (`assets/v4_items/`), weathered fissured stone/terrain macro-tiles (`gnol_v4_terrain.png`), and riveted-brigandine hero (`v4_player_hero.png`) to match the painterly quality of *Mortar Sentinel* and *Lyra*.
+- **Tall 3×5 Trees with Behind-Tree Fade-Out (`scripts/world/tree_canopy_manager_2d.gd`)**: Preserved 1×1 choppable opaque Oak & Frost Pine stumps (`gnol_v4_objects.png`) while rendering towering painterly canopies (`v4_tree_oak_tall.png`, `v4_tree_frost_tall.png`) that smoothly fade to `alpha = 0.22` when the player walks behind them.
+- **Lakes & Water Shorelines (`assets/tilesets/gnol_v4_shores.png`, `ChunkManager2D.shore_layer`)**: Added automatic 16-bitmask (`N=1, E=2, S=4, W=8`) sandy/muddy banks and animated foam lips around every water body.
+- **Warm Aged Walnut & Tarnished Brass UI Redesign (`scripts/ui/ui_theme_v4.gd`)**: Migrated Main Menu, HUD, Inventory/Crafting, Chest/Shop, Progression Journal, Guide Book, and Pause Menu off generic purple/yellow panels onto a cohesive Aged Walnut Timber, Espresso Charcoal, Tarnished Brass, and Cream Parchment palette.
+- **Visible Rune Tombstone (`scripts/world/tombstone_visual_2d.gd`, `assets/v4_sprites/v4_tombstone.png`)**: Fixed the invisible tombstone bug with a carved rune monument, pulsing cyan `PointLight2D`, floating `"Tombstone (N) [E]"` prompt, and cyan minimap beacon.
+
+### Added — Master Plan Stages A, B & C (`v4.x.x_must_achieve.md`)
+- **Stage A — Exploration & Visibility**: 1-Tile Wall-Face Light Cap (`scripts/world/fog_light_grid_2d.gd`) and 1:1 Persistent Fog-of-War Full-Map toggle (`[N]`, `scripts/ui/minimap_2d.gd`).
+- **Stage B — Logistics, Extraction & Salvage**:
+  - **2×2 Bulk Ore Boulders (`scripts/systems/ore_boulder_system.gd`)**: 1,800-ore subterranean deposits with infinite Bedrock Tap trickle upon depletion.
+  - **4-Dir Brass Conveyor Belts & Core Teleport Conduits (`scripts/systems/conveyor_logistics_system.gd`)**: Press `[V]` to rotate belt direction; pipe Powered Automaton Drill output straight into the Surface Core Supply Vault `(3,2)`.
+  - **Tagged Stratum Vaults**: Per-chest `[Link to Crafting Pool]` toggle in `ChestShopUI` respected by `[I]` Crafting and `[K]` Quick-Stack.
+  - **Salvage & 100%-Refundable Gear Infusion**: Salvage spare gear for Universal Scrap Parts, Infuse weapons/pickaxes up to `+5` (`+14%` per level) with Arcane Infusion Cores, and De-Infuse anytime for a 100% Core refund.
+- **Stage C — Combat, Contraction & Vertical Slice**:
+  - **0.7s Heavy Melee Charge (`+40%` DMG)** & **Ledge-Clamp Stagger** (`1.0s` stun + `+25%` bonus damage when knocked into a wall, `scripts/combat/enemy_ai_2d.gd`).
+  - **Stratum Re-Fracture (`scripts/world/stratum_save_manager.gd`)**: Use a *Stratum Fracture Detonator* underground to refresh veins & 2×2 boulders on the active floor while preserving Surface builds and Core Vault.
+  - **3-Minute Ring-2 Vertical Slice (`scenes/tests/ring2_vertical_slice.tscn`, `scripts/world/ring2_vertical_slice.gd`)** + expanded **92 items / 59 recipes / 9 Guide chapters** and updated headless QA suite (`scripts/tests/test_v4_complete_qa.gd`).
+
+### Fixed — Pre-Merge Code Audit & Reliability Fixes
+- Fixed compile errors in `InventoryCraftUI` (`DurabilityScrapSystem.salvage_slot()` Dictionary return check) and `Ring2VerticalSlice` (`record_boss_kill` 2-arg signature).
+- Fixed critical silent ore data-loss bug where `ChestStorage2D.get_chest_slots()` returned a copy array, causing Drills, Conveyors, and Core Conduits to drop ore inserted into empty chest slots — added `ChestStorage2D.insert_into_chest()` mutating storage directly.
+- Fixed `StratumSaveManager.infuse_slot()` calling nonexistent `inv.remove_item()` (switched to `consume_item()` + weapon/tool type guard + full-backpack overflow guard on De-Infuse) and persisted `stratum_seed_offsets` across save/load.
+- Added `[V]` conveyor direction toast feedback, solid-wall placement guard, pickaxe conveyor/conduit retrieval drops, Surface visual rebuild on mine death, `[Esc]` close for `[N]` expanded full-map, HUD drag-off heavy melee charge guard, and scene-transition particle/minimap cleanup.
+- Visual QA Polish: Centered `[N]` Persistent Exploration Map overlay with dark scrim, title & beacon legend (fixing minimap anchor drift on collapse), unshaded `FogLightGrid2D` Euclidean radial light falloff, crisp Tombstone runes & Drill lighting, `[I]` `+N` infusion badges & selected-item strip, `[J]` active tab brass highlight, and brighter hotbar slot indices.
+
 ## [v4.6.0] - 2026-12-16 — Artisan Core & Seamless Frontier
 
 ### Added & Improved

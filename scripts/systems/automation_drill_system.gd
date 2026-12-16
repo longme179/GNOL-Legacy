@@ -1,6 +1,6 @@
 class_name AutomationDrillSystem
 extends Node
-## AutomationDrillSystem — Core Keeper Powered Drills with Tier-Flagged Power Gating & Chest Routing (v4.6).
+## AutomationDrillSystem — Stage B Powered Drills: Tier-Flagged Power Gating, 2x2 Bulk Ore Boulders, Conveyors & Chests (v4.7.0).
 
 const DRILL_INTERVAL_SEC: float = 4.0
 const CARDINALS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
@@ -10,29 +10,26 @@ var _timer: float = 0.0
 var _chunk_mgr: ChunkManager2D = null
 var _chest_storage: ChestStorage2D = null
 var _prog_state: ProgressionState = null
+var _boulders: OreBoulderSystem = null
+var _conveyors: ConveyorLogisticsSystem = null
 var _spawn_drop_cb: Callable = Callable()
 
 
-func setup(cm: ChunkManager2D, cs: ChestStorage2D, ps: ProgressionState, spawn_drop: Callable) -> void:
-	_chunk_mgr = cm
-	_chest_storage = cs
-	_prog_state = ps
-	_spawn_drop_cb = spawn_drop
+func setup(cm: ChunkManager2D, cs: ChestStorage2D, ps: ProgressionState, spawn_drop: Callable, boulders: OreBoulderSystem = null, conveyors: ConveyorLogisticsSystem = null) -> void:
+	_chunk_mgr = cm; _chest_storage = cs; _prog_state = ps; _spawn_drop_cb = spawn_drop
+	_boulders = boulders; _conveyors = conveyors
 
 
 func register_drill(floor_idx: int, cell: Vector2i) -> void:
 	var fk: String = "f%d" % floor_idx
-	if not _drills_by_floor.has(fk):
-		_drills_by_floor[fk] = []
+	if not _drills_by_floor.has(fk): _drills_by_floor[fk] = []
 	var arr: Array = _drills_by_floor[fk] as Array
-	if not arr.has(cell):
-		arr.append(cell)
+	if not arr.has(cell): arr.append(cell)
 
 
 func unregister_drill(floor_idx: int, cell: Vector2i) -> void:
 	var fk: String = "f%d" % floor_idx
-	if _drills_by_floor.has(fk):
-		(_drills_by_floor[fk] as Array).erase(cell)
+	if _drills_by_floor.has(fk): (_drills_by_floor[fk] as Array).erase(cell)
 
 
 func get_unlocked_drill_power() -> int:
@@ -69,21 +66,32 @@ func tick_active_floor() -> int:
 			unregister_drill(_chunk_mgr.active_floor, cell)
 			continue
 		var best_drop: String = ""
-		var best_is_ore: bool = false
-		for off: Vector2i in CARDINALS:
-			var target: Vector2i = cell + off
-			var wid: int = int(_chunk_mgr.get_cell_data(target).get("wall", -1))
-			if wid < 0 or wid >= 10: continue
-			var wdef: Dictionary = gd.call("get_wall_def", wid) as Dictionary
-			if int(wdef.get("req_pick", 10)) > drill_pwr: continue
-			var drop_id: String = str(wdef.get("drop_id", ""))
-			if drop_id.is_empty(): continue
-			var is_ore: bool = drop_id.begins_with("ore_")
-			if best_drop.is_empty() or (is_ore and not best_is_ore):
-				best_drop = drop_id
-				best_is_ore = is_ore
+		# Priority 1: Adjacent 2x2 Bulk Ore Boulder (1,800 ore yield or Bedrock Tap!)
+		if _boulders != null:
+			var bkey: String = _boulders.find_boulder_adjacent_to(_chunk_mgr.active_floor, cell)
+			if not bkey.is_empty():
+				var bres: Dictionary = _boulders.extract_from_boulder(bkey, 1)
+				best_drop = str(bres.get("ore_id", ""))
+		# Priority 2: Adjacent solid wall/ore tile within unlocked tool-power flag
+		if best_drop.is_empty():
+			var best_is_ore: bool = false
+			for off: Vector2i in CARDINALS:
+				var wid: int = int(_chunk_mgr.get_cell_data(cell + off).get("wall", -1))
+				if wid < 0 or wid >= 10: continue
+				var wdef: Dictionary = gd.call("get_wall_def", wid) as Dictionary
+				if int(wdef.get("req_pick", 10)) > drill_pwr: continue
+				var drop_id: String = str(wdef.get("drop_id", ""))
+				if drop_id.is_empty(): continue
+				var is_ore: bool = drop_id.begins_with("ore_")
+				if best_drop.is_empty() or (is_ore and not best_is_ore):
+					best_drop = drop_id; best_is_ore = is_ore
 		if not best_drop.is_empty():
-			if not _route_to_adjacent_chest(cell, best_drop, 1) and _spawn_drop_cb.is_valid():
+			var routed: bool = false
+			if _conveyors != null:
+				routed = _conveyors.inject_item_from_drill(_chunk_mgr.active_floor, cell, best_drop, 1)
+			if not routed:
+				routed = _route_to_adjacent_chest(cell, best_drop, 1)
+			if not routed and _spawn_drop_cb.is_valid():
 				_spawn_drop_cb.call(_chunk_mgr.cell_to_world_center(cell), best_drop, 1)
 			extracted += 1
 	return extracted
@@ -91,22 +99,12 @@ func tick_active_floor() -> int:
 
 func _route_to_adjacent_chest(drill_cell: Vector2i, item_id: String, qty: int) -> bool:
 	if _chest_storage == null or _chunk_mgr == null: return false
-	var gd: Node = get_node_or_null("/root/GameData")
-	var max_st: int = maxi(1, int((gd.call("get_item", item_id) as Dictionary).get("max_stack", 99))) if gd != null else 99
 	for dy: int in range(-2, 3):
 		for dx: int in range(-2, 3):
 			var c: Vector2i = drill_cell + Vector2i(dx, dy)
 			if int(_chunk_mgr.get_cell_data(c).get("object", -1)) == 6:
-				var slots: Array = _chest_storage.get_or_create_chest(_chunk_mgr.active_floor, c)
-				for i: int in range(slots.size()):
-					var sl: Dictionary = slots[i] as Dictionary
-					if str(sl.get("id", "")) == item_id and int(sl.get("qty", 0)) < max_st:
-						sl["qty"] = mini(max_st, int(sl["qty"]) + qty)
-						return true
-				for i2: int in range(slots.size()):
-					if (slots[i2] as Dictionary).is_empty():
-						slots[i2] = {"id": item_id, "qty": mini(max_st, qty)}
-						return true
+				if _chest_storage.insert_into_chest(_chunk_mgr.active_floor, c, item_id, qty) > 0:
+					return true
 	return false
 
 

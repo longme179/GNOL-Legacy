@@ -1,5 +1,5 @@
 extends SceneTree
-## test_v4_complete_qa.gd — Comprehensive headless QA suite for GNOL Legacy v4.6.0.
+## test_v4_complete_qa.gd — Comprehensive headless QA suite for GNOL Legacy v4.7.0.
 ## Run: godot --headless --path . -s res://scripts/tests/test_v4_complete_qa.gd
 
 var _failures: Array[String] = []
@@ -18,12 +18,12 @@ func _init() -> void:
 
 
 func _run_qa() -> void:
-	print("=== GNOL Legacy v4.6.0 Headless QA Suite ===")
+	print("=== GNOL Legacy v4.7.0 Headless QA Suite ===")
 	var gd: Node = root.get_node_or_null("GameData")
 	_assert(gd != null, "Autoload GameData is present")
 	if gd != null:
-		_assert((gd.get("items_by_id") as Dictionary).size() >= 87, "GameData loaded >= 87 v4.6 items")
-		_assert((gd.get("recipes") as Array).size() >= 54, "GameData loaded >= 54 proximity recipes")
+		_assert((gd.get("items_by_id") as Dictionary).size() >= 92, "GameData loaded >= 92 v4.7 items")
+		_assert((gd.get("recipes") as Array).size() >= 59, "GameData loaded >= 59 proximity recipes")
 		_assert((gd.get("bosses_by_id") as Dictionary).size() == 5, "GameData loaded 5 bosses")
 		_assert((gd.get("npcs_by_id") as Dictionary).size() == 5, "GameData loaded 5 Guild NPCs")
 		_assert((gd.get("cosmetics_by_id") as Dictionary).size() >= 50, "GameData preserved >= 50 cosmetics")
@@ -204,10 +204,44 @@ func _run_qa() -> void:
 	ReforgeTinkerSystem.calibration_pity = 4; inv.gold = 500
 	var pity_res: Dictionary = ReforgeTinkerSystem.reforge_selected_slot(inv, pstate)
 	_assert(bool(pity_res.get("ok", false)) and bool(pity_res.get("guaranteed", false)), "Pity-Capped Calibration Bench guarantees top modifier on 5th roll")
+
+	# 10. v4.7.0 Shores, Auto-Walls, Tree Canopies, Fog Cap, 2x2 Boulders, Conveyors->Core Vault, Tagged Vaults & Infusion
+	_assert(cm.shore_layer != null and cm.shore_layer.get_used_cells().size() > 0, "ChunkManager2D paints 16-bitmask ShoreLayer banks around surface water")
+	var trees: TreeCanopyManager2D = TreeCanopyManager2D.new(); root.add_child(trees); trees.setup(cm, null)
+	trees.sync_tree_cell(Vector2i(1, 1), 0)
+	_assert(trees._canopies.has(Vector2i(1, 1)), "TreeCanopyManager2D spawns tall 3x5 canopy above oak stump")
+	cs.set_chest_linked("f0:27,25", false)
+	_assert(not cs.is_chest_linked("f0:27,25"), "Tagged Stratum Vault toggles crafting-pool link by key")
+	var boulders: OreBoulderSystem = OreBoulderSystem.new(); root.add_child(boulders); boulders.setup(cm)
+	boulders.register_boulder(0, Vector2i(15, 25), "ore_iron", 1800)
+	var conv: ConveyorLogisticsSystem = ConveyorLogisticsSystem.new(); root.add_child(conv); conv.setup(cm, cs)
+	drills.setup(cm, cs, pstate, Callable(), boulders, conv)
+	cm.set_tile_at(&"wall", Vector2i(14, 25), -1); cm.set_tile_at(&"wall", Vector2i(13, 25), -1); cm.set_tile_at(&"wall", Vector2i(12, 25), -1)
+	cm.set_tile_at(&"object", Vector2i(14, 25), 15); drills.register_drill(0, Vector2i(14, 25))
+	_assert(conv.place_conveyor(0, Vector2i(13, 25), 2) and conv.place_core_conduit(0, Vector2i(12, 25)), "Placed Conveyor + Core Conduit on open tiles")
+	var v_pre: int = 0
+	for vsl: Variant in cs.get_or_create_chest(0, Vector2i(3, 2)):
+		if str((vsl as Dictionary).get("id", "")) == "ore_iron": v_pre += int((vsl as Dictionary).get("qty", 0))
+	_assert(drills.tick_active_floor() >= 1 and conv.step_logistics() >= 1, "Drill + Conveyor + Core Conduit pipeline transports Iron Ore from 2x2 Boulder")
+	var v_post: int = 0
+	for vsl2: Variant in cs.get_or_create_chest(0, Vector2i(3, 2)):
+		if str((vsl2 as Dictionary).get("id", "")) == "ore_iron": v_post += int((vsl2 as Dictionary).get("qty", 0))
+	_assert(v_post > v_pre, "Core Conduit persists delivered Iron Ore into Surface Core Vault (3,2)")
+	_assert(conv.remove_at(0, Vector2i(13, 25)) == "place_conveyor", "Mining Conveyor returns place_conveyor item cleanly")
+	inv.add_item("item_infusion_core", 3); inv.selected_hotbar = 0
+	_assert(StratumSaveManager.infuse_slot(inv, 0) and int(inv.slots[0].get("infuse_lvl", 0)) == 1, "Gear Infusion upgrades selected tool to +1 (+14%)")
+	_assert(StratumSaveManager.deinfuse_slot(inv, 0) == 1 and int(inv.slots[0].get("infuse_lvl", 0)) == 0, "De-Infuse refunds 100% of invested Infusion Cores")
+	_assert(StratumSaveManager.refracture_stratum(cm, 1, 777) and int(cm.generator.stratum_seed_offsets.get(1, 0)) == 777, "Stratum Re-Fracture refreshes F1 seed offset cleanly")
+	var off_rt: Dictionary = StratumSaveManager.export_offsets(cm.generator)
+	StratumSaveManager.apply_offsets(cm.generator, off_rt)
+	_assert(int(cm.generator.stratum_seed_offsets.get(1, 0)) == 777, "Stratum offsets survive JSON string-key save/load round-trip")
+	var tvis: TombstoneVisual2D = TombstoneVisual2D.new(); root.add_child(tvis); tvis.sync_tombstone({"floor": 0, "x": 2, "y": 2, "items": [{"id": "mat_wood", "qty": 1}]}, cm)
+	_assert(tvis.visible, "TombstoneVisual2D becomes visible on active floor")
+	tvis.queue_free(); trees.queue_free(); conv.queue_free(); boulders.queue_free()
 	drills.queue_free(); cs.queue_free(); hub.queue_free(); dn.queue_free(); cm.queue_free(); crops.queue_free()
 
 	if _failures.is_empty():
-		print("=== ALL GNOL LEGACY v4.6.0 QA TESTS PASSED ===")
+		print("=== ALL GNOL LEGACY v4.7.0 QA TESTS PASSED ===")
 		quit(0)
 	else:
 		print("=== QA FAILED (%d errors) ===" % _failures.size())

@@ -533,6 +533,60 @@
       "ingredients": {
         "bar_copper": 2
       }
+    },
+    {
+      "id": "rec_conveyor",
+      "station": "anvil",
+      "output_id": "place_conveyor",
+      "output_qty": 4,
+      "ingredients": {
+        "bar_copper": 2,
+        "mat_scrap_parts": 2
+      }
+    },
+    {
+      "id": "rec_overclock_head",
+      "station": "anvil",
+      "output_id": "item_overclock_head",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_iron": 4,
+        "bar_gold": 2,
+        "mat_scrap_parts": 4
+      }
+    },
+    {
+      "id": "rec_core_conduit",
+      "station": "anvil",
+      "output_id": "place_core_conduit",
+      "output_qty": 1,
+      "ingredients": {
+        "item_overclock_head": 1,
+        "bar_gold": 4,
+        "ore_frostglass": 2
+      }
+    },
+    {
+      "id": "rec_infusion_core",
+      "station": "cauldron",
+      "output_id": "item_infusion_core",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_gold": 2,
+        "mat_scrap_parts": 4,
+        "mat_gel": 4
+      }
+    },
+    {
+      "id": "rec_fracture_detonator",
+      "station": "anvil",
+      "output_id": "item_fracture_detonator",
+      "output_qty": 1,
+      "ingredients": {
+        "bar_iron": 4,
+        "ore_emberite": 2,
+        "mat_scrap_parts": 4
+      }
     }
   ]
 }

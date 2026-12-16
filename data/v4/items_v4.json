@@ -896,6 +896,53 @@
       "value": 130,
       "desc": "Off-Hand Active [Space]: Emit a golden cavern flare pulse.",
       "icon": "res://assets/v4_items/off_flare_lantern.png"
+    },
+    {
+      "id": "place_conveyor",
+      "name": "Brass Conveyor Belt",
+      "type": "placeable",
+      "place_layer": "conveyor",
+      "max_stack": 99,
+      "value": 18,
+      "desc": "4-dir subterranean logistics belt. Press [V] to rotate placement direction (E/S/W/N).",
+      "icon": "res://assets/v4_items/place_conveyor.png"
+    },
+    {
+      "id": "place_core_conduit",
+      "name": "Core Teleport Conduit",
+      "type": "placeable",
+      "place_layer": "conduit",
+      "max_stack": 16,
+      "value": 145,
+      "desc": "Beams conveyor-fed ore directly into your Surface Core Supply Vault (3,2).",
+      "icon": "res://assets/v4_items/place_core_conduit.png"
+    },
+    {
+      "id": "item_infusion_core",
+      "name": "Arcane Infusion Core",
+      "type": "material",
+      "max_stack": 99,
+      "value": 95,
+      "desc": "Infuses weapons or pickaxes up to +5 (+14% per level) in [I] Inventory. 100% refundable via De-Infuse!",
+      "icon": "res://assets/v4_items/item_infusion_core.png"
+    },
+    {
+      "id": "item_overclock_head",
+      "name": "Overclock Drill Head",
+      "type": "material",
+      "max_stack": 32,
+      "value": 110,
+      "desc": "Precision tungsten-brass drill assembly for Core Conduits and high-yield extraction rigs.",
+      "icon": "res://assets/v4_items/item_overclock_head.png"
+    },
+    {
+      "id": "item_fracture_detonator",
+      "name": "Stratum Fracture Detonator",
+      "type": "consumable",
+      "max_stack": 10,
+      "value": 180,
+      "desc": "Use underground to Re-Fracture the active stratum with fresh veins & 2x2 ore boulders while preserving your Surface & Core Vault.",
+      "icon": "res://assets/v4_items/item_fracture_detonator.png"
     }
   ]
 }

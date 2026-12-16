@@ -1,12 +1,13 @@
 class_name WorldGenerator2D
 extends RefCounted
-## WorldGenerator2D — Seamless 4-ring Surface + Recursive Strata Mines + Natural-Tile-Only Eclipse Eruption (v4.6).
+## WorldGenerator2D — Inverted Concentric Contraction (Rings 0-4), Recursive Strata, Re-Fracture & Natural-Tile-Only Eruption (v4.7.0).
 
 const TILE_SIZE: int = 16
 const CHUNK_SIZE: int = 32
 
 var world_seed: int = 20260401
 var eclipse_awakened: bool = false
+var stratum_seed_offsets: Dictionary = {} # floor_idx -> int offset from Re-Fracture
 var _noise_elev: FastNoiseLite = null
 var _noise_wall: FastNoiseLite = null
 var _noise_ore: FastNoiseLite = null
@@ -17,6 +18,16 @@ func _init(p_seed: int = 20260401) -> void:
 	_noise_elev = FastNoiseLite.new(); _noise_elev.seed = world_seed; _noise_elev.frequency = 0.045
 	_noise_wall = FastNoiseLite.new(); _noise_wall.seed = world_seed + 1337; _noise_wall.frequency = 0.075
 	_noise_ore = FastNoiseLite.new(); _noise_ore.seed = world_seed + 7919; _noise_ore.frequency = 0.16
+
+
+func get_ring_index(cell: Vector2i) -> int:
+	# Stage C: Inverted Concentric Contraction (Ring 0 Core -> Ring 4 Outer Void)
+	var dist: float = Vector2(cell).length()
+	if dist < 16.0: return 0
+	if dist < 68.0: return 1
+	if dist < 130.0: return 2
+	if dist < 195.0: return 3
+	return 4
 
 
 func get_stratum_mutator(mine_floor: int) -> Dictionary:
@@ -64,7 +75,6 @@ func _generate_surface_cell(cell: Vector2i) -> Dictionary:
 	var n_wall: float = _noise_wall.get_noise_2d(float(cell.x), float(cell.y))
 	var n_ore: float = _noise_ore.get_noise_2d(float(cell.x), float(cell.y))
 
-	# Smooth Starter Guild Clearing around (0, 0) — NO checkerboard tiling!
 	if dist <= 11.0:
 		var g_tile: int = 0 if n_elev >= -0.08 else 1
 		if cell == Vector2i(4, -3): return {"ground": 15, "wall": 14, "object": -1}
@@ -96,7 +106,7 @@ func _generate_surface_cell(cell: Vector2i) -> Dictionary:
 			wall_id = int(bm.get("wall_tile", 1))
 	else:
 		var h: int = absi(hash("%d:%d:%d" % [world_seed, cell.x, cell.y])) % 100
-		if h < 5: obj_id = int(bm.get("tree_tile", 0))
+		if h < 4: obj_id = int(bm.get("tree_tile", 0))
 		elif h == 6: obj_id = 11
 
 	return {"ground": ground_id, "wall": wall_id, "object": obj_id}
@@ -105,20 +115,21 @@ func _generate_surface_cell(cell: Vector2i) -> Dictionary:
 func _generate_mine_cell(cell: Vector2i, mine_floor: int) -> Dictionary:
 	var bm: Dictionary = get_biome_for_cell(cell, mine_floor)
 	var dist: float = Vector2(cell).length()
+	var rf_off: int = int(stratum_seed_offsets.get(mine_floor, 0))
 	if cell == Vector2i(0, 0): return {"ground": 15, "wall": 15, "object": -1}
 	if cell == Vector2i(0, -2): return {"ground": 14, "wall": -1, "object": 8}
 	if dist <= 5.0: return {"ground": int(bm.get("ground_tile", 14)), "wall": -1, "object": -1}
 
-	var down_x: int = ((world_seed + mine_floor * 37) % 19) - 9
-	var down_y: int = ((world_seed + mine_floor * 53) % 19) - 9
+	var down_x: int = ((world_seed + rf_off + mine_floor * 37) % 19) - 9
+	var down_y: int = ((world_seed + rf_off + mine_floor * 53) % 19) - 9
 	if absi(down_x) < 6: down_x = 8 if down_x >= 0 else -8
 	if cell == Vector2i(down_x, down_y): return {"ground": 15, "wall": 14, "object": -1}
 
 	if absi(cell.x) >= 24 or absi(cell.y) >= 24:
 		return {"ground": 14, "wall": 9, "object": -1}
 
-	var n_wall: float = _noise_wall.get_noise_2d(float(cell.x + mine_floor * 97), float(cell.y - mine_floor * 61))
-	var n_ore: float = _noise_ore.get_noise_2d(float(cell.x - mine_floor * 41), float(cell.y + mine_floor * 83))
+	var n_wall: float = _noise_wall.get_noise_2d(float(cell.x + mine_floor * 97 + rf_off), float(cell.y - mine_floor * 61))
+	var n_ore: float = _noise_ore.get_noise_2d(float(cell.x - mine_floor * 41 + rf_off), float(cell.y + mine_floor * 83))
 	var wall_id: int = -1
 	if n_wall > 0.04:
 		wall_id = int(bm.get("ore_tile", 4)) if n_ore > 0.22 else int(bm.get("wall_tile", 1))
