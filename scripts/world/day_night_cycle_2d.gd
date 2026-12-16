@@ -12,9 +12,24 @@ var active_event: StringName = &"NONE" # NONE, BLOOD_MOON, STARFALL
 var in_mine: bool = false
 var season_tint: Color = Color.WHITE
 var _emit_accum: float = 0.0
+var mine_floor: int = 0
 
 
 func _ready() -> void:
+	color = _compute_tint()
+	var eb: Node = get_node_or_null("/root/EventBus")
+	if eb != null:
+		eb.connect(&"mine_floor_changed", _on_floor_changed)
+
+
+func _exit_tree() -> void:
+	var eb: Node = get_node_or_null("/root/EventBus")
+	if eb != null and eb.is_connected(&"mine_floor_changed", _on_floor_changed):
+		eb.disconnect(&"mine_floor_changed", _on_floor_changed)
+
+
+func _on_floor_changed(f: int) -> void:
+	mine_floor = f
 	color = _compute_tint()
 
 
@@ -79,7 +94,7 @@ func _advance_to_next_day() -> void:
 
 func _compute_tint() -> Color:
 	if in_mine:
-		return Color(0.24, 0.25, 0.34, 1.0)
+		return mine_tint(mine_floor)
 	var base_c: Color = Color(0.25, 0.27, 0.44, 1.0)
 	if hour >= 8.5 and hour < 17.0:
 		base_c = Color(1.0, 0.99, 0.96, 1.0)
@@ -92,6 +107,15 @@ func _compute_tint() -> Color:
 	elif active_event == &"BLOOD_MOON":
 		base_c = Color(0.48, 0.22, 0.28, 1.0)
 	return Color(clampf(base_c.r * season_tint.r, 0.0, 1.0), clampf(base_c.g * season_tint.g, 0.0, 1.0), clampf(base_c.b * season_tint.b, 0.0, 1.0), 1.0)
+
+
+static func mine_tint(fl: int) -> Color:
+	# Each depth band gets its own mood: warm copper, teal iron, cold frost, red ember, violet abyss.
+	if fl > 20: return Color(0.26, 0.20, 0.36, 1.0)
+	if fl >= 15: return Color(0.34, 0.22, 0.20, 1.0)
+	if fl >= 10: return Color(0.22, 0.28, 0.40, 1.0)
+	if fl >= 5: return Color(0.22, 0.27, 0.30, 1.0)
+	return Color(0.30, 0.27, 0.25, 1.0)
 
 
 func _emit_time() -> void:

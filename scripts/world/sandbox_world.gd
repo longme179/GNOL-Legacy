@@ -10,7 +10,7 @@ var archive_core: ArchiveCore2D = null; var structures: StructureManager2D = nul
 var hud: Hud2D = null; var inv_ui: InventoryCraftUI = null; var chest_shop_ui: ChestShopUI = null
 var guide_ui: GuideBookV4UI = null; var journal_ui: ProgressionJournalUI = null; var fishing_ui: FishingController2D = null
 var pause_ui: PauseMenuV4 = null; var vfx: VfxDirector2D = null; var tile_cursor: TileCursor2D = null; var minimap: Minimap2D = null
-var tombstone: Dictionary = {}; var _last_biome_name: String = ""; var _conv_dir: int = 0
+var tombstone: Dictionary = {}; var _last_biome_name: String = ""; var _conv_dir: int = 0; var ambience: BiomeAmbience2D = null
 func _ready() -> void:
 	QuickAssistSystem.reset_cooldowns(); _build_scene_tree(); _load_or_init_world(); _connect_signals(); player.emit_stats()
 	var eb: Node = get_node_or_null("/root/EventBus")
@@ -172,7 +172,7 @@ func _build_scene_tree() -> void:
 	hud = Hud2D.new(); hud.setup(player.inventory, food_buffs); add_child(hud); player.hud_ref = hud; inv_ui = InventoryCraftUI.new(); inv_ui.setup(player, chunk_mgr, chest_storage); add_child(inv_ui)
 	chest_shop_ui = ChestShopUI.new(); chest_shop_ui.setup(player.inventory, prog_hub, player.paper_doll, chest_storage, spawner); add_child(chest_shop_ui)
 	guide_ui = GuideBookV4UI.new(); add_child(guide_ui); journal_ui = ProgressionJournalUI.new(); journal_ui.setup(prog_hub, player, spawner); add_child(journal_ui)
-	fishing_ui = FishingController2D.new(); add_child(fishing_ui); pause_ui = PauseMenuV4.new(); add_child(pause_ui); vfx = VfxDirector2D.new(); add_child(vfx); vfx.setup(player, player.camera); spawner.vfx = vfx; player.vfx_ref = vfx
+	fishing_ui = FishingController2D.new(); add_child(fishing_ui); pause_ui = PauseMenuV4.new(); add_child(pause_ui); vfx = VfxDirector2D.new(); add_child(vfx); vfx.setup(player, player.camera); spawner.vfx = vfx; player.vfx_ref = vfx; ambience = BiomeAmbience2D.new(); ambience.setup(player.camera, chunk_mgr); add_child(ambience)
 	tile_cursor = TileCursor2D.new(); add_child(tile_cursor); tile_cursor.setup(player, chunk_mgr); minimap = Minimap2D.new(); add_child(minimap); minimap.setup(player, chunk_mgr, fog_grid, conveyors, Callable(self, "get_tombstone_dict"))
 func _load_or_init_world() -> void:
 	var ws: Node = get_node_or_null("/root/WorldSave")
