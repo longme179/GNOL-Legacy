@@ -7,6 +7,7 @@ var damage: int = 12
 var knockback: float = 100.0
 var is_player_owned: bool = true
 var is_boomerang: bool = false
+var pierce_terrain: bool = false
 var lifetime: float = 2.0
 var tint_color: Color = Color(0.95, 0.85, 0.45)
 var _pierce_left: int = 1
@@ -15,7 +16,7 @@ var _speed: float = 240.0
 var _owner_node: Node2D = null
 
 
-func setup(origin: Vector2, dir: Vector2, speed: float, p_damage: int, p_kb: float, player_owned: bool, col: Color = Color(0.95, 0.85, 0.45), pierce: int = 1) -> void:
+func setup(origin: Vector2, dir: Vector2, speed: float, p_damage: int, p_kb: float, player_owned: bool, col: Color = Color(0.95, 0.85, 0.45), pierce: int = 1, p_pierce_terrain: bool = false) -> void:
 	position = origin
 	_speed = speed
 	velocity = dir.normalized() * speed
@@ -24,6 +25,7 @@ func setup(origin: Vector2, dir: Vector2, speed: float, p_damage: int, p_kb: flo
 	is_player_owned = player_owned
 	tint_color = col
 	_pierce_left = maxi(1, pierce)
+	pierce_terrain = p_pierce_terrain
 	rotation = velocity.angle()
 
 
@@ -88,5 +90,5 @@ func _on_body_entered(body: Node) -> void:
 		if body.is_in_group("player") and body.has_method("take_damage"):
 			body.call("take_damage", damage, velocity.normalized() * knockback)
 			queue_free()
-		elif body is TileMapLayer:
+		elif body is TileMapLayer and not pierce_terrain:
 			queue_free()

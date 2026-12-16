@@ -51,10 +51,10 @@ func spawn_drop(world_pos: Vector2, item_id: String, qty: int = 1) -> void:
 	entities_root.add_child(d)
 
 
-func spawn_projectile(origin: Vector2, dir: Vector2, speed: float, dmg: int, kb: float, player_owned: bool, col: Color, pierce: int = 1) -> void:
+func spawn_projectile(origin: Vector2, dir: Vector2, speed: float, dmg: int, kb: float, player_owned: bool, col: Color, pierce: int = 1, pierce_terrain: bool = false) -> void:
 	if entities_root == null: return
 	var p: Projectile2D = Projectile2D.new()
-	p.setup(origin, dir, speed, dmg, kb, player_owned, col, pierce)
+	p.setup(origin, dir, speed, dmg, kb, player_owned, col, pierce, pierce_terrain)
 	entities_root.add_child(p)
 
 

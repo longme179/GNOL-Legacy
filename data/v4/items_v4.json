@@ -11,7 +11,8 @@
       "cooldown": 0.28,
       "max_stack": 1,
       "value": 10,
-      "icon": "res://assets/v4_items/tool_wood_pick.png"
+      "icon": "res://assets/v4_items/tool_wood_pick.png",
+      "desc": "Basic hand-carved oak pickaxe (Power 15). Mines dirt, mossy stone, and surface Copper veins."
     },
     {
       "id": "tool_copper_pick",
@@ -23,7 +24,8 @@
       "cooldown": 0.24,
       "max_stack": 1,
       "value": 35,
-      "icon": "res://assets/v4_items/tool_copper_pick.png"
+      "icon": "res://assets/v4_items/tool_copper_pick.png",
+      "desc": "Hammered copper mining pick (Power 30). Breaks Ancient Brick and unlocks Iron Ore veins in the depths."
     },
     {
       "id": "tool_iron_pick",
@@ -35,7 +37,8 @@
       "cooldown": 0.21,
       "max_stack": 1,
       "value": 80,
-      "icon": "res://assets/v4_items/tool_iron_pick.png"
+      "icon": "res://assets/v4_items/tool_iron_pick.png",
+      "desc": "Forged steel miner's pick (Power 50). Cleaves Gold Ore and crystalline Frostglass walls with ease."
     },
     {
       "id": "tool_frost_pick",
@@ -47,7 +50,8 @@
       "cooldown": 0.18,
       "max_stack": 1,
       "value": 180,
-      "icon": "res://assets/v4_items/tool_frost_pick.png"
+      "icon": "res://assets/v4_items/tool_frost_pick.png",
+      "desc": "Crystalline Frostglass crescent pick (Power 75). Shatters Emberite veins and volcanic Obsidian walls."
     },
     {
       "id": "tool_ember_pick",
@@ -59,7 +63,8 @@
       "cooldown": 0.16,
       "max_stack": 1,
       "value": 360,
-      "icon": "res://assets/v4_items/tool_ember_pick.png"
+      "icon": "res://assets/v4_items/tool_ember_pick.png",
+      "desc": "Molten-core volcanic war-pick (Power 100). Tears effortlessly through Abyssal strata and endgame veins."
     },
     {
       "id": "tool_wood_axe",
@@ -71,7 +76,8 @@
       "cooldown": 0.3,
       "max_stack": 1,
       "value": 15,
-      "icon": "res://assets/v4_items/tool_wood_axe.png"
+      "icon": "res://assets/v4_items/tool_wood_axe.png",
+      "desc": "Simple lashed timber axe. Fells Guild Oak trees for wood planks and starter camp structures."
     },
     {
       "id": "tool_iron_axe",
@@ -83,7 +89,8 @@
       "cooldown": 0.24,
       "max_stack": 1,
       "value": 70,
-      "icon": "res://assets/v4_items/tool_iron_axe.png"
+      "icon": "res://assets/v4_items/tool_iron_axe.png",
+      "desc": "Bearded Nordic iron broadaxe. Rapidly harvests both Guild Oaks and dense Frost Pines."
     },
     {
       "id": "tool_hoe",
@@ -95,7 +102,8 @@
       "cooldown": 0.25,
       "max_stack": 1,
       "value": 20,
-      "icon": "res://assets/v4_items/tool_hoe.png"
+      "icon": "res://assets/v4_items/tool_hoe.png",
+      "desc": "Tills grassy soil into fertile farmland plots for planting seasonal herbs and crops."
     },
     {
       "id": "tool_watering_can",
@@ -107,7 +115,8 @@
       "cooldown": 0.22,
       "max_stack": 1,
       "value": 25,
-      "icon": "res://assets/v4_items/tool_watering_can.png"
+      "icon": "res://assets/v4_items/tool_watering_can.png",
+      "desc": "Copper-spruce watering can. Hydrates tilled soil to double daily crop growth speed."
     },
     {
       "id": "tool_fishing_rod",
@@ -119,7 +128,8 @@
       "cooldown": 0.35,
       "max_stack": 1,
       "value": 30,
-      "icon": "res://assets/v4_items/tool_fishing_rod.png"
+      "icon": "res://assets/v4_items/tool_fishing_rod.png",
+      "desc": "Flexible bamboo rod. Cast into lakes or subterranean ponds to reel in Guild Carp and Frost Trout."
     },
     {
       "id": "wpn_copper_blade",
@@ -132,7 +142,8 @@
       "cooldown": 0.28,
       "max_stack": 1,
       "value": 45,
-      "icon": "res://assets/v4_items/wpn_copper_blade.png"
+      "icon": "res://assets/v4_items/wpn_copper_blade.png",
+      "desc": "Balanced copper broadsword. Delivers swift 3-hit melee combos with a sweeping finisher."
     },
     {
       "id": "wpn_iron_halberd",
@@ -145,7 +156,8 @@
       "cooldown": 0.3,
       "max_stack": 1,
       "value": 110,
-      "icon": "res://assets/v4_items/wpn_iron_halberd.png"
+      "icon": "res://assets/v4_items/wpn_iron_halberd.png",
+      "desc": "Long-reach forged steel polearm. Keeps cavern swarms at bay with wide cleaving arcs."
     },
     {
       "id": "wpn_ember_hammer",
@@ -158,7 +170,8 @@
       "cooldown": 0.36,
       "max_stack": 1,
       "value": 320,
-      "icon": "res://assets/v4_items/wpn_ember_hammer.png"
+      "icon": "res://assets/v4_items/wpn_ember_hammer.png",
+      "desc": "Volcanic obsidian warhammer. Slow, earth-shaking blows that crush armored foes and bosses."
     },
     {
       "id": "wpn_hunter_bow",
@@ -171,7 +184,8 @@
       "cooldown": 0.32,
       "max_stack": 1,
       "value": 55,
-      "icon": "res://assets/v4_items/wpn_hunter_bow.png"
+      "icon": "res://assets/v4_items/wpn_hunter_bow.png",
+      "desc": "Recurve yew hunting bow. Fires crisp long-range arrows without spending mana."
     },
     {
       "id": "wpn_frost_crossbow",
@@ -184,7 +198,8 @@
       "cooldown": 0.22,
       "max_stack": 1,
       "value": 210,
-      "icon": "res://assets/v4_items/wpn_frost_crossbow.png"
+      "icon": "res://assets/v4_items/wpn_frost_crossbow.png",
+      "desc": "Crystalline heavy repeater crossbow. Launches high-velocity frost bolts that pierce targets."
     },
     {
       "id": "wpn_astral_staff",
@@ -198,7 +213,8 @@
       "cooldown": 0.28,
       "max_stack": 1,
       "value": 195,
-      "icon": "res://assets/v4_items/wpn_astral_staff.png"
+      "icon": "res://assets/v4_items/wpn_astral_staff.png",
+      "desc": "Archmage starlight staff. Channels mana into luminous arcane bolts for sustained ranged combat."
     },
     {
       "id": "wpn_wisp_tome",
@@ -210,7 +226,8 @@
       "cooldown": 0.5,
       "max_stack": 1,
       "value": 150,
-      "icon": "res://assets/v4_items/wpn_wisp_tome.png"
+      "icon": "res://assets/v4_items/wpn_wisp_tome.png",
+      "desc": "Leather-bound guild grimoire. Summons autonomous Lantern Wisps that orbit and strike nearby enemies."
     },
     {
       "id": "arm_copper_helm",
@@ -222,7 +239,8 @@
       "max_stack": 1,
       "value": 45,
       "cosmetic_id": "cosmetic_hat_starlit_hood",
-      "icon": "res://assets/v4_items/arm_copper_helm.png"
+      "icon": "res://assets/v4_items/arm_copper_helm.png",
+      "desc": "Domed copper legionary helm. Pair with Copper Guild Mail to activate the Copper Guard set bonus."
     },
     {
       "id": "arm_iron_mail",
@@ -233,7 +251,8 @@
       "defense": 6,
       "max_stack": 1,
       "value": 95,
-      "icon": "res://assets/v4_items/arm_iron_mail.png"
+      "icon": "res://assets/v4_items/arm_iron_mail.png",
+      "desc": "Layered steel plate cuirass. Solid mid-tier armor built for the Sunken Aqueduct and Iron Depths."
     },
     {
       "id": "arm_frost_tiara",
@@ -246,7 +265,8 @@
       "max_stack": 1,
       "value": 220,
       "cosmetic_id": "cosmetic_hat_bramble_crown",
-      "icon": "res://assets/v4_items/arm_frost_tiara.png"
+      "icon": "res://assets/v4_items/arm_frost_tiara.png",
+      "desc": "Silver-and-frostglass royal circlet. Boosts mana reserves and pairs with the Aurora Frost Robe."
     },
     {
       "id": "arm_basalt_helm",
@@ -258,7 +278,8 @@
       "max_hp_bonus": 30,
       "max_stack": 1,
       "value": 360,
-      "icon": "res://assets/v4_items/arm_basalt_helm.png"
+      "icon": "res://assets/v4_items/arm_basalt_helm.png",
+      "desc": "Horned volcanic juggernaut helm. Built to endure Ember Caldera heat and heavy boss slams."
     },
     {
       "id": "arm_keeper_mantle",
@@ -271,7 +292,8 @@
       "max_stack": 1,
       "value": 280,
       "cosmetic_id": "cosmetic_cloak_first_keeper",
-      "icon": "res://assets/v4_items/arm_keeper_mantle.png"
+      "icon": "res://assets/v4_items/arm_keeper_mantle.png",
+      "desc": "First Keeper's ceremonial emerald-gold mantle. Apex chest armor offering balanced defense and mana."
     },
     {
       "id": "acc_sunforged_signet",
@@ -281,7 +303,8 @@
       "damage_bonus": 4,
       "max_stack": 1,
       "value": 140,
-      "icon": "res://assets/v4_items/acc_sunforged_signet.png"
+      "icon": "res://assets/v4_items/acc_sunforged_signet.png",
+      "desc": "Sculpted gold signet set with sun-ruby. Amplifies weapon strike power in battle."
     },
     {
       "id": "acc_chrono_compass",
@@ -290,7 +313,8 @@
       "speed_bonus": 26.0,
       "max_stack": 1,
       "value": 150,
-      "icon": "res://assets/v4_items/acc_chrono_compass.png"
+      "icon": "res://assets/v4_items/acc_chrono_compass.png",
+      "desc": "Ornate brass pocket-chronometer. Boosts movement agility and expedition tempo."
     },
     {
       "id": "acc_mist_cloak",
@@ -300,7 +324,8 @@
       "max_hp_bonus": 25,
       "max_stack": 1,
       "value": 170,
-      "icon": "res://assets/v4_items/acc_mist_cloak.png"
+      "icon": "res://assets/v4_items/acc_mist_cloak.png",
+      "desc": "Hooded teal ranger's cloak from the Aqueduct. Increases evasion and defensive resilience."
     },
     {
       "id": "mat_wood",
@@ -308,7 +333,8 @@
       "type": "material",
       "max_stack": 999,
       "value": 2,
-      "icon": "res://assets/v4_items/mat_wood.png"
+      "icon": "res://assets/v4_items/mat_wood.png",
+      "desc": "Sturdy timber harvested from Guild Oaks and Frost Pines. Core material for tools, stations, and walls."
     },
     {
       "id": "mat_stone",
@@ -316,7 +342,8 @@
       "type": "material",
       "max_stack": 999,
       "value": 2,
-      "icon": "res://assets/v4_items/mat_stone.png"
+      "icon": "res://assets/v4_items/mat_stone.png",
+      "desc": "Chiseled mossy stone mined from cavern walls. Essential for Furnaces, Anvils, and fortifications."
     },
     {
       "id": "mat_dirt_block",
@@ -326,7 +353,8 @@
       "place_tile": 0,
       "max_stack": 999,
       "value": 1,
-      "icon": "res://assets/v4_items/mat_dirt_block.png"
+      "icon": "res://assets/v4_items/mat_dirt_block.png",
+      "desc": "Placeable earth block. Use to fill pits, shape terrain, or build rustic shelter walls."
     },
     {
       "id": "mat_wood_wall",
@@ -336,7 +364,8 @@
       "place_tile": 2,
       "max_stack": 999,
       "value": 3,
-      "icon": "res://assets/v4_items/mat_wood_wall.png"
+      "icon": "res://assets/v4_items/mat_wood_wall.png",
+      "desc": "Placeable framed timber wall. Connects seamlessly to build enclosed NPC houses and safe outposts."
     },
     {
       "id": "ore_copper",
@@ -344,7 +373,8 @@
       "type": "material",
       "max_stack": 999,
       "value": 5,
-      "icon": "res://assets/v4_items/ore_copper.png"
+      "icon": "res://assets/v4_items/ore_copper.png",
+      "desc": "Raw copper-flecked rock mined on the surface or Mines F1-4. Smelt at a Stone Furnace into Copper Bars."
     },
     {
       "id": "bar_copper",
@@ -352,7 +382,8 @@
       "type": "material",
       "max_stack": 999,
       "value": 15,
-      "icon": "res://assets/v4_items/bar_copper.png"
+      "icon": "res://assets/v4_items/bar_copper.png",
+      "desc": "Refined copper ingot. Used at an Anvil to forge Tier 1 pickaxes, blades, and Copper Guild armor."
     },
     {
       "id": "ore_iron",
@@ -360,7 +391,8 @@
       "type": "material",
       "max_stack": 999,
       "value": 9,
-      "icon": "res://assets/v4_items/ore_iron.png"
+      "icon": "res://assets/v4_items/ore_iron.png",
+      "desc": "Dense iron-veined stone from Mines F5-9 or Sunken Aqueduct. Smelt into Iron Bars at a Furnace."
     },
     {
       "id": "bar_iron",
@@ -368,7 +400,8 @@
       "type": "material",
       "max_stack": 999,
       "value": 26,
-      "icon": "res://assets/v4_items/bar_iron.png"
+      "icon": "res://assets/v4_items/bar_iron.png",
+      "desc": "Tempered iron ingot. Forges Tier 2 Iron tools, Halberds, Anvils, and Iron Vanguard armor."
     },
     {
       "id": "ore_gold",
@@ -376,7 +409,8 @@
       "type": "material",
       "max_stack": 999,
       "value": 16,
-      "icon": "res://assets/v4_items/ore_gold.png"
+      "icon": "res://assets/v4_items/ore_gold.png",
+      "desc": "Gleaming gold ore found in deep strata (F10+). Smelt into Gold Bars for signets and gilded relics."
     },
     {
       "id": "bar_gold",
@@ -384,7 +418,8 @@
       "type": "material",
       "max_stack": 999,
       "value": 45,
-      "icon": "res://assets/v4_items/bar_gold.png"
+      "icon": "res://assets/v4_items/bar_gold.png",
+      "desc": "Pure stamped gold ingot. Crafts fine accessories, Lantern Posts, and Guild Archive offerings."
     },
     {
       "id": "ore_frostglass",
@@ -392,7 +427,8 @@
       "type": "material",
       "max_stack": 999,
       "value": 22,
-      "icon": "res://assets/v4_items/ore_frostglass.png"
+      "icon": "res://assets/v4_items/ore_frostglass.png",
+      "desc": "Translucent crystalline ore from Frostglass Hollow and Mines F10-14. Crafts Tier 3 Frost gear."
     },
     {
       "id": "ore_emberite",
@@ -400,7 +436,8 @@
       "type": "material",
       "max_stack": 999,
       "value": 34,
-      "icon": "res://assets/v4_items/ore_emberite.png"
+      "icon": "res://assets/v4_items/ore_emberite.png",
+      "desc": "Magma-veined volcanic ore from Ember Caldera and Mines F15+. Forges Tier 4 Emberite equipment."
     },
     {
       "id": "mat_obsidian",
@@ -408,7 +445,8 @@
       "type": "material",
       "max_stack": 999,
       "value": 28,
-      "icon": "res://assets/v4_items/mat_obsidian.png"
+      "icon": "res://assets/v4_items/mat_obsidian.png",
+      "desc": "Razor-sharp volcanic glass mined in the Caldera. Reinforces Basalt armor and high-tier stations."
     },
     {
       "id": "mat_gel",
@@ -416,7 +454,8 @@
       "type": "material",
       "max_stack": 999,
       "value": 4,
-      "icon": "res://assets/v4_items/mat_gel.png"
+      "icon": "res://assets/v4_items/mat_gel.png",
+      "desc": "Glistening slime gel dropped by surface slimes. Combines with wood to craft Standing Torches."
     },
     {
       "id": "place_torch",
@@ -426,7 +465,8 @@
       "place_tile": 8,
       "max_stack": 99,
       "value": 4,
-      "icon": "res://assets/v4_items/place_torch.png"
+      "icon": "res://assets/v4_items/place_torch.png",
+      "desc": "Placeable standing torch. Illuminates dark caverns and suppresses nearby monster spawns."
     },
     {
       "id": "place_lantern",
@@ -436,7 +476,8 @@
       "place_tile": 9,
       "max_stack": 99,
       "value": 18,
-      "icon": "res://assets/v4_items/place_lantern.png"
+      "icon": "res://assets/v4_items/place_lantern.png",
+      "desc": "Placeable wrought-iron Guild Lantern Post. Casts a wide warm light radius for villages and bases."
     },
     {
       "id": "place_workbench",
@@ -446,7 +487,8 @@
       "place_tile": 2,
       "max_stack": 20,
       "value": 15,
-      "icon": "res://assets/v4_items/place_workbench.png"
+      "icon": "res://assets/v4_items/place_workbench.png",
+      "desc": "Placeable artisan Workbench. Unlocks crafting for tools, building blocks, furniture, and Furnaces."
     },
     {
       "id": "place_furnace",
@@ -456,7 +498,8 @@
       "place_tile": 3,
       "max_stack": 20,
       "value": 30,
-      "icon": "res://assets/v4_items/place_furnace.png"
+      "icon": "res://assets/v4_items/place_furnace.png",
+      "desc": "Placeable Stone Furnace. Smelts raw Copper, Iron, and Gold ores into refined metal ingots."
     },
     {
       "id": "place_anvil",
@@ -466,7 +509,8 @@
       "place_tile": 4,
       "max_stack": 20,
       "value": 60,
-      "icon": "res://assets/v4_items/place_anvil.png"
+      "icon": "res://assets/v4_items/place_anvil.png",
+      "desc": "Placeable Iron Anvil. Forges metal weapons, armor sets, pickaxes, and boss summoning relics."
     },
     {
       "id": "place_cauldron",
@@ -476,7 +520,8 @@
       "place_tile": 5,
       "max_stack": 20,
       "value": 55,
-      "icon": "res://assets/v4_items/place_cauldron.png"
+      "icon": "res://assets/v4_items/place_cauldron.png",
+      "desc": "Placeable Alchemist Cauldron. Brews healing teas, combat tonics, and 5-minute 2-ingredient Meals."
     },
     {
       "id": "place_chest",
@@ -486,7 +531,8 @@
       "place_tile": 6,
       "max_stack": 20,
       "value": 25,
-      "icon": "res://assets/v4_items/place_chest.png"
+      "icon": "res://assets/v4_items/place_chest.png",
+      "desc": "Placeable 20-slot Wooden Chest. Link it to share stored materials directly with nearby Crafting UI."
     },
     {
       "id": "place_bed",
@@ -496,7 +542,8 @@
       "place_tile": 7,
       "max_stack": 10,
       "value": 40,
-      "icon": "res://assets/v4_items/place_bed.png"
+      "icon": "res://assets/v4_items/place_bed.png",
+      "desc": "Placeable Guild Bed. Interact [E] to set your respawn point and rest until dawn."
     },
     {
       "id": "place_door",
@@ -506,7 +553,8 @@
       "place_tile": 10,
       "max_stack": 20,
       "value": 12,
-      "icon": "res://assets/v4_items/place_door.png"
+      "icon": "res://assets/v4_items/place_door.png",
+      "desc": "Placeable flush Wooden Door. Connects seamlessly with Wood Walls; interact [E] to open or close."
     },
     {
       "id": "place_wood_floor",
@@ -516,7 +564,8 @@
       "place_tile": 9,
       "max_stack": 999,
       "value": 2,
-      "icon": "res://assets/v4_items/place_wood_floor.png"
+      "icon": "res://assets/v4_items/place_wood_floor.png",
+      "desc": "Placeable timber plank flooring. Decorates interiors and fulfills NPC Village Housing rooms."
     },
     {
       "id": "seed_sunblossom",
@@ -525,7 +574,8 @@
       "crop_id": "crop_sunblossom",
       "max_stack": 99,
       "value": 8,
-      "icon": "res://assets/v4_items/seed_sunblossom.png"
+      "icon": "res://assets/v4_items/seed_sunblossom.png",
+      "desc": "Plant on hoed soil to grow radiant Sunblossoms used in Hearth Tea and Delver's Stew."
     },
     {
       "id": "herb_sunblossom",
@@ -534,7 +584,8 @@
       "heal_hp": 18,
       "max_stack": 99,
       "value": 15,
-      "icon": "res://assets/v4_items/herb_sunblossom.png"
+      "icon": "res://assets/v4_items/herb_sunblossom.png",
+      "desc": "Warm golden guild herb. Restores a small amount of HP or brews into healing teas and meals."
     },
     {
       "id": "fish_guild_carp",
@@ -543,7 +594,8 @@
       "heal_hp": 25,
       "max_stack": 99,
       "value": 22,
-      "icon": "res://assets/v4_items/fish_guild_carp.png"
+      "icon": "res://assets/v4_items/fish_guild_carp.png",
+      "desc": "Freshwater carp caught in Guildlands ponds. Eat to restore HP or cook into Delver's Stew."
     },
     {
       "id": "fish_frost_trout",
@@ -553,7 +605,8 @@
       "heal_mana": 20,
       "max_stack": 99,
       "value": 45,
-      "icon": "res://assets/v4_items/fish_frost_trout.png"
+      "icon": "res://assets/v4_items/fish_frost_trout.png",
+      "desc": "Sleek cold-water trout from glacial ponds. Restores HP/MP or cooks into Zephyr Skewers."
     },
     {
       "id": "pot_hearth_tea",
@@ -563,7 +616,8 @@
       "heal_mana": 25,
       "max_stack": 30,
       "value": 35,
-      "icon": "res://assets/v4_items/pot_hearth_tea.png"
+      "icon": "res://assets/v4_items/pot_hearth_tea.png",
+      "desc": "Soothing ruby-red herbal brew. Instantly restores a generous burst of Health [Q]."
     },
     {
       "id": "sum_briar_stag",
@@ -572,7 +626,8 @@
       "boss_id": "boss_briar_stag",
       "max_stack": 10,
       "value": 60,
-      "icon": "res://assets/v4_items/sum_briar_stag.png"
+      "icon": "res://assets/v4_items/sum_briar_stag.png",
+      "desc": "Ancient mossy stag totem. Use in Mossy Guildlands (or at an Altar) to summon the Briar Stag Sovereign."
     },
     {
       "id": "sum_tide_automaton",
@@ -581,7 +636,8 @@
       "boss_id": "boss_tide_automaton",
       "max_stack": 10,
       "value": 90,
-      "icon": "res://assets/v4_items/sum_tide_automaton.png"
+      "icon": "res://assets/v4_items/sum_tide_automaton.png",
+      "desc": "Barnacle-crusted brass core. Use in Sunken Aqueduct to awaken the Sunken Tide Automaton."
     },
     {
       "id": "sum_frost_archon",
@@ -590,7 +646,8 @@
       "boss_id": "boss_frost_archon",
       "max_stack": 10,
       "value": 130,
-      "icon": "res://assets/v4_items/sum_frost_archon.png"
+      "icon": "res://assets/v4_items/sum_frost_archon.png",
+      "desc": "Resonant diamond-ice prism. Use in Frostglass Hollow to challenge the Frostglass Archon."
     },
     {
       "id": "sum_ember_titan",
@@ -599,7 +656,8 @@
       "boss_id": "boss_ember_titan",
       "max_stack": 10,
       "value": 180,
-      "icon": "res://assets/v4_items/sum_ember_titan.png"
+      "icon": "res://assets/v4_items/sum_ember_titan.png",
+      "desc": "Cracked magma-heart relic. Use in Ember Caldera to summon the Ember Basalt Titan."
     },
     {
       "id": "sum_astral_wyrm",
@@ -608,7 +666,8 @@
       "boss_id": "boss_astral_wyrm",
       "max_stack": 10,
       "value": 250,
-      "icon": "res://assets/v4_items/sum_astral_wyrm.png"
+      "icon": "res://assets/v4_items/sum_astral_wyrm.png",
+      "desc": "Gilded celestial archive seal. Use in the outer reaches to summon the Astral Archive Wyrm."
     },
     {
       "id": "seed_moonberry",
@@ -617,7 +676,8 @@
       "crop_id": "crop_moonberry",
       "max_stack": 99,
       "value": 18,
-      "icon": "res://assets/v4_items/seed_moonberry.png"
+      "icon": "res://assets/v4_items/seed_moonberry.png",
+      "desc": "Plant on hoed soil to cultivate luminous Moonberries for tarts and Starlit Broth."
     },
     {
       "id": "herb_moonberry",
@@ -627,7 +687,8 @@
       "heal_mana": 22,
       "max_stack": 99,
       "value": 34,
-      "icon": "res://assets/v4_items/herb_moonberry.png"
+      "icon": "res://assets/v4_items/herb_moonberry.png",
+      "desc": "Sweet lunar berry cluster. Restores mana or cooks into Moonberry Tarts and arcane broths."
     },
     {
       "id": "seed_frostwheat",
@@ -636,7 +697,8 @@
       "crop_id": "crop_frostwheat",
       "max_stack": 99,
       "value": 24,
-      "icon": "res://assets/v4_items/seed_frostwheat.png"
+      "icon": "res://assets/v4_items/seed_frostwheat.png",
+      "desc": "Plant on hoed soil to harvest crystalline Frostwheat for hearty expedition loaves."
     },
     {
       "id": "herb_frostwheat",
@@ -646,7 +708,8 @@
       "heal_mana": 18,
       "max_stack": 99,
       "value": 46,
-      "icon": "res://assets/v4_items/herb_frostwheat.png"
+      "icon": "res://assets/v4_items/herb_frostwheat.png",
+      "desc": "Crisp chilled grain sheaf. Bakes into Frostwheat Loaves and invigorating explorer meals."
     },
     {
       "id": "seed_emberpepper",
@@ -655,7 +718,8 @@
       "crop_id": "crop_emberpepper",
       "max_stack": 99,
       "value": 32,
-      "icon": "res://assets/v4_items/seed_emberpepper.png"
+      "icon": "res://assets/v4_items/seed_emberpepper.png",
+      "desc": "Plant on hoed soil to grow fiery Emberpeppers used in Vanguard Feasts and combat tonics."
     },
     {
       "id": "herb_emberpepper",
@@ -665,7 +729,8 @@
       "heal_mana": 28,
       "max_stack": 99,
       "value": 64,
-      "icon": "res://assets/v4_items/herb_emberpepper.png"
+      "icon": "res://assets/v4_items/herb_emberpepper.png",
+      "desc": "Spicy caldera chili pod. Brews into Emberfury Tonics and high-power boss-prep feasts."
     },
     {
       "id": "food_berry_tart",
@@ -675,7 +740,8 @@
       "heal_mana": 45,
       "max_stack": 30,
       "value": 85,
-      "icon": "res://assets/v4_items/food_berry_tart.png"
+      "icon": "res://assets/v4_items/food_berry_tart.png",
+      "desc": "Flaky lattice-crust pastry filled with Moonberries. Quickly replenishes both HP and Mana."
     },
     {
       "id": "food_frost_bread",
@@ -685,7 +751,8 @@
       "heal_mana": 30,
       "max_stack": 30,
       "value": 95,
-      "icon": "res://assets/v4_items/food_frost_bread.png"
+      "icon": "res://assets/v4_items/food_frost_bread.png",
+      "desc": "Warm crusty loaf glazed with Frostwheat. Dependable trail ration for long mining delves."
     },
     {
       "id": "pot_ember_tonic",
@@ -695,7 +762,8 @@
       "heal_mana": 60,
       "max_stack": 30,
       "value": 135,
-      "icon": "res://assets/v4_items/pot_ember_tonic.png"
+      "icon": "res://assets/v4_items/pot_ember_tonic.png",
+      "desc": "Fiery alchemical draught. Restores Health and bolsters combat vigor during tough fights."
     },
     {
       "id": "item_heart_crystal",
@@ -705,7 +773,8 @@
       "heal_hp": 20,
       "max_stack": 10,
       "value": 120,
-      "icon": "res://assets/v4_items/item_heart_crystal.png"
+      "icon": "res://assets/v4_items/item_heart_crystal.png",
+      "desc": "Permanent upgrade! Consume to permanently increase Maximum HP by +20 (up to 10 crystals)."
     },
     {
       "id": "item_starlight_crystal",
@@ -715,7 +784,8 @@
       "heal_mana": 20,
       "max_stack": 10,
       "value": 140,
-      "icon": "res://assets/v4_items/item_starlight_crystal.png"
+      "icon": "res://assets/v4_items/item_starlight_crystal.png",
+      "desc": "Permanent upgrade! Consume to permanently increase Maximum MP by +15 (up to 5 crystals)."
     },
     {
       "id": "arm_copper_mail",
@@ -726,7 +796,8 @@
       "defense": 4,
       "max_stack": 1,
       "value": 65,
-      "icon": "res://assets/v4_items/arm_copper_mail.png"
+      "icon": "res://assets/v4_items/arm_copper_mail.png",
+      "desc": "Riveted copper breastplate. Sturdy early-game protection against Guildlands and Mine F1-4 threats."
     },
     {
       "id": "arm_iron_helm",
@@ -737,7 +808,8 @@
       "defense": 5,
       "max_stack": 1,
       "value": 85,
-      "icon": "res://assets/v4_items/arm_iron_helm.png"
+      "icon": "res://assets/v4_items/arm_iron_helm.png",
+      "desc": "Visored iron knight's sallet. Pair with Iron Guild Mail for heavy Vanguard defense."
     },
     {
       "id": "arm_frost_robe",
@@ -749,7 +821,8 @@
       "max_mana_bonus": 25,
       "max_stack": 1,
       "value": 240,
-      "icon": "res://assets/v4_items/arm_frost_robe.png"
+      "icon": "res://assets/v4_items/arm_frost_robe.png",
+      "desc": "Fur-trimmed winter archmage mantle. Enhances spellcasting and frost-cavern survivability."
     },
     {
       "id": "arm_ember_plate",
@@ -761,7 +834,8 @@
       "max_hp_bonus": 30,
       "max_stack": 1,
       "value": 380,
-      "icon": "res://assets/v4_items/arm_ember_plate.png"
+      "icon": "res://assets/v4_items/arm_ember_plate.png",
+      "desc": "Magma-vented obsidian cuirass. High-defense volcanic armor forged for deep caldera expeditions."
     },
     {
       "id": "arm_astral_crown",
@@ -774,7 +848,8 @@
       "max_mana_bonus": 35,
       "max_stack": 1,
       "value": 460,
-      "icon": "res://assets/v4_items/arm_astral_crown.png"
+      "icon": "res://assets/v4_items/arm_astral_crown.png",
+      "desc": "Sovereign crown of gilded starlight. Endgame headwear channeling Astral Archive power."
     },
     {
       "id": "acc_celestial_compass",
@@ -785,7 +860,8 @@
       "speed_bonus": 30.0,
       "max_stack": 1,
       "value": 320,
-      "icon": "res://assets/v4_items/acc_celestial_compass.png"
+      "icon": "res://assets/v4_items/acc_celestial_compass.png",
+      "desc": "Armillary astral astrolabe. Combines swift exploration speed with heightened critical precision."
     },
     {
       "id": "acc_aegis_shroud",
@@ -796,7 +872,8 @@
       "damage_bonus": 5,
       "max_stack": 1,
       "value": 340,
-      "icon": "res://assets/v4_items/acc_aegis_shroud.png"
+      "icon": "res://assets/v4_items/acc_aegis_shroud.png",
+      "desc": "Winged sapphire ward-medallion. Bolsters maximum health and reduces incoming boss damage."
     },
     {
       "id": "acc_archivist_talisman",
@@ -809,7 +886,8 @@
       "speed_bonus": 32.0,
       "max_stack": 1,
       "value": 540,
-      "icon": "res://assets/v4_items/acc_archivist_talisman.png"
+      "icon": "res://assets/v4_items/acc_archivist_talisman.png",
+      "desc": "Hexagonal guild relic pendant. Expands max mana and empowers all combat disciplines."
     },
     {
       "id": "ore_astral_shard",
@@ -817,7 +895,8 @@
       "type": "material",
       "max_stack": 999,
       "value": 55,
-      "icon": "res://assets/v4_items/ore_astral_shard.png"
+      "icon": "res://assets/v4_items/ore_astral_shard.png",
+      "desc": "Radiant celestial crystal dropped in Abyssal strata (F21+). Fuels Astral and Eclipse endgame gear."
     },
     {
       "id": "mat_eclipse_core",
@@ -825,7 +904,8 @@
       "type": "material",
       "max_stack": 999,
       "value": 85,
-      "icon": "res://assets/v4_items/mat_eclipse_core.png"
+      "icon": "res://assets/v4_items/mat_eclipse_core.png",
+      "desc": "Condensed cosmic singularity claimed from endgame bosses. Forges the legendary Eclipse Starblade."
     },
     {
       "id": "wpn_eclipse_blade",
@@ -838,7 +918,8 @@
       "cooldown": 0.24,
       "max_stack": 1,
       "value": 580,
-      "icon": "res://assets/v4_items/wpn_eclipse_blade.png"
+      "icon": "res://assets/v4_items/wpn_eclipse_blade.png",
+      "desc": "Legendary starlight greatsword forged from Eclipse Cores. Unleashes devastating endgame melee combos."
     },
     {
       "id": "pot_second_wind",
@@ -848,7 +929,8 @@
       "heal_mana": 100,
       "max_stack": 30,
       "value": 160,
-      "icon": "res://assets/v4_items/pot_second_wind.png"
+      "icon": "res://assets/v4_items/pot_second_wind.png",
+      "desc": "Emerald restorative elixir. Rapidly recovers heavy Health and Mana in critical boss moments."
     },
     {
       "id": "mat_scrap_parts",

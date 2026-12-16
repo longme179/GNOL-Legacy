@@ -14,7 +14,7 @@ var tombstone: Dictionary = {}; var _last_biome_name: String = ""; var _conv_dir
 func _ready() -> void:
 	QuickAssistSystem.reset_cooldowns(); _build_scene_tree(); _load_or_init_world(); _connect_signals(); player.emit_stats()
 	var eb: Node = get_node_or_null("/root/EventBus")
-	if eb != null: eb.emit_signal(&"inventory_changed"); eb.emit_signal(&"toast_requested", "GNOL Legacy v4.8.3! Inspect Archive Core [E] · Ask Lyra · Hunt Ruined Vaults & Shrines · Cook 5m Meals", UIThemeV4.TEXT_TITLE)
+	if eb != null: eb.emit_signal(&"inventory_changed"); eb.emit_signal(&"toast_requested", "GNOL Legacy v4.8.4! Inspect Archive Core [E] · Ask Lyra · Hunt Ruined Vaults & Shrines · Cook 5m Meals", UIThemeV4.TEXT_TITLE)
 func _exit_tree() -> void:
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null and eb.is_connected(&"fishing_requested", _on_fishing_requested): eb.disconnect(&"fishing_requested", _on_fishing_requested)
@@ -161,7 +161,7 @@ func save_world(show_toast: bool = true) -> void:
 func _build_scene_tree() -> void:
 	chunk_mgr = ChunkManager2D.new(); add_child(chunk_mgr); entities_root = Node2D.new(); entities_root.y_sort_enabled = true; entities_root.z_index = 2; add_child(entities_root)
 	player = PlayerController2D.new(); entities_root.add_child(player); food_buffs = FoodBuffSystem.new(); food_buffs.setup(player); add_child(food_buffs); player.food_buffs = food_buffs
-	tree_canopies = TreeCanopyManager2D.new(); tree_canopies.setup(chunk_mgr, player); add_child(tree_canopies); chunk_mgr.tree_canopy_mgr = tree_canopies
+	tree_canopies = TreeCanopyManager2D.new(); tree_canopies.setup(chunk_mgr, player); entities_root.add_child(tree_canopies); chunk_mgr.tree_canopy_mgr = tree_canopies
 	tombstone_vis = TombstoneVisual2D.new(); add_child(tombstone_vis); day_night = DayNightCycle2D.new(); add_child(day_night); crop_mgr = CropManager2D.new(); add_child(crop_mgr)
 	chest_storage = ChestStorage2D.new(); add_child(chest_storage); spawner = WorldSpawner2D.new(); add_child(spawner); spawner.setup(entities_root, chunk_mgr, player, day_night)
 	prog_hub = ProgressionHub.new(); add_child(prog_hub); player.progression = prog_hub.state; player.skills = prog_hub.skills; spawner.prog_hub = prog_hub

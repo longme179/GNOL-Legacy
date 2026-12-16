@@ -116,6 +116,8 @@ func _refresh() -> void:
 func _add_item_row(gd: Node, iid: String, label_text: String, enabled: bool, on_click: Callable) -> void:
 	var btn: Button = Button.new(); btn.custom_minimum_size = Vector2(0, 34); btn.disabled = not enabled
 	UIThemeV4.style_button(btn, enabled); btn.pressed.connect(on_click)
+	var row_desc: String = str((gd.call("get_item", iid) as Dictionary).get("desc", "")) if gd != null else ""
+	btn.tooltip_text = "%s\n%s" % [_item_name(gd, iid), row_desc]
 	var hb: HBoxContainer = HBoxContainer.new(); hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hb.offset_left = 8; hb.offset_right = -8; hb.add_theme_constant_override("separation", 8); hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	btn.add_child(hb)

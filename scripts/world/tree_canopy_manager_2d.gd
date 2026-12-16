@@ -13,7 +13,8 @@ var _canopies: Dictionary = {} # Vector2i -> Sprite2D
 func setup(p_chunks: ChunkManager2D, p_player: PlayerController2D) -> void:
 	_chunk_mgr = p_chunks
 	_player = p_player
-	z_index = 6
+	y_sort_enabled = true
+	z_index = 0
 	_tex_oak = load("res://assets/v4_sprites/v4_tree_oak_tall.png") as Texture2D
 	_tex_frost = load("res://assets/v4_sprites/v4_tree_frost_tall.png") as Texture2D
 
@@ -33,7 +34,8 @@ func sync_tree_cell(cell: Vector2i, obj_tile_id: int) -> void:
 			sp = Sprite2D.new()
 			sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			sp.centered = false
-			sp.position = Vector2(float(cell.x * 16) - 16.0, float(cell.y * 16) - 64.0)
+			sp.position = Vector2(float(cell.x * 16) + 8.0, float(cell.y * 16) + 12.0)
+			sp.offset = Vector2(-24.0, -76.0)
 			add_child(sp)
 			_canopies[cell] = sp
 		sp.texture = _tex_frost if obj_tile_id == 1 else _tex_oak
@@ -57,6 +59,6 @@ func _process(delta: float) -> void:
 		var cell: Vector2i = cell_v as Vector2i
 		var stump_pos: Vector2 = _chunk_mgr.cell_to_world_center(cell)
 		# Player is behind the tall trunk/canopy if above stump Y (within 74px north) and horizontally overlapping
-		var behind: bool = (ppos.y < stump_pos.y + 4.0 and ppos.y > stump_pos.y - 74.0 and absf(ppos.x - stump_pos.x) <= 23.0)
+		var behind: bool = (ppos.y < stump_pos.y + 2.0 and ppos.y > stump_pos.y - 74.0 and absf(ppos.x - stump_pos.x) <= 23.0)
 		var target_a: float = 0.22 if behind else 1.0
 		sp.modulate.a = lerpf(sp.modulate.a, target_a, fade_speed)

@@ -55,3 +55,9 @@ godot --headless --path . -s res://scripts/tests/test_v48_qa.gd
 - Hero (`PaperDoll2D`) & NPCs (`NpcActor2D`) calibrated to `0.38` scale (`~1.5` tiles tall) with `4.8` player collision radius.
 - Water tiles (5 & 6) harmonized with zero square seams + organic translucent `gnol_v4_shores.png` + interior-only deep water in `WorldGenerator2D`.
 - Reproducible generator: `tools/generate_v483_world_visuals.py`.
+
+---
+## v4.8.4 Addendum — Tree Y-Sort, Unblockable Bosses & 100% Item Descriptions
+- `TreeCanopyManager2D` moved inside `entities_root` with `y_sort_enabled = true` and stump-base anchor (`offset = Vector2(-24, -76)`), fixing player head-clipping and multi-tree depth sorting.
+- `BossStateMachine2D` (`collision_mask = 0` + stand-still telegraph & `_cast_lock_timer`) and `BossPatternsV4`/`Projectile2D` (`pierce_terrain = true`) prevent terrain/placed-block boss cheese.
+- All 100/100 items in `data/v4/items_v4.json` have complete `"desc"` fields surfaced in `InventoryCraftUI` and `ChestShopUI`.

@@ -1,5 +1,15 @@
 # Changelog — GNOL Legacy
 
+## [4.8.4] - 2026-12-16 — Tree Y-Sort Fix, Unblockable Bosses + Cast Stance & 100% Item Descriptions
+### World Rendering (`TreeCanopyManager2D`, `SandboxWorld`)
+- **Proper Tree Y-Sort**: Moved `TreeCanopyManager2D` inside `entities_root` (`y_sort_enabled = true`, `z_index = 0`) and anchored each tall tree sprite's origin at its exact ground stump base (`offset = Vector2(-24, -76)`). Players standing south (in front) of trees now render cleanly on top of the trunk without head-clipping, adjacent trees sort naturally front-to-back, and walking north (behind) smoothly fades the canopy to `alpha = 0.22` while keeping the 1×1 stump opaque.
+### Boss Combat Integrity (`BossStateMachine2D`, `BossPatternsV4`, `Projectile2D`, `WorldSpawner2D`)
+- **Zero Terrain/Block Cheese**: Set Boss `collision_mask = 0` (keeping `collision_layer = 4` so player projectiles hit bosses while players never stick to them) and added `pierce_terrain = true` for all boss projectiles so neither bosses nor boss attacks can be blocked or trapped by walls, trees, or player-placed stations.
+- **Stand-Still Casting Stance**: Bosses now halt immediately (`velocity = Vector2.ZERO`) throughout telegraph windups and hold a brief planted cast-lock (`0.45s` / `0.34s` / `0.25s` by phase) when unleashing non-dash abilities for crisp readability and counter-play.
+### Complete Item Descriptions (`data/v4/items_v4.json`, `InventoryCraftUI`, `ChestShopUI`)
+- **100/100 Items Documented**: Populated rich, gameplay-informative `"desc"` fields for all 82 previously undocumented items (100% coverage, 0 missing).
+- **UI Display**: Wired item descriptions into Inventory slot tooltips, the Selected Hotbar info bar, Crafting recipe tooltips, and Chest/Guild Shop item tooltips.
+
 ## [4.8.3] - 2026-12-16 — World Visual Cohesion, Speed Calibration & Actor Collision Separation
 ### Placed Blocks & Doors (`ChunkManager2D`, `assets/tilesets/`)
 - **Native 32x32 Placed Stations & Objects (`gnol_v4_objects.png` 256×64)**: Upgraded `ObjectLayer` to native `32×32` sub-pixel resolution (`scale = 0.5`, exact `16×16` grid & collision preserved). Workbench, Furnace, Anvil, Cauldron, Chest, Bed, Standing Torch, Lantern Post, and Powered Drill now composite directly from their `assets/v4_items/place_*.png` icons with soft grounded shadows — **100% identical to Crafting UI**.

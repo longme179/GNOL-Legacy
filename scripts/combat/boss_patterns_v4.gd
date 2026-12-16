@@ -67,24 +67,24 @@ static func execute_projectile_pattern(pattern: String, origin: Vector2, dir: Ve
 		for i: int in range(n):
 			var frac: float = (float(i) / float(maxi(1, n - 1))) - 0.5
 			var ang: float = dir.angle() + frac * spread
-			spawn_proj.call(origin, Vector2(cos(ang), sin(ang)), spd, damage, 105.0, false, col)
+			spawn_proj.call(origin, Vector2(cos(ang), sin(ang)), spd, damage, 105.0, false, col, 1, true)
 	elif pattern == "hydro_spiral" or pattern == "astral_vortex":
 		var arms: int = 4 + phase * 2
 		for i: int in range(arms):
 			var ang: float = spin_offset + TAU * float(i) / float(arms)
-			spawn_proj.call(origin, Vector2(cos(ang), sin(ang)), spd * 0.95, damage, 95.0, false, col)
+			spawn_proj.call(origin, Vector2(cos(ang), sin(ang)), spd * 0.95, damage, 95.0, false, col, 1, true)
 		if pattern == "astral_vortex" and phase >= 2:
 			for j: int in range(4):
 				var ang2: float = -spin_offset + TAU * float(j) / 4.0
-				spawn_proj.call(origin, Vector2(cos(ang2), sin(ang2)), spd * 1.15, damage, 95.0, false, Color(1.0, 0.84, 0.42))
+				spawn_proj.call(origin, Vector2(cos(ang2), sin(ang2)), spd * 1.15, damage, 95.0, false, Color(1.0, 0.84, 0.42), 1, true)
 	elif pattern == "cross_shatter":
 		var dirs: int = 8 if phase >= 2 else 4
 		var base_a: float = 0.0 if (phase == 1) else (PI * 0.25)
 		for i: int in range(dirs):
 			var ang: float = base_a + TAU * float(i) / float(dirs)
-			spawn_proj.call(origin, Vector2(cos(ang), sin(ang)), spd * 1.18, damage, 115.0, false, col)
+			spawn_proj.call(origin, Vector2(cos(ang), sin(ang)), spd * 1.18, damage, 115.0, false, col, 1, true)
 	else:
 		var count: int = 6 + phase * 3
 		for i: int in range(count):
 			var ang: float = dir.angle() + TAU * float(i) / float(count)
-			spawn_proj.call(origin, Vector2(cos(ang), sin(ang)), spd, damage, 110.0, false, col)
+			spawn_proj.call(origin, Vector2(cos(ang), sin(ang)), spd, damage, 110.0, false, col, 1, true)

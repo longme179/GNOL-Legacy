@@ -12,7 +12,7 @@ var _sprite: Sprite2D = null; var _mat: ShaderMaterial = null
 var _attack_timer: float = 1.6; var _dash_timer: float = 0.0; var _dash_dir: Vector2 = Vector2.ZERO
 var _telegraph_timer: float = 0.0; var _pending_pattern: String = ""; var _pending_dir: Vector2 = Vector2.DOWN
 var _pending_aoe_pos: Vector2 = Vector2.ZERO; var _pattern_step: int = 0; var _spin_accum: float = 0.0
-var _contact_cd: float = 0.0; var _flash_t: float = 0.0
+var _contact_cd: float = 0.0; var _flash_t: float = 0.0; var _cast_lock_timer: float = 0.0
 
 
 func setup(def: Dictionary, world_pos: Vector2, spawn_drop: Callable, spawn_proj: Callable) -> void:
@@ -28,7 +28,7 @@ func setup(def: Dictionary, world_pos: Vector2, spawn_drop: Callable, spawn_proj
 
 
 func _ready() -> void:
-	add_to_group("enemies"); add_to_group("bosses"); collision_layer = 4; collision_mask = 1
+	add_to_group("enemies"); add_to_group("bosses"); collision_layer = 4; collision_mask = 0
 	var cs: CollisionShape2D = CollisionShape2D.new(); var c: CircleShape2D = CircleShape2D.new()
 	c.radius = 15.0; cs.shape = c; add_child(cs)
 	_sprite = Sprite2D.new(); _sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -64,10 +64,13 @@ func _physics_process(delta: float) -> void:
 
 	if _telegraph_timer > 0.0:
 		_telegraph_timer -= delta
-		velocity = velocity.move_toward(Vector2.ZERO, 320.0 * delta)
-		move_and_slide()
+		velocity = Vector2.ZERO
 		if _telegraph_timer <= 0.0:
 			_execute_pending_pattern(player)
+		return
+	if _cast_lock_timer > 0.0:
+		_cast_lock_timer -= delta
+		velocity = Vector2.ZERO
 		return
 
 	if _dash_timer > 0.0:
@@ -94,6 +97,7 @@ func _begin_telegraph(dir: Vector2, player_pos: Vector2) -> void:
 	_pending_aoe_pos = player_pos
 	var dur: float = 0.62 if phase == 1 else (0.52 if phase == 2 else 0.44)
 	_telegraph_timer = dur
+	velocity = Vector2.ZERO
 	if _pending_pattern == "lane_charge":
 		BossPatternsV4.spawn_lane_telegraph(self, dir, 136.0, accent_color, dur)
 	elif _pending_pattern == "aoe_slam" or _pending_pattern == "frost_blink":
@@ -125,6 +129,9 @@ func _execute_pending_pattern(player: Node2D) -> void:
 	else:
 		BossPatternsV4.execute_projectile_pattern(_pending_pattern, global_position, _pending_dir, phase, damage, accent_color, _spawn_proj_cb, _spin_accum)
 		if eb != null: eb.emit_signal(&"vfx_burst_requested", global_position, accent_color, 10, 64.0)
+	if _pending_pattern != "lane_charge":
+		_cast_lock_timer = 0.45 if phase == 1 else (0.34 if phase == 2 else 0.25)
+		velocity = Vector2.ZERO
 	_attack_timer = 1.95 if phase == 1 else (1.42 if phase == 2 else 1.05)
 
 

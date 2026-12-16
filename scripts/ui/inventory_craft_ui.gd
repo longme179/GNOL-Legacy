@@ -59,7 +59,8 @@ func _refresh_inventory_grid() -> void:
 			var nm: String = ReforgeTinkerSystem.format_item_name(def, str(sl.get("prefix", "")))
 			var inf_l: int = int(sl.get("infuse_lvl", 0))
 			var inf_s: String = (" +%d" % inf_l) if inf_l > 0 else ""
-			btn.tooltip_text = "%s%s (x%d)\nDrag & Drop to Move/Stack · Click to Equip or Swap" % [nm, inf_s, qty]
+			var d_txt: String = str(def.get("desc", ""))
+			btn.tooltip_text = "%s%s (x%d)\n%s\nDrag & Drop to Move/Stack · Click to Equip or Swap" % [nm, inf_s, qty, d_txt]
 			var tr: TextureRect = TextureRect.new()
 			tr.mouse_filter = Control.MOUSE_FILTER_IGNORE; tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			tr.offset_left = 5; tr.offset_top = 5; tr.offset_right = -5; tr.offset_bottom = -5
@@ -151,7 +152,8 @@ func _refresh_equipment() -> void:
 	if _lbl_sel_info != null:
 		var sl0: Dictionary = _inv.get_selected_slot(); var sid0: String = str(sl0.get("id", ""))
 		var inf0: int = int(sl0.get("infuse_lvl", 0))
-		_lbl_sel_info.text = ("Selected [%d]: %s%s" % [(_inv.selected_hotbar + 1) % 10, _item_name(gd, sid0), (" +%d (%.0f%%)" % [inf0, StratumSaveManager.get_infusion_mult(sl0) * 100.0]) if inf0 > 0 else ""]) if not sid0.is_empty() else "Selected: [Empty Slot]"
+		var desc0: String = str((gd.call("get_item", sid0) as Dictionary).get("desc", "")) if (gd != null and not sid0.is_empty()) else ""
+		_lbl_sel_info.text = ("Selected [%d]: %s%s — %s" % [(_inv.selected_hotbar + 1) % 10, _item_name(gd, sid0), (" +%d (%.0f%%)" % [inf0, StratumSaveManager.get_infusion_mult(sl0) * 100.0]) if inf0 > 0 else "", desc0]) if not sid0.is_empty() else "Selected: [Empty Slot]"
 
 
 func _refresh_crafting() -> void:
@@ -173,6 +175,8 @@ func _refresh_crafting() -> void:
 		for k_v: Variant in ing.keys(): ing_parts.append("%s  x%d" % [_item_name(gd, str(k_v)), int(ing[k_v])])
 		var btn: Button = Button.new(); btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL; btn.custom_minimum_size = Vector2(0, 48); btn.disabled = not can
 		UIThemeV4.style_button(btn, can)
+		var out_desc: String = str((gd.call("get_item", out_id) as Dictionary).get("desc", "")) if gd != null else ""
+		btn.tooltip_text = "%s\n%s" % [_item_name(gd, out_id), out_desc]
 		var row: HBoxContainer = HBoxContainer.new(); row.mouse_filter = Control.MOUSE_FILTER_IGNORE; row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		row.offset_left = 8; row.offset_right = -8; row.offset_top = 4; row.offset_bottom = -4; row.add_theme_constant_override("separation", 8); btn.add_child(row)
 		var ic: TextureRect = TextureRect.new(); ic.mouse_filter = Control.MOUSE_FILTER_IGNORE; ic.custom_minimum_size = Vector2(28, 28); ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -217,7 +221,7 @@ func _build_ui() -> void:
 	var left_vb: VBoxContainer = VBoxContainer.new(); left_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL; left_vb.add_theme_constant_override("separation", 6); split.add_child(left_vb)
 	var l_inv: Label = Label.new(); l_inv.text = "Backpack (40 Slots — Drag & Drop to Reorder/Stack)"; l_inv.add_theme_color_override("font_color", UIThemeV4.TEXT_MUTED); left_vb.add_child(l_inv)
 	_grid_inv = GridContainer.new(); _grid_inv.columns = 10; _grid_inv.add_theme_constant_override("h_separation", 4); _grid_inv.add_theme_constant_override("v_separation", 4); left_vb.add_child(_grid_inv)
-	_lbl_sel_info = Label.new(); _lbl_sel_info.add_theme_font_size_override("font_size", 12); _lbl_sel_info.add_theme_color_override("font_color", UIThemeV4.TEXT_TITLE); left_vb.add_child(_lbl_sel_info)
+	_lbl_sel_info = Label.new(); _lbl_sel_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _lbl_sel_info.add_theme_font_size_override("font_size", 11); _lbl_sel_info.add_theme_color_override("font_color", UIThemeV4.TEXT_TITLE); left_vb.add_child(_lbl_sel_info)
 	var util_row: HBoxContainer = HBoxContainer.new(); util_row.add_theme_constant_override("separation", 6); left_vb.add_child(util_row)
 	var b_salv: Button = Button.new(); b_salv.text = "Salvage Selected -> Scrap"; UIThemeV4.style_button(b_salv)
 	b_salv.pressed.connect(func() -> void:
