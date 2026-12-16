@@ -492,6 +492,47 @@
         "herb_frostwheat": 1,
         "herb_emberpepper": 1
       }
+    },
+    {
+      "id": "rec_powered_drill",
+      "output_id": "place_powered_drill",
+      "output_qty": 1,
+      "station": "anvil",
+      "ingredients": {
+        "bar_iron": 4,
+        "bar_copper": 4,
+        "mat_scrap_parts": 4
+      }
+    },
+    {
+      "id": "rec_off_aegis_shield",
+      "output_id": "off_aegis_shield",
+      "output_qty": 1,
+      "station": "anvil",
+      "ingredients": {
+        "bar_iron": 6,
+        "mat_scrap_parts": 4
+      }
+    },
+    {
+      "id": "rec_off_flare_lantern",
+      "output_id": "off_flare_lantern",
+      "output_qty": 1,
+      "station": "workbench",
+      "ingredients": {
+        "bar_copper": 4,
+        "place_torch": 6,
+        "mat_gel": 4
+      }
+    },
+    {
+      "id": "rec_scrap_from_copper",
+      "output_id": "mat_scrap_parts",
+      "output_qty": 4,
+      "station": "workbench",
+      "ingredients": {
+        "bar_copper": 2
+      }
     }
   ]
 }

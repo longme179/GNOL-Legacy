@@ -21,13 +21,19 @@ func load_dict(saved: Dictionary) -> void:
 		chests[starter_k] = arr
 
 
-func open_chest(floor_idx: int, cell: Vector2i) -> void:
+func get_or_create_chest(floor_idx: int, cell: Vector2i) -> Array:
 	var key: String = "f%d:%d,%d" % [floor_idx, cell.x, cell.y]
 	if not chests.has(key):
 		chests[key] = _make_empty_slots()
+	return chests[key] as Array
+
+
+func open_chest(floor_idx: int, cell: Vector2i) -> void:
+	var key: String = "f%d:%d,%d" % [floor_idx, cell.x, cell.y]
+	var slots: Array = get_or_create_chest(floor_idx, cell)
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null:
-		eb.emit_signal(&"open_chest_requested", key, chests[key] as Array)
+		eb.emit_signal(&"open_chest_requested", key, slots)
 
 
 func export_dict() -> Dictionary:

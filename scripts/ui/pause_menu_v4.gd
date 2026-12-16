@@ -71,7 +71,7 @@ func _build_ui() -> void:
 	panel.add_child(vb)
 
 	var title: Label = Label.new()
-	title.text = "GNOL Legacy v4.2 — Paused"
+	title.text = "GNOL Legacy v4.6 — Paused"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 18)
 	title.add_theme_color_override("font_color", Color(0.98, 0.88, 0.56))

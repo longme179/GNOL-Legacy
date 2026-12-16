@@ -24,11 +24,8 @@ env:
   PROJECT_SLUG: "gnol-legacy"
 
 jobs:
-  # ---------------------------------------------------------------------------
-  # JOB 1: GNOL Legacy v4.0 Contract Audit, Sprite Audit, Headless QA & Scene Boots
-  # ---------------------------------------------------------------------------
   verify:
-    name: Verify v4.0 Contract, Sprites, Headless QA & Scene Boots
+    name: Verify v4.x Contract, Sprites, Headless QA & Scene Boots
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -46,7 +43,7 @@ jobs:
           use-dotnet: false
           include-templates: true
 
-      - name: Run Full v4.0 Verification & Release Gate Suite
+      - name: Run Full v4.x Verification & Release Gate Suite
         env:
           GODOT_BIN: godot
         run: |
@@ -58,10 +55,6 @@ jobs:
           godot --headless --path . --quit-after 5 res://scenes/main/sandbox_world.tscn 2>&1 | tee /tmp/v4_boot.log
           ! grep -E "^ERROR:|SCRIPT ERROR" /tmp/v4_boot.log
 
-  # ---------------------------------------------------------------------------
-  # JOB 2: Export Desktop x86_64 (Windows/Linux/macOS) + Web & GitHub Release
-  # Triggered on version tags (`v*`) or manual `workflow_dispatch`.
-  # ---------------------------------------------------------------------------
   export-and-release:
     name: Export x86_64 Desktop & Publish GitHub Release
     needs: verify
@@ -97,39 +90,48 @@ jobs:
           if [ ! -f export_presets.cfg ]; then
             cp export_presets.cfg.example export_presets.cfg
           fi
-          mkdir -p builds/windows builds/linux builds/macos builds/web dist
+          mkdir -p builds/windows/gnol-legacy-windows-x86_64 builds/linux builds/macos builds/web dist
           godot --headless --import --quit
 
-      - name: Export Windows x86_64
+      - name: Export Windows x86_64 Portable Bundle (.exe + .pck + docs -> .zip)
         run: |
-          godot --headless --export-release "Windows Desktop" builds/windows/gnol_legacy.exe
-          test -f builds/windows/gnol_legacy.exe
-          (cd builds/windows && zip -r "../../dist/${PROJECT_SLUG}-windows-x86_64.zip" .)
+          PORTABLE_DIR="builds/windows/${PROJECT_SLUG}-windows-x86_64"
+          godot --headless --export-release "Windows Desktop" "${PORTABLE_DIR}/gnol_legacy.exe"
+          test -f "${PORTABLE_DIR}/gnol_legacy.exe"
+          test -f "${PORTABLE_DIR}/gnol_legacy.pck"
+          cp README.md CHANGELOG.md "${PORTABLE_DIR}/"
+          (cd builds/windows && zip -r "../../dist/${PROJECT_SLUG}-windows-x86_64-portable.zip" "${PROJECT_SLUG}-windows-x86_64")
 
-      - name: Export Linux x86_64
+      - name: Export Linux x86_64 (Direct Single Binary — No Zip Wrapper)
         run: |
           godot --headless --export-release "Linux/X11" builds/linux/gnol_legacy.x86_64
           chmod +x builds/linux/gnol_legacy.x86_64
           test -f builds/linux/gnol_legacy.x86_64
-          (cd builds/linux && zip -r "../../dist/${PROJECT_SLUG}-linux-x86_64.zip" .)
+          FILE_COUNT=$(find builds/linux -maxdepth 1 -type f | wc -l)
+          if [ "$FILE_COUNT" -eq 1 ]; then
+            cp builds/linux/gnol_legacy.x86_64 "dist/${PROJECT_SLUG}-linux-x86_64"
+            chmod +x "dist/${PROJECT_SLUG}-linux-x86_64"
+          else
+            (cd builds/linux && zip -r "../../dist/${PROJECT_SLUG}-linux-x86_64-portable.zip" .)
+          fi
 
-      - name: Export macOS x86_64
+      - name: Export macOS Universal (.app bundle .zip)
         run: |
           godot --headless --export-release "macOS" builds/macos/gnol_legacy.zip
           test -f builds/macos/gnol_legacy.zip
-          cp builds/macos/gnol_legacy.zip "dist/${PROJECT_SLUG}-macos-x86_64.zip"
+          cp builds/macos/gnol_legacy.zip "dist/${PROJECT_SLUG}-macos-universal.zip"
 
-      - name: Export Web HTML5 Single-Threaded (Optional Artifact)
+      - name: Export Web HTML5 Single-Threaded
         run: |
           godot --headless --export-release "Web" builds/web/index.html
           test -f builds/web/index.html
           (cd builds/web && zip -r "../../dist/${PROJECT_SLUG}-web-html5.zip" .)
 
-      - name: Upload Build Archives as Workflow Artifacts
+      - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: gnol-legacy-x86_64-${{ github.ref_name }}
-          path: dist/*.zip
+          path: dist/*
           retention-days: 14
 
       - name: Publish GitHub Release (Tags v*)
@@ -139,10 +141,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           files: |
-            dist/gnol-legacy-windows-x86_64.zip
-            dist/gnol-legacy-linux-x86_64.zip
-            dist/gnol-legacy-macos-x86_64.zip
-            dist/gnol-legacy-web-html5.zip
+            dist/*
           body_path: CHANGELOG.md
           generate_release_notes: true
 
@@ -153,7 +152,7 @@ jobs:
           unzip -o butler.zip -d butler_bin
           chmod +x butler_bin/butler
           VERSION_TAG="${GITHUB_REF_NAME:-dev-${GITHUB_SHA::7}}"
-          ./butler_bin/butler push builds/windows "${ITCH_TARGET}:windows-x64" --userversion "${VERSION_TAG}"
+          ./butler_bin/butler push "builds/windows/${PROJECT_SLUG}-windows-x86_64" "${ITCH_TARGET}:windows-x64" --userversion "${VERSION_TAG}"
           ./butler_bin/butler push builds/linux "${ITCH_TARGET}:linux-x64" --userversion "${VERSION_TAG}"
           ./butler_bin/butler push builds/web "${ITCH_TARGET}:html5" --userversion "${VERSION_TAG}"
           rm -rf butler.zip butler_bin

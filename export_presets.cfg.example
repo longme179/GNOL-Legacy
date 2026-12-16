@@ -1,12 +1,12 @@
-; GNOL Legacy — Godot 4.3 export preset TEMPLATE.
+; GNOL Legacy — Godot 4.3+ export preset TEMPLATE.
 ; Copy to `export_presets.cfg` (git-ignored) before exporting:
 ;   cp export_presets.cfg.example export_presets.cfg
 ;   godot --headless --export-release "Web" builds/web/index.html
 ;   godot --headless --export-release "Linux/X11" builds/linux/gnol_legacy.x86_64
-;   godot --headless --export-release "Windows Desktop" builds/windows/gnol_legacy.exe
+;   godot --headless --export-release "Windows Desktop" builds/windows/gnol-legacy-windows-x86_64/gnol_legacy.exe
 ;   godot --headless --export-release "macOS" builds/macos/gnol_legacy.zip
 ; Never commit real signing keys / passwords into this file.
-; `data/*.json` is added via include_filter so ResourceRegistry can read raw JSON at runtime.
+; `data/*.json` is added via include_filter so GameData can read raw JSON at runtime.
 
 [preset.0]
 
@@ -33,7 +33,6 @@ custom_template/release=""
 ; HTML5 Single-Threaded: no SharedArrayBuffer / COOP-COEP headers needed (itch.io embed safe).
 variant/extensions_support=false
 variant/thread_support=false
-; Legacy alias kept for documentation/grep parity with docs/03 (Godot <=4.2 key name).
 threads/enabled=false
 vram_texture_compression/for_desktop=true
 vram_texture_compression/for_mobile=false
@@ -75,7 +74,8 @@ script_export_mode=2
 
 custom_template/debug=""
 custom_template/release=""
-debug/export_console_wrapper=1
+debug/export_console_wrapper=0
+; Single self-contained Linux x86_64 binary (distributed directly without .zip wrapper).
 binary_format/embed_pck=true
 texture_format/s3tc_bptc=true
 texture_format/etc2_astc=false
@@ -93,7 +93,7 @@ custom_features="desktop_build"
 export_filter="all_resources"
 include_filter="data/*.json, data/*/*.json, data/i18n/*.csv"
 exclude_filter="backend/*, tools/*, docs/*, builds/*, .github/*, web/*"
-export_path="builds/windows/gnol_legacy.exe"
+export_path="builds/windows/gnol-legacy-windows-x86_64/gnol_legacy.exe"
 encryption_include_filters=""
 encryption_exclude_filters=""
 encrypt_pck=false
@@ -104,19 +104,20 @@ script_export_mode=2
 
 custom_template/debug=""
 custom_template/release=""
-debug/export_console_wrapper=1
-binary_format/embed_pck=true
+debug/export_console_wrapper=0
+; Portable Windows bundle: gnol_legacy.exe + gnol_legacy.pck + docs inside zipped portable folder.
+binary_format/embed_pck=false
 texture_format/s3tc_bptc=true
 texture_format/etc2_astc=false
 binary_format/architecture="x86_64"
 codesign/enable=false
 application/modify_resources=false
 application/icon=""
-application/file_version="4.5.0.0"
-application/product_version="4.5.0.0"
+application/file_version="4.6.0.0"
+application/product_version="4.6.0.0"
 application/company_name="GNOL Archivist"
 application/product_name="GNOL Legacy"
-application/file_description="GNOL Legacy v4.0 — Pure 2D Action-Sandbox RPG"
+application/file_description="GNOL Legacy v4.6 — Pure 2D Action-Sandbox RPG"
 application/copyright=""
 application/trademarks=""
 application/export_angle=0
@@ -150,8 +151,8 @@ texture_format/s3tc_bptc=true
 texture_format/etc2_astc=true
 application/bundle_identifier="com.gnolarchivist.gnollegacy"
 application/signature="GNOL"
-application/short_version="4.5.0"
-application/version="4.5.0"
+application/short_version="4.6.0"
+application/version="4.6.0"
 application/copyright=""
 application/min_macos_version_x86_64="10.15"
 codesign/codesign=0

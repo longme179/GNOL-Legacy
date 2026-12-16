@@ -161,7 +161,7 @@ func _build_ui() -> void:
 	var sb: StyleBoxFlat = StyleBoxFlat.new(); sb.bg_color = Color(0.08, 0.07, 0.13, 0.98); sb.border_color = Color(0.88, 0.74, 0.44, 0.96); sb.set_border_width_all(2); sb.set_corner_radius_all(8); sb.set_content_margin_all(12); panel.add_theme_stylebox_override("panel", sb); root.add_child(panel)
 	var main_vb: VBoxContainer = VBoxContainer.new(); main_vb.add_theme_constant_override("separation", 8); panel.add_child(main_vb)
 	var hdr: HBoxContainer = HBoxContainer.new(); main_vb.add_child(hdr)
-	var title: Label = Label.new(); title.text = "GNOL Legacy v4.5 — Progression & Archive Journal [J]"; title.size_flags_horizontal = Control.SIZE_EXPAND_FILL; title.add_theme_font_size_override("font_size", 16); title.add_theme_color_override("font_color", Color(0.98, 0.88, 0.54)); hdr.add_child(title)
+	var title: Label = Label.new(); title.text = "GNOL Legacy v4.6 — Progression & Archive Journal [J]"; title.size_flags_horizontal = Control.SIZE_EXPAND_FILL; title.add_theme_font_size_override("font_size", 16); title.add_theme_color_override("font_color", Color(0.98, 0.88, 0.54)); hdr.add_child(title)
 	var btn_close: Button = Button.new(); btn_close.text = "Close [Esc]"; btn_close.pressed.connect(close_ui); hdr.add_child(btn_close)
 	_sub_lbl = Label.new(); _sub_lbl.add_theme_font_size_override("font_size", 11); _sub_lbl.add_theme_color_override("font_color", Color(0.76, 0.92, 0.98)); main_vb.add_child(_sub_lbl)
 	var tab_row: HBoxContainer = HBoxContainer.new(); tab_row.add_theme_constant_override("separation", 6); main_vb.add_child(tab_row)

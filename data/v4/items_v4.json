@@ -849,6 +849,53 @@
       "max_stack": 30,
       "value": 160,
       "icon": "res://assets/v4_items/pot_second_wind.png"
+    },
+    {
+      "id": "mat_scrap_parts",
+      "name": "Universal Scrap Parts",
+      "type": "material",
+      "max_stack": 99,
+      "value": 8,
+      "desc": "Recycled gears & alloys used to repair worn tools [R] without losing them.",
+      "icon": "res://assets/v4_items/mat_scrap_parts.png"
+    },
+    {
+      "id": "place_powered_drill",
+      "name": "Powered Automaton Drill",
+      "type": "placeable",
+      "place_layer": "object",
+      "place_tile": 15,
+      "max_stack": 16,
+      "value": 120,
+      "desc": "Automatically mines adjacent rock/ore walls using your unlocked Boss Tool-Power and routes ore to nearby chests.",
+      "icon": "res://assets/v4_items/place_powered_drill.png"
+    },
+    {
+      "id": "off_dash_feather",
+      "name": "Gale Dash Feather",
+      "type": "offhand",
+      "max_stack": 1,
+      "value": 80,
+      "desc": "Off-Hand Active [Space]: Swift invincible dash.",
+      "icon": "res://assets/v4_items/off_dash_feather.png"
+    },
+    {
+      "id": "off_aegis_shield",
+      "name": "Runed Aegis Shield",
+      "type": "offhand",
+      "max_stack": 1,
+      "value": 140,
+      "desc": "Off-Hand Active [Space]: Raise directional guard blocking 75% incoming damage for 0.65s.",
+      "icon": "res://assets/v4_items/off_aegis_shield.png"
+    },
+    {
+      "id": "off_flare_lantern",
+      "name": "Archivist Flare Lantern",
+      "type": "offhand",
+      "max_stack": 1,
+      "value": 130,
+      "desc": "Off-Hand Active [Space]: Emit a golden cavern flare pulse.",
+      "icon": "res://assets/v4_items/off_flare_lantern.png"
     }
   ]
 }

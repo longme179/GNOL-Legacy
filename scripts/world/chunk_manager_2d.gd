@@ -1,6 +1,6 @@
 class_name ChunkManager2D
 extends Node2D
-## ChunkManager2D — 3-layer TileMapLayer chunk streamer, delta persistence, PointLight2D torches & station scanner (v4.0).
+## ChunkManager2D — 3-layer seamless macro-tile TileMapLayer streamer, delta persistence & PointLight2D (v4.6).
 
 const TILE_SIZE: int = 16
 const CHUNK_SIZE: int = 32
@@ -13,9 +13,9 @@ var wall_layer: TileMapLayer = null
 var object_layer: TileMapLayer = null
 var _lights_root: Node2D = null
 var _light_tex: GradientTexture2D = null
-var _loaded_chunks: Dictionary = {} # Vector2i -> true
-var _floor_deltas: Dictionary = {} # "f0" -> {"g": {}, "w": {}, "o": {}}
-var _light_nodes: Dictionary = {} # Vector2i -> PointLight2D
+var _loaded_chunks: Dictionary = {}
+var _floor_deltas: Dictionary = {}
+var _light_nodes: Dictionary = {}
 var _last_center_chunk: Vector2i = Vector2i(999999, 999999)
 
 
@@ -45,11 +45,9 @@ func switch_floor(floor_index: int, center_cell: Vector2i) -> void:
 
 
 func stream_around_cell(world_cell: Vector2i) -> void:
-	if generator == null:
-		return
+	if generator == null: return
 	var cc: Vector2i = Vector2i(floori(float(world_cell.x) / float(CHUNK_SIZE)), floori(float(world_cell.y) / float(CHUNK_SIZE)))
-	if cc == _last_center_chunk:
-		return
+	if cc == _last_center_chunk: return
 	_last_center_chunk = cc
 	for cy: int in range(cc.y - LOAD_RADIUS_CHUNKS, cc.y + LOAD_RADIUS_CHUNKS + 1):
 		for cx: int in range(cc.x - LOAD_RADIUS_CHUNKS, cc.x + LOAD_RADIUS_CHUNKS + 1):
@@ -71,19 +69,25 @@ func get_cell_data(cell: Vector2i) -> Dictionary:
 	return base
 
 
+func is_player_modified(cell: Vector2i) -> bool:
+	var fd: Dictionary = _get_floor_delta()
+	var key: String = "%d,%d" % [cell.x, cell.y]
+	return (fd.get("g", {}) as Dictionary).has(key) or (fd.get("w", {}) as Dictionary).has(key) or (fd.get("o", {}) as Dictionary).has(key)
+
+
 func set_tile_at(layer_name: StringName, cell: Vector2i, tile_id: int) -> void:
 	var fd: Dictionary = _get_floor_delta()
 	var key: String = "%d,%d" % [cell.x, cell.y]
 	if layer_name == &"ground":
 		(fd["g"] as Dictionary)[key] = tile_id
-		_paint_cell(ground_layer, cell, tile_id)
+		_paint_cell(ground_layer, cell, tile_id, 4)
 	elif layer_name == &"wall":
 		(fd["w"] as Dictionary)[key] = tile_id
-		_paint_cell(wall_layer, cell, tile_id)
+		_paint_cell(wall_layer, cell, tile_id, 2)
 		_sync_cell_light(cell)
 	elif layer_name == &"object":
 		(fd["o"] as Dictionary)[key] = tile_id
-		_paint_cell(object_layer, cell, tile_id)
+		_paint_cell(object_layer, cell, tile_id, 1)
 		_sync_cell_light(cell)
 	var eb: Node = get_node_or_null("/root/EventBus") if is_inside_tree() else null
 	if eb != null:
@@ -101,8 +105,7 @@ func cell_to_world_center(cell: Vector2i) -> Vector2:
 func get_nearby_stations(center_cell: Vector2i, radius_tiles: int = 3) -> Array[String]:
 	var stations: Array[String] = ["hand"]
 	var gd: Node = get_node_or_null("/root/GameData") if is_inside_tree() else null
-	if gd == null:
-		return stations
+	if gd == null: return stations
 	for dy: int in range(-radius_tiles, radius_tiles + 1):
 		for dx: int in range(-radius_tiles, radius_tiles + 1):
 			var c: Dictionary = get_cell_data(center_cell + Vector2i(dx, dy))
@@ -134,35 +137,39 @@ func _load_chunk(chunk_coord: Vector2i) -> void:
 		for lx: int in range(CHUNK_SIZE):
 			var cell: Vector2i = Vector2i(bx + lx, by + ly)
 			var c: Dictionary = get_cell_data(cell)
-			_paint_cell(ground_layer, cell, int(c.get("ground", 0)))
-			_paint_cell(wall_layer, cell, int(c.get("wall", -1)))
-			_paint_cell(object_layer, cell, int(c.get("object", -1)))
-			if int(c.get("wall", -1)) == 13 or int(c.get("object", -1)) in [3, 8, 9]:
+			_paint_cell(ground_layer, cell, int(c.get("ground", 0)), 4)
+			_paint_cell(wall_layer, cell, int(c.get("wall", -1)), 2)
+			_paint_cell(object_layer, cell, int(c.get("object", -1)), 1)
+			if int(c.get("wall", -1)) == 13 or int(c.get("object", -1)) in [3, 8, 9, 15]:
 				_sync_cell_light(cell)
 
 
-func _paint_cell(layer: TileMapLayer, cell: Vector2i, tile_id: int) -> void:
-	if layer == null:
-		return
+func _paint_cell(layer: TileMapLayer, cell: Vector2i, tile_id: int, variants: int = 1) -> void:
+	if layer == null: return
 	if tile_id < 0:
 		layer.erase_cell(cell)
-	else:
-		layer.set_cell(cell, 0, Vector2i(tile_id % 8, tile_id / 8))
+		return
+	var v: int = 0
+	if variants == 4:
+		v = (cell.x & 1) + ((cell.y & 1) * 2)
+	elif variants == 2:
+		v = (cell.x & 1)
+	layer.set_cell(cell, 0, Vector2i(tile_id % 8, (tile_id / 8) + v * 2))
 
 
 func _sync_cell_light(cell: Vector2i) -> void:
-	if _lights_root == null:
-		return
+	if _lights_root == null: return
 	var c: Dictionary = get_cell_data(cell)
 	var oid: int = int(c.get("object", -1))
 	var wid: int = int(c.get("wall", -1))
-	var needs_light: bool = (wid == 13 or oid == 3 or oid == 8 or oid == 9)
+	var needs_light: bool = (wid == 13 or oid == 3 or oid == 8 or oid == 9 or oid == 15)
 	if needs_light and not _light_nodes.has(cell):
 		var pl: PointLight2D = PointLight2D.new()
 		pl.texture = _light_tex
-		pl.texture_scale = 2.6 if oid == 9 else 2.0
-		pl.color = Color(1.0, 0.84, 0.56, 1.0)
-		pl.energy = 1.15 if oid == 9 else 0.95
+		var dim_mult: float = 0.70 if (generator != null and str(generator.get_stratum_mutator(active_floor).get("id", "")) == "dim_light") else 1.0
+		pl.texture_scale = (2.6 if oid == 9 else (1.5 if oid == 15 else 2.0)) * dim_mult
+		pl.color = Color(0.55, 0.92, 1.0, 1.0) if oid == 15 else Color(1.0, 0.84, 0.56, 1.0)
+		pl.energy = 1.15 if oid == 9 else 0.90
 		pl.position = cell_to_world_center(cell)
 		_lights_root.add_child(pl)
 		_light_nodes[cell] = pl
@@ -180,21 +187,20 @@ func _get_floor_delta() -> Dictionary:
 
 
 func _ensure_layers() -> void:
-	if ground_layer != null:
-		return
+	if ground_layer != null: return
 	ground_layer = TileMapLayer.new(); ground_layer.name = "GroundLayer"; ground_layer.z_index = -10
-	ground_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_terrain.png", [5, 6, 13])
+	ground_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_terrain.png", [5, 6, 13], 4)
 	add_child(ground_layer)
 	wall_layer = TileMapLayer.new(); wall_layer.name = "WallLayer"; wall_layer.y_sort_enabled = true
-	wall_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_walls.png", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12])
+	wall_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_walls.png", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], 2)
 	add_child(wall_layer)
 	object_layer = TileMapLayer.new(); object_layer.name = "ObjectLayer"; object_layer.y_sort_enabled = true
-	object_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_objects.png", [0, 1, 2, 3, 4, 5, 6, 10])
+	object_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_objects.png", [0, 1, 2, 3, 4, 5, 6, 10, 15], 1)
 	add_child(object_layer)
 	_lights_root = Node2D.new(); _lights_root.name = "LightsRoot"; add_child(_lights_root)
 
 
-func _build_tileset(atlas_path: String, solid_ids: Array[int]) -> TileSet:
+func _build_tileset(atlas_path: String, solid_ids: Array[int], variants: int = 1) -> TileSet:
 	var ts: TileSet = TileSet.new()
 	ts.tile_size = Vector2i(TILE_SIZE, TILE_SIZE)
 	ts.add_physics_layer()
@@ -204,20 +210,20 @@ func _build_tileset(atlas_path: String, solid_ids: Array[int]) -> TileSet:
 	ts.add_source(src, 0)
 	var half: float = float(TILE_SIZE) * 0.5
 	var poly: PackedVector2Array = PackedVector2Array([Vector2(-half, -half), Vector2(half, -half), Vector2(half, half), Vector2(-half, half)])
-	for tid: int in range(16):
-		var coords: Vector2i = Vector2i(tid % 8, tid / 8)
-		src.create_tile(coords)
-		if solid_ids.has(tid):
-			var td: TileData = src.get_tile_data(coords, 0)
-			if td != null:
-				td.add_collision_polygon(0)
-				td.set_collision_polygon_points(0, 0, poly)
+	for v: int in range(variants):
+		for tid: int in range(16):
+			var coords: Vector2i = Vector2i(tid % 8, (tid / 8) + v * 2)
+			src.create_tile(coords)
+			if solid_ids.has(tid):
+				var td: TileData = src.get_tile_data(coords, 0)
+				if td != null:
+					td.add_collision_polygon(0)
+					td.set_collision_polygon_points(0, 0, poly)
 	return ts
 
 
 func _build_light_texture() -> void:
-	if _light_tex != null:
-		return
+	if _light_tex != null: return
 	_light_tex = GradientTexture2D.new()
 	_light_tex.width = 128; _light_tex.height = 128
 	_light_tex.fill = GradientTexture2D.FILL_RADIAL

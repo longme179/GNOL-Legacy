@@ -353,6 +353,16 @@
       "drop_id": "herb_sunblossom",
       "drop_qty": 2,
       "solid": false
+    },
+    {
+      "tile_id": 15,
+      "name": "Powered Automaton Drill",
+      "hp": 40,
+      "tool": "pick",
+      "drop_id": "place_powered_drill",
+      "drop_qty": 1,
+      "light_radius": 4,
+      "solid": true
     }
   ]
 }

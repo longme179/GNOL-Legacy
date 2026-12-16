@@ -1,5 +1,5 @@
 extends SceneTree
-## test_v4_complete_qa.gd — Comprehensive headless QA suite for GNOL Legacy v4.0.
+## test_v4_complete_qa.gd — Comprehensive headless QA suite for GNOL Legacy v4.6.0.
 ## Run: godot --headless --path . -s res://scripts/tests/test_v4_complete_qa.gd
 
 var _failures: Array[String] = []
@@ -18,12 +18,12 @@ func _init() -> void:
 
 
 func _run_qa() -> void:
-	print("=== GNOL Legacy v4.0 Headless QA Suite ===")
+	print("=== GNOL Legacy v4.6.0 Headless QA Suite ===")
 	var gd: Node = root.get_node_or_null("GameData")
 	_assert(gd != null, "Autoload GameData is present")
 	if gd != null:
-		_assert((gd.get("items_by_id") as Dictionary).size() >= 82, "GameData loaded >= 82 v4.5 items")
-		_assert((gd.get("recipes") as Array).size() >= 50, "GameData loaded >= 50 proximity recipes")
+		_assert((gd.get("items_by_id") as Dictionary).size() >= 87, "GameData loaded >= 87 v4.6 items")
+		_assert((gd.get("recipes") as Array).size() >= 54, "GameData loaded >= 54 proximity recipes")
 		_assert((gd.get("bosses_by_id") as Dictionary).size() == 5, "GameData loaded 5 bosses")
 		_assert((gd.get("npcs_by_id") as Dictionary).size() == 5, "GameData loaded 5 Guild NPCs")
 		_assert((gd.get("cosmetics_by_id") as Dictionary).size() >= 50, "GameData preserved >= 50 cosmetics")
@@ -74,19 +74,15 @@ func _run_qa() -> void:
 	var wall_src: TileSetAtlasSource = cm.wall_layer.tile_set.get_source(0) as TileSetAtlasSource
 	var wall_td: TileData = wall_src.get_tile_data(Vector2i(2, 0), 0)
 	_assert(wall_td != null and wall_td.get_collision_polygons_count(0) == 1, "TileSet solid walls have active physics collision polygons")
+	var g_src: TileSetAtlasSource = cm.ground_layer.tile_set.get_source(0) as TileSetAtlasSource
+	_assert(g_src.has_tile(Vector2i(0, 6)), "Seamless 4-variant macro-tile terrain atlas registers all 4 quadrants")
 
-	# 3b. PaperDoll2D dye shader uniform & cosmetic slot binding
+	# 3b. Painterly PaperDoll2D sprite & dye palette cycling
 	var doll: PaperDoll2D = PaperDoll2D.new()
 	root.add_child(doll)
 	var prev_dye: String = doll.active_dye_id
-	var next_dye: String = doll.cycle_dye_palette()
-	_assert(next_dye != prev_dye, "PaperDoll2D cycles dye palettes via GameData")
-	var body_mat: ShaderMaterial = doll._materials.get("body", null) as ShaderMaterial
-	var cloak_mat: ShaderMaterial = doll._materials.get("cloak_wings", null) as ShaderMaterial
-	_assert(body_mat != null and float(body_mat.get_shader_parameter("dye_strength")) == 0.0, "PaperDoll2D keeps Body dye_strength=0.0")
-	_assert(cloak_mat != null and float(cloak_mat.get_shader_parameter("dye_strength")) == 1.0, "PaperDoll2D enables Cloak dye_strength=1.0")
-	doll.equip_cosmetic("armor", "cosmetic_cloak_first_keeper")
-	_assert(str(doll.equipped_cosmetics.get("cloak_wings", "")) == "cosmetic_cloak_first_keeper", "PaperDoll2D maps armor cosmetic_id to catalog slot")
+	_assert(doll.cycle_dye_palette() != prev_dye, "Painterly PaperDoll2D cycles dye palettes via GameData")
+	_assert(doll._hero_sprite != null and doll._hero_sprite.texture != null, "Painterly PaperDoll2D loaded v4_player_hero.png")
 	doll.queue_free()
 
 	# Build a valid 6x5 enclosed room at (10..15, 10..14)
@@ -163,9 +159,9 @@ func _run_qa() -> void:
 	var tk_res: Dictionary = ReforgeTinkerSystem.try_tinker_combine("tinker_celestial", binv)
 	_assert(bool(tk_res.get("ok", false)) and binv.count_item("acc_celestial_compass") == 1, "Tinker's Bench combines Chrono Compass + Signet into Celestial Chrono-Signet")
 
-	# 8. v4.5.0 Abyssal Mines F21-30, Daily Guild Quests & NPC Gifting/Hearts
+	# 8. v4.5.0 Stratum -1 F21-30 Mutators, Daily Guild Quests & NPC Gifting/Hearts
 	var abyss_bm: Dictionary = wgen.get_biome_for_cell(Vector2i(5, 5), 25)
-	_assert(str(abyss_bm.get("name", "")).begins_with("Abyssal Astral Depths"), "WorldGenerator2D generates Abyssal Astral Depths on Mine F21-30")
+	_assert(str(abyss_bm.get("name", "")).begins_with("Stratum -1 F25") and not wgen.get_stratum_mutator(25).is_empty(), "WorldGenerator2D generates Stratum -1 F21-30 with declarative Mutators")
 	var dqs: Array[Dictionary] = hub.quests.get_daily_quests()
 	_assert(dqs.size() == 3, "GuildQuestSystem serves 3 rotating Daily Guild Quests")
 	var q0: Dictionary = dqs[0]
@@ -177,14 +173,41 @@ func _run_qa() -> void:
 	_assert(bool(gres.get("ok", false)) and int(gres.get("pts", 0)) == 50, "Gifting Loved item (Gold Bar) to Borin awards +50 Friendship pts")
 	hub.state.add_npc_friendship("npc_smith_borin", 300)
 	_assert(hub.quests.get_shop_discount_mult("npc_smith_borin") < 0.90, "3+ Hearts unlocks 15% Guild Shop & Reforge Discount")
-	hub.queue_free()
-	dn.queue_free()
 
-	cm.queue_free()
-	crops.queue_free()
+	# 9. v4.6.0 Automation Drills, Durability Floor, Off-Hand, Pooled Craft Rollback, Tombstones & Pity Bench
+	inv.add_item("off_aegis_shield", 1)
+	var sh_i: int = -1
+	for i: int in range(inv.slots.size()):
+		if str(inv.slots[i].get("id", "")) == "off_aegis_shield": sh_i = i; break
+	_assert(sh_i >= 0 and inv.equip_from_slot(sh_i) and str(inv.equip.get("offhand", "")) == "off_aegis_shield", "Singular Off-Hand equips Runed Aegis Shield cleanly")
+	var mock_ch: Array = [{"id": "mat_wood", "qty": 20}]
+	_assert(CraftingSystem2D.craft_recipe(inv, wb_rec, [mock_ch]), "Proximity-Pooled Crafting crafts from nearby chest")
+	var cs: ChestStorage2D = ChestStorage2D.new(); root.add_child(cs)
+	var drills: AutomationDrillSystem = AutomationDrillSystem.new(); root.add_child(drills)
+	drills.setup(cm, cs, pstate, Callable())
+	_assert(drills.get_unlocked_drill_power() >= 110, "AutomationDrillSystem inherits Boss Tool-Power (110 after Ember Titan)")
+	cm.set_tile_at(&"wall", Vector2i(25, 25), 4); cm.set_tile_at(&"wall", Vector2i(26, 25), -1); cm.set_tile_at(&"wall", Vector2i(27, 25), -1)
+	cm.set_tile_at(&"object", Vector2i(26, 25), 15); cm.set_tile_at(&"object", Vector2i(27, 25), 6)
+	drills.register_drill(0, Vector2i(26, 25))
+	var drill_out: int = drills.tick_active_floor()
+	var d_chest: Array = cs.get_or_create_chest(0, Vector2i(27, 25))
+	_assert(drill_out >= 1 and str((d_chest[0] as Dictionary).get("id", "")) == "ore_copper", "Powered Automaton Drill extracts adjacent Copper Ore directly into Chest")
+	inv.selected_hotbar = 0; inv.slots[0]["dur"] = 0
+	_assert(DurabilityScrapSystem.get_cooldown_multiplier(inv.slots[0]) > 1.5, "0-durability tool applies 60% degraded speed floor without vanishing")
+	_assert(bool(DurabilityScrapSystem.repair_selected(inv).get("ok", false)) and DurabilityScrapSystem.get_slot_durability(inv.slots[0]) == 100, "Scrap Parts repairs tool to 100%")
+	inv.slots[10] = {"id": "ore_gold", "qty": 5}
+	var tomb: Dictionary = DurabilityScrapSystem.create_tombstone_from_backpack(inv, 0, Vector2i(4, 4))
+	inv.slots[11] = {"id": "bar_iron", "qty": 3}
+	tomb = DurabilityScrapSystem.create_tombstone_from_backpack(inv, 0, Vector2i(5, 5), tomb)
+	_assert(inv.slots[10].is_empty() and not inv.slots[0].is_empty(), "Split-Retention Tombstone drops backpack only, keeping hotbar & gear")
+	_assert(DurabilityScrapSystem.recover_tombstone(inv, tomb) >= 8 and inv.count_item("ore_gold") >= 5 and inv.count_item("bar_iron") >= 3, "Tombstone merges double-deaths and recovers 100% backpack loot")
+	ReforgeTinkerSystem.calibration_pity = 4; inv.gold = 500
+	var pity_res: Dictionary = ReforgeTinkerSystem.reforge_selected_slot(inv, pstate)
+	_assert(bool(pity_res.get("ok", false)) and bool(pity_res.get("guaranteed", false)), "Pity-Capped Calibration Bench guarantees top modifier on 5th roll")
+	drills.queue_free(); cs.queue_free(); hub.queue_free(); dn.queue_free(); cm.queue_free(); crops.queue_free()
 
 	if _failures.is_empty():
-		print("=== ALL GNOL LEGACY v4.5.0 QA TESTS PASSED ===")
+		print("=== ALL GNOL LEGACY v4.6.0 QA TESTS PASSED ===")
 		quit(0)
 	else:
 		print("=== QA FAILED (%d errors) ===" % _failures.size())

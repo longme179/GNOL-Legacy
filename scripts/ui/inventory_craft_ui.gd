@@ -13,13 +13,15 @@ var _lbl_gold: Label = null
 var _inv: InventoryComponent = null
 var _paper_doll: PaperDoll2D = null
 var _chunk_mgr: ChunkManager2D = null
+var _chest_storage: ChestStorage2D = null
 var _player: PlayerController2D = null
 
-func setup(player: PlayerController2D, chunk_mgr: ChunkManager2D) -> void:
+func setup(player: PlayerController2D, chunk_mgr: ChunkManager2D, chest_storage: ChestStorage2D = null) -> void:
 	_player = player
 	_inv = player.inventory if player != null else null
 	_paper_doll = player.paper_doll if player != null else null
 	_chunk_mgr = chunk_mgr
+	_chest_storage = chest_storage
 
 func _ready() -> void:
 	layer = 30
@@ -130,9 +132,10 @@ func _refresh_equipment() -> void:
 	var acc_str: String = ", ".join(acc_names) if not acc_names.is_empty() else "None"
 	var dye_id: String = _paper_doll.active_dye_id if _paper_doll != null else "dye_guild_classic"
 	var dye_lbl: String = dye_id.replace("dye_", "").replace("_", " ").capitalize()
+	var off_s: String = _item_name(gd, str(_inv.equip.get("offhand", "off_dash_feather")))
 	var set_s: String = "  |  Set: %s (%s)" % [str(b.get("set_name", "")), str(b.get("set_desc", ""))] if not str(b.get("set_name", "")).is_empty() else ""
-	_lbl_equip.text = "Head: %s | Body: %s | Legs: %s\nAccessories: %s\nBonuses: +%d DEF  +%d HP  +%d MP  +%d DMG  |  Dye: %s%s" % [
-		head_s, body_s, legs_s, acc_str,
+	_lbl_equip.text = "Head: %s | Body: %s | Legs: %s | Off-Hand [Space]: %s\nAccessories: %s\nBonuses: +%d DEF  +%d HP  +%d MP  +%d DMG  |  Dye: %s%s" % [
+		head_s, body_s, legs_s, off_s, acc_str,
 		int(b.get("defense", 0)), int(b.get("max_hp", 0)), int(b.get("max_mana", 0)), int(b.get("damage", 0)), dye_lbl, set_s
 	]
 	_lbl_gold.text = "Gold: %dg" % _inv.gold
@@ -141,13 +144,17 @@ func _refresh_crafting() -> void:
 	for ch: Node in _craft_list.get_children():
 		ch.queue_free()
 	var stations: Array[String] = ["hand"]
+	var pooled_chests: Array[Array] = []
 	if _chunk_mgr != null and _player != null:
-		stations = _chunk_mgr.get_nearby_stations(_chunk_mgr.world_to_cell(_player.global_position), 3)
-	_lbl_stations.text = "Nearby Stations: %s" % ", ".join(stations)
+		var pcell: Vector2i = _chunk_mgr.world_to_cell(_player.global_position)
+		stations = _chunk_mgr.get_nearby_stations(pcell, 3)
+		pooled_chests = QuickAssistSystem.get_nearby_chest_slots(_chest_storage, _chunk_mgr.active_floor, pcell, 10, 20)
+	var pool_tag: String = ("  (+%d Nearby Chest%s Pooled)" % [pooled_chests.size(), "" if pooled_chests.size() == 1 else "s"]) if not pooled_chests.is_empty() else ""
+	_lbl_stations.text = "Nearby Stations: %s%s" % [", ".join(stations), pool_tag]
 	var recipes: Array[Dictionary] = CraftingSystem2D.get_available_recipes(stations)
 	var gd: Node = get_node_or_null("/root/GameData")
 	for rec: Dictionary in recipes:
-		var can: bool = CraftingSystem2D.can_craft(_inv, rec)
+		var can: bool = CraftingSystem2D.can_craft(_inv, rec, pooled_chests)
 		var out_id: String = str(rec.get("output_id", ""))
 		var out_qty: int = int(rec.get("output_qty", 1))
 		var ing_parts: PackedStringArray = PackedStringArray()
@@ -168,7 +175,7 @@ func _refresh_crafting() -> void:
 			btn.expand_icon = true
 		var rec_copy: Dictionary = rec
 		btn.pressed.connect(func() -> void:
-			if CraftingSystem2D.craft_recipe(_inv, rec_copy):
+			if CraftingSystem2D.craft_recipe(_inv, rec_copy, pooled_chests):
 				refresh()
 		)
 		_craft_list.add_child(btn)

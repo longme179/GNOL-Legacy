@@ -23,6 +23,20 @@ func _ready() -> void:
 	_img = Image.create(MAP_RES, MAP_RES, false, Image.FORMAT_RGBA8)
 	_tex = ImageTexture.create_from_image(_img)
 	_build_ui()
+	var eb: Node = get_node_or_null("/root/EventBus")
+	if eb != null: eb.connect(&"mine_floor_changed", _on_floor_changed)
+
+
+func _exit_tree() -> void:
+	var eb: Node = get_node_or_null("/root/EventBus")
+	if eb != null and eb.is_connected(&"mine_floor_changed", _on_floor_changed):
+		eb.disconnect(&"mine_floor_changed", _on_floor_changed)
+
+
+func _on_floor_changed(_fidx: int) -> void:
+	_refresh_accum = 0.0
+	if is_inside_tree() and _player != null and _chunk_mgr != null:
+		_redraw_map()
 
 
 func _process(delta: float) -> void:
@@ -71,6 +85,7 @@ func _color_for_cell(gid: int, wid: int, oid: int) -> Color:
 	if oid == 0 or oid == 1: return Color(0.20, 0.42, 0.26) if oid == 0 else Color(0.46, 0.68, 0.84)
 	if oid in [2, 3, 4, 5, 6, 7]: return Color(0.84, 0.64, 0.38)
 	if oid == 10: return Color(0.68, 0.44, 0.96) # Boss Altar
+	if oid == 15: return Color(0.32, 0.92, 0.96) # Powered Automaton Drill
 	if gid in [5, 6]: return Color(0.22, 0.48, 0.68)
 	if gid == 13: return Color(0.88, 0.34, 0.18)
 	if gid == 11: return Color(0.56, 0.76, 0.90)

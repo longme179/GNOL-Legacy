@@ -1,10 +1,10 @@
 {
-  "version": "4.5.0",
+  "version": "4.6.0",
   "chapters": [
     {
       "id": "controls",
-      "title": "1. Controls & Basics",
-      "body": "MOVEMENT & EXPLORATION\n- WASD / Arrow Keys: Move in 8 directions across the seamless 2D world.\n- Space / Shift: Dash with brief invulnerability frames (uses Stamina).\n- Left-Click: Use selected Tool, swing Weapon, fire Ranged/Magic, summon Minion, eat Potion/Crystal, plant Seed, or place Block/Furniture.\n- Right-Click / E: Interact with Doors, Chests, Beds (sleep to next morning), Crops (harvest), Mine Ladders (descend/ascend), Boss Altars, or Guild NPCs.\n\nHOTKEYS & MENUS\n- 1-0 or Mouse Wheel: Select Hotbar slot.\n- I or Tab: Open Inventory, Equipment & Proximity Crafting.\n- J: Open Progression Journal (Boss Milestones, Mine Elevators, 4 Skill Trees & Perks).\n- H: Validate enclosed room for Guild NPC Housing.\n- F1: Open this Adventurer's Guide.\n- F2: Cycle Paper-Doll Dye Palette (31 palettes).\n- F5: Quick-Save World.\n- M: Toggle Audio Mute.\n- Esc: Pause Menu."
+      "title": "1. Controls & Quick-Assist",
+      "body": "MOVEMENT & EXPLORATION\n- WASD / Arrow Keys: Move in 8 directions across the seamless 2D world.\n- Space / Shift: Trigger your equipped Off-Hand Active (Gale Dash Feather, Runed Aegis Shield 75% Guard, or Archivist Flare Lantern).\n- Left-Click: Use selected Tool, swing Weapon, fire Ranged/Magic, summon Minion, eat Potion/Crystal, plant Seed, place Block/Drill, or click any Hotbar slot directly.\n- Right-Click / E: Interact with Doors, Chests, Beds, Crops, Mine Ladders, Boss Altars, Tombstones, or Guild NPCs.\n\nHOTKEYS & QUICK-ASSIST (v4.6)\n- 1-0, Mouse Wheel, or Click: Select Hotbar slot.\n- Q: Quick-Heal (auto-drinks best healing potion, 25s Potion Sickness).\n- T: Quick-Torch at feet.  |  K: Quick-Stack backpack loot into nearby chests.\n- R: Repair selected tool/weapon to 100% using 2 Universal Scrap Parts (or 10g). Worn 0% gear never vanishes!\n- I or Tab: Inventory, Off-Hand & Proximity-Pooled Crafting (pulls from up to 20 nearby chests!).\n- J: Progression Journal · H: Validate NPC Room · F1: Guide · F2: Cycle Dye · F5: Save · Esc: Pause."
     },
     {
       "id": "mining_biomes",
@@ -33,7 +33,7 @@
     },
     {
       "id": "mine_shafts",
-      "title": "7. Underground Mine Shafts (F1-20)",
+      "title": "7. Underground Mine Shafts (F1-30)",
       "body": "STARDEW-STYLE MULTI-FLOOR MINES\nNear your Guild Clearing stands a Mine Ladder Down. Right-Click / [E] it to descend into Underground Mine Floor 1!\n\n- Floors 1-5: Rich Copper & Iron veins, low-tier slimes & bats.\n- Floors 6-12: Abundant Gold & Frostglass veins, tougher guardians.\n- Floors 13-20: Deep Emberite & Obsidian chambers with high-tier loot.\n\nEach floor has a Mine Ladder Up at the entrance (0, 0) to ascend back, and a Mine Ladder Down hidden deeper in the cavern. Bring Torches—underground floors are pitch dark without light!"
     },
     {

@@ -1,5 +1,26 @@
 # Changelog — GNOL Legacy
 
+## [v4.6.0] - 2026-12-16 — Artisan Core & Seamless Frontier
+
+### Added & Improved
+- **Mouse-Clickable 10-Slot Hotbar**: Left-click any hotbar slot to select with hover feedback and HUD click-guard (never accidentally swings in world).
+- **Seamless 32x32 Macro-Tile Terrain & Painterly Hero Redesign**: Eliminated tiling seams on grass, stone, dirt, water, and walls via 4-quadrant toroidal macro-textures; redesigned the player character (`v4_player_hero.png`) in rich dark-fantasy painterly pixel art harmonized with `Archive Golem` and `Ruin Beetle`.
+- **Smart Release Packaging**: Windows distributes as a clean portable folder `.zip` (`gnol_legacy.exe` + `gnol_legacy.pck` + docs); Linux distributes as a direct single self-contained binary without a redundant `.zip` wrapper.
+- **Core Keeper x Terraria Master Scheme Systems**:
+  - **Tier-Flagged Powered Automaton Drills** (`place_powered_drill`, Tile 15) inheriting Boss `PowerTier` and auto-routing ore to adjacent chests.
+  - **Non-Destructive Durability Floor & Universal Scrap Parts**: 0-durability gear keeps `Tool-Power` (-60% swing speed only) and repairs cleanly with `[R]`.
+  - **Singular Active Off-Hand (`[Space]`) & 90% Hard Dodge Cap**: Choose between Gale Dash Feather, Runed Aegis Shield (75% guard), or Archivist Flare Lantern.
+  - **Split-Retention Tombstone Recovery**: Keep armor, accessories, Off-Hand, and hotbar on death; recover backpack loot from your Tombstone with `[E]`.
+  - **Quick-Assist & Proximity-Pooled Crafting**: `[Q]` Quick-Heal, `[T]` Quick-Torch, `[K]` Quick-Stack, Boss-Locked Block Swap, and crafting directly from nearby chests.
+  - **Pity-Capped Calibration Bench (5-roll guaranteed top tier)** + **Natural-Tile-Only Eclipse Eruption** + **Stratum -1 Mutators (F21-30)**.
+
+### Fixed — Pre-Merge Code Audit & Visual QA Fixes
+- Fixed `AutomationDrillSystem` crash (`bosses_defeated` Array vs Dictionary type mismatch) and added missing `ChestStorage2D.get_or_create_chest()` so drills reliably route mined ore directly into adjacent chests (prioritizing ore veins over rock).
+- Wired live Proximity-Pooled Crafting (`+N Nearby Chests Pooled`) & active Off-Hand indicator into `[I]` `InventoryCraftUI`, and added atomic chest rollback on full-inventory craft failures.
+- Fixed Tombstone death-cell capture order (records actual death tile before respawn teleport), double-death loot merging, partial-recovery overflow preservation, and `prefix`/`dur` metadata retention.
+- Restored `v4.5` regressions accidentally dropped in the contribution (Lv.6 *Sprinkler Engineer* 3×3 watering and *Iron Vanguard Set* Thorns damage reflect), replaced hardcoded `99` stack caps with catalog `max_stack`, wired `dim_light` Stratum Mutator, refreshed `Minimap2D` immediately on floor change, surfaced F21–30 Stratum Mutator names in the top-right HUD & arrival toast, and updated all UI/Guide headers to `v4.6`.
+
+
 ## [4.5.0] — Complete Deep Progression Master Plan (v4.3 Seasons & Bundles + v4.4 Sets & Reforging + v4.5 Eclipse, NPC Hearts & Guild Quests)
 ### Added — Seasons, Weather & Archive Bundles (Master Plan Phase 2)
 - **4-Season Calendar & Weather (`scripts/progression/season_weather_system.gd`)**: 14-day seasons (*Spring, Summer, Autumn, Winter*, 56-day year), deterministic daily weather (`SUNNY`, `RAIN`, `SNOW`, `STARFALL`) with animated rain/snow overlay, seasonal lighting tints, **rainy-day auto-watering** of all surface crops, and seasonal crop rules.
