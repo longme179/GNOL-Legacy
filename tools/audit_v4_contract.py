@@ -5,6 +5,20 @@ import glob, json, os, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+STR_RE = re.compile(r'"(?:[^"\\]|\\.)*"')
+INLINE_RE = re.compile(r";\s*(?:if|elif|else|for|while|match)\b|\bfunc\s*\([^)]*\)[^:]*:\s*(?:if|for|while|match)\b")
+ITEM_PREFIXES = ("tool_", "wpn_", "arm_", "acc_", "off_", "ore_", "bar_", "mat_", "place_", "seed_", "herb_", "food_", "pot_", "sum_", "item_", "meal_", "fish_")
+NON_ITEM_KEYS = {"acc_prefixes", "item_name", "item_id", "ore_id", "food_buffs"}
+
+
+def _json_keys(node: object, out: set[str]) -> None:
+    if isinstance(node, dict):
+        for k, v in node.items():
+            out.add(str(k))
+            _json_keys(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            _json_keys(v, out)
 
 
 def main() -> int:
@@ -33,6 +47,19 @@ def main() -> int:
     recipes = json.loads(Path("data/v4/recipes_v4.json").read_text())["recipes"]
     entities = json.loads(Path("data/v4/entities_v4.json").read_text())
     world = json.loads(Path("data/v4/world_v4.json").read_text())
+
+    # 1b. Guardrails: zero inline compound statements & no phantom item IDs in GDScript literals
+    json_keys: set[str] = set(NON_ITEM_KEYS)
+    for jp in glob.glob("data/v4/*.json"):
+        _json_keys(json.loads(Path(jp).read_text()), json_keys)
+    for path in gd_files:
+        for ln, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
+            code = STR_RE.sub('""', line).split("#", 1)[0]
+            if INLINE_RE.search(code):
+                errors.append(f"INLINE COMPOUND statement in {path}:{ln}: {line.strip()[:80]}")
+            for lit in re.findall(r'"([a-z0-9_]+)"', line):
+                if lit.startswith(ITEM_PREFIXES) and not lit.endswith("_") and lit not in items and lit not in json_keys:
+                    errors.append(f"UNKNOWN item id literal '{lit}' in {path}:{ln}")
 
     for r in recipes:
         if r["output_id"] not in items:

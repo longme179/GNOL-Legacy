@@ -84,7 +84,7 @@ func spawn_shrine_enemy(sp_pos: Vector2, biome_id: String) -> void:
 	entities_root.add_child(e)
 
 
-func perform_melee_swing(origin: Vector2, aim_dir: Vector2, dmg: int, kb: float, is_crit: bool = false) -> int:
+func perform_melee_swing(origin: Vector2, aim_dir: Vector2, dmg: int, kb: float, is_crit: bool = false, is_heavy: bool = false) -> int:
 	var dir_n: Vector2 = aim_dir.normalized() if aim_dir.length_squared() > 0.001 else Vector2.DOWN
 	var hits: int = 0
 	for n: Node in get_tree().get_nodes_in_group("enemies"):
@@ -93,10 +93,11 @@ func perform_melee_swing(origin: Vector2, aim_dir: Vector2, dmg: int, kb: float,
 		var diff: Vector2 = e.global_position - origin
 		if diff.length() <= 42.0 and (diff.length() < 10.0 or diff.normalized().dot(dir_n) >= 0.08):
 			if e.has_method("take_damage"):
-				e.call("take_damage", dmg, dir_n * kb, is_crit)
+				var kdir: Vector2 = (dir_n * 0.6 + diff.normalized() * 0.4).normalized() if diff.length() > 1.0 else dir_n
+				e.call("take_damage", dmg, kdir * kb, is_crit)
 				hits += 1
-	if hits > 0 and is_crit and vfx != null:
-		vfx.trigger_hitstop(0.036); vfx.add_screen_shake(3.0)
+				if vfx != null: vfx.spawn_hit_spark(e.global_position - kdir * 4.0, kdir, Color(1.0, 0.78, 0.30) if is_crit else Color(1.0, 0.92, 0.70), is_crit or is_heavy)
+	if vfx != null: vfx.melee_impact(origin, dir_n, hits, is_crit, is_heavy)
 	return hits
 
 
@@ -234,13 +235,10 @@ func handle_weapon_attack(aim_dir: Vector2, dmg: int, item_def: Dictionary) -> v
 			return
 		player.mana -= mcost; player.emit_stats()
 	var ad: Node = get_node_or_null("/root/AudioDirector")
-	if ad != null: ad.call("play_swing")
+	if ad != null: ad.call("play", "shoot" if wclass in ["ranged", "magic", "boomerang"] else ("swing_heavy" if (is_heavy or is_fin) else "swing"))
 	if wclass == "ranged": spawn_projectile(player.global_position, aim_dir, 260.0, scaled_dmg, 90.0, true, Color(1.0, 0.80, 0.30) if is_crit else Color(0.95, 0.86, 0.45), 1)
 	elif wclass == "magic": spawn_projectile(player.global_position, aim_dir, 225.0, scaled_dmg, 80.0, true, Color(0.48, 0.85, 1.0), 2)
 	elif wclass == "boomerang": spawn_boomerang(player.global_position, aim_dir, float(item_def.get("proj_speed", 250.0)), scaled_dmg, 95.0)
 	elif wclass == "summon": summon_minion(scaled_dmg)
 	else:
-		if vfx != null:
-			var scol: Color = Color(1.0, 0.76, 0.28, 0.92) if (is_crit or is_fin) else Color(1.0, 0.94, 0.68, 0.85)
-			vfx.spawn_slash_arc(player.global_position, aim_dir, scol, 1.30 if (is_heavy or is_fin) else 1.0)
-		perform_melee_swing(player.global_position, aim_dir, scaled_dmg, 225.0 if (is_heavy or is_fin) else 135.0, is_crit)
+		perform_melee_swing(player.global_position, aim_dir, scaled_dmg, 240.0 if (is_heavy or is_fin) else 150.0, is_crit, is_heavy or is_fin)

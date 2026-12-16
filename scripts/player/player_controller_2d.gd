@@ -13,7 +13,7 @@ signal player_died()
 var inventory: InventoryComponent = InventoryComponent.new(); var progression: ProgressionState = null; var skills: SkillMasterySystem = null
 var food_buffs: FoodBuffSystem = null; var hud_ref: Hud2D = null; var vfx_ref: VfxDirector2D = null
 var paper_doll: PaperDoll2D = null; var camera: Camera2D = null
-var _swing_arc: Polygon2D = null; var _grapple_line: Line2D = null; var _grapple_vis_t: float = 0.0
+var _grapple_line: Line2D = null; var _grapple_vis_t: float = 0.0
 var _dash_spd_cur: float = DASH_SPEED; var _swing_timer: float = 0.0; var base_max_hp: int = 100; var base_max_mana: int = 50
 var hp: int = 100; var mana: int = 50; var stamina: float = 100.0; var respawn_cell: Vector2i = Vector2i.ZERO
 var _mana_regen_accum: float = 0.0; var _dash_timer: float = 0.0; var _dash_cd: float = 0.0; var _ghost_cd: float = 0.0
@@ -24,8 +24,7 @@ func _ready() -> void:
 	add_to_group("player"); y_sort_enabled = true; collision_layer = 2; collision_mask = 1
 	var cs: CollisionShape2D = CollisionShape2D.new(); var circ: CircleShape2D = CircleShape2D.new(); circ.radius = 4.8; cs.shape = circ; add_child(cs)
 	paper_doll = PaperDoll2D.new(); paper_doll.name = "PaperDoll2D"; add_child(paper_doll)
-	_swing_arc = Polygon2D.new(); _swing_arc.polygon = PackedVector2Array([Vector2(4, -12), Vector2(22, -8), Vector2(26, 0), Vector2(22, 8), Vector2(4, 12)])
-	_swing_arc.color = Color(1.0, 0.92, 0.65, 0.55); _swing_arc.visible = false; add_child(_swing_arc)
+	add_child(ActorShadow.make(11.0))
 	_grapple_line = Line2D.new(); _grapple_line.width = 2.0; _grapple_line.default_color = Color(0.92, 0.78, 0.42, 0.92); _grapple_line.visible = false; add_child(_grapple_line)
 	camera = Camera2D.new(); camera.name = "Camera2D"; camera.zoom = Vector2(3.0, 3.0); camera.position_smoothing_enabled = true; camera.position_smoothing_speed = 9.0; add_child(camera)
 	emit_stats()
@@ -41,9 +40,7 @@ func _physics_process(delta: float) -> void:
 	if _grapple_vis_t > 0.0:
 		_grapple_vis_t = maxf(0.0, _grapple_vis_t - delta)
 		if _grapple_vis_t <= 0.0 and _grapple_line != null: _grapple_line.visible = false
-	if _swing_timer > 0.0:
-		_swing_timer = maxf(0.0, _swing_timer - delta)
-		if _swing_timer <= 0.0 and _swing_arc != null: _swing_arc.visible = false
+	if _swing_timer > 0.0: _swing_timer = maxf(0.0, _swing_timer - delta)
 	var max_m: int = get_max_mana()
 	if mana < max_m:
 		var regen_rate: float = (8.0 if (skills != null and skills.has_perk("archmage")) else 5.0) + (food_buffs.get_mana_regen_bonus() if food_buffs != null else 0.0)
@@ -62,13 +59,13 @@ func _physics_process(delta: float) -> void:
 		_dash_timer = maxf(0.0, _dash_timer - delta); velocity = _dash_dir * _dash_spd_cur
 		_ghost_cd -= delta
 		if _ghost_cd <= 0.0 and vfx_ref != null:
-			_ghost_cd = 0.05; vfx_ref.spawn_dash_ghost(global_position, Color(0.95, 0.82, 0.44, 0.52) if _grapple_vis_t > 0.0 else Color(0.68, 0.90, 1.0, 0.52))
+			_ghost_cd = 0.04; vfx_ref.spawn_dash_ghost(global_position, Color(1.0, 0.86, 0.48, 0.6) if _grapple_vis_t > 0.0 else Color(0.62, 0.88, 1.0, 0.6), paper_doll.get_sprite() if paper_doll != null else null)
 	else:
 		var spd_b: float = float(bonus.get("speed", 0.0)) + (skills.get_speed_bonus() if skills != null else 0.0) + (food_buffs.get_speed_bonus() if food_buffs != null else 0.0)
 		velocity = move_dir * (BASE_SPEED + spd_b) + _knockback_vel
 		_knockback_vel = _knockback_vel.move_toward(Vector2.ZERO, 480.0 * delta)
 	move_and_slide()
-	if paper_doll != null: paper_doll.update_motion(velocity, _swing_timer > 0.0, delta)
+	if paper_doll != null: paper_doll.update_motion(velocity, _swing_timer > 0.0, delta); paper_doll.set_charge(_charge_timer / HEAVY_CHARGE_SEC if _charging_heavy else 0.0)
 	var over_hud: bool = hud_ref != null and hud_ref.is_mouse_over_hud()
 	if not ui_blocks_world and not over_hud and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		if _is_holding_melee_weapon() and _use_cd <= 0.0:
@@ -106,7 +103,8 @@ func _trigger_offhand_active() -> void:
 	if _dash_cd > 0.0 or stamina < 20.0: return
 	var off_id: String = str(inventory.equip.get("offhand", "off_dash_feather"))
 	stamina -= 20.0; _dash_cd = DASH_COOLDOWN
-	var eb: Node = get_node_or_null("/root/EventBus")
+	var eb: Node = get_node_or_null("/root/EventBus"); var ad: Node = get_node_or_null("/root/AudioDirector")
+	if ad != null: ad.call("play", "parry" if off_id == "off_aegis_shield" else "dash", 1.4 if off_id == "off_aegis_shield" else 1.0, -4.0)
 	if off_id == "off_aegis_shield":
 		_guard_timer = 0.65; _parry_window = PARRY_WINDOW_SEC
 		if eb != null: eb.emit_signal(&"vfx_burst_requested", global_position, Color(0.94, 0.82, 0.42), 10, 48.0)
@@ -145,7 +143,7 @@ func _trigger_primary_action(heavy_charge: bool = false) -> void:
 		if global_position.distance_to(aim_pos) <= REACH_TILES * 16.0: action_requested.emit(&"place", target_cell, aim_dir, def)
 		return
 	if itype == "tool":
-		if global_position.distance_to(aim_pos) <= REACH_TILES * 16.0: _show_swing(aim_dir, false); action_requested.emit(&"tool", target_cell, aim_dir, def)
+		if global_position.distance_to(aim_pos) <= REACH_TILES * 16.0: _show_swing(aim_dir, 0); action_requested.emit(&"tool", target_cell, aim_dir, def)
 		return
 	if itype == "weapon":
 		var is_fin: bool = false
@@ -153,8 +151,8 @@ func _trigger_primary_action(heavy_charge: bool = false) -> void:
 			_combo_step = (_combo_step + 1) % 3; _combo_reset_t = COMBO_WINDOW_SEC
 			is_fin = (_combo_step == 0)
 			if is_fin: def["combo_finisher"] = true
-		_show_swing(aim_dir, heavy_charge or is_fin); action_requested.emit(&"weapon", target_cell, aim_dir, def); return
-	_show_swing(aim_dir, false)
+		_show_swing(aim_dir, 3 if (heavy_charge or is_fin) else (1 + _combo_step % 2)); action_requested.emit(&"weapon", target_cell, aim_dir, def); return
+	_show_swing(aim_dir, 1)
 	action_requested.emit(&"weapon", target_cell, aim_dir, {"id": "hand", "weapon_class": "melee", "damage": 5, "knockback": 90.0, "range": 22.0})
 func _trigger_interact() -> void:
 	var aim_pos: Vector2 = get_global_mouse_position()
@@ -185,11 +183,11 @@ func _consume_potion(def: Dictionary) -> void:
 	var ad: Node = get_node_or_null("/root/AudioDirector")
 	if ad != null: ad.call("play_pickup")
 	emit_stats()
-func _show_swing(aim_dir: Vector2, heavy: bool = false) -> void:
-	if _swing_arc == null: return
-	_swing_arc.rotation = aim_dir.angle(); _swing_arc.scale = Vector2(1.45, 1.45) if heavy else Vector2.ONE
-	_swing_arc.color = Color(1.0, 0.72, 0.34, 0.78) if heavy else Color(1.0, 0.92, 0.65, 0.55)
-	_swing_arc.visible = true; _swing_timer = 0.16 if heavy else 0.12
+func _show_swing(aim_dir: Vector2, style: int) -> void:
+	_swing_timer = 0.16 if style == 3 else 0.12
+	if vfx_ref != null: vfx_ref.spawn_swing_trail(global_position + Vector2(0.0, -5.0), aim_dir, style)
+	var ad: Node = get_node_or_null("/root/AudioDirector")
+	if ad != null and style == 0: ad.call("play", "swing", 1.35, -6.0)
 func pickup_item(item_id: String, qty: int) -> bool:
 	if inventory.add_item(item_id, qty) > 0:
 		var ad: Node = get_node_or_null("/root/AudioDirector")
@@ -204,7 +202,9 @@ func take_damage(raw_dmg: int, knockback: Vector2 = Vector2.ZERO) -> void:
 		if ebp != null:
 			ebp.emit_signal(&"damage_number_requested", global_position, "PARRY!", Color(1.0, 0.86, 0.32))
 			ebp.emit_signal(&"screen_shake_requested", 3.6); ebp.emit_signal(&"vfx_burst_requested", global_position, Color(1.0, 0.88, 0.36), 14, 88.0)
-		if vfx_ref != null: vfx_ref.spawn_shockwave(global_position, Color(1.0, 0.86, 0.34, 0.92), 2.6); vfx_ref.trigger_hitstop(0.04)
+		if vfx_ref != null: vfx_ref.spawn_shockwave(global_position, Color(1.0, 0.86, 0.34, 0.92), 2.6); vfx_ref.trigger_hitstop(0.07); vfx_ref.flash_screen(Color(1.0, 0.9, 0.5, 0.28), 0.22)
+		var adp: Node = get_node_or_null("/root/AudioDirector")
+		if adp != null: adp.call("play", "parry")
 		if is_inside_tree():
 			for en: Node in get_tree().get_nodes_in_group("enemies"):
 				if en is Node2D and (en as Node2D).global_position.distance_to(global_position) <= 58.0 and en.has_method("take_damage"):
@@ -221,7 +221,8 @@ func take_damage(raw_dmg: int, knockback: Vector2 = Vector2.ZERO) -> void:
 	hp = maxi(0, hp - dmg); _invuln_timer = 0.45; _knockback_vel = knockback
 	if paper_doll != null: paper_doll.trigger_hit_flash()
 	var ad: Node = get_node_or_null("/root/AudioDirector")
-	if ad != null: ad.call("play_hit")
+	if ad != null: ad.call("play", "parry" if guarded else "hurt", 0.7 if guarded else 1.0)
+	if vfx_ref != null and not guarded: vfx_ref.trigger_hitstop(0.035); vfx_ref.flash_screen(Color(0.85, 0.08, 0.06, 0.20), 0.24); vfx_ref.camera_kick(knockback, 3.0)
 	var ebh: Node = get_node_or_null("/root/EventBus")
 	if ebh != null:
 		ebh.emit_signal(&"damage_number_requested", global_position, ("GUARD! -%d" if guarded else "-%d") % dmg, Color(0.95, 0.84, 0.44) if guarded else Color(1.0, 0.36, 0.36))

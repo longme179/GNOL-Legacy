@@ -64,6 +64,16 @@ func trigger_hit_flash() -> void:
 	_flash_timer = 0.14
 
 
+func get_sprite() -> Sprite2D:
+	return _hero_sprite
+
+
+func set_charge(ratio: float) -> void:
+	var r: float = clampf(ratio, 0.0, 1.0)
+	var pulse: float = (0.5 + 0.5 * sin(float(Time.get_ticks_msec()) * 0.04)) if r >= 1.0 else 0.0
+	modulate = Color.WHITE.lerp(Color(1.55, 1.3, 0.7), r * r * 0.6 + pulse * 0.4)
+
+
 func cycle_dye_palette() -> String:
 	var gd: Node = get_node_or_null("/root/GameData")
 	if gd == null: return active_dye_id
