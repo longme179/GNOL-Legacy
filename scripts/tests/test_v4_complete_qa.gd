@@ -240,8 +240,10 @@ func _run_qa() -> void:
 	tvis.queue_free(); trees.queue_free(); conv.queue_free(); boulders.queue_free()
 	drills.queue_free(); cs.queue_free(); hub.queue_free(); dn.queue_free(); cm.queue_free(); crops.queue_free()
 
+	var wb_list: Array[Dictionary] = CraftingSystem2D.get_available_recipes(["hand", "workbench"])
+	_assert(wb_list.any(func(r: Dictionary) -> bool: return str(r.get("id", "")) == "rec_copper_pick") and wb_list.any(func(r: Dictionary) -> bool: return str(r.get("id", "")) == "rec_anvil" and (r.get("ingredients", {}) as Dictionary).has("bar_copper")), "v4.7.1 Copper Pick & Copper-based Anvil craftable at Workbench (no Iron deadlock)")
 	if _failures.is_empty():
-		print("=== ALL GNOL LEGACY v4.7.0 QA TESTS PASSED ===")
+		print("=== ALL GNOL LEGACY v4.7.1 QA TESTS PASSED ===")
 		quit(0)
 	else:
 		print("=== QA FAILED (%d errors) ===" % _failures.size())

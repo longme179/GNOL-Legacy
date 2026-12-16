@@ -6,6 +6,7 @@ signal closed()
 
 var _root: Control = null
 var _grid_inv: GridContainer = null
+var _craft_scroll: ScrollContainer = null
 var _craft_list: VBoxContainer = null
 var _lbl_stations: Label = null
 var _lbl_equip: Label = null
@@ -19,43 +20,28 @@ var _player: PlayerController2D = null
 
 
 func setup(player: PlayerController2D, chunk_mgr: ChunkManager2D, chest_storage: ChestStorage2D = null) -> void:
-	_player = player
-	_inv = player.inventory if player != null else null
-	_paper_doll = player.paper_doll if player != null else null
-	_chunk_mgr = chunk_mgr
-	_chest_storage = chest_storage
-
+	_player = player; _inv = player.inventory if player != null else null
+	_paper_doll = player.paper_doll if player != null else null; _chunk_mgr = chunk_mgr; _chest_storage = chest_storage
 
 func _ready() -> void:
-	layer = 30
-	_build_ui()
-	visible = false
-
+	layer = 30; _build_ui(); visible = false
 
 func toggle_open() -> void:
 	if visible: close_ui()
 	else: open_ui()
 
-
 func open_ui() -> void:
-	visible = true
-	refresh()
-
+	visible = true; refresh()
 
 func close_ui() -> void:
-	visible = false
-	closed.emit()
-
+	visible = false; closed.emit()
 
 func refresh() -> void:
 	if _inv == null or not visible: return
-	_refresh_inventory_grid()
-	_refresh_equipment()
-	_refresh_crafting()
-
+	_refresh_inventory_grid(); _refresh_equipment(); _refresh_crafting()
 
 func _refresh_inventory_grid() -> void:
-	for ch: Node in _grid_inv.get_children(): ch.queue_free()
+	for ch: Node in _grid_inv.get_children(): _grid_inv.remove_child(ch); ch.queue_free()
 	var gd: Node = get_node_or_null("/root/GameData")
 	for i: int in range(InventoryComponent.SLOT_COUNT):
 		var sl: Dictionary = _inv.slots[i]
@@ -169,34 +155,40 @@ func _refresh_equipment() -> void:
 
 
 func _refresh_crafting() -> void:
-	for ch: Node in _craft_list.get_children(): ch.queue_free()
-	var stations: Array[String] = ["hand"]
-	var pooled_chests: Array[Array] = []
+	var prev_scroll: int = _craft_scroll.scroll_vertical if _craft_scroll != null else 0
+	for ch: Node in _craft_list.get_children(): _craft_list.remove_child(ch); ch.queue_free()
+	var stations: Array[String] = ["hand"]; var pooled_chests: Array[Array] = []
 	if _chunk_mgr != null and _player != null:
 		var pcell: Vector2i = _chunk_mgr.world_to_cell(_player.global_position)
 		stations = _chunk_mgr.get_nearby_stations(pcell, 3)
 		pooled_chests = QuickAssistSystem.get_nearby_chest_slots(_chest_storage, _chunk_mgr.active_floor, pcell, 10, 20)
 	var pool_tag: String = ("  (+%d Linked Vault%s)" % [pooled_chests.size(), "" if pooled_chests.size() == 1 else "s"]) if not pooled_chests.is_empty() else ""
 	_lbl_stations.text = "Stations: %s%s" % [", ".join(stations), pool_tag]
-	var recipes: Array[Dictionary] = CraftingSystem2D.get_available_recipes(stations)
 	var gd: Node = get_node_or_null("/root/GameData")
-	for rec: Dictionary in recipes:
+	for rec: Dictionary in CraftingSystem2D.get_available_recipes(stations):
 		var can: bool = CraftingSystem2D.can_craft(_inv, rec, pooled_chests)
 		var out_id: String = str(rec.get("output_id", "")); var out_qty: int = int(rec.get("output_qty", 1))
 		var ing_parts: PackedStringArray = PackedStringArray()
 		var ing: Dictionary = rec.get("ingredients", {}) as Dictionary
 		for k_v: Variant in ing.keys(): ing_parts.append("%s  x%d" % [_item_name(gd, str(k_v)), int(ing[k_v])])
-		var btn: Button = Button.new(); btn.alignment = HORIZONTAL_ALIGNMENT_LEFT; btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL; btn.custom_minimum_size = Vector2(0, 42); btn.disabled = not can
+		var btn: Button = Button.new(); btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL; btn.custom_minimum_size = Vector2(0, 48); btn.disabled = not can
 		UIThemeV4.style_button(btn, can)
-		btn.text = "%s  x%d  [%s]\nNeeds: %s" % [_item_name(gd, out_id), out_qty, str(rec.get("station", "hand")), ", ".join(ing_parts)]
-		btn.add_theme_font_size_override("font_size", 11)
-		if gd != null: btn.icon = gd.call("get_item_icon", out_id) as Texture2D; btn.expand_icon = true
+		var row: HBoxContainer = HBoxContainer.new(); row.mouse_filter = Control.MOUSE_FILTER_IGNORE; row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		row.offset_left = 8; row.offset_right = -8; row.offset_top = 4; row.offset_bottom = -4; row.add_theme_constant_override("separation", 8); btn.add_child(row)
+		var ic: TextureRect = TextureRect.new(); ic.mouse_filter = Control.MOUSE_FILTER_IGNORE; ic.custom_minimum_size = Vector2(28, 28); ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		if gd != null: ic.texture = gd.call("get_item_icon", out_id) as Texture2D
+		row.add_child(ic)
+		var lbl: Label = Label.new(); lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE; lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL; lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; lbl.add_theme_font_size_override("font_size", 11)
+		lbl.add_theme_color_override("font_color", UIThemeV4.TEXT_TITLE if can else Color(0.72, 0.67, 0.58, 0.92))
+		lbl.text = "%s  x%d  [%s]\nNeeds: %s" % [_item_name(gd, out_id), out_qty, str(rec.get("station", "hand")), ", ".join(ing_parts)]; row.add_child(lbl)
 		var rec_copy: Dictionary = rec
 		btn.pressed.connect(func() -> void:
 			if CraftingSystem2D.craft_recipe(_inv, rec_copy, pooled_chests): refresh()
 		)
 		_craft_list.add_child(btn)
+	if _craft_scroll != null: _craft_scroll.set_deferred("scroll_vertical", prev_scroll)
 
 
 func _item_name(gd: Node, item_id: String) -> String:
@@ -244,5 +236,5 @@ func _build_ui() -> void:
 	util_row.add_child(b_deinf)
 	var right_vb: VBoxContainer = VBoxContainer.new(); right_vb.custom_minimum_size = Vector2(360, 0); right_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL; right_vb.size_flags_vertical = Control.SIZE_EXPAND_FILL; split.add_child(right_vb)
 	_lbl_stations = Label.new(); _lbl_stations.add_theme_color_override("font_color", UIThemeV4.TEXT_SAGE); right_vb.add_child(_lbl_stations)
-	var sc: ScrollContainer = ScrollContainer.new(); sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL; sc.size_flags_vertical = Control.SIZE_EXPAND_FILL; right_vb.add_child(sc)
-	_craft_list = VBoxContainer.new(); _craft_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _craft_list.add_theme_constant_override("separation", 4); sc.add_child(_craft_list)
+	_craft_scroll = ScrollContainer.new(); _craft_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; _craft_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _craft_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL; right_vb.add_child(_craft_scroll)
+	_craft_list = VBoxContainer.new(); _craft_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _craft_list.add_theme_constant_override("separation", 4); _craft_scroll.add_child(_craft_list)

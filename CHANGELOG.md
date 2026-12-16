@@ -1,5 +1,11 @@
 # Changelog — GNOL Legacy
 
+## [4.7.1] - 2026-12-16 — Crafting UI Layout Fix & Copper-to-Iron Progression Deadlock Fix
+
+### Fixed
+- **Crafting UI Icon Blow-Up & Scroll-Jump (`scripts/ui/inventory_craft_ui.gd`)**: Replaced `Button.icon + expand_icon` (which exploded the Workbench icon to full-row height when paired with autowrap inside `ScrollContainer`) with a fixed `28×28` `TextureRect` + `Label` inside each recipe row, immediately detached stale rows (`remove_child` before `queue_free`), and preserved `ScrollContainer.scroll_vertical` across `refresh()` so clicking Craft never jumps the list.
+- **Copper → Iron Progression Deadlock (`data/v4/recipes_v4.json`)**: Resolved the chicken-and-egg soft-lock where `tool_copper_pick` required an Anvil while `place_anvil` required `bar_iron` (which required `tool_copper_pick` to mine). Moved Copper-tier starter gear (`rec_copper_pick`, `rec_copper_blade`, `rec_copper_helm`, `rec_copper_mail`, `rec_sum_briar`) to `workbench`, updated `rec_anvil` to require `bar_copper x5 + mat_stone x8`, and verified the full Wood → Copper → Iron → Frostglass → Emberite progression chain.
+
 ## [4.7.0] - 2026-12-16 — Concentric Contraction, Subterranean Logistics & Painterly Art Wave 2
 
 ### Added — Visual Overhaul Wave 2 & Playtest Fixes (All 9 Feedback Items)

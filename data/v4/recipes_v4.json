@@ -83,7 +83,8 @@
       "output_id": "place_anvil",
       "output_qty": 1,
       "ingredients": {
-        "bar_iron": 5
+        "bar_copper": 5,
+        "mat_stone": 8
       }
     },
     {
@@ -135,7 +136,7 @@
     },
     {
       "id": "rec_copper_pick",
-      "station": "anvil",
+      "station": "workbench",
       "output_id": "tool_copper_pick",
       "output_qty": 1,
       "ingredients": {
@@ -145,7 +146,7 @@
     },
     {
       "id": "rec_copper_blade",
-      "station": "anvil",
+      "station": "workbench",
       "output_id": "wpn_copper_blade",
       "output_qty": 1,
       "ingredients": {
@@ -155,7 +156,7 @@
     },
     {
       "id": "rec_copper_helm",
-      "station": "anvil",
+      "station": "workbench",
       "output_id": "arm_copper_helm",
       "output_qty": 1,
       "ingredients": {
@@ -263,7 +264,7 @@
     },
     {
       "id": "rec_sum_briar",
-      "station": "anvil",
+      "station": "workbench",
       "output_id": "sum_briar_stag",
       "output_qty": 1,
       "ingredients": {
@@ -392,7 +393,7 @@
     },
     {
       "id": "rec_copper_mail",
-      "station": "anvil",
+      "station": "workbench",
       "output_id": "arm_copper_mail",
       "output_qty": 1,
       "ingredients": {
