@@ -1,6 +1,6 @@
 class_name InventoryComponent
 extends RefCounted
-## InventoryComponent — 40-slot Inventory, Armor, 5 Passive Accessories, Singular Off-Hand & 90% Dodge Cap (v4.6).
+## InventoryComponent — 40-slot Inventory, Armor, 5 Passive Accessories, Singular Off-Hand & Magnet Radius (v4.8.0).
 
 const SLOT_COUNT: int = 40
 const HOTBAR_SIZE: int = 10
@@ -127,13 +127,13 @@ func equip_from_slot(slot_idx: int) -> bool:
 
 func compute_stat_bonuses() -> Dictionary:
 	var defense: int = 0; var max_hp: int = 0; var max_mana: int = 0; var dmg: int = 0
-	var speed: float = 0.0; var dodge: float = 0.0
+	var speed: float = 0.0; var dodge: float = 0.0; var magnet_radius: float = 0.0
 	var mining_mult: float = 1.0; var magic_mult: float = 1.0
 	var minion_bonus: int = 0; var thorns: int = 0
 	var set_name: String = ""; var set_desc: String = ""
 	var gd: Node = _gd()
 	if gd == null:
-		return {"defense": 0, "max_hp": 0, "max_mana": 0, "damage": 0, "speed": 0.0, "dodge": 0.0, "mining_mult": 1.0, "magic_mult": 1.0, "minion_bonus": 0, "thorns": 0, "set_name": "", "set_desc": ""}
+		return {"defense": 0, "max_hp": 0, "max_mana": 0, "damage": 0, "speed": 0.0, "dodge": 0.0, "magnet_radius": 0.0, "mining_mult": 1.0, "magic_mult": 1.0, "minion_bonus": 0, "thorns": 0, "set_name": "", "set_desc": ""}
 	var ids: Array[String] = []
 	for k: Variant in armor.values():
 		if not str(k).is_empty(): ids.append(str(k))
@@ -149,6 +149,7 @@ func compute_stat_bonuses() -> Dictionary:
 		defense += int(d.get("defense", 0)); max_hp += int(d.get("max_hp_bonus", 0))
 		max_mana += int(d.get("max_mana_bonus", 0)); dmg += int(d.get("damage_bonus", 0))
 		speed += float(d.get("speed_bonus", 0.0)); dodge += float(d.get("dodge_bonus", 0.0))
+		magnet_radius += float(d.get("magnet_radius", 0.0))
 	var aset: Dictionary = ReforgeTinkerSystem.evaluate_armor_set(self)
 	if not aset.is_empty():
 		defense += int(aset.get("defense", 0)); max_hp += int(aset.get("max_hp", 0))
@@ -158,7 +159,7 @@ func compute_stat_bonuses() -> Dictionary:
 		thorns += int(aset.get("thorns", 0)); set_name = str(aset.get("name", "")); set_desc = str(aset.get("desc", ""))
 	return {
 		"defense": defense, "max_hp": max_hp, "max_mana": max_mana, "damage": dmg,
-		"speed": speed, "dodge": minf(MAX_DODGE_CAP, dodge), "mining_mult": mining_mult,
+		"speed": speed, "dodge": minf(MAX_DODGE_CAP, dodge), "magnet_radius": magnet_radius, "mining_mult": mining_mult,
 		"magic_mult": magic_mult, "minion_bonus": minion_bonus, "thorns": thorns, "set_name": set_name, "set_desc": set_desc
 	}
 

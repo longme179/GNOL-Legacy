@@ -1,18 +1,23 @@
 class_name Projectile2D
 extends Area2D
-## Projectile2D — Real-time Terraria-style arrow, magic bolt & enemy/boss projectile (v4.0).
+## Projectile2D — Real-time arrow, magic bolt, returning Sun-Brass Chakram boomerang & enemy projectile (v4.8.0).
 
 var velocity: Vector2 = Vector2.ZERO
 var damage: int = 12
 var knockback: float = 100.0
 var is_player_owned: bool = true
+var is_boomerang: bool = false
 var lifetime: float = 2.0
 var tint_color: Color = Color(0.95, 0.85, 0.45)
 var _pierce_left: int = 1
+var _elapsed: float = 0.0
+var _speed: float = 240.0
+var _owner_node: Node2D = null
 
 
 func setup(origin: Vector2, dir: Vector2, speed: float, p_damage: int, p_kb: float, player_owned: bool, col: Color = Color(0.95, 0.85, 0.45), pierce: int = 1) -> void:
 	position = origin
+	_speed = speed
 	velocity = dir.normalized() * speed
 	damage = p_damage
 	knockback = p_kb
@@ -22,23 +27,42 @@ func setup(origin: Vector2, dir: Vector2, speed: float, p_damage: int, p_kb: flo
 	rotation = velocity.angle()
 
 
+func setup_boomerang(origin: Vector2, dir: Vector2, speed: float, p_damage: int, p_kb: float, owner_node: Node2D) -> void:
+	setup(origin, dir, speed, p_damage, p_kb, true, Color(0.98, 0.82, 0.34), 4)
+	is_boomerang = true
+	_owner_node = owner_node
+	lifetime = 2.4
+
+
 func _ready() -> void:
 	add_to_group("projectiles")
 	collision_layer = 0
 	collision_mask = 1
 	var cs: CollisionShape2D = CollisionShape2D.new()
 	var circ: CircleShape2D = CircleShape2D.new()
-	circ.radius = 5.0
+	circ.radius = 6.5 if is_boomerang else 5.0
 	cs.shape = circ
 	add_child(cs)
 	var poly: Polygon2D = Polygon2D.new()
-	poly.polygon = PackedVector2Array([Vector2(6, 0), Vector2(-4, -3), Vector2(-4, 3)])
+	if is_boomerang:
+		poly.polygon = PackedVector2Array([Vector2(7, 0), Vector2(3, -6), Vector2(-5, -5), Vector2(-7, 0), Vector2(-5, 5), Vector2(3, 6)])
+	else:
+		poly.polygon = PackedVector2Array([Vector2(6, 0), Vector2(-4, -3), Vector2(-4, 3)])
 	poly.color = tint_color
 	add_child(poly)
 	body_entered.connect(_on_body_entered)
 
 
 func _physics_process(delta: float) -> void:
+	_elapsed += delta
+	if is_boomerang:
+		rotation += delta * 18.0
+		if _elapsed >= 0.38 and _owner_node != null and is_instance_valid(_owner_node):
+			var to_owner: Vector2 = _owner_node.global_position - global_position
+			if to_owner.length() <= 14.0:
+				queue_free()
+				return
+			velocity = velocity.lerp(to_owner.normalized() * (_speed * 1.15), minf(1.0, delta * 9.0))
 	position += velocity * delta
 	lifetime -= delta
 	if lifetime <= 0.0:
@@ -55,7 +79,11 @@ func _on_body_entered(body: Node) -> void:
 			if _pierce_left <= 0:
 				queue_free()
 		elif body is TileMapLayer:
-			queue_free()
+			if is_boomerang:
+				_elapsed = maxf(_elapsed, 0.38)
+				velocity = -velocity * 0.75
+			else:
+				queue_free()
 	else:
 		if body.is_in_group("player") and body.has_method("take_damage"):
 			body.call("take_damage", damage, velocity.normalized() * knockback)

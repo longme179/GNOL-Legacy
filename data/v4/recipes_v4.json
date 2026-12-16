@@ -588,6 +588,46 @@
         "ore_emberite": 2,
         "mat_scrap_parts": 4
       }
+    },
+    {
+      "id": "rec_meal_delvers_stew",
+      "station": "workbench",
+      "output_id": "meal_delvers_stew",
+      "output_qty": 2,
+      "ingredients": {
+        "herb_sunblossom": 2,
+        "fish_guild_carp": 1
+      }
+    },
+    {
+      "id": "rec_meal_vanguard_feast",
+      "station": "cauldron",
+      "output_id": "meal_vanguard_feast",
+      "output_qty": 2,
+      "ingredients": {
+        "herb_emberpepper": 2,
+        "fish_frost_trout": 1
+      }
+    },
+    {
+      "id": "rec_meal_starlit_broth",
+      "station": "cauldron",
+      "output_id": "meal_starlit_broth",
+      "output_qty": 2,
+      "ingredients": {
+        "herb_moonberry": 2,
+        "mat_gel": 2
+      }
+    },
+    {
+      "id": "rec_meal_zephyr_skewer",
+      "station": "cauldron",
+      "output_id": "meal_zephyr_skewer",
+      "output_qty": 2,
+      "ingredients": {
+        "herb_frostwheat": 2,
+        "fish_guild_carp": 1
+      }
     }
   ]
 }

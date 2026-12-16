@@ -1,14 +1,16 @@
 class_name Hud2D
 extends CanvasLayer
-## Hud2D — Warm Aged Walnut & Tarnished Brass HUD: Vitals, Clock/Floor, Boss Bar & Mouse-Clickable 10-Slot Hotbar (v4.7.0).
+## Hud2D — Warm Aged Walnut & Tarnished Brass HUD: Vitals, Meal Buff Timer, Clock/Floor, Boss Bar & Hotbar (v4.8.0).
 
 var _hp_bar: ProgressBar = null
 var _mana_bar: ProgressBar = null
 var _lbl_vitals: Label = null
+var _lbl_buff: Label = null
 var _lbl_world: Label = null
 var _boss_panel: PanelContainer = null
 var _boss_bar: ProgressBar = null
 var _boss_lbl: Label = null
+var _toast_panel: PanelContainer = null
 var _toast_lbl: Label = null
 var _toast_timer: float = 0.0
 var _hotbar_panels: Array[PanelContainer] = []
@@ -16,6 +18,7 @@ var _hotbar_icons: Array[TextureRect] = []
 var _hotbar_qtys: Array[Label] = []
 var _lbl_selected: Label = null
 var _inv: InventoryComponent = null
+var _food_buffs: FoodBuffSystem = null
 var _hover_slot: int = -1
 var _hotbar_hovered: bool = false
 
@@ -26,8 +29,9 @@ var _season_str: String = "Spring Day 1 [SUNNY]"
 var _last_vitals: Array[int] = [100, 100, 50, 50, 0]
 
 
-func setup(inv: InventoryComponent) -> void:
+func setup(inv: InventoryComponent, food_buffs: FoodBuffSystem = null) -> void:
 	_inv = inv
+	_food_buffs = food_buffs
 	_refresh_hotbar()
 
 
@@ -67,7 +71,11 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	if _toast_timer > 0.0:
 		_toast_timer -= delta
-		if _toast_timer <= 0.0 and _toast_lbl != null: _toast_lbl.visible = false
+		if _toast_timer <= 0.0 and _toast_panel != null: _toast_panel.visible = false
+	if _lbl_buff != null:
+		var btxt: String = _food_buffs.get_hud_text() if _food_buffs != null else ""
+		_lbl_buff.visible = not btxt.is_empty()
+		if _lbl_buff.visible: _lbl_buff.text = btxt
 
 
 func _on_stats(hp: int, max_hp: int, mana: int, max_mana: int, _stam: float, def_val: int) -> void:
@@ -124,9 +132,9 @@ func _on_boss_defeated(_bid: String, _bname: String) -> void:
 
 
 func _on_toast(text: String, accent: Color) -> void:
-	if not is_inside_tree() or _toast_lbl == null: return
+	if not is_inside_tree() or _toast_lbl == null or _toast_panel == null: return
 	_toast_lbl.text = text; _toast_lbl.add_theme_color_override("font_color", accent)
-	_toast_lbl.visible = true; _toast_timer = 3.5
+	_toast_panel.visible = true; _toast_timer = 4.2
 
 
 func _on_hotbar_sel(_idx: int) -> void:
@@ -175,6 +183,7 @@ func _build_ui() -> void:
 	_hp_bar = UIThemeV4.make_bar(vvb, UIThemeV4.BAR_HP, 224, 12)
 	_mana_bar = UIThemeV4.make_bar(vvb, UIThemeV4.BAR_MP, 224, 9)
 	_lbl_vitals = Label.new(); _lbl_vitals.add_theme_font_size_override("font_size", 11); _lbl_vitals.add_theme_color_override("font_color", UIThemeV4.TEXT_PARCHMENT); vvb.add_child(_lbl_vitals)
+	_lbl_buff = Label.new(); _lbl_buff.visible = false; _lbl_buff.add_theme_font_size_override("font_size", 10); _lbl_buff.add_theme_color_override("font_color", UIThemeV4.TEXT_SAGE); vvb.add_child(_lbl_buff)
 
 	var wp: PanelContainer = PanelContainer.new(); wp.set_anchors_preset(Control.PRESET_TOP_RIGHT); wp.grow_horizontal = Control.GROW_DIRECTION_BEGIN; wp.offset_right = -12; wp.offset_top = 12; wp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	wp.add_theme_stylebox_override("panel", UIThemeV4.make_hud_box()); root.add_child(wp)
@@ -186,7 +195,9 @@ func _build_ui() -> void:
 	_boss_lbl = Label.new(); _boss_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _boss_lbl.add_theme_font_size_override("font_size", 13); _boss_lbl.add_theme_color_override("font_color", UIThemeV4.TEXT_PARCHMENT); bvb.add_child(_boss_lbl)
 	_boss_bar = UIThemeV4.make_bar(bvb, UIThemeV4.BAR_BOSS, 340, 14)
 
-	_toast_lbl = Label.new(); _toast_lbl.set_anchors_preset(Control.PRESET_CENTER_TOP); _toast_lbl.grow_horizontal = Control.GROW_DIRECTION_BOTH; _toast_lbl.offset_top = 80; _toast_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _toast_lbl.add_theme_font_size_override("font_size", 13); _toast_lbl.visible = false; _toast_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE; root.add_child(_toast_lbl)
+	_toast_panel = PanelContainer.new(); _toast_panel.set_anchors_preset(Control.PRESET_CENTER_TOP); _toast_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH; _toast_panel.offset_top = 76; _toast_panel.visible = false; _toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_toast_panel.add_theme_stylebox_override("panel", UIThemeV4.make_panel(Color(0.09, 0.07, 0.06, 0.88), UIThemeV4.BORDER_BRASS, 1, 5, 12, 5, 2)); root.add_child(_toast_panel)
+	_toast_lbl = Label.new(); _toast_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _toast_lbl.add_theme_font_size_override("font_size", 13); _toast_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE; _toast_panel.add_child(_toast_lbl)
 
 	var bbot: VBoxContainer = VBoxContainer.new(); bbot.set_anchors_preset(Control.PRESET_CENTER_BOTTOM); bbot.grow_horizontal = Control.GROW_DIRECTION_BOTH; bbot.grow_vertical = Control.GROW_DIRECTION_BEGIN; bbot.offset_bottom = -10; bbot.add_theme_constant_override("separation", 4); bbot.mouse_filter = Control.MOUSE_FILTER_IGNORE; root.add_child(bbot)
 	_lbl_selected = Label.new(); _lbl_selected.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _lbl_selected.add_theme_font_size_override("font_size", 12); _lbl_selected.add_theme_color_override("font_color", UIThemeV4.TEXT_TITLE); _lbl_selected.mouse_filter = Control.MOUSE_FILTER_IGNORE; bbot.add_child(_lbl_selected)

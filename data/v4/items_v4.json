@@ -943,6 +943,92 @@
       "value": 180,
       "desc": "Use underground to Re-Fracture the active stratum with fresh veins & 2x2 ore boulders while preserving your Surface & Core Vault.",
       "icon": "res://assets/v4_items/item_fracture_detonator.png"
+    },
+    {
+      "id": "acc_hermes_boots",
+      "name": "Windstride Boots",
+      "type": "accessory",
+      "max_stack": 1,
+      "speed_bonus": 38.0,
+      "value": 240,
+      "desc": "Relic found in Ruined Guild Vaults. Grants +38 Move Speed for swift overworld and cavern traversal.",
+      "icon": "res://assets/v4_items/acc_hermes_boots.png"
+    },
+    {
+      "id": "acc_magnet_band",
+      "name": "Lodestone Magnet Band",
+      "type": "accessory",
+      "max_stack": 1,
+      "magnet_radius": 140.0,
+      "value": 240,
+      "desc": "Relic found in Underground Guild Vaults. Expands automatic loot pickup magnet radius by +140px.",
+      "icon": "res://assets/v4_items/acc_magnet_band.png"
+    },
+    {
+      "id": "wpn_chakram_blade",
+      "name": "Sun-Brass Chakram",
+      "type": "weapon",
+      "weapon_class": "boomerang",
+      "damage": 26,
+      "cooldown": 0.36,
+      "proj_speed": 250.0,
+      "max_stack": 1,
+      "value": 260,
+      "desc": "Non-craftable Ruined Vault relic. Thrown brass blade pierces up to 4 foes and curves back to your hand.",
+      "icon": "res://assets/v4_items/wpn_chakram_blade.png"
+    },
+    {
+      "id": "off_grappling_hook",
+      "name": "Archivist Grappling Hook",
+      "type": "offhand",
+      "max_stack": 1,
+      "value": 280,
+      "desc": "Off-Hand Relic [Space]: Fires a brass tether up to 8 tiles toward your cursor and zips you across hazards.",
+      "icon": "res://assets/v4_items/off_grappling_hook.png"
+    },
+    {
+      "id": "meal_delvers_stew",
+      "name": "Delver's Stew",
+      "type": "consumable",
+      "max_stack": 20,
+      "heal_hp": 30,
+      "buff_id": "delver",
+      "value": 45,
+      "desc": "Hearty 2-ingredient meal. Restores 30 HP and grants +25% Mining Power & +20% Glow for 5 minutes.",
+      "icon": "res://assets/v4_items/meal_delvers_stew.png"
+    },
+    {
+      "id": "meal_vanguard_feast",
+      "name": "Vanguard Feast",
+      "type": "consumable",
+      "max_stack": 20,
+      "heal_hp": 45,
+      "buff_id": "vanguard",
+      "value": 75,
+      "desc": "Spicy boss-prep meal. Restores 45 HP and grants +18% Weapon DMG & +5 DEF for 5 minutes.",
+      "icon": "res://assets/v4_items/meal_vanguard_feast.png"
+    },
+    {
+      "id": "meal_starlit_broth",
+      "name": "Starlit Broth",
+      "type": "consumable",
+      "max_stack": 20,
+      "heal_mana": 40,
+      "buff_id": "starlit",
+      "value": 60,
+      "desc": "Luminous arcane broth. Restores 40 MP and grants +35 Max MP & +4.0/s Mana Regen for 5 minutes.",
+      "icon": "res://assets/v4_items/meal_starlit_broth.png"
+    },
+    {
+      "id": "meal_zephyr_skewer",
+      "name": "Zephyr Skewer",
+      "type": "consumable",
+      "max_stack": 20,
+      "heal_hp": 35,
+      "buff_id": "zephyr",
+      "value": 65,
+      "desc": "Crisp explorer skewer. Restores 35 HP and grants +24 Move Speed & +10% Dodge for 5 minutes.",
+      "icon": "res://assets/v4_items/meal_zephyr_skewer.png"
     }
   ]
 }

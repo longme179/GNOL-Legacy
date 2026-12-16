@@ -8,7 +8,7 @@ config_version=5
 
 config/name="GNOL Legacy"
 config/description="Pure 2D Top-Down Terraria x Stardew Valley Action-Sandbox RPG — Mine, Farm, Build NPC Villages, Craft & Fight Bosses."
-config/version="4.7.1"
+config/version="4.8.2"
 run/main_scene="res://scenes/main/main_menu.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 run/max_fps=60

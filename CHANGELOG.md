@@ -1,5 +1,58 @@
 # Changelog — GNOL Legacy
 
+## [4.8.2] - 2026-12-16 — Artisan Steel & Native 32x32 Pixel Art Overhaul
+### Visual & Asset Overhaul (`assets/v4_items/` + `assets/v4_sprites/`)
+- **Native 32x32 Item Icon Overhaul (100/100 Icons)**: Upgraded all 100 item icons from 16x16 (3–7 flat colors) to native **32x32** painterly pixel art with 6-stop hue-shifted material ramps, consistent top-left 45° lighting, specular rim highlights, and selective colored outlines (`sel-out`).
+- **True Tier Silhouette Evolution**: Eliminated palette-swapped/duplicate silhouettes across all 5 Pickaxes (Wood → Copper → Iron → Frostglass → Emberite), Axes, Weapons (Copper Broadsword, Iron Halberd, Ember Warhammer, Hunter Bow, Frost Crossbow, Astral Staff, Wisp Tome, Eclipse Greatsword, Sun-Brass Chakram), Off-Hands, Armor (distinct Helms, Crowns, Cuirasses, Robes, Mantles), and Accessories (Sculpted Signet Ring, Chronometer, Hooded Mist Cloak, Astrolabe, Winged Boots, Magnet Band).
+- **Material, Consumable & Boss Relic Craft**: Redesigned all ores, 3D isometric ingots, botanicals, seed packets, fish, steaming meal bowls + diagonal Zephyr Skewer, glass potion flasks, 5 unique Boss Summoner idols/relics, and 13 3/4-view placeable stations.
+- **Upgraded World Sprites (5/9)**: Upgraded `v4_conveyor.png` (riveted brass rails & treads), `v4_challenge_shrine.png` (cracked obsidian obelisk & moss), `v4_core_conduit.png` (brass induction pylon), `v4_ore_boulder.png` (faceted granite + gleaming ore clusters), and `v4_archive_core.png` (gilded armillary monument).
+- **Art Direction & Pipeline**: Added `docs/ART_DIRECTION_v4_8.md` and deterministic generator `tools/generate_v482_art_overhaul.py` (`tools/art_v482/`). Preserved `assets/sprites/` 100% untouched.
+
+### Fixed — Visual QA Audit Fixes
+- Updated Main Menu, Pause Menu, Guide Book, and Journal headers cleanly to `v4.8.2`.
+- Cleared a 3×2 exterior south approach porch outside all 8 Ruined Guild Vaults (`scripts/world/structure_manager_2d.gd`) so procedural cliffs/trees never seal the south vault doorway.
+- Balanced `ArchiveCore2D` PointLight2D energy and added dark backing rims to all 5 Boss Core sockets so lit sockets read crisply in daylight; added a semi-transparent walnut backdrop pill behind `Hud2D` floating toasts.
+
+## [4.8.1] - 2026-12-16 — Sovereigns & Steel (3-Phase Telegraphed Bosses, Crits & Perfect Parry)
+
+### Added — Unique 3-Phase Telegraphed Gatekeeper Bosses (Pillar 2)
+- **Unique Per-Boss Attack Profiles (`scripts/combat/boss_patterns_v4.gd`, `scripts/combat/boss_state_machine_2d.gd`)**: Every Gatekeeper Boss now shifts across **3 true phases** (`Phase 1` → `Enraged Phase 2` at `60% HP` → `Desperation Phase 3` at `25% HP`) with visible **Ground Telegraph Lanes & Expanding AoE Danger Rings** (`0.44s`–`0.62s` windup) before major attacks land:
+  - *Briar Stag Sovereign*: Antler Lane Charge, Thorn Fan Volley, Root Ring Burst.
+  - *Sunken Tide Automaton*: Hydro Spiral Barrage, Telegraphed Tidal Slam AoE, Geyser Charge.
+  - *Frostglass Archon*: Frostblink Flank Teleport, Cross-Ice Shatter, Prism Nova.
+  - *Ember Basalt Titan*: Magma Meteor AoE Slam, Molten Wave Volley, Tectonic Charge.
+  - *Astral Archive Wyrm*: Counter-Rotating Astral Vortex, Phase Blink Ambush, Eclipse Supernova.
+- **Guaranteed Boss Infusion Reward**: Every defeated Gatekeeper Boss now drops a guaranteed `item_infusion_core` alongside its Treasure Table.
+
+### Added — Combat Feel, Critical Hits, 3-Hit Combo & Perfect Parry (Pillar 4)
+- **3-Hit Melee Combo Cadence (`scripts/player/player_controller_2d.gd`, `scripts/world/world_spawner_2d.gd`)**: Chaining melee swings within `0.85s` triggers a 3rd-hit Finisher (`+25%` damage, wider golden slash arc, heavier knockback).
+- **Critical Hit System & Micro-Hitstop (`scripts/vfx/vfx_director_2d.gd`, `scripts/combat/enemy_ai_2d.gd`)**: `10%` base Crit chance (`+12%` at Combat Lv3; `0.7s` Heavy Charge guarantees a `1.5×` **CRIT!**) with bold gold `CRIT! N` floating text, screen shake, and `0.036s` micro-hitstop (safely restored in `_exit_tree()`).
+- **Perfect Guard / Parry (`scripts/player/player_controller_2d.gd`)**: Blocking with `off_aegis_shield` within `0.22s` of impact triggers **PARRY!** (`0` damage taken, `+15` Stamina, `+10` MP, golden shockwave, micro-hitstop, and `1.5×` counter-strike damage to nearby attackers).
+- **Dash Afterimage Ghosts & Enemy Charge Windup**: Dashing and Grappling spawn fading afterimage ghosts; `charge` enemies flash amber for `0.34s` before lunging.
+- **Guide & QA**: Added Guide Book Chapter 11 (`data/v4/guide_v4.json`) and dedicated `scripts/tests/test_v481_qa.gd`.
+
+## [4.8.0] - 2026-12-16 — Living Ruins & The Archive Core
+
+### Added — Anti-Wiki World Signposting (Pillar 6)
+- **Central Archive Core Monument (`scripts/world/archive_core_2d.gd`, `assets/v4_sprites/v4_archive_core.png`)**: Placed at Surface `(0, -6)` with 5 dynamically lit Boss Core sockets (Emerald, Sapphire, Frost Cyan, Molten Ember, Astral Violet) and scaling ambient `PointLight2D`. Press `[E]` to inspect sockets lit (`N/5`) and the exact next Gatekeeper Boss + biome/floor target.
+- **Lyra Dynamic Progression Advisor (`scripts/progression/lyra_guidance_system.gd`, `scripts/ui/chest_shop_ui.gd`)**: Added **"Ask Lyra: What's Next?"** inside Lyra's dialog, reading live inventory, boss defeats, and housed NPC count across 12 milestones.
+
+### Added — Pre-Built World Landmarks & 4 Non-Craftable Exploration Relics (Pillar 1)
+- **Ruined Guild Vaults (`scripts/world/structure_manager_2d.gd`)**: 8 deterministic 5×5 brick/stone chambers across Surface Rings 1–4 and Mine Floors `F2`, `F6`, `F11`, `F16`, with south doorways, 2 torches, and pre-stocked Treasure Chests persisted in `WorldSave`.
+- **Ancient Challenge Shrines (`assets/v4_sprites/v4_challenge_shrine.png`)**: 5 combat landmarks (`Surface (32,26)`, `Mine F3/F7/F12/F17`) — pressing `[E]` triggers a 3-wave ambush awarding guaranteed `item_infusion_core x2`, `mat_scrap_parts x6`, and Gold.
+- **4 Non-Craftable Exploration Relics** (`assets/v4_items/`):
+  - `acc_hermes_boots` (*Windstride Boots*): `+38 Move Speed`
+  - `acc_magnet_band` (*Lodestone Magnet Band*): `+140px` automatic loot pull radius (`DroppedItem2D`, `InventoryComponent`)
+  - `wpn_chakram_blade` (*Sun-Brass Chakram*): Piercing (4) returning boomerang (`Projectile2D`, `WorldSpawner2D`)
+  - `off_grappling_hook` (*Archivist Grappling Hook*): Off-Hand `[Space]` fires a visible brass tether up to 8 tiles toward cursor and zips player rapidly (`PlayerController2D`)
+
+### Added — Core Keeper 2-Ingredient Timed Meal Buffs (Pillar 3)
+- **Timed Meal Buffs (`scripts/systems/food_buff_system.gd`, `scripts/ui/hud_2d.gd`)**: 4 craftable 2-ingredient meals (`meal_delvers_stew`, `meal_vanguard_feast`, `meal_starlit_broth`, `meal_zephyr_skewer`) granting 5-minute (`300s`) timed buffs (`+25% Mining Power`, `+18% DMG & +5 DEF`, `+35 Max MP & +4/s Regen`, `+24 Speed & +10% Dodge`), persisted in `WorldSave` with a live `MM:SS` countdown badge on `Hud2D`.
+
+### Fixed & Expanded
+- **Chest/Shop Icon Layout Guard (`scripts/ui/chest_shop_ui.gd`)**: Replaced `Button.expand_icon = true` with fixed `24×24` `TextureRect` + `Label` rows to prevent Godot 4 icon blow-up.
+- **Catalog & QA**: Expanded to **100 items**, **63 recipes**, **10 Guide Book chapters**, and added dedicated `scripts/tests/test_v48_qa.gd` + `docs/SPEC_v4_8.md` + `docs/HANDOFF_v4_8.md`.
+
 ## [4.7.1] - 2026-12-16 — Crafting UI Layout Fix & Copper-to-Iron Progression Deadlock Fix
 
 ### Fixed

@@ -1,6 +1,6 @@
 class_name EnemyAI2D
 extends CharacterBody2D
-## EnemyAI2D — Real-time Terraria-style 2D enemy with chase/charge/ranged-kite AI, Bridge #5 Ledge-Clamp Stagger & drops (v4.7.0).
+## EnemyAI2D — Terraria-style 2D enemy with charge windup telegraph, Ledge-Clamp Stagger & Crit feedback (v4.8.1).
 
 const HIT_SHADER_PATH: String = "res://assets/shaders/hit_flash_2d.gdshader"
 
@@ -19,6 +19,7 @@ var _mat: ShaderMaterial = null
 var _knockback: Vector2 = Vector2.ZERO
 var _flash_t: float = 0.0
 var _stagger_timer: float = 0.0
+var _charge_windup: float = 0.0
 var _ai_cd: float = 1.2
 var _contact_cd: float = 0.0
 
@@ -66,7 +67,7 @@ func _physics_process(delta: float) -> void:
 		if _sprite != null: _sprite.modulate = Color(1.0, 0.78, 0.48, 1.0)
 		return
 	elif _sprite != null:
-		_sprite.modulate = Color.WHITE
+		_sprite.modulate = Color(1.0, 0.72, 0.36, 1.0) if _charge_windup > 0.0 else Color.WHITE
 	if _contact_cd > 0.0: _contact_cd -= delta
 	if _ai_cd > 0.0: _ai_cd -= delta
 
@@ -85,17 +86,23 @@ func _physics_process(delta: float) -> void:
 		if _ai_cd <= 0.0 and dist < 170.0 and _spawn_proj_cb.is_valid():
 			_spawn_proj_cb.call(global_position, dir, 145.0, damage, 90.0, false, Color(0.55, 0.85, 1.0))
 			_ai_cd = 1.9
+	elif behavior == "charge":
+		if _charge_windup > 0.0:
+			_charge_windup = maxf(0.0, _charge_windup - delta)
+			velocity = _knockback
+		else:
+			if _ai_cd <= 0.0 and dist < 120.0:
+				_charge_windup = 0.34; _ai_cd = 2.0
+			var spd: float = move_speed * (1.60 if _ai_cd > 1.55 else 1.0)
+			velocity = dir * spd + _knockback
 	else:
-		var spd: float = move_speed * (1.45 if (behavior == "charge" and _ai_cd <= 0.4) else 1.0)
-		velocity = dir * spd + _knockback
+		velocity = dir * move_speed + _knockback
 		if _ai_cd <= 0.0: _ai_cd = 1.6
 
-	# Bridge #5: Ledge-Clamp Stagger — if strong knockback pushes enemy into water/lava chasm, clamp & stun 1.0s!
 	if _knockback.length() > 75.0 and chunk_mgr != null:
 		var probe_cell: Vector2i = chunk_mgr.world_to_cell(global_position + _knockback.normalized() * 14.0)
 		if int(chunk_mgr.get_cell_data(probe_cell).get("ground", 0)) in [5, 6, 13]:
-			_knockback = Vector2.ZERO
-			_stagger_timer = 1.0
+			_knockback = Vector2.ZERO; _stagger_timer = 1.0
 			var eb_st: Node = get_node_or_null("/root/EventBus")
 			if eb_st != null:
 				eb_st.emit_signal(&"damage_number_requested", global_position, "STAGGER!", Color(1.0, 0.78, 0.36))
@@ -111,7 +118,7 @@ func _physics_process(delta: float) -> void:
 		_contact_cd = 0.75
 
 
-func take_damage(amount: int, kb: Vector2 = Vector2.ZERO) -> void:
+func take_damage(amount: int, kb: Vector2 = Vector2.ZERO, is_crit: bool = false) -> void:
 	var final_dmg: int = maxi(1, int(roundf(float(amount) * (1.25 if _stagger_timer > 0.0 else 1.0))))
 	hp -= final_dmg
 	_knockback = kb
@@ -120,8 +127,10 @@ func take_damage(amount: int, kb: Vector2 = Vector2.ZERO) -> void:
 	if ad != null: ad.call("play_hit")
 	var ebe: Node = get_node_or_null("/root/EventBus")
 	if ebe != null:
-		ebe.emit_signal(&"damage_number_requested", global_position, str(final_dmg), Color(1.0, 0.80, 0.40) if _stagger_timer > 0.0 else Color(1.0, 0.94, 0.65))
-		ebe.emit_signal(&"vfx_burst_requested", global_position, Color(1.0, 0.85, 0.45), 6, 60.0)
+		var txt: String = ("CRIT! %d" % final_dmg) if is_crit else str(final_dmg)
+		var col: Color = Color(1.0, 0.78, 0.24) if is_crit else (Color(1.0, 0.80, 0.40) if _stagger_timer > 0.0 else Color(1.0, 0.94, 0.65))
+		ebe.emit_signal(&"damage_number_requested", global_position, txt, col)
+		ebe.emit_signal(&"vfx_burst_requested", global_position, Color(1.0, 0.82, 0.26) if is_crit else Color(1.0, 0.85, 0.45), 10 if is_crit else 6, 74.0 if is_crit else 60.0)
 	if hp <= 0:
 		_die()
 

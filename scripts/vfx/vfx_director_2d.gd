@@ -1,10 +1,11 @@
 class_name VfxDirector2D
 extends Node2D
-## VfxDirector2D — Pixel-art particles, melee slash arcs, shockwaves, dash ghosts, ambient biome motes & camera shake (v4.1.0).
+## VfxDirector2D — Pixel-art particles, melee slash arcs, shockwaves, dash ghosts, micro-hitstop & camera shake (v4.8.1).
 
 var _camera: Camera2D = null
 var _player: Node2D = null
 var _shake_strength: float = 0.0
+var _hitstop_timer: float = 0.0
 var _ambient_timer: float = 0.35
 var _footstep_timer: float = 0.0
 var _active_biome: StringName = &"mossy_guildlands"
@@ -32,6 +33,8 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if Engine.time_scale < 0.99:
+		Engine.time_scale = 1.0
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null:
 		if eb.is_connected("biome_changed", _on_biome_changed): eb.disconnect("biome_changed", _on_biome_changed)
@@ -44,7 +47,18 @@ func _exit_tree() -> void:
 		if eb.is_connected("screen_shake_requested", add_screen_shake): eb.disconnect("screen_shake_requested", add_screen_shake)
 
 
+func trigger_hitstop(duration_sec: float = 0.038) -> void:
+	_hitstop_timer = maxf(_hitstop_timer, clampf(duration_sec, 0.015, 0.075))
+	Engine.time_scale = 0.14
+
+
 func _process(delta: float) -> void:
+	if _hitstop_timer > 0.0:
+		var real_dt: float = delta / maxf(0.05, Engine.time_scale)
+		_hitstop_timer -= real_dt
+		if _hitstop_timer <= 0.0:
+			_hitstop_timer = 0.0
+			Engine.time_scale = 1.0
 	if _camera != null and is_instance_valid(_camera):
 		if _shake_strength > 0.05:
 			_camera.offset = Vector2(randf_range(-_shake_strength, _shake_strength), randf_range(-_shake_strength, _shake_strength))
@@ -76,29 +90,19 @@ func spawn_damage_number(world_pos: Vector2, text_val: String, col: Color = Colo
 
 func spawn_burst(world_pos: Vector2, col: Color, count: int = 8, speed: float = 64.0, size_px: float = 2.5, life: float = 0.36) -> void:
 	var p: CPUParticles2D = CPUParticles2D.new()
-	p.global_position = world_pos
-	p.one_shot = true
-	p.explosiveness = 0.92
-	p.amount = clampi(count, 2, 24)
-	p.lifetime = life
-	p.direction = Vector2.UP
-	p.spread = 180.0
-	p.gravity = Vector2(0.0, 140.0)
-	p.initial_velocity_min = speed * 0.45
-	p.initial_velocity_max = speed
-	p.scale_amount_min = size_px * 0.75
-	p.scale_amount_max = size_px * 1.25
-	p.color = col
-	p.emitting = true
-	p.finished.connect(p.queue_free)
+	p.global_position = world_pos; p.one_shot = true; p.explosiveness = 0.92
+	p.amount = clampi(count, 2, 24); p.lifetime = life; p.direction = Vector2.UP
+	p.spread = 180.0; p.gravity = Vector2(0.0, 140.0)
+	p.initial_velocity_min = speed * 0.45; p.initial_velocity_max = speed
+	p.scale_amount_min = size_px * 0.75; p.scale_amount_max = size_px * 1.25
+	p.color = col; p.emitting = true; p.finished.connect(p.queue_free)
 	add_child(p)
 
 
-func spawn_slash_arc(world_pos: Vector2, aim_dir: Vector2, col: Color = Color(1.0, 0.94, 0.68, 0.85)) -> void:
+func spawn_slash_arc(world_pos: Vector2, aim_dir: Vector2, col: Color = Color(1.0, 0.94, 0.68, 0.85), scale_mult: float = 1.0) -> void:
 	var arc: Polygon2D = Polygon2D.new()
-	arc.global_position = world_pos
-	arc.rotation = aim_dir.angle()
-	arc.color = col
+	arc.global_position = world_pos; arc.rotation = aim_dir.angle(); arc.color = col
+	arc.scale = Vector2(scale_mult, scale_mult)
 	arc.polygon = PackedVector2Array([
 		Vector2(6, -16), Vector2(18, -11), Vector2(24, 0), Vector2(18, 11), Vector2(6, 16),
 		Vector2(14, 7), Vector2(17, 0), Vector2(14, -7)
@@ -106,25 +110,20 @@ func spawn_slash_arc(world_pos: Vector2, aim_dir: Vector2, col: Color = Color(1.
 	add_child(arc)
 	var tw: Tween = create_tween()
 	tw.set_parallel(true)
-	tw.tween_property(arc, "scale", Vector2(1.35, 1.35), 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(arc, "scale", Vector2(1.35 * scale_mult, 1.35 * scale_mult), 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(arc, "modulate:a", 0.0, 0.16)
 	tw.chain().tween_callback(arc.queue_free)
 
 
 func spawn_shockwave(world_pos: Vector2, col: Color = Color(0.96, 0.62, 0.34, 0.85), max_scale: float = 3.2) -> void:
 	var ring: Line2D = Line2D.new()
-	ring.global_position = world_pos
-	ring.width = 2.5
-	ring.default_color = col
-	ring.closed = true
+	ring.global_position = world_pos; ring.width = 2.5; ring.default_color = col; ring.closed = true
 	var pts: PackedVector2Array = PackedVector2Array()
 	for i: int in range(20):
 		var a: float = TAU * float(i) / 20.0
 		pts.append(Vector2(cos(a), sin(a)) * 14.0)
-	ring.points = pts
-	add_child(ring)
-	var tw: Tween = create_tween()
-	tw.set_parallel(true)
+	ring.points = pts; add_child(ring)
+	var tw: Tween = create_tween(); tw.set_parallel(true)
 	tw.tween_property(ring, "scale", Vector2(max_scale, max_scale), 0.38).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(ring, "modulate:a", 0.0, 0.38)
 	tw.chain().tween_callback(ring.queue_free)
@@ -132,8 +131,7 @@ func spawn_shockwave(world_pos: Vector2, col: Color = Color(0.96, 0.62, 0.34, 0.
 
 func spawn_dash_ghost(world_pos: Vector2, col: Color = Color(0.68, 0.90, 1.0, 0.55)) -> void:
 	var g: Polygon2D = Polygon2D.new()
-	g.global_position = world_pos
-	g.color = col
+	g.global_position = world_pos; g.color = col
 	g.polygon = PackedVector2Array([Vector2(-5, -10), Vector2(5, -10), Vector2(6, 4), Vector2(-6, 4)])
 	add_child(g)
 	var tw: Tween = create_tween()
@@ -142,24 +140,17 @@ func spawn_dash_ghost(world_pos: Vector2, col: Color = Color(0.68, 0.90, 1.0, 0.
 
 
 func _spawn_ambient_mote() -> void:
-	var col: Color = Color(0.95, 0.92, 0.52, 0.72)
-	var grav: Vector2 = Vector2(0.0, -8.0)
-	if _in_mine:
-		col = Color(0.68, 0.72, 0.88, 0.45)
-	elif _active_biome == &"frostglass_hollow":
-		col = Color(0.84, 0.95, 1.0, 0.80); grav = Vector2(-6.0, 18.0)
-	elif _active_biome == &"ember_caldera":
-		col = Color(1.0, 0.56, 0.24, 0.85); grav = Vector2(4.0, -24.0)
-	elif not _is_night:
-		col = Color(0.86, 0.96, 0.68, 0.48)
+	var col: Color = Color(0.95, 0.92, 0.52, 0.72); var grav: Vector2 = Vector2(0.0, -8.0)
+	if _in_mine: col = Color(0.68, 0.72, 0.88, 0.45)
+	elif _active_biome == &"frostglass_hollow": col = Color(0.84, 0.95, 1.0, 0.80); grav = Vector2(-6.0, 18.0)
+	elif _active_biome == &"ember_caldera": col = Color(1.0, 0.56, 0.24, 0.85); grav = Vector2(4.0, -24.0)
+	elif not _is_night: col = Color(0.86, 0.96, 0.68, 0.48)
 	var off: Vector2 = Vector2(randf_range(-160.0, 160.0), randf_range(-100.0, 100.0))
 	var p: CPUParticles2D = CPUParticles2D.new()
-	p.global_position = _player.global_position + off
-	p.one_shot = true; p.amount = 1; p.lifetime = 1.6
+	p.global_position = _player.global_position + off; p.one_shot = true; p.amount = 1; p.lifetime = 1.6
 	p.gravity = grav; p.initial_velocity_min = 4.0; p.initial_velocity_max = 10.0
 	p.scale_amount_min = 1.8; p.scale_amount_max = 2.6; p.color = col; p.emitting = true
-	p.finished.connect(p.queue_free)
-	add_child(p)
+	p.finished.connect(p.queue_free); add_child(p)
 
 
 func _on_biome_changed(bid: StringName, _bname: String) -> void: _active_biome = bid
@@ -171,9 +162,7 @@ func _on_boss_spawned(_bid: String, _bn: String, _hp: int, _mhp: int) -> void:
 		spawn_shockwave(_player.global_position + Vector2(0.0, -96.0), Color(0.95, 0.36, 0.36, 0.9), 4.2)
 func _on_boss_defeated(_bid: String, _bn: String) -> void:
 	if not _bid.is_empty(): add_screen_shake(5.0)
-
-func _on_vfx_burst(pos: Vector2, col: Color, cnt: int, spd: float) -> void:
-	spawn_burst(pos, col, cnt, spd)
+func _on_vfx_burst(pos: Vector2, col: Color, cnt: int, spd: float) -> void: spawn_burst(pos, col, cnt, spd)
 
 
 func emit_tool_vfx(pos: Vector2, cell: Vector2i, res: Dictionary, cursor: TileCursor2D) -> void:
@@ -183,7 +172,5 @@ func emit_tool_vfx(pos: Vector2, cell: Vector2i, res: Dictionary, cursor: TileCu
 	elif res.has("ratio"):
 		if cursor != null: cursor.show_crack(cell, float(res.get("ratio", 0.5)))
 		spawn_burst(pos, Color(0.76, 0.72, 0.66), 5, 44.0)
-	elif str(res.get("action", "")) == "watered":
-		spawn_burst(pos, Color(0.45, 0.82, 0.96), 8, 48.0)
-	elif str(res.get("action", "")) == "tilled":
-		spawn_burst(pos, Color(0.58, 0.42, 0.28), 6, 36.0)
+	elif str(res.get("action", "")) == "watered": spawn_burst(pos, Color(0.45, 0.82, 0.96), 8, 48.0)
+	elif str(res.get("action", "")) == "tilled": spawn_burst(pos, Color(0.58, 0.42, 0.28), 6, 36.0)

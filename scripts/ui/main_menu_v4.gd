@@ -1,6 +1,6 @@
 class_name MainMenuV4
 extends Control
-## MainMenuV4 — Title screen for GNOL Legacy v4.7.0 (Warm Aged Walnut & Tarnished Brass UI).
+## MainMenuV4 — Title screen for GNOL Legacy v4.8.0 (Warm Aged Walnut & Tarnished Brass UI).
 
 var _seed_input: LineEdit = null
 var _guide_ui: GuideBookV4UI = null
@@ -40,7 +40,7 @@ func _build_ui() -> void:
 	panel.add_child(vb)
 
 	var title: Label = Label.new()
-	title.text = "GNOL LEGACY v4.7.1"
+	title.text = "GNOL LEGACY v4.8.2"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 28)
 	title.add_theme_color_override("font_color", UIThemeV4.TEXT_TITLE)
