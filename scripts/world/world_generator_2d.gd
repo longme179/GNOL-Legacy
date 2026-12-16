@@ -89,7 +89,8 @@ func _generate_surface_cell(cell: Vector2i) -> Dictionary:
 		return {"ground": 8, "wall": -1, "object": 10}
 
 	if n_elev < -0.34:
-		var liquid: int = 13 if str(bm.get("id", "")) == "ember_caldera" else (6 if n_elev < -0.48 else 5)
+		var is_deep_interior: bool = n_elev < -0.50 and _noise_elev.get_noise_2d(float(cell.x), float(cell.y - 1)) < -0.34 and _noise_elev.get_noise_2d(float(cell.x + 1), float(cell.y)) < -0.34 and _noise_elev.get_noise_2d(float(cell.x), float(cell.y + 1)) < -0.34 and _noise_elev.get_noise_2d(float(cell.x - 1), float(cell.y)) < -0.34
+		var liquid: int = 13 if str(bm.get("id", "")) == "ember_caldera" else (6 if is_deep_interior else 5)
 		return {"ground": liquid, "wall": -1, "object": -1}
 
 	var ground_id: int = int(bm.get("ground_tile", 0)) if n_elev >= -0.05 else int(bm.get("alt_ground", 1))

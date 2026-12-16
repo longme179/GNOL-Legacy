@@ -1,5 +1,16 @@
 # Changelog — GNOL Legacy
 
+## [4.8.3] - 2026-12-16 — World Visual Cohesion, Speed Calibration & Actor Collision Separation
+### Placed Blocks & Doors (`ChunkManager2D`, `assets/tilesets/`)
+- **Native 32x32 Placed Stations & Objects (`gnol_v4_objects.png` 256×64)**: Upgraded `ObjectLayer` to native `32×32` sub-pixel resolution (`scale = 0.5`, exact `16×16` grid & collision preserved). Workbench, Furnace, Anvil, Cauldron, Chest, Bed, Standing Torch, Lantern Post, and Powered Drill now composite directly from their `assets/v4_items/place_*.png` icons with soft grounded shadows — **100% identical to Crafting UI**.
+- **Flush Full-Width Wooden Door & Wall Props (`gnol_v4_walls.png` 256×128)**: Upgraded `WallLayer` to native `32×32` (`scale = 0.5`). Redesigned Closed Door (tile 10), Open Door (tile 11), and synced `place_door.png` so timber doorposts and top lintel connect edge-to-edge (`0..31`) flush against Wood Walls with **zero grass gap**. Also upgraded Fence, Wall Torch, and Mine Ladders to native `32×32`.
+### Hero & NPC Proportions, Movement Pace & Collision Fix
+- **Calibrated Character Scale**: Tuned `PaperDoll2D` hero scale from `0.55` → `0.38` (`offset.y = -16.0`), `PlayerController2D` collision radius from `5.5` → `4.8` for smooth 1-tile doorway passage, and synced `NpcActor2D` scale to `0.38`/`0.42`.
+- **Calmer Global Movement Pacing**: Reduced player `BASE_SPEED` (`108 → 84`) and `DASH_SPEED` (`245 → 200`), scaled enemy & boss movement speeds by `0.80×`, and lowered NPC wander speed (`26 → 20`) for crisper tactical control.
+- **Zero Player-Enemy / Player-NPC Sticking**: Separated physics collision layers (`World=1`, `Player=2`, `Enemies/Bosses=4`, `NPCs=8`, `Projectiles mask=7`) so actors collide solidly with world tiles while never snagging or gluing the player to enemies, bosses, or NPCs.
+### Water & Shoreline Overhaul
+- **Zero-Seam Water & Organic Shores**: Unified Shallow (5) and Deep (6) water base RGB in `gnol_v4_terrain.png` with continuous 32×32 sinusoidal ripples and feathered radial depth shading; rebuilt `gnol_v4_shores.png` with transparent interiors, rounded inner corners, warm mossy-sand banks, and translucent aqua foam; updated `WorldGenerator2D` so deep water only spawns strictly inside lakes (never touching land directly).
+
 ## [4.8.2] - 2026-12-16 — Artisan Steel & Native 32x32 Pixel Art Overhaul
 ### Visual & Asset Overhaul (`assets/v4_items/` + `assets/v4_sprites/`)
 - **Native 32x32 Item Icon Overhaul (100/100 Icons)**: Upgraded all 100 item icons from 16x16 (3–7 flat colors) to native **32x32** painterly pixel art with 6-stop hue-shifted material ramps, consistent top-left 45° lighting, specular rim highlights, and selective colored outlines (`sel-out`).

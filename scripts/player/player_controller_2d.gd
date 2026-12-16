@@ -2,7 +2,7 @@ class_name PlayerController2D
 extends CharacterBody2D
 ## PlayerController2D — Top-Down 2D player: 3-Hit Combo, Perfect Parry, Grappling Hook, Dash Ghosts & Food Buffs (v4.8.1).
 
-const BASE_SPEED: float = 108.0; const DASH_SPEED: float = 245.0; const DASH_DURATION: float = 0.16
+const BASE_SPEED: float = 84.0; const DASH_SPEED: float = 200.0; const DASH_DURATION: float = 0.16
 const DASH_COOLDOWN: float = 0.65; const HEAVY_CHARGE_SEC: float = 0.70; const REACH_TILES: float = 4.2
 const PARRY_WINDOW_SEC: float = 0.22; const COMBO_WINDOW_SEC: float = 0.85
 
@@ -21,8 +21,8 @@ var _guard_timer: float = 0.0; var _parry_window: float = 0.0; var _combo_step: 
 var _dash_dir: Vector2 = Vector2.DOWN; var _use_cd: float = 0.0; var _invuln_timer: float = 0.0
 var _charge_timer: float = 0.0; var _charging_heavy: bool = false; var _knockback_vel: Vector2 = Vector2.ZERO; var ui_blocks_world: bool = false
 func _ready() -> void:
-	add_to_group("player"); y_sort_enabled = true
-	var cs: CollisionShape2D = CollisionShape2D.new(); var circ: CircleShape2D = CircleShape2D.new(); circ.radius = 5.5; cs.shape = circ; add_child(cs)
+	add_to_group("player"); y_sort_enabled = true; collision_layer = 2; collision_mask = 1
+	var cs: CollisionShape2D = CollisionShape2D.new(); var circ: CircleShape2D = CircleShape2D.new(); circ.radius = 4.8; cs.shape = circ; add_child(cs)
 	paper_doll = PaperDoll2D.new(); paper_doll.name = "PaperDoll2D"; add_child(paper_doll)
 	_swing_arc = Polygon2D.new(); _swing_arc.polygon = PackedVector2Array([Vector2(4, -12), Vector2(22, -8), Vector2(26, 0), Vector2(22, 8), Vector2(4, 12)])
 	_swing_arc.color = Color(1.0, 0.92, 0.65, 0.55); _swing_arc.visible = false; add_child(_swing_arc)

@@ -21,14 +21,14 @@ func setup(def: Dictionary, world_pos: Vector2, spawn_drop: Callable, spawn_proj
 	max_hp = maxi(100, int(def.get("hp", 420)))
 	hp = max_hp
 	damage = maxi(10, int(def.get("damage", 18)))
-	move_speed = float(def.get("speed", 72.0))
+	move_speed = float(def.get("speed", 72.0)) * 0.80
 	drop_table = (def.get("drops", []) as Array).duplicate(true)
 	accent_color = BossPatternsV4.get_profile(boss_id).get("color", Color(1.0, 0.42, 0.42)) as Color
 	_spawn_drop_cb = spawn_drop; _spawn_proj_cb = spawn_proj; position = world_pos
 
 
 func _ready() -> void:
-	add_to_group("enemies"); add_to_group("bosses")
+	add_to_group("enemies"); add_to_group("bosses"); collision_layer = 4; collision_mask = 1
 	var cs: CollisionShape2D = CollisionShape2D.new(); var c: CircleShape2D = CircleShape2D.new()
 	c.radius = 15.0; cs.shape = c; add_child(cs)
 	_sprite = Sprite2D.new(); _sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

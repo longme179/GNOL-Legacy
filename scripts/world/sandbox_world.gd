@@ -14,7 +14,7 @@ var tombstone: Dictionary = {}; var _last_biome_name: String = ""; var _conv_dir
 func _ready() -> void:
 	QuickAssistSystem.reset_cooldowns(); _build_scene_tree(); _load_or_init_world(); _connect_signals(); player.emit_stats()
 	var eb: Node = get_node_or_null("/root/EventBus")
-	if eb != null: eb.emit_signal(&"inventory_changed"); eb.emit_signal(&"toast_requested", "GNOL Legacy v4.8.1! Inspect Archive Core [E] · Ask Lyra · Hunt Ruined Vaults & Shrines · Cook 5m Meals", UIThemeV4.TEXT_TITLE)
+	if eb != null: eb.emit_signal(&"inventory_changed"); eb.emit_signal(&"toast_requested", "GNOL Legacy v4.8.3! Inspect Archive Core [E] · Ask Lyra · Hunt Ruined Vaults & Shrines · Cook 5m Meals", UIThemeV4.TEXT_TITLE)
 func _exit_tree() -> void:
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null and eb.is_connected(&"fishing_requested", _on_fishing_requested): eb.disconnect(&"fishing_requested", _on_fishing_requested)

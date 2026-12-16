@@ -95,8 +95,8 @@ func _build_hero_sprite() -> void:
 	_hero_sprite = Sprite2D.new()
 	_hero_sprite.name = "HeroSprite"
 	_hero_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_hero_sprite.scale = Vector2(0.55, 0.55)
-	_hero_sprite.offset = Vector2(0.0, -20.0)
+	_hero_sprite.scale = Vector2(0.38, 0.38)
+	_hero_sprite.offset = Vector2(0.0, -16.0)
 	if ResourceLoader.exists(HERO_SHEET_PATH):
 		_hero_sprite.texture = load(HERO_SHEET_PATH) as Texture2D
 		_hero_sprite.hframes = 4

@@ -21,6 +21,7 @@ func setup(def: Dictionary, world_pos: Vector2) -> void:
 
 func _ready() -> void:
 	add_to_group("npcs")
+	collision_layer = 8; collision_mask = 1
 	var cs: CollisionShape2D = CollisionShape2D.new()
 	var c: CircleShape2D = CircleShape2D.new()
 	c.radius = 5.0
@@ -36,15 +37,15 @@ func _ready() -> void:
 		var tex: Texture2D = load(sp) as Texture2D
 		_sprite.texture = tex
 		if tex != null and tex.get_width() >= 128:
-			_sprite.hframes = 4; _sprite.vframes = 4; _sprite.scale = Vector2(0.5, 0.5)
+			_sprite.hframes = 4; _sprite.vframes = 4; _sprite.scale = Vector2(0.38, 0.38)
 		else:
-			_sprite.scale = Vector2(0.55, 0.55)
-	_sprite.offset = Vector2(0.0, -16.0)
+			_sprite.scale = Vector2(0.42, 0.42)
+	_sprite.offset = Vector2(0.0, -14.0)
 	add_child(_sprite)
 
 	var lbl: Label = Label.new()
 	lbl.text = npc_name
-	lbl.position = Vector2(-46, -34)
+	lbl.position = Vector2(-46, -26)
 	lbl.custom_minimum_size = Vector2(204, 20)
 	lbl.scale = Vector2(0.45, 0.45)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -64,7 +65,7 @@ func _physics_process(delta: float) -> void:
 			_wander_dir = (home_pos - position).normalized()
 		else:
 			_wander_dir = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)).normalized() if randf() < 0.45 else Vector2.ZERO
-	velocity = _wander_dir * 26.0
+	velocity = _wander_dir * 20.0
 	move_and_slide()
 
 

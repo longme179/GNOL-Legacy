@@ -202,22 +202,22 @@ func _get_floor_delta() -> Dictionary:
 
 func _ensure_layers() -> void:
 	if ground_layer != null: return
-	ground_layer = TileMapLayer.new(); ground_layer.name = "GroundLayer"; ground_layer.z_index = -10
-	ground_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_terrain.png", [5, 6, 13], 4); add_child(ground_layer)
-	shore_layer = TileMapLayer.new(); shore_layer.name = "ShoreLayer"; shore_layer.z_index = -9
-	shore_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_shores.png", [], 1); add_child(shore_layer)
-	wall_layer = TileMapLayer.new(); wall_layer.name = "WallLayer"; wall_layer.y_sort_enabled = true
-	wall_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_walls.png", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], 2); add_child(wall_layer)
-	object_layer = TileMapLayer.new(); object_layer.name = "ObjectLayer"; object_layer.y_sort_enabled = true
-	object_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_objects.png", [0, 1, 2, 3, 4, 5, 6, 10, 15], 1); add_child(object_layer)
+	ground_layer = TileMapLayer.new(); ground_layer.name = "GroundLayer"; ground_layer.z_index = -10; ground_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ground_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_terrain.png", [5, 6, 13], 4, TILE_SIZE); add_child(ground_layer)
+	shore_layer = TileMapLayer.new(); shore_layer.name = "ShoreLayer"; shore_layer.z_index = -9; shore_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	shore_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_shores.png", [], 1, TILE_SIZE); add_child(shore_layer)
+	wall_layer = TileMapLayer.new(); wall_layer.name = "WallLayer"; wall_layer.y_sort_enabled = true; wall_layer.scale = Vector2(0.5, 0.5); wall_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	wall_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_walls.png", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], 2, 32); add_child(wall_layer)
+	object_layer = TileMapLayer.new(); object_layer.name = "ObjectLayer"; object_layer.y_sort_enabled = true; object_layer.scale = Vector2(0.5, 0.5); object_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	object_layer.tile_set = _build_tileset("res://assets/tilesets/gnol_v4_objects.png", [0, 1, 2, 3, 4, 5, 6, 10, 15], 1, 32); add_child(object_layer)
 	_lights_root = Node2D.new(); _lights_root.name = "LightsRoot"; add_child(_lights_root)
 
 
-func _build_tileset(atlas_path: String, solid_ids: Array[int], variants: int = 1) -> TileSet:
-	var ts: TileSet = TileSet.new(); ts.tile_size = Vector2i(TILE_SIZE, TILE_SIZE); ts.add_physics_layer()
+func _build_tileset(atlas_path: String, solid_ids: Array[int], variants: int = 1, tile_px: int = TILE_SIZE) -> TileSet:
+	var ts: TileSet = TileSet.new(); ts.tile_size = Vector2i(tile_px, tile_px); ts.add_physics_layer()
 	var src: TileSetAtlasSource = TileSetAtlasSource.new()
-	src.texture = load(atlas_path) as Texture2D; src.texture_region_size = Vector2i(TILE_SIZE, TILE_SIZE); ts.add_source(src, 0)
-	var half: float = float(TILE_SIZE) * 0.5
+	src.texture = load(atlas_path) as Texture2D; src.texture_region_size = Vector2i(tile_px, tile_px); ts.add_source(src, 0)
+	var half: float = float(tile_px) * 0.5
 	var poly: PackedVector2Array = PackedVector2Array([Vector2(-half, -half), Vector2(half, -half), Vector2(half, half), Vector2(-half, half)])
 	for v: int in range(variants):
 		for tid: int in range(16):

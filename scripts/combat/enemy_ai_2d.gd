@@ -29,7 +29,7 @@ func setup(def: Dictionary, world_pos: Vector2, spawn_drop: Callable, spawn_proj
 	max_hp = maxi(10, int(float(def.get("hp", 32)) * scale_mult))
 	hp = max_hp
 	damage = maxi(4, int(float(def.get("damage", 8)) * scale_mult))
-	move_speed = float(def.get("speed", 46.0))
+	move_speed = float(def.get("speed", 46.0)) * 0.80
 	behavior = str(def.get("behavior", "hop_chase"))
 	drop_table = (def.get("drops", []) as Array).duplicate(true)
 	_spawn_drop_cb = spawn_drop
@@ -39,6 +39,7 @@ func setup(def: Dictionary, world_pos: Vector2, spawn_drop: Callable, spawn_proj
 
 func _ready() -> void:
 	add_to_group("enemies")
+	collision_layer = 4; collision_mask = 1
 	var cs: CollisionShape2D = CollisionShape2D.new()
 	var c: CircleShape2D = CircleShape2D.new(); c.radius = 6.5; cs.shape = c; add_child(cs)
 	_sprite = Sprite2D.new(); _sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

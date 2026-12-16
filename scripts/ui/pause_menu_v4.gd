@@ -44,7 +44,7 @@ func _build_ui() -> void:
 	var panel: PanelContainer = PanelContainer.new(); panel.set_anchors_preset(Control.PRESET_CENTER); panel.grow_horizontal = Control.GROW_DIRECTION_BOTH; panel.grow_vertical = Control.GROW_DIRECTION_BOTH; panel.custom_minimum_size = Vector2(350, 355)
 	panel.add_theme_stylebox_override("panel", UIThemeV4.make_panel(UIThemeV4.BG_PANEL, UIThemeV4.BORDER_BRASS, 2, 7, 16, 14, 6)); root.add_child(panel)
 	var vb: VBoxContainer = VBoxContainer.new(); vb.add_theme_constant_override("separation", 8); panel.add_child(vb)
-	var title: Label = Label.new(); title.text = "GNOL Legacy v4.8.2 — Paused"; title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var title: Label = Label.new(); title.text = "GNOL Legacy v4.8.3 — Paused"; title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 18); title.add_theme_color_override("font_color", UIThemeV4.TEXT_TITLE); vb.add_child(title)
 	_add_btn(vb, "Resume Adventure [Esc]", func() -> void: resume_requested.emit(), true)
 	_add_btn(vb, "Save World [F5]", func() -> void: save_requested.emit())

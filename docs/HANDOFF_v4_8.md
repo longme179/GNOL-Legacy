@@ -48,3 +48,10 @@ godot --headless --path . -s res://scripts/tests/test_v48_qa.gd
 - **5 `assets/v4_sprites/*.png`** upgraded (`v4_conveyor.png`, `v4_challenge_shrine.png`, `v4_core_conduit.png`, `v4_ore_boulder.png`, `v4_archive_core.png`).
 - **Art Direction Spec**: `docs/ART_DIRECTION_v4_8.md`; reproducible pipeline in `tools/generate_v482_art_overhaul.py` and `tools/art_v482/`.
 - **`assets/sprites/`**: 100% untouched (verified by `tools/audit_sprite_contract.py`).
+
+---
+## v4.8.3 Addendum — World Visual Cohesion (Placed Blocks, Doors, Hero Scale & Water)
+- `ObjectLayer` & `WallLayer` upgraded to native `32×32` sub-pixel atlases (`scale = 0.5`, exact `16×16` grid/collision): all placed stations match `assets/v4_items/place_*.png` 1-to-1, and Wooden Doors (Closed/Open) connect flush edge-to-edge with Wood Walls.
+- Hero (`PaperDoll2D`) & NPCs (`NpcActor2D`) calibrated to `0.38` scale (`~1.5` tiles tall) with `4.8` player collision radius.
+- Water tiles (5 & 6) harmonized with zero square seams + organic translucent `gnol_v4_shores.png` + interior-only deep water in `WorldGenerator2D`.
+- Reproducible generator: `tools/generate_v483_world_visuals.py`.

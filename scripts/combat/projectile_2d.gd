@@ -37,7 +37,7 @@ func setup_boomerang(origin: Vector2, dir: Vector2, speed: float, p_damage: int,
 func _ready() -> void:
 	add_to_group("projectiles")
 	collision_layer = 0
-	collision_mask = 1
+	collision_mask = 7 # World(1) + Player(2) + Enemies/Bosses(4), ignores NPCs(8)
 	var cs: CollisionShape2D = CollisionShape2D.new()
 	var circ: CircleShape2D = CircleShape2D.new()
 	circ.radius = 6.5 if is_boomerang else 5.0

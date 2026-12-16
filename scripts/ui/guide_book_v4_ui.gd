@@ -63,7 +63,7 @@ func _build_ui() -> void:
 	panel.add_theme_stylebox_override("panel", UIThemeV4.make_panel()); root.add_child(panel)
 	var main_vb: VBoxContainer = VBoxContainer.new(); main_vb.add_theme_constant_override("separation", 8); panel.add_child(main_vb)
 	var hdr: HBoxContainer = HBoxContainer.new(); main_vb.add_child(hdr)
-	var top_t: Label = Label.new(); top_t.text = "GNOL Legacy v4.8.2 — Adventurer's Guide Book [F1]"; top_t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var top_t: Label = Label.new(); top_t.text = "GNOL Legacy v4.8.3 — Adventurer's Guide Book [F1]"; top_t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_t.add_theme_font_size_override("font_size", 16); top_t.add_theme_color_override("font_color", UIThemeV4.TEXT_TITLE); hdr.add_child(top_t)
 	var btn_c: Button = Button.new(); btn_c.text = "Close [Esc]"; UIThemeV4.style_button(btn_c); btn_c.pressed.connect(close_ui); hdr.add_child(btn_c)
 	var split: HBoxContainer = HBoxContainer.new(); split.size_flags_vertical = Control.SIZE_EXPAND_FILL; split.add_theme_constant_override("separation", 12); main_vb.add_child(split)
