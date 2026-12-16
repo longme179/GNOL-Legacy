@@ -14,6 +14,7 @@ var _pierce_left: int = 1
 var _elapsed: float = 0.0
 var _speed: float = 240.0
 var _owner_node: Node2D = null
+var _trail: Line2D = null
 
 
 func setup(origin: Vector2, dir: Vector2, speed: float, p_damage: int, p_kb: float, player_owned: bool, col: Color = Color(0.95, 0.85, 0.45), pierce: int = 1, p_pierce_terrain: bool = false) -> void:
@@ -52,6 +53,18 @@ func _ready() -> void:
 		poly.polygon = PackedVector2Array([Vector2(6, 0), Vector2(-4, -3), Vector2(-4, 3)])
 	poly.color = tint_color
 	add_child(poly)
+	var core: Polygon2D = Polygon2D.new()
+	core.polygon = PackedVector2Array([Vector2(3, 0), Vector2(0, -1.5), Vector2(-2, 0), Vector2(0, 1.5)])
+	core.color = tint_color.lerp(Color.WHITE, 0.7)
+	add_child(core)
+	_trail = Line2D.new()
+	_trail.top_level = true
+	_trail.width = 3.0
+	_trail.z_index = -1
+	var grad: Gradient = Gradient.new()
+	grad.colors = PackedColorArray([Color(tint_color.r, tint_color.g, tint_color.b, 0.0), Color(tint_color.r, tint_color.g, tint_color.b, 0.6)])
+	_trail.gradient = grad
+	add_child(_trail)
 	body_entered.connect(_on_body_entered)
 
 
@@ -66,6 +79,9 @@ func _physics_process(delta: float) -> void:
 				return
 			velocity = velocity.lerp(to_owner.normalized() * (_speed * 1.15), minf(1.0, delta * 9.0))
 	position += velocity * delta
+	if _trail != null:
+		_trail.add_point(global_position)
+		if _trail.get_point_count() > 7: _trail.remove_point(0)
 	lifetime -= delta
 	if lifetime <= 0.0:
 		queue_free()
@@ -77,6 +93,7 @@ func _on_body_entered(body: Node) -> void:
 	if is_player_owned:
 		if body.is_in_group("enemies") and body.has_method("take_damage"):
 			body.call("take_damage", damage, velocity.normalized() * knockback)
+			_impact(Color(1.0, 0.95, 0.8))
 			_pierce_left -= 1
 			if _pierce_left <= 0:
 				queue_free()
@@ -85,10 +102,18 @@ func _on_body_entered(body: Node) -> void:
 				_elapsed = maxf(_elapsed, 0.38)
 				velocity = -velocity * 0.75
 			else:
+				_impact(Color(0.75, 0.70, 0.62))
 				queue_free()
 	else:
 		if body.is_in_group("player") and body.has_method("take_damage"):
 			body.call("take_damage", damage, velocity.normalized() * knockback)
+			_impact(tint_color)
 			queue_free()
 		elif body is TileMapLayer and not pierce_terrain:
+			_impact(tint_color)
 			queue_free()
+
+
+func _impact(col: Color) -> void:
+	var vfx: Node = get_tree().get_first_node_in_group("vfx") if is_inside_tree() else null
+	if vfx != null: vfx.call("spawn_hit_spark", global_position, -velocity.normalized(), col, false)

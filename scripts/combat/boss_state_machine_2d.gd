@@ -12,7 +12,7 @@ var _sprite: Sprite2D = null; var _mat: ShaderMaterial = null
 var _attack_timer: float = 1.6; var _dash_timer: float = 0.0; var _dash_dir: Vector2 = Vector2.ZERO
 var _telegraph_timer: float = 0.0; var _pending_pattern: String = ""; var _pending_dir: Vector2 = Vector2.DOWN
 var _pending_aoe_pos: Vector2 = Vector2.ZERO; var _pattern_step: int = 0; var _spin_accum: float = 0.0
-var _contact_cd: float = 0.0; var _flash_t: float = 0.0; var _cast_lock_timer: float = 0.0
+var _contact_cd: float = 0.0; var _flash_t: float = 0.0; var _cast_lock_timer: float = 0.0; var _punch: float = 0.0; var _base_scale: Vector2 = Vector2.ONE
 
 
 func setup(def: Dictionary, world_pos: Vector2, spawn_drop: Callable, spawn_proj: Callable) -> void:
@@ -30,7 +30,7 @@ func setup(def: Dictionary, world_pos: Vector2, spawn_drop: Callable, spawn_proj
 func _ready() -> void:
 	add_to_group("enemies"); add_to_group("bosses"); collision_layer = 4; collision_mask = 0
 	var cs: CollisionShape2D = CollisionShape2D.new(); var c: CircleShape2D = CircleShape2D.new()
-	c.radius = 15.0; cs.shape = c; add_child(cs)
+	c.radius = 15.0; cs.shape = c; add_child(cs); add_child(ActorShadow.make(36.0, 22.0))
 	_sprite = Sprite2D.new(); _sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var gd: Node = get_node_or_null("/root/GameData")
 	var def: Dictionary = (gd.get("bosses_by_id") as Dictionary).get(boss_id, {}) as Dictionary if gd != null else {}
@@ -40,7 +40,7 @@ func _ready() -> void:
 		_sprite.texture = tex
 		_sprite.scale = Vector2(0.42, 0.42) if (tex != null and tex.get_width() >= 96) else Vector2.ONE
 	_mat = ShaderMaterial.new(); _mat.shader = load(HIT_SHADER_PATH) as Shader
-	_sprite.material = _mat; add_child(_sprite)
+	_sprite.material = _mat; add_child(_sprite); _base_scale = _sprite.scale
 	var ad: Node = get_node_or_null("/root/AudioDirector")
 	if ad != null: ad.call("play_boss_roar")
 	var eb: Node = get_node_or_null("/root/EventBus")
@@ -55,6 +55,8 @@ func _physics_process(delta: float) -> void:
 		_flash_t = maxf(0.0, _flash_t - delta)
 		if _mat != null: _mat.set_shader_parameter("hit_flash", 1.0 if _flash_t > 0.0 else 0.0)
 	if _contact_cd > 0.0: _contact_cd -= delta
+	_punch = maxf(0.0, _punch - delta * 6.0)
+	if _sprite != null: _sprite.scale = _base_scale * Vector2(1.0 + _punch * 0.18, 1.0 - _punch * 0.14) * (1.0 + (0.05 * sin(_spin_accum * 12.0) if _telegraph_timer > 0.0 else 0.0))
 	var players: Array[Node] = get_tree().get_nodes_in_group("player")
 	if players.is_empty(): return
 	var player: Node2D = players[0] as Node2D
@@ -98,6 +100,8 @@ func _begin_telegraph(dir: Vector2, player_pos: Vector2) -> void:
 	var dur: float = 0.62 if phase == 1 else (0.52 if phase == 2 else 0.44)
 	_telegraph_timer = dur
 	velocity = Vector2.ZERO
+	var ad: Node = get_node_or_null("/root/AudioDirector")
+	if ad != null: ad.call("play", "telegraph", 0.8 + 0.15 * float(phase))
 	if _pending_pattern == "lane_charge":
 		BossPatternsV4.spawn_lane_telegraph(self, dir, 136.0, accent_color, dur)
 	elif _pending_pattern == "aoe_slam" or _pending_pattern == "frost_blink":
@@ -136,8 +140,9 @@ func _execute_pending_pattern(player: Node2D) -> void:
 
 
 func take_damage(amount: int, _kb: Vector2 = Vector2.ZERO, is_crit: bool = false) -> void:
+	if hp <= 0: return
 	hp = maxi(0, hp - maxi(1, amount))
-	_flash_t = 0.11
+	_flash_t = 0.11; _punch = 1.0
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null:
 		var lbl: String = ("CRIT! %d" % amount) if is_crit else str(amount)
@@ -162,8 +167,12 @@ func _check_phase_shift() -> void:
 	if eb != null:
 		var tag: String = "ENRAGED PHASE 2!" if phase == 2 else "DESPERATION PHASE 3!"
 		eb.emit_signal(&"toast_requested", "%s enters %s" % [boss_name, tag], accent_color)
-		eb.emit_signal(&"screen_shake_requested", 5.5)
-		eb.emit_signal(&"vfx_burst_requested", global_position, accent_color, 20, 98.0)
+		eb.emit_signal(&"screen_shake_requested", 6.5)
+		eb.emit_signal(&"vfx_burst_requested", global_position, accent_color, 24, 110.0)
+	var vfx: Node = get_tree().get_first_node_in_group("vfx") if is_inside_tree() else null
+	if vfx != null: vfx.call("trigger_hitstop", 0.08); vfx.call("spawn_shockwave", global_position, accent_color, 5.0); vfx.call("flash_screen", Color(accent_color.r, accent_color.g, accent_color.b, 0.25), 0.35)
+	var ad: Node = get_node_or_null("/root/AudioDirector")
+	if ad != null: ad.call("play", "boss_phase")
 
 
 func _die() -> void:
@@ -172,6 +181,8 @@ func _die() -> void:
 			var d: Dictionary = d_v as Dictionary
 			_spawn_drop_cb.call(global_position, str(d.get("id", "bar_copper")), int(d.get("qty", 1)))
 		_spawn_drop_cb.call(global_position + Vector2(12.0, 0.0), "item_infusion_core", 1)
+	var vfx: Node = get_tree().get_first_node_in_group("vfx") if is_inside_tree() else null
+	if vfx != null: vfx.call("spawn_death_pop", _sprite, global_position)
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null:
 		eb.emit_signal(&"boss_defeated", boss_id, boss_name)

@@ -149,5 +149,6 @@ func _apply_tile_damage(chunk_mgr: ChunkManager2D, layer_name: StringName, cell:
 			spawn_drop_cb.call(chunk_mgr.cell_to_world_center(cell), drop_id, qty)
 		return {"ok": true, "broken": true, "drop_id": drop_id, "qty": qty}
 	_damage_map[key] = cur
-	if ad != null: ad.call("play_mine_hit")
-	return {"ok": true, "broken": false, "ratio": float(cur) / float(max_hp)}
+	var did: String = str(def.get("drop_id", ""))
+	if ad != null: ad.call("play", "wood_hit" if did == "mat_wood" else ("vein_hit" if (did.begins_with("ore_") or did == "mat_obsidian") else "mine_hit"), 0.8 + 0.4 * float(cur) / float(max_hp))
+	return {"ok": true, "broken": false, "ratio": float(cur) / float(max_hp), "drop_id": did}

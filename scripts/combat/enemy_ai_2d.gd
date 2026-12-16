@@ -22,6 +22,12 @@ var _stagger_timer: float = 0.0
 var _charge_windup: float = 0.0
 var _ai_cd: float = 1.2
 var _contact_cd: float = 0.0
+var _punch: float = 0.0
+var _flinch: float = 0.0
+var _shot_windup: float = 0.0
+var _weight: float = 1.0
+var _base_scale: float = 0.55
+var _tint: Color = Color.WHITE
 
 
 func setup(def: Dictionary, world_pos: Vector2, spawn_drop: Callable, spawn_proj: Callable, scale_mult: float = 1.0) -> void:
@@ -30,6 +36,9 @@ func setup(def: Dictionary, world_pos: Vector2, spawn_drop: Callable, spawn_proj
 	hp = max_hp
 	damage = maxi(4, int(float(def.get("damage", 8)) * scale_mult))
 	move_speed = float(def.get("speed", 46.0)) * 0.80
+	_weight = maxf(0.4, float(def.get("weight", 1.0)))
+	_base_scale = float(def.get("scale", 0.55))
+	_tint = Color.html(str(def.get("tint", "#ffffff")))
 	behavior = str(def.get("behavior", "hop_chase"))
 	drop_table = (def.get("drops", []) as Array).duplicate(true)
 	_spawn_drop_cb = spawn_drop
@@ -42,6 +51,7 @@ func _ready() -> void:
 	collision_layer = 4; collision_mask = 1
 	var cs: CollisionShape2D = CollisionShape2D.new()
 	var c: CircleShape2D = CircleShape2D.new(); c.radius = 6.5; cs.shape = c; add_child(cs)
+	add_child(ActorShadow.make(14.0 * _base_scale / 0.55, 12.0 * _base_scale / 0.55))
 	_sprite = Sprite2D.new(); _sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var gd: Node = get_node_or_null("/root/GameData")
 	var def: Dictionary = (gd.get("enemies_by_id") as Dictionary).get(enemy_id, {}) as Dictionary if gd != null else {}
@@ -51,7 +61,7 @@ func _ready() -> void:
 		_sprite.texture = tex
 		if tex != null and tex.get_width() >= 128:
 			_sprite.hframes = 4; _sprite.vframes = 4
-		_sprite.scale = Vector2(0.55, 0.55)
+		_sprite.scale = Vector2(_base_scale, _base_scale)
 	_mat = ShaderMaterial.new(); _mat.shader = load(HIT_SHADER_PATH) as Shader
 	_sprite.material = _mat; add_child(_sprite)
 
@@ -65,10 +75,20 @@ func _physics_process(delta: float) -> void:
 		velocity = _knockback
 		_knockback = _knockback.move_toward(Vector2.ZERO, 480.0 * delta)
 		move_and_slide()
-		if _sprite != null: _sprite.modulate = Color(1.0, 0.78, 0.48, 1.0)
+		if _sprite != null: _sprite.modulate = _tint * Color(1.0, 0.78, 0.48, 1.0)
 		return
 	elif _sprite != null:
-		_sprite.modulate = Color(1.0, 0.72, 0.36, 1.0) if _charge_windup > 0.0 else Color.WHITE
+		var warn: bool = _charge_windup > 0.0 or _shot_windup > 0.0
+		_sprite.modulate = _tint * (Color(1.6, 1.1, 0.6, 1.0) if (warn and int(Time.get_ticks_msec() / 60) % 2 == 0) else Color.WHITE)
+		_sprite.offset.x = randf_range(-1.0, 1.0) if (warn or _flash_t > 0.0) else 0.0
+	if _punch > 0.0: _punch = maxf(0.0, _punch - delta * 7.0)
+	if _flinch > 0.0:
+		_flinch -= delta
+		velocity = _knockback
+		_knockback = _knockback.move_toward(Vector2.ZERO, 520.0 * delta)
+		move_and_slide()
+		_apply_squash(0.0)
+		return
 	if _contact_cd > 0.0: _contact_cd -= delta
 	if _ai_cd > 0.0: _ai_cd -= delta
 
@@ -84,16 +104,21 @@ func _physics_process(delta: float) -> void:
 	if behavior == "ranged_kite":
 		var desired: Vector2 = dir if dist > 95.0 else (-dir if dist < 60.0 else Vector2.ZERO)
 		velocity = desired * move_speed + _knockback
-		if _ai_cd <= 0.0 and dist < 170.0 and _spawn_proj_cb.is_valid():
-			_spawn_proj_cb.call(global_position, dir, 145.0, damage, 90.0, false, Color(0.55, 0.85, 1.0))
-			_ai_cd = 1.9
+		if _shot_windup > 0.0:
+			_shot_windup -= delta
+			velocity = _knockback
+			if _shot_windup <= 0.0 and _spawn_proj_cb.is_valid(): _spawn_proj_cb.call(global_position, dir, 145.0, damage, 90.0, false, _tint.lerp(Color(0.55, 0.85, 1.0), 0.5))
+		elif _ai_cd <= 0.0 and dist < 170.0:
+			_shot_windup = 0.32; _ai_cd = 1.9
 	elif behavior == "charge":
 		if _charge_windup > 0.0:
 			_charge_windup = maxf(0.0, _charge_windup - delta)
 			velocity = _knockback
 		else:
 			if _ai_cd <= 0.0 and dist < 120.0:
-				_charge_windup = 0.34; _ai_cd = 2.0
+				_charge_windup = 0.40; _ai_cd = 2.0
+				var ebw: Node = get_node_or_null("/root/EventBus")
+				if ebw != null: ebw.emit_signal(&"damage_number_requested", global_position + Vector2(0.0, -10.0), "!", Color(1.0, 0.55, 0.30))
 			var spd: float = move_speed * (1.60 if _ai_cd > 1.55 else 1.0)
 			velocity = dir * spd + _knockback
 	else:
@@ -110,19 +135,26 @@ func _physics_process(delta: float) -> void:
 
 	_knockback = _knockback.move_toward(Vector2.ZERO, 420.0 * delta)
 	move_and_slide()
-	if _sprite != null:
-		var wb: float = sin(float(Time.get_ticks_msec()) * 0.012) * (0.08 if velocity.length() > 6.0 else 0.03)
-		_sprite.scale = Vector2(0.55 * (1.0 + wb), 0.55 * (1.0 - wb))
-		if absf(dir.x) > 0.1: _sprite.flip_h = dir.x < 0.0
+	_apply_squash(sin(float(Time.get_ticks_msec()) * 0.012) * (0.08 if velocity.length() > 6.0 else 0.03))
+	if _sprite != null and absf(dir.x) > 0.1: _sprite.flip_h = dir.x < 0.0
 	if dist < 13.0 and _contact_cd <= 0.0 and player.has_method("take_damage"):
 		player.call("take_damage", damage, dir * 130.0)
 		_contact_cd = 0.75
 
 
+func _apply_squash(wb: float) -> void:
+	if _sprite == null: return
+	var sq: float = _punch * _punch * 0.35
+	_sprite.scale = Vector2(_base_scale * (1.0 + wb + sq), _base_scale * (1.0 - wb - sq))
+	if _sprite.hframes > 1: _sprite.frame = int(Time.get_ticks_msec() / 110) % _sprite.hframes
+
+
 func take_damage(amount: int, kb: Vector2 = Vector2.ZERO, is_crit: bool = false) -> void:
+	if hp <= 0: return
+	_punch = 1.0; _flinch = 0.14 if is_crit else 0.09; _charge_windup = 0.0 if is_crit else _charge_windup
 	var final_dmg: int = maxi(1, int(roundf(float(amount) * (1.25 if _stagger_timer > 0.0 else 1.0))))
 	hp -= final_dmg
-	_knockback = kb
+	_knockback = kb / _weight
 	_flash_t = 0.12
 	var ad: Node = get_node_or_null("/root/AudioDirector")
 	if ad != null: ad.call("play_hit")
@@ -142,8 +174,12 @@ func _die() -> void:
 			var d: Dictionary = d_v as Dictionary
 			if randf() <= float(d.get("chance", 0.5)):
 				_spawn_drop_cb.call(global_position, str(d.get("id", "mat_gel")), randi_range(int(d.get("min", 1)), int(d.get("max", 1))))
+	var vfx: Node = get_tree().get_first_node_in_group("vfx")
+	if vfx != null: vfx.call("spawn_death_pop", _sprite, global_position); vfx.call("trigger_hitstop", 0.045); vfx.call("add_screen_shake", 2.6)
+	var ad: Node = get_node_or_null("/root/AudioDirector")
+	if ad != null: ad.call("play", "enemy_death")
 	var ebd: Node = get_node_or_null("/root/EventBus")
 	if ebd != null:
-		ebd.emit_signal(&"vfx_burst_requested", global_position, Color(0.85, 0.80, 0.95), 12, 74.0)
+		ebd.emit_signal(&"vfx_burst_requested", global_position, _tint.lerp(Color(0.85, 0.80, 0.95), 0.5), 14, 84.0)
 		ebd.emit_signal(&"enemy_killed", enemy_id, global_position)
 	queue_free()

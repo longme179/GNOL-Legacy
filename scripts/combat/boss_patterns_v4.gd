@@ -25,35 +25,48 @@ static func pick_pattern(boss_id: String, phase: int, step_idx: int) -> String:
 
 
 static func spawn_lane_telegraph(parent: Node2D, dir: Vector2, length: float, col: Color, dur: float = 0.58) -> Line2D:
+	# Outline shows the full danger lane instantly; the fill races to the tip exactly when the charge fires.
+	var d: Vector2 = dir.normalized()
+	var side: Vector2 = d.orthogonal() * 9.0
+	var outline: Line2D = Line2D.new()
+	outline.width = 1.5; outline.closed = true; outline.z_index = -1
+	outline.default_color = Color(col.r, col.g, col.b, 0.85)
+	outline.points = PackedVector2Array([side, d * length + side, d * length - side, -side])
+	parent.add_child(outline)
 	var line: Line2D = Line2D.new()
-	line.width = 18.0
-	line.default_color = Color(col.r, col.g, col.b, 0.42)
-	line.points = PackedVector2Array([Vector2.ZERO, dir.normalized() * length])
-	line.z_index = -1
+	line.width = 18.0; line.z_index = -1
+	line.default_color = Color(col.r, col.g, col.b, 0.38)
+	line.points = PackedVector2Array([Vector2.ZERO, d * 2.0])
 	parent.add_child(line)
 	var tw: Tween = line.create_tween()
-	tw.tween_property(line, "default_color:a", 0.78, dur * 0.85)
+	tw.tween_method(func(f: float) -> void: line.set_point_position(1, d * maxf(2.0, length * f)), 0.0, 1.0, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_callback(outline.queue_free)
 	tw.tween_callback(line.queue_free)
 	return line
 
 
 static func spawn_ring_telegraph(parent: Node2D, world_offset: Vector2, radius: float, col: Color, dur: float = 0.62) -> Polygon2D:
-	var ring: Polygon2D = Polygon2D.new()
+	# Fixed outer ring = exact hit radius; inner fill grows to meet it at impact, flashing white in the last beat.
 	var pts: PackedVector2Array = PackedVector2Array()
-	for i: int in range(20):
-		var a: float = TAU * float(i) / 20.0
+	for i: int in range(24):
+		var a: float = TAU * float(i) / 24.0
 		pts.append(Vector2(cos(a), sin(a)) * radius)
+	var edge: Line2D = Line2D.new()
+	edge.points = pts; edge.closed = true; edge.width = 1.5; edge.z_index = -1; edge.position = world_offset
+	edge.default_color = Color(col.r, col.g, col.b, 0.9)
+	parent.add_child(edge)
+	var ring: Polygon2D = Polygon2D.new()
 	ring.polygon = pts
 	ring.position = world_offset
-	ring.color = Color(col.r, col.g, col.b, 0.24)
-	ring.scale = Vector2(0.25, 0.25)
+	ring.color = Color(col.r, col.g, col.b, 0.30)
+	ring.scale = Vector2(0.05, 0.05)
 	ring.z_index = -1
 	parent.add_child(ring)
 	var tw: Tween = ring.create_tween()
-	tw.set_parallel(true)
-	tw.tween_property(ring, "scale", Vector2.ONE, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_property(ring, "color:a", 0.56, dur)
-	tw.chain().tween_callback(ring.queue_free)
+	tw.tween_property(ring, "scale", Vector2.ONE, dur * 0.85)
+	tw.tween_property(ring, "color", Color(1.0, 1.0, 0.95, 0.55), dur * 0.15)
+	tw.tween_callback(edge.queue_free)
+	tw.tween_callback(ring.queue_free)
 	return ring
 
 
