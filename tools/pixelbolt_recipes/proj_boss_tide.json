@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "name": "proj_boss_tide",
+  "width": 20,
+  "height": 20,
+  "palette": {
+    "o": "#0d1c33",
+    "d": "#1c58a8",
+    "m": "#3da2f5",
+    "l": "#9ee8ff",
+    "w": "#ffffff",
+    "br": "#d49b42"
+  },
+  "frames": [
+    {
+      "name": "proj_boss_tide-0",
+      "duration": 75,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 2,
+          "w": 16,
+          "h": 16,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 10,
+          "h": 10,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 3,
+          "y": 3,
+          "color": "br"
+        },
+        {
+          "op": "pixel",
+          "x": 16,
+          "y": 16,
+          "color": "br"
+        },
+        {
+          "op": "pixel",
+          "x": 16,
+          "y": 3,
+          "color": "br"
+        },
+        {
+          "op": "pixel",
+          "x": 3,
+          "y": 16,
+          "color": "br"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 6,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 10,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        }
+      ]
+    },
+    {
+      "name": "proj_boss_tide-1",
+      "duration": 75,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 2,
+          "w": 16,
+          "h": 16,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 10,
+          "h": 10,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 4,
+          "y": 3,
+          "color": "br"
+        },
+        {
+          "op": "pixel",
+          "x": 15,
+          "y": 16,
+          "color": "br"
+        },
+        {
+          "op": "pixel",
+          "x": 16,
+          "y": 4,
+          "color": "br"
+        },
+        {
+          "op": "pixel",
+          "x": 3,
+          "y": 15,
+          "color": "br"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 6,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 12,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        }
+      ]
+    },
+    {
+      "name": "proj_boss_tide-2",
+      "duration": 75,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 2,
+          "w": 16,
+          "h": 16,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 10,
+          "h": 10,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 5,
+          "y": 3,
+          "color": "br"
+        },
+        {
+          "op": "pixel",
+          "x": 14,
+          "y": 16,
+          "color": "br"
+        },
+        {
+          "op": "pixel",
+          "x": 16,
+          "y": 5,
+          "color": "br"
+        },
+        {
+          "op": "pixel",
+          "x": 3,
+          "y": 14,
+          "color": "br"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 6,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 14,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        }
+      ]
+    },
+    {
+      "name": "proj_boss_tide-3",
+      "duration": 75,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 2,
+          "w": 16,
+          "h": 16,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 10,
+          "h": 10,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 6,
+          "y": 3,
+          "color": "br"
+        },
+        {
+          "op": "pixel",
+          "x": 13,
+          "y": 16,
+          "color": "br"
+        },
+        {
+          "op": "pixel",
+          "x": 16,
+          "y": 6,
+          "color": "br"
+        },
+        {
+          "op": "pixel",
+          "x": 3,
+          "y": 13,
+          "color": "br"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 6,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        }
+      ]
+    }
+  ]
+}

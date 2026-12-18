@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "name": "proj_boss_briar",
+  "width": 20,
+  "height": 20,
+  "palette": {
+    "o": "#102414",
+    "d": "#216130",
+    "m": "#44b856",
+    "l": "#92f078",
+    "w": "#f5ffd4"
+  },
+  "frames": [
+    {
+      "name": "proj_boss_briar-0",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 12,
+          "h": 12,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 8,
+          "h": 8,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 7,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 1,
+          "w": 2,
+          "h": 3,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 16,
+          "w": 2,
+          "h": 3,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 1,
+          "y": 9,
+          "w": 3,
+          "h": 2,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 16,
+          "y": 9,
+          "w": 3,
+          "h": 2,
+          "color": "l"
+        }
+      ]
+    },
+    {
+      "name": "proj_boss_briar-1",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 12,
+          "h": 12,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 10,
+          "h": 10,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 7,
+          "w": 6,
+          "h": 6,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 7,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 3,
+          "y": 3,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 16,
+          "y": 3,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 16,
+          "y": 16,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 3,
+          "y": 16,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 4,
+          "y": 4,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 15,
+          "y": 4,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 15,
+          "y": 15,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 4,
+          "y": 15,
+          "color": "m"
+        }
+      ]
+    },
+    {
+      "name": "proj_boss_briar-2",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 12,
+          "h": 12,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 8,
+          "h": 8,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 7,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 1,
+          "w": 2,
+          "h": 3,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 16,
+          "w": 2,
+          "h": 3,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 1,
+          "y": 9,
+          "w": 3,
+          "h": 2,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 16,
+          "y": 9,
+          "w": 3,
+          "h": 2,
+          "color": "l"
+        }
+      ]
+    },
+    {
+      "name": "proj_boss_briar-3",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 12,
+          "h": 12,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 10,
+          "h": 10,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 7,
+          "w": 6,
+          "h": 6,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 7,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 3,
+          "y": 3,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 16,
+          "y": 3,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 16,
+          "y": 16,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 3,
+          "y": 16,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 4,
+          "y": 4,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 15,
+          "y": 4,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 15,
+          "y": 15,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 4,
+          "y": 15,
+          "color": "m"
+        }
+      ]
+    }
+  ]
+}

@@ -51,10 +51,10 @@ func spawn_drop(world_pos: Vector2, item_id: String, qty: int = 1) -> void:
 	entities_root.add_child(d)
 
 
-func spawn_projectile(origin: Vector2, dir: Vector2, speed: float, dmg: int, kb: float, player_owned: bool, col: Color, pierce: int = 1, pierce_terrain: bool = false) -> void:
+func spawn_projectile(origin: Vector2, dir: Vector2, speed: float, dmg: int, kb: float, player_owned: bool, col: Color, pierce: int = 1, pierce_terrain: bool = false, proj_kind: String = "") -> void:
 	if entities_root == null: return
 	var p: Projectile2D = Projectile2D.new()
-	p.setup(origin, dir, speed, dmg, kb, player_owned, col, pierce, pierce_terrain)
+	p.setup(origin, dir, speed, dmg, kb, player_owned, col, pierce, pierce_terrain, proj_kind)
 	entities_root.add_child(p)
 
 
@@ -235,7 +235,7 @@ func handle_weapon_attack(aim_dir: Vector2, dmg: int, item_def: Dictionary) -> v
 			return
 		player.mana -= mcost; player.emit_stats()
 	var ad: Node = get_node_or_null("/root/AudioDirector")
-	if ad != null: ad.call("play", "shoot" if wclass in ["ranged", "magic", "boomerang"] else ("swing_heavy" if (is_heavy or is_fin) else "swing"))
+	if ad != null: ad.call("play", "bow_shoot" if wclass == "ranged" else ("magic_cast" if wclass == "magic" else ("boomerang_throw" if wclass == "boomerang" else ("swing_heavy" if (is_heavy or is_fin) else "swing"))))
 	if wclass == "ranged": spawn_projectile(player.global_position, aim_dir, 260.0, scaled_dmg, 90.0, true, Color(1.0, 0.80, 0.30) if is_crit else Color(0.95, 0.86, 0.45), 1)
 	elif wclass == "magic": spawn_projectile(player.global_position, aim_dir, 225.0, scaled_dmg, 80.0, true, Color(0.48, 0.85, 1.0), 2)
 	elif wclass == "boomerang": spawn_boomerang(player.global_position, aim_dir, float(item_def.get("proj_speed", 250.0)), scaled_dmg, 95.0)

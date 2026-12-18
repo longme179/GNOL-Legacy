@@ -143,7 +143,7 @@ func _build_ui() -> void:
 	panel.add_theme_stylebox_override("panel", UIThemeV4.make_panel()); root.add_child(panel)
 	var main_vb: VBoxContainer = VBoxContainer.new(); main_vb.add_theme_constant_override("separation", 8); panel.add_child(main_vb)
 	var hdr: HBoxContainer = HBoxContainer.new(); main_vb.add_child(hdr)
-	var title: Label = Label.new(); title.text = "GNOL Legacy v4.9.0 — Progression & Archive Journal [J]"; title.size_flags_horizontal = Control.SIZE_EXPAND_FILL; title.add_theme_font_size_override("font_size", 16); title.add_theme_color_override("font_color", UIThemeV4.TEXT_TITLE); hdr.add_child(title)
+	var title: Label = Label.new(); title.text = "GNOL Legacy v4.11.0 — Progression & Archive Journal [J]"; title.size_flags_horizontal = Control.SIZE_EXPAND_FILL; title.add_theme_font_size_override("font_size", 16); title.add_theme_color_override("font_color", UIThemeV4.TEXT_TITLE); hdr.add_child(title)
 	var btn_close: Button = Button.new(); btn_close.text = "Close [Esc]"; UIThemeV4.style_button(btn_close); btn_close.pressed.connect(close_ui); hdr.add_child(btn_close)
 	_sub_lbl = Label.new(); _sub_lbl.add_theme_font_size_override("font_size", 11); _sub_lbl.add_theme_color_override("font_color", UIThemeV4.TEXT_MUTED); main_vb.add_child(_sub_lbl)
 	var tab_row: HBoxContainer = HBoxContainer.new(); tab_row.add_theme_constant_override("separation", 6); main_vb.add_child(tab_row)

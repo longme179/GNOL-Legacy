@@ -1,15 +1,12 @@
 class_name PlayerController2D
 extends CharacterBody2D
 ## PlayerController2D — Top-Down 2D player: 3-Hit Combo, Perfect Parry, Grappling Hook, Dash Ghosts & Food Buffs (v4.8.1).
-
 const BASE_SPEED: float = 84.0; const DASH_SPEED: float = 200.0; const DASH_DURATION: float = 0.16
 const DASH_COOLDOWN: float = 0.65; const HEAVY_CHARGE_SEC: float = 0.70; const REACH_TILES: float = 4.2
 const PARRY_WINDOW_SEC: float = 0.22; const COMBO_WINDOW_SEC: float = 0.85
-
 signal action_requested(kind: StringName, target_cell: Vector2i, aim_dir: Vector2, item_def: Dictionary)
 signal interact_requested(target_cell: Vector2i)
 signal player_died()
-
 var inventory: InventoryComponent = InventoryComponent.new(); var progression: ProgressionState = null; var skills: SkillMasterySystem = null
 var food_buffs: FoodBuffSystem = null; var hud_ref: Hud2D = null; var vfx_ref: VfxDirector2D = null
 var paper_doll: PaperDoll2D = null; var camera: Camera2D = null
@@ -104,7 +101,7 @@ func _trigger_offhand_active() -> void:
 	var off_id: String = str(inventory.equip.get("offhand", "off_dash_feather"))
 	stamina -= 20.0; _dash_cd = DASH_COOLDOWN
 	var eb: Node = get_node_or_null("/root/EventBus"); var ad: Node = get_node_or_null("/root/AudioDirector")
-	if ad != null: ad.call("play", "parry" if off_id == "off_aegis_shield" else "dash", 1.4 if off_id == "off_aegis_shield" else 1.0, -4.0)
+	if ad != null: ad.call("play", "shield_raise" if off_id == "off_aegis_shield" else "dash", 1.0, -2.0)
 	if off_id == "off_aegis_shield":
 		_guard_timer = 0.65; _parry_window = PARRY_WINDOW_SEC
 		if eb != null: eb.emit_signal(&"vfx_burst_requested", global_position, Color(0.94, 0.82, 0.42), 10, 48.0)
@@ -181,13 +178,13 @@ func _consume_potion(def: Dictionary) -> void:
 	var bid: String = str(def.get("buff_id", ""))
 	if not bid.is_empty() and food_buffs != null: food_buffs.apply_meal_buff(bid)
 	var ad: Node = get_node_or_null("/root/AudioDirector")
-	if ad != null: ad.call("play_pickup")
-	emit_stats()
+	if ad != null: ad.call("play", "consume")
+	AnimatedFx2D.spawn(vfx_ref, "heal_aura", global_position, 0.42); emit_stats()
 func _show_swing(aim_dir: Vector2, style: int) -> void:
 	_swing_timer = 0.16 if style == 3 else 0.12
 	if vfx_ref != null: vfx_ref.spawn_swing_trail(global_position + Vector2(0.0, -5.0), aim_dir, style)
 	var ad: Node = get_node_or_null("/root/AudioDirector")
-	if ad != null and style == 0: ad.call("play", "swing", 1.35, -6.0)
+	if ad != null and style == 0: ad.call("play", "swing_tool")
 func pickup_item(item_id: String, qty: int) -> bool:
 	if inventory.add_item(item_id, qty) > 0:
 		var ad: Node = get_node_or_null("/root/AudioDirector")
@@ -205,6 +202,7 @@ func take_damage(raw_dmg: int, knockback: Vector2 = Vector2.ZERO) -> void:
 		if vfx_ref != null: vfx_ref.spawn_shockwave(global_position, Color(1.0, 0.86, 0.34, 0.92), 2.6); vfx_ref.trigger_hitstop(0.07); vfx_ref.flash_screen(Color(1.0, 0.9, 0.5, 0.28), 0.22)
 		var adp: Node = get_node_or_null("/root/AudioDirector")
 		if adp != null: adp.call("play", "parry")
+		AnimatedFx2D.spawn(vfx_ref, "shield_parry", global_position, 0.72)
 		if is_inside_tree():
 			for en: Node in get_tree().get_nodes_in_group("enemies"):
 				if en is Node2D and (en as Node2D).global_position.distance_to(global_position) <= 58.0 and en.has_method("take_damage"):
@@ -213,6 +211,8 @@ func take_damage(raw_dmg: int, knockback: Vector2 = Vector2.ZERO) -> void:
 	var bonus: Dictionary = inventory.compute_stat_bonuses()
 	var dodge_chance: float = minf(InventoryComponent.MAX_DODGE_CAP, float(bonus.get("dodge", 0.0)) + (food_buffs.get_dodge_bonus() if food_buffs != null else 0.0))
 	if dodge_chance > 0.0 and randf() < dodge_chance:
+		var addg: Node = get_node_or_null("/root/AudioDirector")
+		if addg != null: addg.call("play", "dodge_whoosh")
 		var ebd: Node = get_node_or_null("/root/EventBus")
 		if ebd != null: ebd.emit_signal(&"damage_number_requested", global_position, "DODGE!", Color(0.62, 0.92, 1.0))
 		_invuln_timer = 0.35; return
@@ -221,7 +221,7 @@ func take_damage(raw_dmg: int, knockback: Vector2 = Vector2.ZERO) -> void:
 	hp = maxi(0, hp - dmg); _invuln_timer = 0.45; _knockback_vel = knockback
 	if paper_doll != null: paper_doll.trigger_hit_flash()
 	var ad: Node = get_node_or_null("/root/AudioDirector")
-	if ad != null: ad.call("play", "parry" if guarded else "hurt", 0.7 if guarded else 1.0)
+	if ad != null: ad.call("play", "shield_block" if guarded else "hurt")
 	if vfx_ref != null and not guarded: vfx_ref.trigger_hitstop(0.035); vfx_ref.flash_screen(Color(0.85, 0.08, 0.06, 0.20), 0.24); vfx_ref.camera_kick(knockback, 3.0)
 	var ebh: Node = get_node_or_null("/root/EventBus")
 	if ebh != null:
@@ -233,6 +233,7 @@ func take_damage(raw_dmg: int, knockback: Vector2 = Vector2.ZERO) -> void:
 			if en2 is Node2D and (en2 as Node2D).global_position.distance_to(global_position) <= 44.0 and en2.has_method("take_damage"):
 				en2.call("take_damage", thorns_dmg, ((en2 as Node2D).global_position - global_position).normalized() * 60.0)
 	if hp <= 0:
+		if ad != null: ad.call("play", "player_death")
 		player_died.emit(); hp = get_max_hp(); mana = get_max_mana()
 		position = Vector2(float(respawn_cell.x) * 16.0 + 8.0, float(respawn_cell.y) * 16.0 + 8.0)
 		var eb: Node = get_node_or_null("/root/EventBus")

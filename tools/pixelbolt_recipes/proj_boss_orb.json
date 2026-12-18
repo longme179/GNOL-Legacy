@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "name": "proj_boss_orb",
+  "width": 20,
+  "height": 20,
+  "palette": {
+    "o": "#1a0c24",
+    "d": "#782468",
+    "m": "#d84488",
+    "l": "#ff92b8",
+    "w": "#fff6dc"
+  },
+  "frames": [
+    {
+      "name": "boss-0",
+      "duration": 75,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 2,
+          "w": 16,
+          "h": 16,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 10,
+          "h": 10,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 7,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 9,
+          "y": 1,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 10,
+          "y": 18,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 17,
+          "y": 9,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 10,
+          "color": "m"
+        }
+      ]
+    },
+    {
+      "name": "boss-1",
+      "duration": 75,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 2,
+          "w": 16,
+          "h": 16,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 10,
+          "h": 10,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 7,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 17,
+          "y": 9,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 10,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 10,
+          "y": 18,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 9,
+          "y": 1,
+          "color": "m"
+        }
+      ]
+    },
+    {
+      "name": "boss-2",
+      "duration": 75,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 2,
+          "w": 16,
+          "h": 16,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 10,
+          "h": 10,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 7,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 10,
+          "y": 18,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 9,
+          "y": 1,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 10,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 17,
+          "y": 9,
+          "color": "m"
+        }
+      ]
+    },
+    {
+      "name": "boss-3",
+      "duration": 75,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 2,
+          "w": 16,
+          "h": 16,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 10,
+          "h": 10,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 7,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 10,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 17,
+          "y": 9,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 9,
+          "y": 1,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 10,
+          "y": 18,
+          "color": "m"
+        }
+      ]
+    }
+  ]
+}

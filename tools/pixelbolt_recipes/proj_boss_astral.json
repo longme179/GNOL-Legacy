@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "name": "proj_boss_astral",
+  "width": 20,
+  "height": 20,
+  "palette": {
+    "o": "#180b29",
+    "d": "#5c2498",
+    "m": "#b65cf5",
+    "l": "#f0b8ff",
+    "g": "#ffd85c",
+    "w": "#ffffff"
+  },
+  "frames": [
+    {
+      "name": "proj_boss_astral-0",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 12,
+          "h": 12,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 8,
+          "h": 8,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "h": 4,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "rect",
+          "x": 1,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "color": "g"
+        },
+        {
+          "op": "rect",
+          "x": 17,
+          "y": 16,
+          "w": 2,
+          "h": 2,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 17,
+          "y": 3,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 16,
+          "color": "l"
+        }
+      ]
+    },
+    {
+      "name": "proj_boss_astral-1",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 12,
+          "h": 12,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 8,
+          "h": 8,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "h": 4,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "rect",
+          "x": 5,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "color": "g"
+        },
+        {
+          "op": "rect",
+          "x": 13,
+          "y": 16,
+          "w": 2,
+          "h": 2,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 17,
+          "y": 6,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 13,
+          "color": "l"
+        }
+      ]
+    },
+    {
+      "name": "proj_boss_astral-2",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 12,
+          "h": 12,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 8,
+          "h": 8,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "h": 4,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "color": "g"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 16,
+          "w": 2,
+          "h": 2,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 17,
+          "y": 9,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 10,
+          "color": "l"
+        }
+      ]
+    },
+    {
+      "name": "proj_boss_astral-3",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 12,
+          "h": 12,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 8,
+          "h": 8,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "h": 4,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "rect",
+          "x": 13,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "color": "g"
+        },
+        {
+          "op": "rect",
+          "x": 5,
+          "y": 16,
+          "w": 2,
+          "h": 2,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 17,
+          "y": 12,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 7,
+          "color": "l"
+        }
+      ]
+    }
+  ]
+}

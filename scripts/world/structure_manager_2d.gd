@@ -14,11 +14,11 @@ const VAULT_DEFS: Array[Dictionary] = [
 ]
 
 const SHRINE_DEFS: Array[Dictionary] = [
-	{"id": "shrine_r1", "floor": 0, "cell": Vector2i(32, 26), "biome": "mossy_guildlands", "gold": 90},
-	{"id": "shrine_f3", "floor": 3, "cell": Vector2i(-10, -8), "biome": "mossy_guildlands", "gold": 120},
-	{"id": "shrine_f7", "floor": 7, "cell": Vector2i(10, -9), "biome": "sunken_aqueduct", "gold": 160},
-	{"id": "shrine_f12", "floor": 12, "cell": Vector2i(-9, 10), "biome": "frostglass_hollow", "gold": 220},
-	{"id": "shrine_f17", "floor": 17, "cell": Vector2i(9, 10), "biome": "ember_caldera", "gold": 300},
+	{"id": "shrine_r1", "floor": 0, "cell": Vector2i(32, 26), "biome": "mossy_guildlands", "gold": 90, "sprite": "res://assets/v4_sprites/v4_shrine_r1.png"},
+	{"id": "shrine_f3", "floor": 3, "cell": Vector2i(-10, -8), "biome": "mossy_guildlands", "gold": 120, "sprite": "res://assets/v4_sprites/v4_shrine_f3.png"},
+	{"id": "shrine_f7", "floor": 7, "cell": Vector2i(10, -9), "biome": "sunken_aqueduct", "gold": 160, "sprite": "res://assets/v4_sprites/v4_shrine_f7.png"},
+	{"id": "shrine_f12", "floor": 12, "cell": Vector2i(-9, 10), "biome": "frostglass_hollow", "gold": 220, "sprite": "res://assets/v4_sprites/v4_shrine_f12.png"},
+	{"id": "shrine_f17", "floor": 17, "cell": Vector2i(9, 10), "biome": "ember_caldera", "gold": 300, "sprite": "res://assets/v4_sprites/v4_shrine_f17.png"},
 ]
 
 var chunk_mgr: ChunkManager2D = null
@@ -119,7 +119,6 @@ func _rebuild_shrine_visuals(floor_idx: int) -> void:
 			nd.queue_free()
 	_shrine_nodes.clear()
 	_active_shrine_id = ""
-	var tex: Texture2D = load("res://assets/v4_sprites/v4_challenge_shrine.png") as Texture2D
 	for sdef: Dictionary in SHRINE_DEFS:
 		if int(sdef["floor"]) != floor_idx:
 			continue
@@ -129,8 +128,9 @@ func _rebuild_shrine_visuals(floor_idx: int) -> void:
 			chunk_mgr.set_tile_at(&"wall", cell, -1)
 			chunk_mgr.set_tile_at(&"object", cell, -1)
 		var sp: Sprite2D = Sprite2D.new()
-		if tex != null:
-			sp.texture = tex
+		var sp_path: String = str(sdef.get("sprite", "res://assets/v4_sprites/v4_challenge_shrine.png"))
+		if ResourceLoader.exists(sp_path):
+			sp.texture = load(sp_path) as Texture2D
 		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		sp.global_position = chunk_mgr.cell_to_world_center(cell)
 		sp.modulate = Color(0.55, 0.60, 0.58, 0.72) if cleared_shrines.has(sid) else Color.WHITE
@@ -172,6 +172,8 @@ func _start_shrine_ambush(sdef: Dictionary) -> void:
 	_wave_index = 0
 	_wave_kills_needed = 0
 	_wave_kills_done = 0
+	var ad: Node = get_node_or_null("/root/AudioDirector")
+	if ad != null: ad.call("play", "shrine_activate")
 	_spawn_next_wave()
 
 

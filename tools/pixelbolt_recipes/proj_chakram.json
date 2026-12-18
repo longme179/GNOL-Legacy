@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "name": "proj_chakram",
+  "width": 16,
+  "height": 16,
+  "palette": {
+    "o": "#382418",
+    "b": "#b87c2c",
+    "g": "#f4c244",
+    "h": "#fff4b8",
+    "c": "#64e8ff"
+  },
+  "frames": [
+    {
+      "name": "spin-0",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 2,
+          "w": 12,
+          "h": 12,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 10,
+          "h": 10,
+          "color": "b"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 8,
+          "h": 8,
+          "color": "g"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "h": 4,
+          "color": "c"
+        },
+        {
+          "op": "pixel",
+          "x": 7,
+          "y": 1,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 8,
+          "y": 14,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 13,
+          "y": 7,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 8,
+          "color": "g"
+        }
+      ]
+    },
+    {
+      "name": "spin-1",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 2,
+          "w": 12,
+          "h": 12,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 10,
+          "h": 10,
+          "color": "b"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 8,
+          "h": 8,
+          "color": "g"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "h": 4,
+          "color": "c"
+        },
+        {
+          "op": "pixel",
+          "x": 13,
+          "y": 7,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 8,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 8,
+          "y": 14,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 7,
+          "y": 1,
+          "color": "g"
+        }
+      ]
+    },
+    {
+      "name": "spin-2",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 2,
+          "w": 12,
+          "h": 12,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 10,
+          "h": 10,
+          "color": "b"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 8,
+          "h": 8,
+          "color": "g"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "h": 4,
+          "color": "c"
+        },
+        {
+          "op": "pixel",
+          "x": 8,
+          "y": 14,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 7,
+          "y": 1,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 8,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 13,
+          "y": 7,
+          "color": "g"
+        }
+      ]
+    },
+    {
+      "name": "spin-3",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 2,
+          "w": 12,
+          "h": 12,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 10,
+          "h": 10,
+          "color": "b"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 8,
+          "h": 8,
+          "color": "g"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "h": 4,
+          "color": "c"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 8,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 13,
+          "y": 7,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 7,
+          "y": 1,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 8,
+          "y": 14,
+          "color": "g"
+        }
+      ]
+    }
+  ]
+}

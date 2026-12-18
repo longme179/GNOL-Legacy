@@ -21,7 +21,7 @@ func use_tool_at(chunk_mgr: ChunkManager2D, cell: Vector2i, tool_def: Dictionary
 	if tool_kind == "hoe":
 		if wid < 0 and oid < 0 and (gid == 0 or gid == 1 or gid == 2):
 			chunk_mgr.set_tile_at(&"ground", cell, 3)
-			if ad != null: ad.call("play_mine_hit")
+			if ad != null: ad.call("play", "hoe_till")
 			return {"ok": true, "action": "tilled"}
 		return {"ok": false}
 
@@ -31,7 +31,7 @@ func use_tool_at(chunk_mgr: ChunkManager2D, cell: Vector2i, tool_def: Dictionary
 			chunk_mgr.set_tile_at(&"ground", cell, 4)
 			if crop_mgr != null and crop_mgr.has_method("water_cell"):
 				crop_mgr.call("water_cell", chunk_mgr.active_floor, cell)
-			if ad != null: ad.call("play_pickup")
+			if ad != null: ad.call("play", "water_splash")
 			return {"ok": true, "action": "watered"}
 		return {"ok": false}
 
@@ -40,6 +40,7 @@ func use_tool_at(chunk_mgr: ChunkManager2D, cell: Vector2i, tool_def: Dictionary
 		if gid == 5 or gid == 6:
 			var bm: Dictionary = chunk_mgr.generator.get_biome_for_cell(cell, chunk_mgr.active_floor)
 			var eb: Node = chunk_mgr.get_node_or_null("/root/EventBus")
+			if ad != null: ad.call("play", "cast_rod")
 			if eb != null:
 				eb.emit_signal(&"fishing_requested", cell, StringName(str(bm.get("id", "mossy_guildlands"))))
 			return {"ok": true, "action": "fishing"}
@@ -52,6 +53,7 @@ func use_tool_at(chunk_mgr: ChunkManager2D, cell: Vector2i, tool_def: Dictionary
 		if req >= 999:
 			return {"ok": false, "reason": "unbreakable"}
 		if power < req:
+			if ad != null: ad.call("play", "pick_clink_fail")
 			var eb2: Node = chunk_mgr.get_node_or_null("/root/EventBus")
 			if eb2 != null: eb2.emit_signal(&"toast_requested", "Need Pickaxe Power %d+ for %s!" % [req, str(wdef.get("name", "Wall"))], Color(1.0, 0.48, 0.38))
 			return {"ok": false, "reason": "low_power"}
@@ -81,6 +83,8 @@ func place_item_at(chunk_mgr: ChunkManager2D, cell: Vector2i, item_def: Dictiona
 			chunk_mgr.set_tile_at(&"object", cell, 12)
 			if crop_mgr != null and crop_mgr.has_method("plant_crop"):
 				crop_mgr.call("plant_crop", chunk_mgr.active_floor, cell, str(item_def.get("crop_id", "crop_sunblossom")), gid == 4)
+			var ads: Node = chunk_mgr.get_node_or_null("/root/AudioDirector")
+			if ads != null: ads.call("play", "plant_seed")
 			return true
 		return false
 	if itype != "placeable":
@@ -106,13 +110,17 @@ func interact_tile(chunk_mgr: ChunkManager2D, cell: Vector2i, chest_mgr: Node = 
 	var wid: int = int(c.get("wall", -1))
 	var oid: int = int(c.get("object", -1))
 	# Toggle wooden door (10 <-> 11)
+	var adi: Node = chunk_mgr.get_node_or_null("/root/AudioDirector")
 	if wid == 10 or wid == 11:
 		chunk_mgr.set_tile_at(&"wall", cell, 11 if wid == 10 else 10)
+		if adi != null: adi.call("play", "door_toggle")
 		return {"handled": true, "action": "door"}
 	# Mine Shaft Ladder Down (14) / Up (15)
 	if wid == 14:
+		if adi != null: adi.call("play", "stairs_climb", 0.9)
 		return {"handled": true, "action": "mine_down"}
 	if wid == 15:
+		if adi != null: adi.call("play", "stairs_climb", 1.15)
 		return {"handled": true, "action": "mine_up"}
 	# Ready Crop Harvest (tile 14)
 	if oid == 14:
@@ -121,16 +129,20 @@ func interact_tile(chunk_mgr: ChunkManager2D, cell: Vector2i, chest_mgr: Node = 
 			var drop: Dictionary = crop_mgr.call("harvest_cell", chunk_mgr.active_floor, cell) as Dictionary
 			if not drop.is_empty() and spawn_drop_cb.is_valid():
 				spawn_drop_cb.call(chunk_mgr.cell_to_world_center(cell), str(drop.get("id", "herb_sunblossom")), int(drop.get("qty", 2)))
+		if adi != null: adi.call("play", "crop_harvest")
 		return {"handled": true, "action": "harvest"}
 	# Wooden Chest (tile 6)
 	if oid == 6 and chest_mgr != null and chest_mgr.has_method("open_chest"):
 		chest_mgr.call("open_chest", chunk_mgr.active_floor, cell)
+		if adi != null: adi.call("play", "chest_open")
 		return {"handled": true, "action": "chest"}
 	# Bed (tile 7) -> Set respawn & sleep to morning
 	if oid == 7:
+		if adi != null: adi.call("play", "bed_rest")
 		return {"handled": true, "action": "bed", "cell": cell}
 	# Boss Altar (tile 10)
 	if oid == 10:
+		if adi != null: adi.call("play", "altar_summon")
 		return {"handled": true, "action": "altar", "cell": cell}
 	return {"handled": false}
 
@@ -142,8 +154,8 @@ func _apply_tile_damage(chunk_mgr: ChunkManager2D, layer_name: StringName, cell:
 	if cur >= max_hp:
 		_damage_map.erase(key)
 		chunk_mgr.set_tile_at(layer_name, cell, -1)
-		if ad != null: ad.call("play_block_break")
 		var drop_id: String = str(def.get("drop_id", ""))
+		if ad != null: ad.call("play", "wood_break" if drop_id == "mat_wood" else ("shatter_ore" if (drop_id.begins_with("ore_") or drop_id == "mat_obsidian") else "block_break"))
 		var qty: int = int(def.get("drop_qty", 1))
 		if not drop_id.is_empty() and qty > 0 and spawn_drop_cb.is_valid():
 			spawn_drop_cb.call(chunk_mgr.cell_to_world_center(cell), drop_id, qty)

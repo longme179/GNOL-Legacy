@@ -108,7 +108,7 @@ func _refresh() -> void:
 					var eb: Node = get_node_or_null("/root/EventBus")
 					if eb != null: eb.emit_signal(&"inventory_changed")
 					var ad: Node = get_node_or_null("/root/AudioDirector")
-					if ad != null: ad.call("play_pickup")
+					if ad != null: ad.call("play", "coin_buy")
 					_refresh()
 			)
 
@@ -159,7 +159,7 @@ func _on_primary_action() -> void:
 			var eb2: Node = get_node_or_null("/root/EventBus")
 			if eb2 != null: eb2.emit_signal(&"inventory_changed")
 			var ad: Node = get_node_or_null("/root/AudioDirector")
-			if ad != null: ad.call("play_pickup")
+			if ad != null: ad.call("play", "coin_sell")
 			_refresh()
 
 

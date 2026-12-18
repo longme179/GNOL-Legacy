@@ -136,6 +136,9 @@ func inspect_core() -> String:
 		msg = "Archive Core Resonating (5/5)! All Gatekeepers vanquished — Abyssal Mastery achieved!"
 	else:
 		msg = "Archive Core (%d/5 lit) · Next Gatekeeper: %s — %s" % [_lit_count, str(next_target["name"]), str(next_target["hint"])]
+	var ad: Node = get_node_or_null("/root/AudioDirector")
+	if ad != null: ad.call("play", "core_activate")
+	AnimatedFx2D.spawn(self, "portal_vortex", Vector2(0.0, -8.0), 0.65)
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null:
 		eb.emit_signal(&"toast_requested", msg, UIThemeV4.TEXT_TITLE)

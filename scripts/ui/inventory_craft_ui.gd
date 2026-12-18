@@ -225,12 +225,18 @@ func _build_ui() -> void:
 	var util_row: HBoxContainer = HBoxContainer.new(); util_row.add_theme_constant_override("separation", 6); left_vb.add_child(util_row)
 	var b_salv: Button = Button.new(); b_salv.text = "Salvage Selected -> Scrap"; UIThemeV4.style_button(b_salv)
 	b_salv.pressed.connect(func() -> void:
-		if _inv != null and bool(DurabilityScrapSystem.salvage_slot(_inv, _inv.selected_hotbar).get("ok", false)): refresh()
+		if _inv != null and bool(DurabilityScrapSystem.salvage_slot(_inv, _inv.selected_hotbar).get("ok", false)):
+			var ads: Node = get_node_or_null("/root/AudioDirector")
+			if ads != null: ads.call("play", "salvage_gear")
+			refresh()
 	)
 	util_row.add_child(b_salv)
 	var b_inf: Button = Button.new(); b_inf.text = "Infuse Selected (+14%)"; UIThemeV4.style_button(b_inf, true)
 	b_inf.pressed.connect(func() -> void:
-		if _inv != null and StratumSaveManager.infuse_slot(_inv, _inv.selected_hotbar): refresh()
+		if _inv != null and StratumSaveManager.infuse_slot(_inv, _inv.selected_hotbar):
+			var adi: Node = get_node_or_null("/root/AudioDirector")
+			if adi != null: adi.call("play", "infuse_gear")
+			refresh()
 	)
 	util_row.add_child(b_inf)
 	var b_deinf: Button = Button.new(); b_deinf.text = "De-Infuse (100% Refund)"; UIThemeV4.style_button(b_deinf)

@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "name": "proj_summon_orb",
+  "width": 16,
+  "height": 16,
+  "palette": {
+    "d": "#4478d8",
+    "m": "#7cd4ff",
+    "h": "#e8fcff",
+    "g": "#ffe27c"
+  },
+  "frames": [
+    {
+      "name": "orb-0",
+      "duration": 85,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 8,
+          "h": 8,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "h": 6,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "h": 4,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 7,
+          "y": 2,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 8,
+          "y": 13,
+          "color": "h"
+        }
+      ]
+    },
+    {
+      "name": "orb-1",
+      "duration": 85,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 8,
+          "h": 8,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "h": 6,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "h": 4,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 12,
+          "y": 7,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 3,
+          "y": 8,
+          "color": "h"
+        }
+      ]
+    },
+    {
+      "name": "orb-2",
+      "duration": 85,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 8,
+          "h": 8,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "h": 6,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "h": 4,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 8,
+          "y": 13,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 7,
+          "y": 2,
+          "color": "h"
+        }
+      ]
+    },
+    {
+      "name": "orb-3",
+      "duration": 85,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 4,
+          "w": 8,
+          "h": 8,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 6,
+          "h": 6,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "h": 4,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 3,
+          "y": 8,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 12,
+          "y": 7,
+          "color": "h"
+        }
+      ]
+    }
+  ]
+}

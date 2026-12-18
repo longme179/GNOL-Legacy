@@ -14,7 +14,7 @@ var tombstone: Dictionary = {}; var _last_biome_name: String = ""; var _conv_dir
 func _ready() -> void:
 	QuickAssistSystem.reset_cooldowns(); _build_scene_tree(); _load_or_init_world(); _connect_signals(); player.emit_stats()
 	var eb: Node = get_node_or_null("/root/EventBus")
-	if eb != null: eb.emit_signal(&"inventory_changed"); eb.emit_signal(&"toast_requested", "GNOL Legacy v4.9.0! Inspect Archive Core [E] · Hunt Vaults, Shrines & Secret Caches", UIThemeV4.TEXT_TITLE)
+	if eb != null: eb.emit_signal(&"inventory_changed"); eb.emit_signal(&"toast_requested", "GNOL Legacy v4.11.0! Inspect Archive Core [E] · Hunt Vaults, Shrines & Secret Caches", UIThemeV4.TEXT_TITLE)
 func _exit_tree() -> void:
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null and eb.is_connected(&"fishing_requested", _on_fishing_requested): eb.disconnect(&"fishing_requested", _on_fishing_requested)
@@ -84,7 +84,7 @@ func _on_player_action(kind: StringName, target_cell: Vector2i, aim_dir: Vector2
 			player.inventory.consume_selected(1)
 			if vfx != null: vfx.spawn_burst(chunk_mgr.cell_to_world_center(target_cell), Color(0.84, 0.78, 0.64), 6, 42.0)
 			var ad: Node = get_node_or_null("/root/AudioDirector")
-			if ad != null: ad.call("play_mine_hit")
+			if ad != null: ad.call("play", "block_place")
 	elif kind == &"weapon": spawner.handle_weapon_attack(aim_dir, dmg, item_def)
 	elif kind == &"summon_boss":
 		if spawner.spawn_boss(str(item_def.get("boss_id", "boss_briar_stag")), player.global_position): player.inventory.consume_selected(1)

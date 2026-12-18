@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "name": "proj_magic_bolt",
+  "width": 16,
+  "height": 16,
+  "palette": {
+    "d": "#2c4c9c",
+    "m": "#4ca8f0",
+    "l": "#9cecff",
+    "w": "#f2feff",
+    "g": "#ffd868"
+  },
+  "frames": [
+    {
+      "name": "bolt-0",
+      "duration": 80,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 6,
+          "w": 7,
+          "h": 4,
+          "color": "d"
+        },
+        {
+          "op": "polygon",
+          "points": [
+            [
+              6,
+              5
+            ],
+            [
+              14,
+              7
+            ],
+            [
+              14,
+              8
+            ],
+            [
+              6,
+              10
+            ]
+          ],
+          "color": "m"
+        },
+        {
+          "op": "polygon",
+          "points": [
+            [
+              8,
+              6
+            ],
+            [
+              13,
+              7
+            ],
+            [
+              13,
+              8
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 10,
+          "y": 7,
+          "w": 3,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 3,
+          "y": 5,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 1,
+          "y": 9,
+          "color": "l"
+        }
+      ]
+    },
+    {
+      "name": "bolt-1",
+      "duration": 80,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "h": 4,
+          "color": "d"
+        },
+        {
+          "op": "polygon",
+          "points": [
+            [
+              6,
+              5
+            ],
+            [
+              14,
+              7
+            ],
+            [
+              14,
+              8
+            ],
+            [
+              6,
+              10
+            ]
+          ],
+          "color": "m"
+        },
+        {
+          "op": "polygon",
+          "points": [
+            [
+              8,
+              6
+            ],
+            [
+              13,
+              7
+            ],
+            [
+              13,
+              8
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 10,
+          "y": 7,
+          "w": 3,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 4,
+          "y": 7,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 3,
+          "y": 8,
+          "color": "l"
+        }
+      ]
+    },
+    {
+      "name": "bolt-2",
+      "duration": 80,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 6,
+          "w": 7,
+          "h": 4,
+          "color": "d"
+        },
+        {
+          "op": "polygon",
+          "points": [
+            [
+              6,
+              5
+            ],
+            [
+              14,
+              7
+            ],
+            [
+              14,
+              8
+            ],
+            [
+              6,
+              10
+            ]
+          ],
+          "color": "m"
+        },
+        {
+          "op": "polygon",
+          "points": [
+            [
+              8,
+              6
+            ],
+            [
+              13,
+              7
+            ],
+            [
+              13,
+              8
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 10,
+          "y": 7,
+          "w": 3,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 5,
+          "y": 9,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 1,
+          "y": 7,
+          "color": "l"
+        }
+      ]
+    },
+    {
+      "name": "bolt-3",
+      "duration": 80,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "h": 4,
+          "color": "d"
+        },
+        {
+          "op": "polygon",
+          "points": [
+            [
+              6,
+              5
+            ],
+            [
+              14,
+              7
+            ],
+            [
+              14,
+              8
+            ],
+            [
+              6,
+              10
+            ]
+          ],
+          "color": "m"
+        },
+        {
+          "op": "polygon",
+          "points": [
+            [
+              8,
+              6
+            ],
+            [
+              13,
+              7
+            ],
+            [
+              13,
+              8
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 10,
+          "y": 7,
+          "w": 3,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 6,
+          "y": 5,
+          "color": "g"
+        },
+        {
+          "op": "pixel",
+          "x": 3,
+          "y": 9,
+          "color": "l"
+        }
+      ]
+    }
+  ]
+}

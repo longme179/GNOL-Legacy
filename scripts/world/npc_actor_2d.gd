@@ -39,7 +39,7 @@ func _ready() -> void:
 		if tex != null and tex.get_width() >= 128:
 			_sprite.hframes = 4; _sprite.vframes = 4; _sprite.scale = Vector2(0.38, 0.38)
 		else:
-			_sprite.scale = Vector2(0.42, 0.42)
+			_sprite.scale = Vector2(0.50, 0.50)
 	_sprite.offset = Vector2(0.0, -14.0)
 	add_child(_sprite)
 
@@ -72,4 +72,6 @@ func _physics_process(delta: float) -> void:
 func interact() -> void:
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null:
+		var ad: Node = get_node_or_null("/root/AudioDirector")
+		if ad != null: ad.call("play", "npc_talk")
 		eb.emit_signal(&"open_shop_requested", npc_id, npc_name, shop_items)

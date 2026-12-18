@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "name": "proj_enemy_spit",
+  "width": 16,
+  "height": 16,
+  "palette": {
+    "o": "#301624",
+    "d": "#b8364c",
+    "m": "#f26452",
+    "h": "#ffe074"
+  },
+  "frames": [
+    {
+      "name": "spit-0",
+      "duration": 85,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 4,
+          "w": 10,
+          "h": 8,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 5,
+          "w": 8,
+          "h": 6,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "h": 4,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 6,
+          "color": "m"
+        }
+      ]
+    },
+    {
+      "name": "spit-1",
+      "duration": 85,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 5,
+          "w": 10,
+          "h": 7,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 5,
+          "w": 8,
+          "h": 6,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "h": 4,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 7,
+          "color": "m"
+        }
+      ]
+    },
+    {
+      "name": "spit-2",
+      "duration": 85,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 4,
+          "w": 10,
+          "h": 8,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 5,
+          "w": 8,
+          "h": 6,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "h": 4,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 8,
+          "color": "m"
+        }
+      ]
+    },
+    {
+      "name": "spit-3",
+      "duration": 85,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 5,
+          "w": 10,
+          "h": 7,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 5,
+          "w": 8,
+          "h": 6,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 6,
+          "w": 5,
+          "h": 4,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "color": "h"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 6,
+          "color": "m"
+        }
+      ]
+    }
+  ]
+}

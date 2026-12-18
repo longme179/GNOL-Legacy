@@ -108,9 +108,13 @@ func _physics_process(delta: float) -> void:
 		if _shot_windup > 0.0:
 			_shot_windup -= delta
 			velocity = _knockback
-			if _shot_windup <= 0.0 and _spawn_proj_cb.is_valid(): _spawn_proj_cb.call(global_position, dir, 145.0, damage, 90.0, false, _tint.lerp(Color(0.55, 0.85, 1.0), 0.5))
+			if _shot_windup <= 0.0 and _spawn_proj_cb.is_valid():
+				var ekind: String = "enemy_jelly" if "jelly" in enemy_id else ("enemy_wisp" if "wisp" in enemy_id else ("enemy_imp" if "imp" in enemy_id else "enemy"))
+				_spawn_proj_cb.call(global_position, dir, 145.0, damage, 90.0, false, _tint.lerp(Color(0.55, 0.85, 1.0), 0.5), 1, false, ekind)
 		elif _ai_cd <= 0.0 and dist < 170.0:
 			_shot_windup = 0.32; _ai_cd = 1.9
+			var adw: Node = get_node_or_null("/root/AudioDirector")
+			if adw != null: adw.call("play", "enemy_telegraph", 1.15)
 	elif behavior == "charge":
 		if _charge_windup > 0.0:
 			_charge_windup = maxf(0.0, _charge_windup - delta)
@@ -118,7 +122,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			if _ai_cd <= 0.0 and dist < 120.0:
 				_charge_windup = 0.40; _ai_cd = 2.0
-				var ebw: Node = get_node_or_null("/root/EventBus")
+				var ebw: Node = get_node_or_null("/root/EventBus"); var adc: Node = get_node_or_null("/root/AudioDirector")
+				if adc != null: adc.call("play", "enemy_telegraph", 0.85)
 				if ebw != null: ebw.emit_signal(&"damage_number_requested", global_position + Vector2(0.0, -10.0), "!", Color(1.0, 0.55, 0.30))
 			var spd: float = move_speed * (1.60 if _ai_cd > 1.55 else 1.0)
 			velocity = dir * spd + _knockback
@@ -158,7 +163,7 @@ func take_damage(amount: int, kb: Vector2 = Vector2.ZERO, is_crit: bool = false)
 	_knockback = kb / _weight
 	_flash_t = 0.12
 	var ad: Node = get_node_or_null("/root/AudioDirector")
-	if ad != null: ad.call("play_hit")
+	if ad != null: ad.call("play", "enemy_hit_slime" if ("slime" in enemy_id or "jelly" in enemy_id) else ("enemy_hit_shell" if "beetle" in enemy_id else ("enemy_hit_wisp" if ("wisp" in enemy_id or "bat" in enemy_id) else ("enemy_hit_stone" if "golem" in enemy_id else "hit"))))
 	var ebe: Node = get_node_or_null("/root/EventBus")
 	if ebe != null:
 		var txt: String = ("CRIT! %d" % final_dmg) if is_crit else str(final_dmg)
@@ -176,7 +181,9 @@ func _die() -> void:
 			if randf() <= float(d.get("chance", 0.5)):
 				_spawn_drop_cb.call(global_position, str(d.get("id", "mat_gel")), randi_range(int(d.get("min", 1)), int(d.get("max", 1))))
 	var vfx: Node = get_tree().get_first_node_in_group("vfx")
-	if vfx != null: vfx.call("spawn_death_pop", _sprite, global_position); vfx.call("trigger_hitstop", 0.045); vfx.call("add_screen_shake", 2.6)
+	if vfx != null:
+		vfx.call("spawn_death_pop", _sprite, global_position); vfx.call("trigger_hitstop", 0.045); vfx.call("add_screen_shake", 2.6)
+		AnimatedFx2D.spawn(vfx, "slime_splash" if ("slime" in enemy_id or "jelly" in enemy_id) else ("frost_nova" if ("frost" in enemy_id or "wisp" in enemy_id) else ("fire_burst" if ("ember" in enemy_id or "magma" in enemy_id) else "dust_puff")), global_position, 0.36)
 	var ad: Node = get_node_or_null("/root/AudioDirector")
 	if ad != null: ad.call("play", "enemy_death")
 	var ebd: Node = get_node_or_null("/root/EventBus")

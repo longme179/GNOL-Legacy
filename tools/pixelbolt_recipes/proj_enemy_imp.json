@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "name": "proj_enemy_imp",
+  "width": 16,
+  "height": 16,
+  "palette": {
+    "o": "#290d0a",
+    "d": "#b02614",
+    "m": "#fa6c1e",
+    "l": "#ffd84a",
+    "w": "#fff8cc"
+  },
+  "frames": [
+    {
+      "name": "proj_enemy_imp-0",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 3,
+          "w": 10,
+          "h": 10,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 4,
+          "w": 8,
+          "h": 8,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 5,
+          "w": 6,
+          "h": 6,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 8,
+          "y": 6,
+          "w": 3,
+          "h": 3,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 9,
+          "y": 7,
+          "color": "w"
+        },
+        {
+          "op": "rect",
+          "x": 2,
+          "y": 6,
+          "w": 3,
+          "h": 3,
+          "color": "d"
+        },
+        {
+          "op": "rect",
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 1,
+          "y": 8,
+          "color": "l"
+        }
+      ]
+    },
+    {
+      "name": "proj_enemy_imp-1",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 3,
+          "w": 10,
+          "h": 10,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 4,
+          "w": 8,
+          "h": 8,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 5,
+          "w": 6,
+          "h": 6,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 8,
+          "y": 6,
+          "w": 3,
+          "h": 3,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 9,
+          "y": 7,
+          "color": "w"
+        },
+        {
+          "op": "rect",
+          "x": 2,
+          "y": 7,
+          "w": 3,
+          "h": 3,
+          "color": "d"
+        },
+        {
+          "op": "rect",
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 1,
+          "y": 7,
+          "color": "l"
+        }
+      ]
+    },
+    {
+      "name": "proj_enemy_imp-2",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 3,
+          "w": 10,
+          "h": 10,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 4,
+          "w": 8,
+          "h": 8,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 5,
+          "w": 6,
+          "h": 6,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 8,
+          "y": 6,
+          "w": 3,
+          "h": 3,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 9,
+          "y": 7,
+          "color": "w"
+        },
+        {
+          "op": "rect",
+          "x": 2,
+          "y": 6,
+          "w": 3,
+          "h": 3,
+          "color": "d"
+        },
+        {
+          "op": "rect",
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 1,
+          "y": 8,
+          "color": "l"
+        }
+      ]
+    },
+    {
+      "name": "proj_enemy_imp-3",
+      "duration": 70,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 3,
+          "w": 10,
+          "h": 10,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 4,
+          "w": 8,
+          "h": 8,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 6,
+          "y": 5,
+          "w": 6,
+          "h": 6,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 8,
+          "y": 6,
+          "w": 3,
+          "h": 3,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 9,
+          "y": 7,
+          "color": "w"
+        },
+        {
+          "op": "rect",
+          "x": 2,
+          "y": 7,
+          "w": 3,
+          "h": 3,
+          "color": "d"
+        },
+        {
+          "op": "rect",
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 1,
+          "y": 7,
+          "color": "l"
+        }
+      ]
+    }
+  ]
+}

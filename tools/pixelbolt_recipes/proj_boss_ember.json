@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "name": "proj_boss_ember",
+  "width": 20,
+  "height": 20,
+  "palette": {
+    "o": "#260d0a",
+    "d": "#a82414",
+    "m": "#f5641a",
+    "l": "#ffd042",
+    "w": "#fff8c8"
+  },
+  "frames": [
+    {
+      "name": "proj_boss_ember-0",
+      "duration": 65,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 2,
+          "w": 16,
+          "h": 16,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 10,
+          "h": 10,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 7,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 2,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 17,
+          "y": 17,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 17,
+          "y": 4,
+          "color": "w"
+        }
+      ]
+    },
+    {
+      "name": "proj_boss_ember-1",
+      "duration": 65,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 1,
+          "y": 1,
+          "w": 18,
+          "h": 18,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 5,
+          "w": 11,
+          "h": 10,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 7,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 5,
+          "y": 2,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 14,
+          "y": 17,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 17,
+          "y": 7,
+          "color": "w"
+        }
+      ]
+    },
+    {
+      "name": "proj_boss_ember-2",
+      "duration": 65,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 2,
+          "w": 16,
+          "h": 16,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 5,
+          "w": 10,
+          "h": 10,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 7,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 8,
+          "y": 2,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 11,
+          "y": 17,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 17,
+          "y": 10,
+          "color": "w"
+        }
+      ]
+    },
+    {
+      "name": "proj_boss_ember-3",
+      "duration": 65,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 1,
+          "y": 1,
+          "w": 18,
+          "h": 18,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 3,
+          "w": 14,
+          "h": 14,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 5,
+          "w": 11,
+          "h": 10,
+          "color": "m"
+        },
+        {
+          "op": "ellipse",
+          "x": 7,
+          "y": 7,
+          "w": 6,
+          "h": 6,
+          "color": "l"
+        },
+        {
+          "op": "rect",
+          "x": 9,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 11,
+          "y": 2,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 8,
+          "y": 17,
+          "color": "m"
+        },
+        {
+          "op": "pixel",
+          "x": 17,
+          "y": 13,
+          "color": "w"
+        }
+      ]
+    }
+  ]
+}

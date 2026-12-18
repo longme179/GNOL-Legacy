@@ -1,31 +1,10 @@
 extends Node
-## AudioDirector — Polyphonic procedural SFX: pre-baked AudioStreamWAV voices with pitch jitter, layered impacts & mute (v4.9.0).
+## AudioDirector — 16-voice polyphonic procedural SFX engine with multi-mode synthesis & zero-overlap foley (v4.10.0).
 
 const MIX_RATE: int = 22050
-const VOICE_COUNT: int = 12
-const RETRIGGER_MS: int = 28
-# [dur, f_start, f_end, noise, noise_cut, tone, attack, decay_curve, harmonic, harmonic_ratio, volume]
-const SFX: Dictionary = {
-	"swing": [0.11, 300.0, 140.0, 0.70, 0.18, 0.15, 0.030, 1.6, 0.0, 2.0, 0.45],
-	"swing_heavy": [0.20, 220.0, 90.0, 0.80, 0.12, 0.22, 0.050, 1.4, 0.0, 2.0, 0.55],
-	"hit": [0.11, 190.0, 55.0, 0.45, 0.35, 0.90, 0.001, 2.0, 0.25, 2.0, 0.70],
-	"crit": [0.18, 1250.0, 820.0, 0.35, 0.60, 0.60, 0.001, 2.4, 0.50, 2.0, 0.50],
-	"parry": [0.38, 1560.0, 1480.0, 0.15, 0.90, 0.70, 0.001, 3.0, 0.60, 2.76, 0.50],
-	"hurt": [0.16, 260.0, 90.0, 0.50, 0.40, 0.70, 0.001, 1.8, 0.40, 2.0, 0.65],
-	"mine_hit": [0.07, 900.0, 600.0, 0.60, 0.70, 0.40, 0.001, 2.6, 0.30, 2.4, 0.45],
-	"vein_hit": [0.13, 1320.0, 1250.0, 0.30, 0.80, 0.60, 0.001, 2.8, 0.50, 2.76, 0.40],
-	"wood_hit": [0.08, 420.0, 260.0, 0.40, 0.30, 0.70, 0.001, 2.2, 0.20, 2.0, 0.50],
-	"block_break": [0.18, 160.0, 60.0, 0.85, 0.45, 0.40, 0.001, 1.5, 0.0, 2.0, 0.60],
-	"pickup": [0.08, 740.0, 1180.0, 0.0, 0.5, 0.80, 0.004, 1.2, 0.20, 2.0, 0.32],
-	"craft": [0.22, 520.0, 1040.0, 0.0, 0.5, 0.80, 0.004, 1.0, 0.30, 1.5, 0.35],
-	"enemy_death": [0.26, 520.0, 90.0, 0.40, 0.50, 0.70, 0.001, 1.6, 0.30, 2.0, 0.60],
-	"boss_roar": [0.90, 92.0, 58.0, 0.50, 0.20, 0.90, 0.080, 1.2, 0.70, 1.5, 0.75],
-	"boss_phase": [0.60, 70.0, 30.0, 0.60, 0.15, 1.00, 0.002, 1.4, 0.30, 2.0, 0.85],
-	"telegraph": [0.30, 380.0, 760.0, 0.0, 0.5, 0.60, 0.020, 0.8, 0.40, 1.5, 0.35],
-	"dash": [0.14, 500.0, 200.0, 0.80, 0.25, 0.10, 0.020, 1.5, 0.0, 2.0, 0.40],
-	"shoot": [0.10, 900.0, 500.0, 0.30, 0.60, 0.50, 0.002, 2.0, 0.30, 2.0, 0.35],
-	"chime": [0.60, 880.0, 880.0, 0.0, 0.5, 0.70, 0.003, 2.0, 0.50, 2.0, 0.35],
-}
+const VOICE_COUNT: int = 16
+const RETRIGGER_MS: int = 26
+const SFX: Dictionary = SfxBankV4.PROFILES
 
 var muted: bool = false
 var _voices: Array[AudioStreamPlayer] = []
@@ -44,7 +23,7 @@ func _ready() -> void:
 		add_child(p)
 		_voices.append(p)
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = 4904
+	rng.seed = 4100
 	for k: Variant in SFX.keys():
 		_streams[k] = synth(SFX[k] as Array, rng)
 
@@ -64,7 +43,7 @@ func play(sfx: String, pitch: float = 1.0, vol_db: float = 0.0) -> void:
 	var p: AudioStreamPlayer = _voices[_next_voice]
 	_next_voice = (_next_voice + 1) % VOICE_COUNT
 	p.stream = _streams[sfx] as AudioStreamWAV
-	p.pitch_scale = maxf(0.2, pitch * randf_range(0.93, 1.07))
+	p.pitch_scale = maxf(0.2, pitch * randf_range(0.94, 1.06))
 	p.volume_db = vol_db
 	p.play()
 
@@ -75,14 +54,36 @@ static func synth(d: Array, rng: RandomNumberGenerator) -> AudioStreamWAV:
 	var data: PackedByteArray = PackedByteArray()
 	data.resize(n * 2)
 	var phase: float = 0.0
+	var phase2: float = 0.0
 	var lp: float = 0.0
-	var f0: float = float(d[1])
-	var f1: float = float(d[2])
+	var f0: float = maxf(20.0, float(d[1]))
+	var f1: float = maxf(20.0, float(d[2]))
+	var f2_0: float = float(d[11]) if d.size() > 11 else 0.0
+	var f2_1: float = float(d[12]) if d.size() > 12 else 0.0
+	var mode: int = int(d[13]) if d.size() > 13 else 0
+	var atk: float = maxf(0.0005, float(d[6]))
+	var dec: float = float(d[7])
+	var h_amp: float = float(d[8])
+	var h_rat: float = float(d[9])
 	for i: int in range(n):
 		var t: float = float(i) / float(n)
-		phase += f0 * pow(f1 / f0, t) / float(MIX_RATE)
-		var env: float = minf(1.0, (float(i) / float(MIX_RATE)) / maxf(0.0001, float(d[6]))) * pow(1.0 - t, float(d[7]))
-		var tone: float = sin(phase * TAU) + float(d[8]) * sin(phase * TAU * float(d[9]))
+		var sec: float = float(i) / float(MIX_RATE)
+		var freq: float = f0 * pow(f1 / f0, t)
+		if mode == 2:
+			freq *= 1.0 + 0.14 * sin(t * TAU * 7.5)
+		phase += freq / float(MIX_RATE)
+		var env: float = minf(1.0, sec / atk) * pow(1.0 - t, dec)
+		var tone: float = sin(phase * TAU)
+		if mode == 3:
+			tone = sin(phase * TAU + h_amp * 1.4 * sin(phase * TAU * h_rat) * (1.0 - t))
+		else:
+			tone += h_amp * sin(phase * TAU * h_rat)
+		if mode == 1 and f2_0 > 20.0 and t >= 0.40:
+			var t2: float = (t - 0.40) / 0.60
+			var f2: float = f2_0 * pow(maxf(20.0, f2_1) / f2_0, t2)
+			phase2 += f2 / float(MIX_RATE)
+			var env2: float = minf(1.0, t2 * 14.0) * pow(1.0 - t2, maxf(1.0, dec * 0.85))
+			tone = tone * 0.45 + (sin(phase2 * TAU) + h_amp * 0.7 * sin(phase2 * TAU * h_rat)) * env2
 		lp = lerpf(lp, rng.randf_range(-1.0, 1.0), float(d[4]))
 		var v: float = (tone * float(d[5]) + lp * float(d[3]) * 2.0) * env * float(d[10])
 		data.encode_s16(i * 2, int(clampf(v, -1.0, 1.0) * 32000.0))
@@ -100,4 +101,11 @@ func play_swing() -> void: play("swing")
 func play_pickup() -> void: play("pickup", 1.0, -3.0)
 func play_craft() -> void: play("craft")
 func play_hit() -> void: play("hit")
-func play_boss_roar() -> void: play("boss_roar")
+func play_boss_roar(boss_id: String = "") -> void:
+	var key: String = "boss_roar"
+	if boss_id == "boss_briar_stag": key = "boss_roar_briar"
+	elif boss_id == "boss_tide_automaton": key = "boss_roar_tide"
+	elif boss_id == "boss_frost_archon": key = "boss_roar_frost"
+	elif boss_id == "boss_ember_titan": key = "boss_roar_ember"
+	elif boss_id == "boss_astral_wyrm": key = "boss_roar_astral"
+	play(key)

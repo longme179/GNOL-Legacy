@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "name": "proj_enemy_jelly",
+  "width": 16,
+  "height": 16,
+  "palette": {
+    "o": "#0e2929",
+    "d": "#1e7874",
+    "m": "#45d0c4",
+    "l": "#a8fff2",
+    "w": "#ffffff"
+  },
+  "frames": [
+    {
+      "name": "proj_enemy_jelly-0",
+      "duration": 80,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 3,
+          "w": 12,
+          "h": 10,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 4,
+          "w": 10,
+          "h": 8,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 5,
+          "w": 8,
+          "h": 6,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "h": 2,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 6,
+          "y": 6,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 2,
+          "y": 8,
+          "color": "m"
+        }
+      ]
+    },
+    {
+      "name": "proj_enemy_jelly-1",
+      "duration": 80,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 2,
+          "w": 10,
+          "h": 12,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 3,
+          "w": 8,
+          "h": 10,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 4,
+          "w": 6,
+          "h": 8,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "h": 2,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 6,
+          "y": 6,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 3,
+          "y": 8,
+          "color": "m"
+        }
+      ]
+    },
+    {
+      "name": "proj_enemy_jelly-2",
+      "duration": 80,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 2,
+          "y": 3,
+          "w": 12,
+          "h": 10,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 4,
+          "w": 10,
+          "h": 8,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 5,
+          "w": 8,
+          "h": 6,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "h": 2,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 6,
+          "y": 6,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 4,
+          "y": 8,
+          "color": "m"
+        }
+      ]
+    },
+    {
+      "name": "proj_enemy_jelly-3",
+      "duration": 80,
+      "ops": [
+        {
+          "op": "ellipse",
+          "x": 3,
+          "y": 2,
+          "w": 10,
+          "h": 12,
+          "color": "o"
+        },
+        {
+          "op": "ellipse",
+          "x": 4,
+          "y": 3,
+          "w": 8,
+          "h": 10,
+          "color": "d"
+        },
+        {
+          "op": "ellipse",
+          "x": 5,
+          "y": 4,
+          "w": 6,
+          "h": 8,
+          "color": "m"
+        },
+        {
+          "op": "rect",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "h": 2,
+          "color": "l"
+        },
+        {
+          "op": "pixel",
+          "x": 6,
+          "y": 6,
+          "color": "w"
+        },
+        {
+          "op": "pixel",
+          "x": 5,
+          "y": 8,
+          "color": "m"
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@ class_name SummonMinion2D
 extends Node2D
 ## SummonMinion2D — Terraria-style autonomous Lantern Wisp minion that orbits player and fires arcane bolts (v4.0).
 
-const PET_TEX: String = "res://assets/sprites/pets/pet_lantern_wisp.png"
+const PET_TEX: String = "res://assets/v4_sprites/v4_summon_minion.png"
 const DETECT_RANGE: float = 160.0
 
 var owner_player: Node2D = null
@@ -26,8 +26,7 @@ func _ready() -> void:
 	spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	if ResourceLoader.exists(PET_TEX):
 		spr.texture = load(PET_TEX) as Texture2D
-		spr.hframes = 4; spr.vframes = 4
-	spr.scale = Vector2(0.55, 0.55)
+	spr.scale = Vector2(0.56, 0.56)
 	add_child(spr)
 
 
@@ -43,6 +42,8 @@ func _process(delta: float) -> void:
 		return
 	var target: Node2D = _find_nearest_enemy()
 	if target != null and _spawn_proj_cb.is_valid():
+		var ad: Node = get_node_or_null("/root/AudioDirector")
+		if ad != null: ad.call("play", "summon_bolt")
 		var dir: Vector2 = (target.global_position - global_position).normalized()
 		_spawn_proj_cb.call(global_position, dir, 220.0, damage, 80.0, true, Color(0.58, 0.92, 1.0))
 		_fire_cd = 0.85

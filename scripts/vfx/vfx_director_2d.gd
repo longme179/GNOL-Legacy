@@ -1,13 +1,11 @@
 class_name VfxDirector2D
 extends Node2D
 ## VfxDirector2D — Combat juice hub: swing trails, hit sparks, death pops, tiered hitstop, camera kick/shake, screen flashes & material chips (v4.9.0).
-
 const MAT_COLORS: Dictionary = {
 	"ore_copper": Color(0.95, 0.56, 0.28), "ore_iron": Color(0.80, 0.78, 0.74), "ore_gold": Color(1.0, 0.84, 0.30),
 	"ore_frostglass": Color(0.56, 0.94, 1.0), "ore_emberite": Color(1.0, 0.42, 0.20), "mat_obsidian": Color(0.62, 0.42, 0.92),
 	"mat_wood": Color(0.62, 0.44, 0.26), "mat_dirt_block": Color(0.52, 0.38, 0.26), "mat_stone": Color(0.66, 0.66, 0.62),
 }
-
 var _camera: Camera2D = null
 var _player: Node2D = null
 var _shake_strength: float = 0.0
@@ -15,8 +13,6 @@ var _kick: Vector2 = Vector2.ZERO
 var _hitstop_timer: float = 0.0
 var _footstep_timer: float = 0.0
 var _flash_rect: ColorRect = null
-
-
 func setup(p_player: Node2D, p_camera: Camera2D) -> void:
 	_player = p_player
 	_camera = p_camera
@@ -80,6 +76,7 @@ func _process(delta: float) -> void:
 		if _footstep_timer <= 0.0:
 			_footstep_timer = 0.24
 			spawn_burst(_player.global_position + Vector2(0.0, 6.0), Color(0.76, 0.72, 0.64, 0.75), 3, 24.0, 2.0, 0.26)
+			_play_footstep()
 
 
 func add_screen_shake(strength: float) -> void:
@@ -136,6 +133,7 @@ func spawn_hit_spark(world_pos: Vector2, dir: Vector2, col: Color, big: bool = f
 	p.scale_amount_min = 1.0; p.scale_amount_max = 2.0; p.color = col.lerp(Color.WHITE, 0.45)
 	p.emitting = true; p.finished.connect(p.queue_free)
 	add_child(p)
+	AnimatedFx2D.spawn(self, "crit_burst" if big else "slash_hit", world_pos, 0.45 if big else 0.34, dir.angle(), 22.0)
 	var star: Polygon2D = Polygon2D.new()
 	var r: float = 7.0 if big else 4.5
 	star.polygon = PackedVector2Array([Vector2(0, -r), Vector2(1.2, -1.2), Vector2(r, 0), Vector2(1.2, 1.2), Vector2(0, r), Vector2(-1.2, 1.2), Vector2(-r, 0), Vector2(-1.2, -1.2)])
@@ -225,6 +223,7 @@ func _on_boss_defeated(_bid: String, _bn: String) -> void:
 		add_screen_shake(7.0)
 		trigger_hitstop(0.09)
 		flash_screen(Color(1.0, 0.96, 0.82, 0.55), 0.6)
+		if _player != null and is_instance_valid(_player): AnimatedFx2D.spawn(self, "level_up", _player.global_position, 0.62, 0.0, 14.0)
 
 
 func _on_vfx_burst(pos: Vector2, col: Color, cnt: int, spd: float) -> void: spawn_burst(pos, col, cnt, spd)
@@ -241,3 +240,9 @@ func emit_tool_vfx(pos: Vector2, cell: Vector2i, res: Dictionary, cursor: TileCu
 		if _player != null and is_instance_valid(_player): spawn_hit_spark(pos, (_player.global_position - pos).normalized(), chip)
 	elif str(res.get("action", "")) == "watered": spawn_burst(pos, Color(0.45, 0.82, 0.96), 8, 48.0)
 	elif str(res.get("action", "")) == "tilled": spawn_burst(pos, Color(0.58, 0.42, 0.28), 6, 36.0)
+func _play_footstep() -> void:
+	var adf: Node = get_node_or_null("/root/AudioDirector")
+	if adf == null or _player == null: return
+	var cm: Node = get_parent().get("chunk_mgr") as Node if get_parent() != null else null
+	var g: int = int(cm.call("get_cell_data", cm.call("world_to_cell", _player.global_position)).get("ground", 0)) if cm != null and cm.has_method("get_cell_data") else 0
+	adf.call("play", "step_snow" if g == 11 else ("step_sand" if g == 10 else ("step_wood" if g == 7 else ("step_stone" if g in [8, 9, 12] else "step_grass"))))

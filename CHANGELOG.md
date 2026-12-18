@@ -1,5 +1,28 @@
 # Changelog — GNOL Legacy
 
+## [4.11.0] — Complete Zero-Reuse Pixelbolt Asset Overhaul, Bespoke Projectiles & 76-Profile Living Foley Audio
+- **43 Pixelbolt-Powered Assets & Standard Pipeline (`tools/pixelbolt_recipes/` + `tools/render_pixelbolt_assets.mjs`)**:
+  - **10 Animated 8-Frame VFX Sheets (`AnimatedFx2D`)**: `fx_slash_hit`, `fx_crit_burst`, `fx_fire_burst` (CPU fluid sim), `fx_frost_nova`, `fx_slime_splash`, `fx_heal_aura`, `fx_level_up`, `fx_shield_parry`, `fx_dust_puff`, and `fx_portal_vortex` (wave interference), wired into hits, crits, parries, heals, enemy elemental deaths, boss defeats, and Archive Core resonance.
+  - **14 Animated 4-Frame Pixel Projectiles (`Projectile2D`, `BossPatternsV4`, `EnemyAI2D`)**: 4 player projectiles (`proj_arrow`, `proj_magic_bolt`, `proj_chakram`, `proj_summon_orb`), 5 dedicated per-boss projectiles (`proj_boss_briar`, `proj_boss_tide`, `proj_boss_frost`, `proj_boss_ember`, `proj_boss_astral`), 3 dedicated ranged-enemy projectiles (`proj_enemy_jelly`, `proj_enemy_wisp`, `proj_enemy_imp`), plus generic fallbacks — zero modulate-cloned orbs.
+  - **4 Dedicated 2×2 Bulk Ore Boulders (`OreBoulderSystem`)**: `v4_boulder_copper`, `v4_boulder_iron`, `v4_boulder_frostglass`, and `v4_boulder_emberite` — replacing the shared boulder sprite.
+  - **5 Dedicated Ancient Challenge Shrines (`StructureManager2D`)**: `v4_shrine_r1`, `v4_shrine_f3`, `v4_shrine_f7`, `v4_shrine_f12`, and `v4_shrine_f17` — unique biome monuments for every floor.
+  - **10 Dedicated World-Placed Objects (`assets/tilesets/gnol_v4_objects.png`)**: Grounded 32×32 top-down 3/4 Pixelbolt sprites for Workbench, Furnace, Anvil, Cauldron, Chest, Bed, Standing Torch, Lantern Post, Boss Summon Altar, and Powered Drill — 100% decoupled from inventory icons.
+- **76-Profile Zero-Overlap Living Foley Audio (`SfxBankV4`)**:
+  - Added 16 new unique SFX profiles: 5 surface-aware footsteps (`step_grass`, `step_stone`, `step_sand`, `step_snow`, `step_wood`), `boomerang_catch`, `proj_hit_wall`, `dodge_whoosh`, `catch_splash`, `altar_summon`, `boss_slam`, `quest_complete`, `ui_open`, `ui_close`, `ui_tab`, and `inv_swap`.
+- **Automated QA (`scripts/tests/test_v411_qa.gd`)**: Enforces 10/10 unique Pixelbolt VFX, 14/14 unique Pixelbolt projectiles, 4/4 unique Ore Boulders, 5/5 unique Challenge Shrines, and 76/76 unique synthesized SFX profiles.
+
+## [4.10.0] — Zero-Clone Artisan Art & Complete Foley Audio Overhaul
+- **23 Brand-New Bespoke Pixel-Art Sprites (`assets/v4_sprites/`)** — Zero clones, zero reused legacy sprites:
+  - **5 Remaining Enemies** (`v4_enemy_ruin_beetle`, `v4_enemy_conduit_wisp`, `v4_enemy_ember_golem`, `v4_enemy_frost_stalker`, `v4_enemy_magma_imp`) completing 8/8 unique v4 enemies.
+  - **5 Iconic 64×64 Bosses** (`v4_boss_briar_stag`, `v4_boss_tide_automaton`, `v4_boss_frost_archon`, `v4_boss_ember_titan`, `v4_boss_astral_wyrm`) replacing all legacy/mismatched boss sprites.
+  - **5 Custom 48×48 Town NPCs** (`v4_npc_guide_lyra`, `v4_npc_smith_borin`, `v4_npc_merchant_pip`, `v4_npc_alchemist_mira`, `v4_npc_angler_finn`) eliminating the Finn/Borin clone and matching hero scale.
+  - **6 Unique Secret Micro-POI Props** (`v4_poi_wayfarer_camp`, `v4_poi_sunken_pedestal`, `v4_poi_frost_geode`, `v4_poi_ember_cache`, `v4_poi_mine_cart`, `v4_poi_frozen_stash`) replacing the reused chest icon.
+  - **2 World Polish Assets**: `v4_summon_minion.png` (celestial arcane familiar) and `v4_stump_ember.png` (dedicated charred ember tree stump).
+- **Zero-Overlap 46-Profile Polyphonic Foley Audio Engine (`SfxBankV4` + `AudioDirector`)**:
+  - Expanded to 16 voices with 4 synthesis modes (sculpted sweep, two-note chime/arpeggio, liquid/organic FM wobble, metallic FM bell/clang).
+  - Eliminated every shared SFX across gameplay: distinct sounds for `consume`, `coin_buy`, `coin_sell`, `shield_raise`, `shield_block`, `bow_shoot`, `magic_cast`, `boomerang_throw`, `summon_bolt`, `swing_tool`, `block_place`, `hoe_till`, `water_splash`, `plant_seed`, `crop_harvest`, `cast_rod`, `pick_clink_fail`, `wood_break`, `shatter_ore`, `door_toggle`, `chest_open`, `bed_rest`, `stairs_climb`, `npc_talk`, `infuse_gear`, `salvage_gear`, `poi_discover`, `shrine_activate`, `core_activate`, `enemy_telegraph`, 4 material-specific enemy hit sounds, 5 unique per-boss entrance roars, `boss_death`, and `player_death`.
+- **Automated QA (`scripts/tests/test_v410_qa.gd`)**: Enforces zero duplicate sprites and 44+ unique synthesized SFX profiles.
+
 ## [4.9.0] - 2026-12-17 — Combat Juice, Polyphonic Audio, Living Biomes & Secret Micro-POIs
 ### Combat Feel & Polyphonic Procedural Audio (`AudioDirector`, `VfxDirector2D`, `SwingTrail2D`, `EnemyAI2D`, `BossStateMachine2D`)
 - **12-Voice Polyphonic Procedural SFX (`scripts/autoload/audio_director.gd`)**: Replaced single-voice chimes with 19 pre-baked 16-bit PCM procedural sound profiles (swings, heavy swings, hits, crits, metallic parry, material-specific stone/ore/wood mining hits, enemy death, boss roar/phase shift, telegraph warning, dash, shoot, and discovery chime) with pitch jitter and retrigger guard.

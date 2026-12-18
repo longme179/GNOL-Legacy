@@ -36,10 +36,10 @@
       "damage": 14,
       "speed": 56.0,
       "weight": 1.35,
-      "scale": 0.56,
+      "scale": 0.74,
       "tint": "#ffffff",
       "behavior": "charge",
-      "sprite": "res://assets/sprites/enemies/spr_enemy_ruin_beetle.png",
+      "sprite": "res://assets/v4_sprites/v4_enemy_ruin_beetle.png",
       "drops": [
         {
           "id": "ore_iron",
@@ -62,11 +62,11 @@
       "hp": 85,
       "damage": 19,
       "speed": 64.0,
-      "weight": 0.80,
-      "scale": 0.52,
-      "tint": "#a8ecff",
+      "weight": 0.8,
+      "scale": 0.72,
+      "tint": "#ffffff",
       "behavior": "ranged_kite",
-      "sprite": "res://assets/sprites/enemies/spr_enemy_conduit_wisp.png",
+      "sprite": "res://assets/v4_sprites/v4_enemy_conduit_wisp.png",
       "drops": [
         {
           "id": "ore_frostglass",
@@ -83,11 +83,11 @@
       "hp": 145,
       "damage": 28,
       "speed": 48.0,
-      "weight": 2.20,
-      "scale": 0.62,
-      "tint": "#ffb492",
+      "weight": 2.2,
+      "scale": 0.8,
+      "tint": "#ffffff",
       "behavior": "charge",
-      "sprite": "res://assets/sprites/enemies/spr_enemy_mortar_sentinel.png",
+      "sprite": "res://assets/v4_sprites/v4_enemy_ember_golem.png",
       "drops": [
         {
           "id": "ore_emberite",
@@ -165,10 +165,10 @@
       "damage": 22,
       "speed": 74.0,
       "weight": 1.45,
-      "scale": 0.58,
-      "tint": "#92e4ff",
+      "scale": 0.76,
+      "tint": "#ffffff",
       "behavior": "charge",
-      "sprite": "res://assets/sprites/enemies/spr_enemy_ruin_beetle.png",
+      "sprite": "res://assets/v4_sprites/v4_enemy_frost_stalker.png",
       "drops": [
         {
           "id": "ore_frostglass",
@@ -192,10 +192,10 @@
       "damage": 26,
       "speed": 68.0,
       "weight": 0.85,
-      "scale": 0.54,
-      "tint": "#ff9058",
+      "scale": 0.72,
+      "tint": "#ffffff",
       "behavior": "ranged_kite",
-      "sprite": "res://assets/sprites/enemies/spr_enemy_conduit_wisp.png",
+      "sprite": "res://assets/v4_sprites/v4_enemy_magma_imp.png",
       "drops": [
         {
           "id": "ore_emberite",
@@ -220,7 +220,7 @@
       "hp": 420,
       "damage": 18,
       "speed": 72.0,
-      "sprite": "res://assets/sprites/bosses/spr_boss_briar_stag.png",
+      "sprite": "res://assets/v4_sprites/v4_boss_briar_stag.png",
       "drops": [
         {
           "id": "bar_copper",
@@ -247,7 +247,7 @@
       "hp": 720,
       "damage": 24,
       "speed": 64.0,
-      "sprite": "res://assets/sprites/bosses/spr_boss_tide_automaton.png",
+      "sprite": "res://assets/v4_sprites/v4_boss_tide_automaton.png",
       "drops": [
         {
           "id": "bar_iron",
@@ -274,7 +274,7 @@
       "hp": 1150,
       "damage": 32,
       "speed": 82.0,
-      "sprite": "res://assets/sprites/bosses/spr_boss_clockwork_warden.png",
+      "sprite": "res://assets/v4_sprites/v4_boss_frost_archon.png",
       "drops": [
         {
           "id": "ore_frostglass",
@@ -301,7 +301,7 @@
       "hp": 1750,
       "damage": 42,
       "speed": 68.0,
-      "sprite": "res://assets/sprites/bosses/spr_boss_cinder_colossus.png",
+      "sprite": "res://assets/v4_sprites/v4_boss_ember_titan.png",
       "drops": [
         {
           "id": "ore_emberite",
@@ -328,7 +328,7 @@
       "hp": 2500,
       "damage": 50,
       "speed": 92.0,
-      "sprite": "res://assets/sprites/bosses/boss_hollow_archivist.png",
+      "sprite": "res://assets/v4_sprites/v4_boss_astral_wyrm.png",
       "drops": [
         {
           "id": "arm_keeper_mantle",
@@ -362,7 +362,7 @@
       "id": "npc_guide_lyra",
       "name": "Lyra the Archivist",
       "role": "Guide & Lore",
-      "sprite": "res://assets/sprites/npcs/npc_lyra_herbalist.png",
+      "sprite": "res://assets/v4_sprites/v4_npc_guide_lyra.png",
       "shop": [
         "place_torch",
         "seed_sunblossom",
@@ -374,7 +374,7 @@
       "id": "npc_smith_borin",
       "name": "Borin the Runesmith",
       "role": "Blacksmith",
-      "sprite": "res://assets/sprites/npcs/npc_bram_smith.png",
+      "sprite": "res://assets/v4_sprites/v4_npc_smith_borin.png",
       "shop": [
         "tool_copper_pick",
         "wpn_copper_blade",
@@ -386,7 +386,7 @@
       "id": "npc_merchant_pip",
       "name": "Pip the Merchant",
       "role": "Traveling Trader",
-      "sprite": "res://assets/sprites/npcs/npc_vex_collector.png",
+      "sprite": "res://assets/v4_sprites/v4_npc_merchant_pip.png",
       "shop": [
         "place_lantern",
         "place_chest",
@@ -400,7 +400,7 @@
       "id": "npc_alchemist_mira",
       "name": "Mira the Alchemist",
       "role": "Herbalist",
-      "sprite": "res://assets/sprites/npcs/npc_orin_librarian.png",
+      "sprite": "res://assets/v4_sprites/v4_npc_alchemist_mira.png",
       "shop": [
         "seed_sunblossom",
         "pot_hearth_tea",
@@ -415,7 +415,7 @@
       "id": "npc_angler_finn",
       "name": "Finn the Angler",
       "role": "Fisherman",
-      "sprite": "res://assets/sprites/npcs/npc_bram_smith.png",
+      "sprite": "res://assets/v4_sprites/v4_npc_angler_finn.png",
       "shop": [
         "tool_fishing_rod",
         "fish_guild_carp",

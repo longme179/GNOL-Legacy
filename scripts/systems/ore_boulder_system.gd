@@ -4,17 +4,26 @@ extends Node2D
 
 const DEFAULT_RESERVE: int = 1800
 const BEDROCK_TAP_RATE_SEC: float = 12.0
+const BOULDER_SPRITES: Dictionary = {
+	"ore_copper": "res://assets/v4_sprites/v4_boulder_copper.png",
+	"ore_iron": "res://assets/v4_sprites/v4_boulder_iron.png",
+	"ore_frostglass": "res://assets/v4_sprites/v4_boulder_frostglass.png",
+	"ore_emberite": "res://assets/v4_sprites/v4_boulder_emberite.png",
+}
 
 var _chunk_mgr: ChunkManager2D = null
 var _boulders: Dictionary = {} # "f<floor>:x,y" -> {"floor": int, "x": int, "y": int, "ore_id": String, "remaining": int, "depleted": bool}
 var _sprites: Dictionary = {} # key -> Sprite2D
-var _tex_boulder: Texture2D = null
+var _tex_by_ore: Dictionary = {}
 
 
 func setup(p_chunks: ChunkManager2D) -> void:
 	_chunk_mgr = p_chunks
 	z_index = 2
-	_tex_boulder = load("res://assets/v4_sprites/v4_ore_boulder.png") as Texture2D
+	for oid: Variant in BOULDER_SPRITES.keys():
+		var p: String = str(BOULDER_SPRITES[oid])
+		if ResourceLoader.exists(p):
+			_tex_by_ore[str(oid)] = load(p) as Texture2D
 
 
 func ensure_floor_boulders(floor_idx: int, world_seed: int) -> void:
@@ -89,7 +98,8 @@ func rebuild_visuals(active_floor: int) -> void:
 		if int(b.get("floor", -1)) != active_floor:
 			continue
 		var sp: Sprite2D = Sprite2D.new()
-		sp.texture = _tex_boulder
+		var oid: String = str(b.get("ore_id", "ore_copper"))
+		sp.texture = _tex_by_ore.get(oid, _tex_by_ore.get("ore_copper", null)) as Texture2D
 		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		sp.centered = false
 		sp.position = Vector2(float(int(b.get("x", 0)) * 16), float(int(b.get("y", 0)) * 16))

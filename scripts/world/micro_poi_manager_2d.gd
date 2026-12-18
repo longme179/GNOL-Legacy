@@ -3,12 +3,12 @@ extends Node2D
 ## MicroPoiManager2D — 6 deterministic Secret Micro-POIs across all 4 surface rings & underground mines (v4.9.0).
 
 const POI_DEFS: Array[Dictionary] = [
-	{"id": "poi_wayfarer_camp", "name": "Overgrown Wayfarer Camp", "floor": 0, "cell": Vector2i(-24, 18), "ground": 9, "prop": 8, "gold": 60, "loot": [["meal_delvers_stew", 2], ["mat_scrap_parts", 4]]},
-	{"id": "poi_sunken_pedestal", "name": "Sunken Relic Pedestal", "floor": 0, "cell": Vector2i(-78, -32), "ground": 8, "prop": 9, "gold": 95, "loot": [["item_infusion_core", 1], ["ore_iron", 8]]},
-	{"id": "poi_frost_geode", "name": "Frostglass Crystal Geode", "floor": 0, "cell": Vector2i(132, -48), "ground": 11, "prop": 9, "gold": 120, "loot": [["ore_frostglass", 8], ["bar_gold", 3], ["meal_starlit_broth", 2]]},
-	{"id": "poi_ember_cache", "name": "Caldera Smuggler's Cache", "floor": 0, "cell": Vector2i(198, 52), "ground": 12, "prop": 8, "gold": 160, "loot": [["ore_emberite", 8], ["item_infusion_core", 2], ["meal_vanguard_feast", 2]]},
-	{"id": "poi_mine_cart", "name": "Abandoned Miner's Cart", "floor": 4, "cell": Vector2i(-14, 12), "ground": 9, "prop": 8, "gold": 85, "loot": [["ore_copper", 12], ["place_conveyor", 6], ["mat_scrap_parts", 6]]},
-	{"id": "poi_frozen_stash", "name": "Sealed Glacial Stash", "floor": 13, "cell": Vector2i(13, -12), "ground": 11, "prop": 9, "gold": 180, "loot": [["item_starlight_crystal", 1], ["item_infusion_core", 2]]},
+	{"id": "poi_wayfarer_camp", "name": "Overgrown Wayfarer Camp", "sprite": "res://assets/v4_sprites/v4_poi_wayfarer_camp.png", "floor": 0, "cell": Vector2i(-24, 18), "ground": 9, "prop": 8, "gold": 60, "loot": [["meal_delvers_stew", 2], ["mat_scrap_parts", 4]]},
+	{"id": "poi_sunken_pedestal", "name": "Sunken Relic Pedestal", "sprite": "res://assets/v4_sprites/v4_poi_sunken_pedestal.png", "floor": 0, "cell": Vector2i(-78, -32), "ground": 8, "prop": 9, "gold": 95, "loot": [["item_infusion_core", 1], ["ore_iron", 8]]},
+	{"id": "poi_frost_geode", "name": "Frostglass Crystal Geode", "sprite": "res://assets/v4_sprites/v4_poi_frost_geode.png", "floor": 0, "cell": Vector2i(132, -48), "ground": 11, "prop": 9, "gold": 120, "loot": [["ore_frostglass", 8], ["bar_gold", 3], ["meal_starlit_broth", 2]]},
+	{"id": "poi_ember_cache", "name": "Caldera Smuggler's Cache", "sprite": "res://assets/v4_sprites/v4_poi_ember_cache.png", "floor": 0, "cell": Vector2i(198, 52), "ground": 12, "prop": 8, "gold": 160, "loot": [["ore_emberite", 8], ["item_infusion_core", 2], ["meal_vanguard_feast", 2]]},
+	{"id": "poi_mine_cart", "name": "Abandoned Miner's Cart", "sprite": "res://assets/v4_sprites/v4_poi_mine_cart.png", "floor": 4, "cell": Vector2i(-14, 12), "ground": 9, "prop": 8, "gold": 85, "loot": [["ore_copper", 12], ["place_conveyor", 6], ["mat_scrap_parts", 6]]},
+	{"id": "poi_frozen_stash", "name": "Sealed Glacial Stash", "sprite": "res://assets/v4_sprites/v4_poi_frozen_stash.png", "floor": 13, "cell": Vector2i(13, -12), "ground": 11, "prop": 9, "gold": 180, "loot": [["item_starlight_crystal", 1], ["item_infusion_core", 2]]},
 ]
 
 var chunk_mgr: ChunkManager2D = null
@@ -71,7 +71,6 @@ func _rebuild_visuals(floor_idx: int) -> void:
 		if is_instance_valid(nd):
 			nd.queue_free()
 	_nodes.clear()
-	var tex: Texture2D = load("res://assets/v4_items/place_chest.png") as Texture2D
 	for pdef: Dictionary in POI_DEFS:
 		if int(pdef["floor"]) != floor_idx:
 			continue
@@ -83,10 +82,10 @@ func _rebuild_visuals(floor_idx: int) -> void:
 		holder.add_child(ActorShadow.make(14.0, 5.0))
 		var sp: Sprite2D = Sprite2D.new()
 		sp.name = "CacheSprite"
-		sp.texture = tex
+		sp.texture = load(str(pdef.get("sprite", "res://assets/v4_sprites/v4_poi_wayfarer_camp.png"))) as Texture2D
 		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		sp.scale = Vector2(0.55, 0.55)
-		sp.modulate = Color(0.52, 0.50, 0.48, 0.55) if claimed else Color(1.08, 0.96, 0.72, 1.0)
+		sp.scale = Vector2(0.62, 0.62)
+		sp.modulate = Color(0.52, 0.50, 0.48, 0.55) if claimed else Color.WHITE
 		holder.add_child(sp)
 		if not claimed:
 			var lbl: Label = Label.new()
@@ -150,7 +149,7 @@ func _claim_poi(pdef: Dictionary) -> void:
 		player.emit_stats()
 	var ad: Node = get_node_or_null("/root/AudioDirector")
 	if ad != null:
-		ad.call("play", "chime")
+		ad.call("play", "poi_discover")
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null:
 		eb.emit_signal(&"toast_requested", "Discovered %s! (+%dg & Hidden Stash)" % [str(pdef["name"]), gold_amt], UIThemeV4.TEXT_GOLD)

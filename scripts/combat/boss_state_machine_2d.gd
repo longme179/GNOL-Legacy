@@ -38,11 +38,11 @@ func _ready() -> void:
 	if ResourceLoader.exists(sp):
 		var tex: Texture2D = load(sp) as Texture2D
 		_sprite.texture = tex
-		_sprite.scale = Vector2(0.42, 0.42) if (tex != null and tex.get_width() >= 96) else Vector2.ONE
+		_sprite.scale = Vector2(0.42, 0.42) if (tex != null and tex.get_width() >= 96) else (Vector2(0.78, 0.78) if (tex != null and tex.get_width() >= 64) else Vector2.ONE)
 	_mat = ShaderMaterial.new(); _mat.shader = load(HIT_SHADER_PATH) as Shader
 	_sprite.material = _mat; add_child(_sprite); _base_scale = _sprite.scale
 	var ad: Node = get_node_or_null("/root/AudioDirector")
-	if ad != null: ad.call("play_boss_roar")
+	if ad != null: ad.call("play_boss_roar", boss_id)
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null:
 		eb.emit_signal(&"boss_spawned", boss_id, boss_name, hp, max_hp)
@@ -112,6 +112,7 @@ func _begin_telegraph(dir: Vector2, player_pos: Vector2) -> void:
 
 func _execute_pending_pattern(player: Node2D) -> void:
 	var eb: Node = get_node_or_null("/root/EventBus")
+	var pkind: String = str(BossPatternsV4.get_profile(boss_id).get("proj_kind", "boss"))
 	if _pending_pattern == "lane_charge":
 		_dash_dir = _pending_dir
 		_dash_timer = 0.46 if phase >= 2 else 0.40
@@ -120,7 +121,7 @@ func _execute_pending_pattern(player: Node2D) -> void:
 		global_position = global_position.lerp(_pending_aoe_pos, 0.55)
 		if player != null and player.global_position.distance_to(_pending_aoe_pos) <= 46.0 and player.has_method("take_damage"):
 			player.call("take_damage", int(roundf(float(damage) * 1.25)), (player.global_position - _pending_aoe_pos).normalized() * 210.0)
-		BossPatternsV4.execute_projectile_pattern("prism_nova", _pending_aoe_pos, _pending_dir, phase, damage, accent_color, _spawn_proj_cb, _spin_accum)
+		BossPatternsV4.execute_projectile_pattern("prism_nova", _pending_aoe_pos, _pending_dir, phase, damage, accent_color, _spawn_proj_cb, _spin_accum, pkind)
 		if eb != null:
 			eb.emit_signal(&"vfx_burst_requested", _pending_aoe_pos, accent_color, 18, 92.0)
 			eb.emit_signal(&"screen_shake_requested", 5.2)
@@ -128,10 +129,10 @@ func _execute_pending_pattern(player: Node2D) -> void:
 		var flank: Vector2 = _pending_aoe_pos + _pending_dir.rotated(PI * 0.65) * 68.0
 		global_position = flank
 		var aim_back: Vector2 = (_pending_aoe_pos - global_position).normalized()
-		BossPatternsV4.execute_projectile_pattern("cross_shatter", global_position, aim_back, phase, damage, accent_color, _spawn_proj_cb, _spin_accum)
+		BossPatternsV4.execute_projectile_pattern("cross_shatter", global_position, aim_back, phase, damage, accent_color, _spawn_proj_cb, _spin_accum, pkind)
 		if eb != null: eb.emit_signal(&"vfx_burst_requested", global_position, accent_color, 14, 72.0)
 	else:
-		BossPatternsV4.execute_projectile_pattern(_pending_pattern, global_position, _pending_dir, phase, damage, accent_color, _spawn_proj_cb, _spin_accum)
+		BossPatternsV4.execute_projectile_pattern(_pending_pattern, global_position, _pending_dir, phase, damage, accent_color, _spawn_proj_cb, _spin_accum, pkind)
 		if eb != null: eb.emit_signal(&"vfx_burst_requested", global_position, accent_color, 10, 64.0)
 	if _pending_pattern != "lane_charge":
 		_cast_lock_timer = 0.45 if phase == 1 else (0.34 if phase == 2 else 0.25)
@@ -182,7 +183,11 @@ func _die() -> void:
 			_spawn_drop_cb.call(global_position, str(d.get("id", "bar_copper")), int(d.get("qty", 1)))
 		_spawn_drop_cb.call(global_position + Vector2(12.0, 0.0), "item_infusion_core", 1)
 	var vfx: Node = get_tree().get_first_node_in_group("vfx") if is_inside_tree() else null
-	if vfx != null: vfx.call("spawn_death_pop", _sprite, global_position)
+	if vfx != null:
+		vfx.call("spawn_death_pop", _sprite, global_position)
+		AnimatedFx2D.spawn(vfx, "frost_nova" if "frost" in boss_id else ("portal_vortex" if "astral" in boss_id else "fire_burst"), global_position, 0.72)
+	var ad_d: Node = get_node_or_null("/root/AudioDirector")
+	if ad_d != null: ad_d.call("play", "boss_death")
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null:
 		eb.emit_signal(&"boss_defeated", boss_id, boss_name)
